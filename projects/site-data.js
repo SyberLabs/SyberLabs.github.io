@@ -311,6 +311,7 @@ export const siteMap = [
     { label: 'The factory', note: 'How a code change is written, tested and approved', href: '/factory/' },
     { label: 'PSYCHO SYBER', note: 'Browser game: six stages, and the last has no exit', href: '/psycho-syber/' },
     { label: 'Satisfactions', note: 'Fifteen tactile scenes with sound, in three rounds', href: '/satisfactions/' },
+    { label: 'SYBER TYCOON', note: 'Isometric browser game: build and run an AI lab', href: '/tycoon/' },
     { label: 'Email', note: EMAIL, href: CONTACT },
   ] },
   { title: 'Account', items: [

@@ -345,6 +345,26 @@ standalone file with no external assets and no requests, published byte for byte
 carries no header, footer or Menu of the site. Edit the piece at its source and replace the file whole. The Menu lists
 it under Company, after PSYCHO SYBER, and it is in `sitemap.xml`. CI requires the page and the Menu's link to it.
 
+## SYBER TYCOON
+
+Since December 1, 2026 the site carries SYBER TYCOON at `/tycoon/` (`tycoon/index.html`), by the owner's direction: an
+isometric tycoon game about running an AI lab, with machine elves, an agent swarm and a cat named Boi. Like
+Satisfactions it is one standalone file with no outside requests, published as it is (`scripts/assemble-dist.sh` copies
+`tycoon/`), and it fills the screen with no header, footer or Menu of the site. Its two typefaces, Silkscreen and
+Chakra Petch (SIL Open Font License 1.1), are embedded in the file as data URLs, so it asks no other site for a font.
+Progress is saved in `localStorage` on the device; the game sends nothing. Edit the game at its source and replace the
+file whole.
+
+- The game's copy names no real person: the player is "you". It falls under the site's name guard like every page.
+- Its orientation film is at `/tycoon/orientation/` (`tycoon/orientation/`): a page with the shared header and footer,
+  the film (`syber-tycoon-orientation.mp4`, 720 by 1280, about 16 MB, under Cloudflare Pages' 25 MiB limit per file) and
+  its poster. The page says the film predates the bunker, the Biohacker Lab and the notice cabinet; keep that line true
+  when the film is remade.
+- The game's start screen links to the film only when it is served from syberlabs.io or localhost, so a copy elsewhere
+  shows no dead link.
+- The Menu lists the game under Company, after Satisfactions, and both pages are in `sitemap.xml`. CI requires the
+  game, the film page, the film, its poster, the Menu's link to the game and the game's link to the film.
+
 ## Overview page
 
 `/overview/` (`src/overview/page.js`, `src/overview/main.js`, `src/overview/overview.css`) is the homepage as it was
