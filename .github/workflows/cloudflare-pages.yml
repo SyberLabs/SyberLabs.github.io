@@ -223,6 +223,9 @@ jobs:
           grep -Fq 'href="/psycho-syber/arena/"' dist/psycho-syber/index.html
           grep -Fq 'href="/psycho-syber/arena/#sent"' dist/privacy/index.html
           grep -Eq 'src="/psycho-syber/arena/game\.js\?v=[0-9a-f]{8}"' dist/psycho-syber/arena/index.html
+          # Satisfactions (/satisfactions/): one standalone file, published as it is, and the Menu's link to it.
+          test -s dist/satisfactions/index.html
+          grep -Fq 'href="/satisfactions/"' dist/index.html
           test -s dist/privacy/index.html
           test -s dist/plus/index.html
           test -s dist/plus/plus.css

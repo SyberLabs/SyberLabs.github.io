@@ -116,6 +116,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://syberlabs.io/satisfactions/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://syberlabs.io/psycho-syber/arena/</loc>
     <lastmod>2026-11-19</lastmod>
     <priority>0.5</priority>
