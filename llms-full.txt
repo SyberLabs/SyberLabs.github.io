@@ -352,6 +352,7 @@ Text version of the interactive map: This map needs JavaScript.
 - [Consulting and partnerships](https://syberlabs.io/services/): AI consulting, custom builds and design partnerships from SyberLabs. We build agent systems in which software runs the checks, every step is logged in a signed record and a person approves before anything ships.
 - [PSYCHO SYBER](https://syberlabs.io/psycho-syber/): A SyberLabs browser stealth game: a stage each for Attest, RISE, FLYSPACE, SyberWork and Lacuna Institute, and a sixth with no exit. Keyboard, mouse or touch.
 - [Satisfactions](https://syberlabs.io/satisfactions/): Satisfactions: a playlist of small, tactile, finishable things. Fifteen in three rounds. Comb sand and set stones, wash stone, pop a sheet, shave soap, set an inlay; peel a film, pour a tray full, topple a line of tiles, coil a rope, pull three zips shut; then ring a plate until its sand draws a figure, gather ferrofluid with a magnet, let ink bloom on water, still a pool, smooth silk. Do them by hand or watch them done perfectly.
+- [SYBER TYCOON](https://syberlabs.io/tycoon/): SYBER TYCOON: an isometric browser game about running an AI lab with machine elves, an agent swarm and a cat. Runs in the browser and saves progress on this device only.
 
 ## Account
 

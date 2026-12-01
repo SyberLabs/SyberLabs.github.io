@@ -226,6 +226,13 @@ jobs:
           # Satisfactions (/satisfactions/): one standalone file, published as it is, and the Menu's link to it.
           test -s dist/satisfactions/index.html
           grep -Fq 'href="/satisfactions/"' dist/index.html
+          # SYBER TYCOON (/tycoon/): one standalone file, published as it is, its orientation film page, and the Menu's link.
+          test -s dist/tycoon/index.html
+          test -s dist/tycoon/orientation/index.html
+          test -s dist/tycoon/orientation/syber-tycoon-orientation.mp4
+          test -s dist/tycoon/orientation/poster.jpg
+          grep -Fq 'href="/tycoon/"' dist/index.html
+          grep -Fq 'href="/tycoon/orientation/"' dist/tycoon/index.html
           test -s dist/privacy/index.html
           test -s dist/plus/index.html
           test -s dist/plus/plus.css
