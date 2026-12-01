@@ -787,29 +787,23 @@
     auto(u){ const n=Math.ceil(sw/(1.62*this.hw)), r=Math.min(n-1,Math.floor(u*n)), f=u*n-r, lift=0.13, e=clamp(f/(1-lift),0,1), s=lerp(e,ease(e),0.6), o=f>1-lift?ease((f-1+lift)/lift):0, iy=lerp(-44*U,sh+12*U,r%2?1-s:s);
       let lo=-this.D, hi=sh+2*this.D; for(let i=0;i<16;i++){ const m=(lo+hi)/2; if(m-this.reach(m)<iy) lo=m; else hi=m; } return [sw/2+(r-(n-1)/2+(r<n-1?o:0))*sw/n,(lo+hi)/2,o===0]; } },
 
-  { name:"Pop", hint:"Tap or drag to pop every one", mat:[10,120,0.32,0.02], dur:24, near:0.9,
-    // A sheet of clear film on a Midnight card.  The bubbles inside the SyberLabs mark are Electric Blue, so the mark stands in the sheet,
-    // drawn in bubbles.  Under the sheet, at its foot, the card carries the name, printed small.
-    init(){ fill(hx,"#6c6c6c"); fill(cx,"#070c11"); const r=this.r=19*U*(sw>sh*1.2?0.8:1), dxs=r*2.18, dys=dxs*0.866, cells=this.cells=[], band=BOT()+34*U, ah=sh-band;
-      const rows=Math.floor((ah-r*2.3)/dys)+1, cols=Math.floor((sw-r*2.3-dxs/2)/dxs)+1, x0=(sw-(cols-1)*dxs-dxs/2)/2, y0=(ah-(rows-1)*dys)/2+r*0.2;
-      for(let j=0;j<rows;j++){ const line=[]; for(let i=0;i<cols;i++) line.push({x:x0+i*dxs+(j%2?dxs/2:0),y:y0+j*dys,i,on:1,t:0,k:0,gap:rnd(0.86,1.1)}); if(j%2) line.reverse(); line[0].gap=1.5; cells.push(...line); }
-      const mh=Math.min(ah*(sw>sh?0.82:0.6),sw*0.74*720/651), ms=mh/720, mx=sw/2-325.5*ms, my=ah/2-372*ms+r*0.2, ctx=document.createElement("canvas").getContext("2d");
-      for(const c of cells) if(ctx.isPointInPath(MK,(c.x-mx)/ms,(c.y-my)/ms)) c.k=1;                                  // the mark, in blue bubbles
-      const tw=Math.min(96*U,sw*0.3), st=tw/306, by=sh-BOT()-17*U; cx.save(); cx.fillStyle="rgba(236,233,226,.62)"; cx.translate(sw/2-tw/2-114.7*st+7*U,by-46.6*st); cx.scale(st,st); for(const P of WORD) cx.fill(P); cx.restore();
-      const ks=10*U/720; cx.save(); cx.fillStyle="rgba(2,151,222,.9)"; cx.translate(sw/2-tw/2-6*U-325.5*ks,by-372*ks); cx.scale(ks,ks); cx.fill(MK); cx.restore();
+  { name:"Pop", hint:"Tap or drag to pop every one", mat:[10,90,0.9,0.02], dur:24, near:0.9,
+    init(){ fill(hx,"#6c6c6c"); fill(cx,"#3a5788"); const r=this.r=19*U, dxs=r*2.18, dys=dxs*0.866, cells=this.cells=[];
+      const rows=Math.floor((sh-r*2.3)/dys)+1, cols=Math.floor((sw-r*2.3-dxs/2)/dxs)+1, x0=(sw-(cols-1)*dxs-dxs/2)/2, y0=(sh-(rows-1)*dys)/2;
+      for(let j=0;j<rows;j++){ const line=[]; for(let i=0;i<cols;i++) line.push({x:x0+i*dxs+(j%2?dxs/2:0),y:y0+j*dys,i,on:1,t:0,gap:rnd(0.86,1.1)}); if(j%2) line.reverse(); line[0].gap=1.5; cells.push(...line); }
       const sum=cells.reduce((s,c)=>s+c.gap,0); for(const c of cells){ c.gap*=cells.length*0.97/sum; this.dome(c,0); }       // the watching hand keeps a rhythm, never a metronome, with a breath at each row end
       this.n=0; this.acc=0; this.lu=0; this.sa=0; this.wait=Math.min(0.09,this.dur/cells.length*0.5); },
     dome(c,pressed){ const r=this.r; let g=hx.createRadialGradient(c.x,c.y,0,c.x,c.y,r); if(pressed){ g.addColorStop(0,"#a8a8a8"); g.addColorStop(0.44,"#e4e4e4"); } else g.addColorStop(0,"#f6f6f6");
       g.addColorStop(0.72,"#bdbdbd"); g.addColorStop(1,"#6c6c6c"); hx.fillStyle=g; hx.beginPath(); hx.arc(c.x,c.y,r,0,7); hx.fill();
-      const C=[["#151d25","#0a0f14"],["#1b9fe0","#035f93"],["#fd8562","#d9532e"]][c.k||0];                       // smoked clear film, Electric Blue, Cantaloupe
-      g=cx.createRadialGradient(c.x-r*0.2,c.y-r*0.25,0,c.x,c.y,r); g.addColorStop(0,C[0]); g.addColorStop(1,C[1]); cx.fillStyle=g; cx.beginPath(); cx.arc(c.x,c.y,r,0,7); cx.fill(); dirtyH=dirtyC=true; },
+      g=cx.createRadialGradient(c.x,c.y,0,c.x,c.y,r); g.addColorStop(0,"#86a7dd"); g.addColorStop(1,"#3a5788"); cx.fillStyle=g; cx.beginPath(); cx.arc(c.x,c.y,r,0,7); cx.fill(); dirtyH=dirtyC=true; },
     press(c,wait){ c.on=2; c.t=wait; this.dome(c,1); },         // it dimples under the finger first, then it goes
-    give(c){ const r=this.r, a=rnd(0,6.28), ox=Math.cos(a)*r*1.1, oy=Math.sin(a)*r*1.1; c.on=0; this.n++;
-      hx.fillStyle="#656565"; hx.beginPath(); hx.arc(c.x,c.y,r*1.02,0,7); hx.fill(); hx.lineCap="round"; hx.lineWidth=1.6*U;           // the film lies slack: a low rim and one fold across it
+    // popped, the film lies slack in a low rim, with the SyberLabs mark pressed up through it where the bubble was, small and upright
+    give(c){ const r=this.r; c.on=0; this.n++;
+      hx.fillStyle="#656565"; hx.beginPath(); hx.arc(c.x,c.y,r*1.02,0,7); hx.fill(); hx.lineCap="round"; hx.lineWidth=1.6*U;
       hx.strokeStyle="#7b7b7b"; hx.beginPath(); hx.arc(c.x,c.y,r*0.88,0,7); hx.stroke();
-      hx.strokeStyle="#565656"; hx.beginPath(); hx.arc(c.x-ox,c.y-oy,r*1.25,a-0.5,a+0.5); hx.stroke(); hx.strokeStyle="#7e7e7e"; hx.beginPath(); hx.arc(c.x-ox,c.y-oy,r*1.25+1.9*U,a-0.42,a+0.42); hx.stroke();
-      cx.fillStyle=["#0f161c","#04415f","#6e2a1a"][c.k||0]; cx.beginPath(); cx.arc(c.x,c.y,r*1.02,0,7); cx.fill(); dirtyH=dirtyC=true;
-      bits.push({k:3,x:c.x,y:c.y,vx:0,vy:0,s:r,l:1,dl:7,fr:0,c:["#dfe8f8","#bfe8ff","#ffd6c4"][c.k||0]}); SND.pop(rise([0,2,1,3][c.i&3]+(c.k===1?5:0)),c.x); if(c.k===2) SND.chime(rise(7),c.x); vib(c.k?9:7); },
+      const ms=r*0.92/720; hx.save(); hx.translate(c.x-325.5*ms,c.y-372*ms); hx.scale(ms,ms); hx.fillStyle="#747474"; hx.fill(MK); hx.restore();
+      cx.fillStyle="#324c7a"; cx.beginPath(); cx.arc(c.x,c.y,r*1.02,0,7); cx.fill(); cx.save(); cx.translate(c.x-325.5*ms,c.y-372*ms); cx.scale(ms,ms); cx.fillStyle="rgba(150,182,232,.32)"; cx.fill(MK); cx.restore(); dirtyH=dirtyC=true;
+      bits.push({k:3,x:c.x,y:c.y,vx:0,vy:0,s:r,l:1,dl:7,fr:0,c:"#dfe8f8"}); SND.pop(rise([0,2,1,3][c.i&3]),c.x); vib(7); },
     hit(x,y,h){ const r=this.r; for(const c of this.cells) if(c.on===1&&(c.x-x)*(c.x-x)+(c.y-y)*(c.y-y)<r*r*0.8) this.press(c,h.auto?this.wait:0.035); },
     down(x,y,h){ this.hit(x,y,h); }, touch(x,y,px,py,_s,_d,h){ along(px,py,x,y,this.r*0.5,(a,b)=>this.hit(a,b,h)); },
     step(dt){ for(const c of this.cells) if(c.on===2&&(c.t-=dt)<=0) this.give(c); },
