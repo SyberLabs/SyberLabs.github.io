@@ -336,6 +336,15 @@ the figure grows (`zoom`, on unless `zoom: false`).
   makes. It is in `sitemap.xml`.
 - CI requires the canvas and the way back on the page and fails if a header, a footer or React appears there.
 
+## Satisfactions
+
+Since December 1, 2026 the site carries Satisfactions at `/satisfactions/` (`satisfactions/index.html`), by the owner's
+direction: fifteen tactile scenes with synthesised sound, in three rounds, with a tray index and Watch mode. It is one
+standalone file with no external assets and no requests, published byte for byte as it was handed over
+(`scripts/assemble-dist.sh` copies it; `stamp.mjs` finds no local link in it to change). It fills the screen and
+carries no header, footer or Menu of the site. Edit the piece at its source and replace the file whole. The Menu lists
+it under Company, after PSYCHO SYBER, and it is in `sitemap.xml`. CI requires the page and the Menu's link to it.
+
 ## Overview page
 
 `/overview/` (`src/overview/page.js`, `src/overview/main.js`, `src/overview/overview.css`) is the homepage as it was
