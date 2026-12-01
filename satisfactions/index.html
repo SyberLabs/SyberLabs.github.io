@@ -397,9 +397,9 @@
       mottle(xa,44,["rgba(152,152,152,1)","rgba(100,100,100,1)"],0.28);                       // the sand starts out smooth and untouched, only gently uneven: the rake's lines are the first marks on it
       xb.globalCompositeOperation="source-over"; xb.drawImage(CC,0,0);
       this.sp=11*U; this.g=grid(this.sp*1.3); this.sa=0; this.hh={np:1}; this.db=null; this.lu=0; this.seg=-1; this.ag=0;
-      // the walnut box: three felt wells in a row, at the foot of the sand.  It sits where it sits, so the sand under it counts as done
-      const cw=76*U, gp=7*U, t=12*U, bw=3*cw+2*gp+2*t, bh=cw+2*t, by=sh-BOT()-bh/2-20*U;
-      this.bx={w:bw,h:bh,cw,gp,t,x:sw/2,y:by,hx:sw/2,hy:by,px:sw/2,py:by,mvx:0,mvy:0,cells:[null,null,null],shut:0,ld:0,ll:0,lvz:0,lb:0,lt:-1,hd:null,gx:0,gy:0,fl:0,fv:[0,0],sp:0,svx:0,svy:0,gone:0,stamped:0,idle:0,nudges:0,rt:0,ck:0,cache:null};
+      // the walnut box: one open tray lined with felt, at the foot of the sand.  It sits where it sits, so the sand under it counts as done
+      const t=12*U, iw=272*U, ih=100*U, bw=iw+2*t, bh=ih+2*t, by=sh-BOT()-bh/2-18*U;
+      this.bx={w:bw,h:bh,iw,ih,t,pmx:0,pmy:0,x:sw/2,y:by,hx:sw/2,hy:by,px:sw/2,py:by,mvx:0,mvy:0,cells:[null,null,null],shut:0,ld:0,ll:0,lvz:0,lb:0,lt:-1,hd:null,gx:0,gy:0,fl:0,fv:[0,0],sp:0,svx:0,svy:0,gone:0,stamped:0,idle:0,nudges:0,rt:0,ck:0,cache:null};
       for(let y=by-bh/2;y<=by+bh/2;y+=5*U) for(let x=sw/2-bw/2;x<=sw/2+bw/2;x+=5*U) this.g.mark(x,y,2.5*U);
       this.st=[[0.28,0.27,30,0.4,"d20"],[0.73,0.40,20,-0.7,"d8"],[0.36,0.55,25,1.9,"d12"]].map(s=>{ const D=DICE[s[4]];       // three SyberLabs dice, each set down with its marked face up
         return {x:s[0]*sw,y:s[1]*sh,r:s[2]*U,a:s[2]*U*1.07,z:s[2]/25,rot:0,q:1,die:D,M:faceUp(D,D.N,s[3]),ax:[1,0,0],al:null,hull:null,l:0,h:null,bb:null,moved:0,air:0,vx:0,vy:0,vz:0,cvx:0,cvy:0,hop:0,w:0,roll:0,sk:0}; });
@@ -407,16 +407,18 @@
     // ---- the box ----
     // a rounded rectangle, the shape of the box, its lid and its wells
     rr(c,x,y,w,h,r,keep){ if(!keep) c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); },
-    cell(i){ const B=this.bx; return [B.x-B.w/2+B.t+i*(B.cw+B.gp)+B.cw/2,B.y]; },
+    cell(i){ const B=this.bx; return [B.x-B.iw/2+B.iw*(i+0.5)/3,B.y+(i-1)*8*U]; },       // where the watching hand lets each die go
     bbb(){ const B=this.bx; if(B.gone) return null; const m=6*U; return [B.x-B.w/2-m,B.y-B.h/2-m,B.x+B.w/2+m,B.y+B.h/2+m]; },
     onBox(x,y,m){ const B=this.bx; return !B.gone&&Math.abs(x-B.x)<B.w/2+m&&Math.abs(y-B.y)<B.h/2+m; },
-    taking(){ const B=this.bx; return !B.gone&&!B.shut&&!B.ld&&!B.hd&&!B.fl&&B.cells.some(c=>!c); },
+    taking(){ const B=this.bx; return !B.gone&&!B.shut&&!B.ld&&!B.fl&&B.cells.some(c=>!c); },
+    inside(x,y){ const B=this.bx; return Math.abs(x-B.x)<B.iw/2&&Math.abs(y-B.y)<B.ih/2; },
+    slot(){ return this.bx.cells.indexOf(null); },
     nearCell(x){ const B=this.bx; let k=-1, kd=1e9; for(let i=0;i<3;i++) if(!B.cells[i]){ const d=Math.abs(this.cell(i)[0]-x); if(d<kd){ kd=d; k=i; } } return k; },
     // on the relief layer the box is a raised slab with three hollows (or, shut, a flat lid): the low sun lights its edges and it throws its shadow on the sand
     boxR(){ const B=this.bx; if(B.gone) return; const x0=B.x-B.w/2, y0=B.y-B.h/2, R=9*U;
       this.rr(hx,x0,y0,B.w,B.h,R); hx.fillStyle="rgb(204,204,204)"; hx.fill(); this.rr(cx,x0,y0,B.w,B.h,R); cx.fillStyle="#5b3a24"; cx.fill();
       if(B.shut){ this.rr(hx,x0+3*U,y0+3*U,B.w-6*U,B.h-6*U,R-2*U); hx.fillStyle="rgb(212,212,212)"; hx.fill(); }
-      else for(let i=0;i<3;i++){ const c=this.cell(i); this.rr(hx,c[0]-B.cw/2,c[1]-B.cw/2,B.cw,B.cw,6*U); hx.fillStyle="rgb(158,158,158)"; hx.fill(); this.rr(cx,c[0]-B.cw/2,c[1]-B.cw/2,B.cw,B.cw,6*U); cx.fillStyle="#1d3a2e"; cx.fill(); }
+      else { this.rr(hx,B.x-B.iw/2,B.y-B.ih/2,B.iw,B.ih,6*U); hx.fillStyle="rgb(158,158,158)"; hx.fill(); this.rr(cx,B.x-B.iw/2,B.y-B.ih/2,B.iw,B.ih,6*U); cx.fillStyle="#1d3a2e"; cx.fill(); }
       dirtyH=dirtyC=true; },
     // a walnut slab: a soft fall of colour, long wavering grain, and open pores
     wood(c,x,y,w,h,r,T,seed){ this.rr(c,x,y,w,h,r); c.save(); c.clip(); const g=c.createLinearGradient(x,y,x+w*0.25,y+h); g.addColorStop(0,T[0]); g.addColorStop(0.55,T[1]); g.addColorStop(1,T[2]); c.fillStyle=g; c.fillRect(x,y,w,h);
@@ -432,16 +434,17 @@
     boxCache(k){ const B=this.bx, m=4*U, W=B.w+2*m, H=B.h+2*m, mk=()=>{ const c=document.createElement("canvas"); c.width=Math.ceil(W*k); c.height=Math.ceil(H*k); const x=c.getContext("2d"); x.setTransform(k,0,0,k,0,0); return [c,x]; };
       const [bc,b]=mk(), [lc,l]=mk(), R=9*U;
       this.wood(b,m,m,B.w,B.h,R,["#6b4429","#55351f","#3c2414"],1234567);
-      for(let i=0;i<3;i++){ const c=this.cell(i), wx=c[0]-B.x+B.w/2+m-B.cw/2, wy=m+B.t, ws=B.cw, r=6*U;
-        const fg=b.createRadialGradient(wx+ws*0.55,wy+ws*0.6,ws*0.1,wx+ws/2,wy+ws/2,ws*0.75); fg.addColorStop(0,"#25473a"); fg.addColorStop(1,"#11251d");
-        this.rr(b,wx,wy,ws,ws,r); b.fillStyle=fg; b.fill(); b.save(); this.rr(b,wx,wy,ws,ws,r); b.clip();
-        let sd=99+i*7; const Rn=()=>(sd=(sd*16807)%2147483647)/2147483647; for(let n=0;n<420;n++){ b.fillStyle=Rn()<0.5?"rgba(120,170,140,.07)":"rgba(0,0,0,.12)"; b.fillRect(wx+Rn()*ws,wy+Rn()*ws,0.7*U,0.7*U); }       // the nap of the felt
-        b.shadowColor="rgba(0,0,0,.8)"; b.shadowBlur=7*U*k; b.shadowOffsetX=2.5*U*k; b.shadowOffsetY=3.2*U*k; b.beginPath(); b.rect(wx-30*U,wy-30*U,ws+60*U,ws+60*U); this.rr(b,wx,wy,ws,ws,r,1); b.fillStyle="#000"; b.fill("evenodd"); b.restore();       // the wall's shadow falls into the well, away from the light
-        const lg=b.createLinearGradient(wx,wy,wx+ws,wy+ws); lg.addColorStop(0,"rgba(0,0,0,.5)"); lg.addColorStop(0.55,"rgba(255,220,180,0)"); lg.addColorStop(1,"rgba(255,220,180,.38)"); b.strokeStyle=lg; b.lineWidth=1.1*U; this.rr(b,wx,wy,ws,ws,r); b.stroke(); }
+      { const wx=m+B.t, wy=m+B.t, ww=B.iw, wh=B.ih, r=6*U;
+        const fg=b.createRadialGradient(wx+ww*0.52,wy+wh*0.58,wh*0.1,wx+ww/2,wy+wh/2,ww*0.6); fg.addColorStop(0,"#25473a"); fg.addColorStop(1,"#10231b");
+        this.rr(b,wx,wy,ww,wh,r); b.fillStyle=fg; b.fill(); b.save(); this.rr(b,wx,wy,ww,wh,r); b.clip();
+        let sd=99; const Rn=()=>(sd=(sd*16807)%2147483647)/2147483647; for(let n=0;n<1600;n++){ b.fillStyle=Rn()<0.5?"rgba(120,170,140,.07)":"rgba(0,0,0,.12)"; b.fillRect(wx+Rn()*ww,wy+Rn()*wh,0.7*U,0.7*U); }       // the nap of the felt
+        const mh=wh*0.42, ms=mh/720; b.save(); b.translate(wx+ww/2-325.5*ms,wy+wh/2-372*ms); b.scale(ms,ms); b.fillStyle="rgba(4,14,10,.22)"; b.fill(MK); b.translate(3/ms*0.4*U,3/ms*0.4*U); b.fillStyle="rgba(150,200,170,.035)"; b.fill(MK); b.restore();       // the SyberLabs mark pressed into the felt, barely there
+        b.shadowColor="rgba(0,0,0,.8)"; b.shadowBlur=8*U*k; b.shadowOffsetX=2.8*U*k; b.shadowOffsetY=3.6*U*k; b.beginPath(); b.rect(wx-30*U,wy-30*U,ww+60*U,wh+60*U); this.rr(b,wx,wy,ww,wh,r,1); b.fillStyle="#000"; b.fill("evenodd"); b.restore();       // the wall's shadow falls in, away from the light
+        const lg=b.createLinearGradient(wx,wy,wx+ww*0.4,wy+wh); lg.addColorStop(0,"rgba(0,0,0,.5)"); lg.addColorStop(0.55,"rgba(255,220,180,0)"); lg.addColorStop(1,"rgba(255,220,180,.38)"); b.strokeStyle=lg; b.lineWidth=1.1*U; this.rr(b,wx,wy,ww,wh,r); b.stroke(); }
       this.wood(l,m,m,B.w,B.h,R,["#74492c","#5c3a22","#432817"],7654321);
       l.strokeStyle="rgba(232,204,158,.42)"; l.lineWidth=0.8*U; this.rr(l,m+7*U,m+7*U,B.w-14*U,B.h-14*U,R-4*U); l.stroke();                               // a fine maple inlay round the panel
       l.strokeStyle="rgba(20,9,3,.35)"; l.lineWidth=0.6*U; this.rr(l,m+7.9*U,m+7.9*U,B.w-15.8*U,B.h-15.8*U,R-4.5*U); l.stroke();
-      const th=B.h*0.24, st=th/46.8, tw=306*st, mh=th*1.42, ms=mh/720, mw=651*ms, gap=th*0.42, x0=m+B.w/2-(mw+gap+tw)/2, cy=m+B.h/2;
+      const th=B.h*0.2, st=th/46.8, tw=306*st, mh=th*1.42, ms=mh/720, mw=651*ms, gap=th*0.42, x0=m+B.w/2-(mw+gap+tw)/2, cy=m+B.h/2;
       const burn=(dx,dy,col)=>{ l.save(); l.fillStyle=col; l.translate(x0+dx,cy-mh/2+dy); l.scale(ms,ms); l.fill(MK); l.restore(); l.save(); l.fillStyle=col; l.translate(x0+mw+gap-114.7*st+dx,cy-46.6*st+dy); l.scale(st,st); for(const P of WORD) l.fill(P); l.restore(); };
       burn(0.7*U,0.7*U,"rgba(255,214,168,.2)"); burn(0,0,"rgba(30,16,8,.9)");                                                                            // burned in, with the far lip of each cut catching the light
       B.cache={b:bc,l:lc,m,W,H}; B.ck=k; },
@@ -450,23 +453,40 @@
       c.save(); c.globalAlpha=clamp((1.3-l)/0.18,0,1); c.shadowColor="rgba(30,20,8,"+(0.5-0.14*Math.min(l,1.5)).toFixed(3)+")"; c.shadowBlur=(3+14*l)*U*k; c.shadowOffsetX=(2+9*l)*U*k; c.shadowOffsetY=(3+12*l)*U*k;
       c.drawImage(C.l,B.x-3*U*l-w/2,B.y-4*U*l-h/2,w,h); c.restore(); },
     // the box moved: the sand it left and the sand it is on are put right, and the dice in it go with it
-    moveBox(x,y){ const B=this.bx, a=this.bbb(); B.x=x; B.y=y; B.cells.forEach((s,i)=>{ if(s&&!s.air&&!s.h){ const c=this.cell(i); s.x=c[0]; s.y=c[1]; } }); const b=this.bbb()||a;
+    moveBox(x,y){ const B=this.bx, a=this.bbb(); B.x=x; B.y=y; B.cells.forEach(s=>{ if(s&&!s.air&&!s.h){ s.x=x+s.rx; s.y=y+s.ry; } }); const b=this.bbb()||a;
       this.fresh([Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]); },
     // where the box sat it leaves a flat, pressed panel with a soft lip
     print(){ const B=this.bx, x0=B.hx-B.w/2, y0=B.hy-B.h/2; xa.save(); xa.lineJoin="round";
       for(let i=0;i<5;i++){ xa.strokeStyle="rgba(178,178,178,"+(0.06+0.03*i)+")"; xa.lineWidth=(16-3*i)*U; this.rr(xa,x0,y0,B.w,B.h,9*U); xa.stroke(); }
       xa.globalAlpha=0.6; xa.fillStyle="rgb(140,140,140)"; this.rr(xa,x0+2*U,y0+2*U,B.w-4*U,B.h-4*U,8*U); xa.fill(); xa.restore(); B.stamped=1; },
-    // a die comes down over the open box: it is drawn into the nearest free well, knocks on the felt a time or two, and turns to sit square, mark up
-    intoBox(s,dt){ const c=this.cell(s.bxc), BL=0.18;
-      for(let n=0,N=Math.ceil(dt/0.004);n<N;n++){ const d=dt/N, k=1-Math.exp(-d*16); s.vz-=46*d; s.l+=s.vz*d; s.x+=(c[0]-s.x)*k; s.y+=(c[1]-s.y)*k; if(s.w) s.M=V3.mul(V3.rot(s.ax,s.w*d),s.M);
-        if(s.l>BL||s.vz>0) continue; const sp=-s.vz; s.l=BL;
-        if(sp>1.8&&s.hop<2){ s.hop++; s.vz=sp*0.3; s.w*=0.5; SND.wood(s.z,s.x,clamp(sp/7,0.3,1)); SND.rattle(s.x,1,0.4); vib(10); }
-        else { s.air=0; s.vz=0; s.w=0; s.hop=0; s.x=c[0]; s.y=c[1]; s.al=this.square(s); SND.felt(s.z,s.x); SND.rattle(s.x,2,0.45); vib(14); break; } } },
-    // the turn that brings a die from where it is to sitting square in its well with the SyberLabs mark up, as an axis and an angle
-    square(s){ const D=s.die, M0=faceUp(D,D.N,0), f=D.F.find(g=>g.num===D.N), u=V3.ap(M0,f.u), T=V3.mul(V3.rot([0,0,1],-Math.PI/2-Math.atan2(u[1],u[0])),M0), M=s.M;
-      const R=[0,1,2].map(i=>[0,1,2].map(j=>T[i][0]*M[j][0]+T[i][1]*M[j][1]+T[i][2]*M[j][2])), ca=clamp((R[0][0]+R[1][1]+R[2][2]-1)/2,-1,1), a=Math.acos(ca), sn=Math.sin(a);
-      if(a<1e-3) return null; if(sn<1e-3){ s.M=T; return null; }
-      return {ax:V3.n([(R[2][1]-R[1][2])/(2*sn),(R[0][2]-R[2][0])/(2*sn),(R[1][0]-R[0][1])/(2*sn)]),t:a}; },
+    // A die let go over the open box falls into it where it is, keeping some of the way it was going.  It strikes the felt, hops, and skitters off
+    // across the tray into the others and the walls (see clatter).
+    intoBox(s,dt){ const B=this.bx, BL=0.18;
+      for(let n=0,N=Math.ceil(dt/0.004);n<N;n++){ const d=dt/N; s.vz-=46*d; s.l+=s.vz*d; s.x+=s.vx*d; s.y+=s.vy*d; if(s.w) s.M=V3.mul(V3.rot(s.ax,s.w*d),s.M);
+        const hx=B.iw/2-s.r*0.95, hy=B.ih/2-s.r*0.95; s.x=clamp(s.x,B.x-hx,B.x+hx); s.y=clamp(s.y,B.y-hy,B.y+hy);
+        if(s.l>BL||s.vz>0) continue; const sp=-s.vz; s.l=BL; const a=rnd(0,6.28), kick=(45+28*sp)*U;
+        SND.wood(s.z,s.x,clamp(sp/7,0.3,1)); SND.felt(s.z,s.x); vib(12);
+        s.air=0; s.vz=0; s.hop=0; s.rest=0; s.rx=s.x-B.x; s.ry=s.y-B.y; s.bv=[s.vx*0.6+Math.cos(a)*kick,s.vy*0.6+Math.sin(a)*kick*0.6]; s.vx=s.vy=0;
+        s.w=0; s.ra=0; break; } },
+    // The dice in the tray, as a little world of their own, worked out in the tray's frame: when the box is pushed they are left behind by it, so they
+    // slide and tumble against its walls and into one another.  The felt drags at them; each turns over and over as it rolls, with a soft tock per
+    // face, clacks off the others and knocks on the wood, and as it stops it tips onto its nearest face.  Under the lid they go on, heard and not seen.
+    clatter(dt){ const B=this.bx, D=B.cells.filter(s=>s&&!s.air&&!s.h); if(!D.length) return false;
+      const ax=(B.mvx-B.pmx)/dt, ay=(B.mvy-B.pmy)/dt; B.pmx=B.mvx; B.pmy=B.mvy; const am=Math.hypot(ax,ay), mf=B.shut?0.55:1; let moved=false;
+      for(const s of D) if(s.rest&&am>500*U){ s.rest=0; }
+      for(let n=0,N=Math.ceil(dt/0.004);n<N;n++){ const d=dt/N;
+        for(const s of D){ if(s.rest) continue; s.bv[0]-=ax*d*0.85; s.bv[1]-=ay*d*0.85;
+          const hv=Math.hypot(s.bv[0],s.bv[1]), dv=Math.max(0,hv-(hv*1.7+150*U)*d), f=hv>0?dv/hv:0; s.bv[0]*=f; s.bv[1]*=f;
+          s.rx+=s.bv[0]*d; s.ry+=s.bv[1]*d; if(dv>1e-3){ s.M=V3.mul(V3.rot(V3.n([-s.bv[1],s.bv[0],0]),dv*d/s.r),s.M); const stp=s.die.N===20?0.73:s.die.N===12?1.107:1.23; s.ra=(s.ra||0)+dv*d/s.r; if(s.ra>stp){ s.ra-=stp; SND.tock(s.z,B.x+s.rx,clamp(dv/(220*U),0.1,0.5)*mf); } }
+          const hx=B.iw/2-s.r*0.95, hy=B.ih/2-s.r*0.95;
+          for(const [k,h] of [[0,hx],[1,hy]]){ const p=k?s.ry:s.rx; if(Math.abs(p)>h){ const sg=Math.sign(p); if(k) s.ry=sg*h; else s.rx=sg*h; const v=s.bv[k]; if(v*sg>0){ if(v*sg>28*U) SND.wood(s.z,B.x+s.rx,clamp(v*sg/(520*U),0.1,0.7)*mf,1); s.bv[k]=-v*0.5; } } }
+          moved=true; if(hv<9*U&&dv<9*U){ s.bv[0]=s.bv[1]=0; s.rest=1; this.tip(s); } }
+        for(let a=0;a<D.length;a++) for(let b=a+1;b<D.length;b++){ const p=D[a], q=D[b]; let dx=q.rx-p.rx, dy=q.ry-p.ry; const dl=Math.hypot(dx,dy)||0.01, need=(p.r+q.r)*0.94;
+          if(dl>=need) continue; dx/=dl; dy/=dl; const mp=p.z*p.z*p.z, mq=q.z*q.z*q.z, o=(need-dl); p.rx-=dx*o*mq/(mp+mq); p.ry-=dy*o*mq/(mp+mq); q.rx+=dx*o*mp/(mp+mq); q.ry+=dy*o*mp/(mp+mq);
+          const vn=(q.bv[0]-p.bv[0])*dx+(q.bv[1]-p.bv[1])*dy; if(vn>=0) continue; const j=-(1+0.55)*vn/(1/mp+1/mq);
+          p.bv[0]-=j*dx/mp; p.bv[1]-=j*dy/mp; q.bv[0]+=j*dx/mq; q.bv[1]+=j*dy/mq; p.rest=q.rest=0; p.al=q.al=null;
+          if(-vn>22*U){ const t=performance.now(); if(t-(p.kt||0)>45){ p.kt=q.kt=t; SND.knock(p.z,q.z,clamp(-vn/(420*U),0.15,1)*mf,B.x+(p.rx+q.rx)/2); vib(6); } } } }
+      for(const s of D){ s.x=B.x+s.rx; s.y=B.y+s.ry; } return moved&&!B.shut; },
     // A die, as it is now.  Off the sand it comes nearer the eye and the light, and its shadow falls further off and softer the higher it is
     // (l is its height: 0 on the sand, 1 carried, more over another die, anything between as it falls and bounces).  It is the solid it is,
     // turned by its matrix M and seen from straight above.  On the relief layer each face facing up is a flat ramp at its own height and tilt, so
@@ -536,7 +556,7 @@
     down(x,y,h){ h.px=x; h.py=y; h.d=null; h.tk=0; h.got=0; h.s=null; h.bx=0; h.kn=0; if(h.np||(h.auto&&!this.ag)) return; const B=this.bx;
       if(B.shut&&!B.hd&&!B.fl&&this.onBox(x,y,10*U)){ B.hd=h; h.bx=1; B.gx=B.x-x; B.gy=B.y-y; B.sp=0; B.idle=0; SND.wood(1.3,B.x,0.22,1); SND.rattle(B.x,2,0.3); vib(10); return; }       // the shut box is taken whole
       let b=null, bd=1e9; for(const s of this.st){ if(s.bxc!=null&&(B.shut||B.ld||B.gone)) continue; const d=Math.hypot(x-s.x,y-s.y); if(!s.h&&d<Math.max(s.r*1.12,23*U)&&d<bd){ bd=d; b=s; } }
-      if(!b){ if(this.onBox(x,y,0)){ h.kn=1; SND.wood(1.2,x,0.32,1); vib(6); } return; }                                                       // a tap on the box knocks on wood, and does not rake
+      if(!b){ if(this.onBox(x,y,6*U)&&!B.ld&&!B.hd&&!B.fl){ B.hd=h; h.bx=1; B.gx=B.x-x; B.gy=B.y-y; B.sp=0; SND.wood(1.2,x,0.3,1); vib(8); } return; }       // the open box can be taken and shaken: the dice in it are thrown about
       if(b.al){ b.M=V3.mul(V3.rot(b.al.ax,b.al.t),b.M); b.al=null; this.shape(b); }
       const fromBox=b.bxc!=null; if(fromBox){ B.cells[b.bxc]=null; b.bxc=null; B.lt=-1; }
       if(b.l<=0&&!b.air) this.seat(b,0); b.sk=0; b.h=h; b.air=0; b.roll=0; b.w=0; b.moved=1; b.cvx=b.cvy=0; h.s=b; h.gx=b.x-x; h.gy=b.y-y; if(fromBox) SND.rattle(b.x,1,0.35); else SND.lift(b.z,b.x); vib(8); },       // a stone can be caught again while it is still bouncing
@@ -570,7 +590,7 @@
     up(h){ if(h.s){ const s=h.s; s.h=null; h.s=null; s.air=1; s.vz=0; s.hop=0; const v=Math.hypot(s.cvx,s.cvy), m=Math.min(1,260*U/Math.max(v,1e-3))*0.35; s.vx=s.cvx*m; s.vy=s.cvy*m; return; }
       if(h.bx){ h.bx=0; this.release(); return; } if(h.kn){ h.kn=0; return; } if(h.got>40) SND.chime(rise(),h.px); h.got=0; },
     // let go, the box either flies on off the screen, if it was thrown (or is already mostly off), or slides back to its place
-    release(){ const B=this.bx; B.hd=null; const v=Math.hypot(B.mvx,B.mvy), dx=B.x-B.hx, dy=B.y-B.hy, d=Math.hypot(dx,dy), off=B.x+B.w*0.15<0||B.x-B.w*0.15>sw||B.y+B.h*0.15<0||B.y-B.h*0.15>sh;
+    release(){ const B=this.bx; B.hd=null; if(!B.shut){ B.sp=1; B.svx=B.mvx; B.svy=B.mvy; return; } const v=Math.hypot(B.mvx,B.mvy), dx=B.x-B.hx, dy=B.y-B.hy, d=Math.hypot(dx,dy), off=B.x+B.w*0.15<0||B.x-B.w*0.15>sw||B.y+B.h*0.15<0||B.y-B.h*0.15>sh;
       if(v>520*U||(d>0.26*Math.min(sw,sh)&&v>140*U)||off){ const ux=v>40*U?B.mvx/v:dx/(d||1), uy=v>40*U?B.mvy/v:dy/(d||1), sp=Math.max(v,1100*U); B.fv=[ux*sp,uy*sp]; B.fl=1; SND.rattle(B.x,3,0.6); vib(12); }
       else { B.sp=1; B.svx=B.mvx; B.svy=B.mvy; } },      // a stone let go falls (see step)
     rest(){ SND.hiss(0,1300,sw/2,0); },
@@ -588,7 +608,7 @@
         else for(let n=0,N=Math.ceil(dt/0.004);n<N;n++){ const d=dt/N; s.vz-=46*d; s.l+=s.vz*d; s.x=clamp(s.x+s.vx*d,s.r,sw-s.r); s.y=clamp(s.y+s.vy*d,s.r,sh-s.r);
           if(s.w) s.M=V3.mul(V3.rot(s.ax,s.w*d),s.M);                                     // tumbling end over end about the axis the knock gave it
           if(this.onBox(s.x,s.y,s.r*0.55)){ const B=this.bx;                                    // over the box: into a free well if it is open, or off its rim (or its lid) if not
-            if(this.taking()){ const k=this.nearCell(s.x); B.cells[k]=s; s.bxc=k; s.air=2; s.vx=s.vy=0; s.w*=0.5; s.hop=0; break; }
+            if(this.taking()){ const k=this.nearCell(s.x); B.cells[k]=s; s.bxc=k; s.air=2; s.vx*=0.6; s.vy*=0.6; s.w*=0.5; s.hop=0; break; }
             if(s.l>0.42||s.vz>0) continue; s.l=0.42; const sp=-s.vz, dx=s.x-B.x, dy=s.y-B.y, ex=Math.abs(dx)/B.w, ey=Math.abs(dy)/B.h, p=(150+60*Math.random())*U;
             SND.wood(s.z,s.x,clamp(sp/7,0.3,1)); vib(12); s.vz=Math.max(sp*0.4,2.4); if(ex>ey){ s.vx=Math.sign(dx||1)*p; s.vy*=0.5; } else { s.vy=Math.sign(dy||1)*p; s.vx*=0.5; }
             s.ax=V3.n([-s.vy,s.vx,rnd(-0.3,0.3)]); s.w=rnd(9,14); continue; }
@@ -607,7 +627,8 @@
     // screen with the dice rattling in it; let go gently, it slides back to its place.  Shut and left alone, it gives a small nudge now and then.
     boxStep(dt){ const B=this.bx; if(B.gone) return;
       const mx=(B.x-B.px)/dt, my=(B.y-B.py)/dt, kv=1-Math.exp(-dt*18); B.mvx+=(mx-B.mvx)*kv; B.mvy+=(my-B.mvy)*kv; B.px=B.x; B.py=B.y;
-      if(!B.shut&&!B.ld){ const all=B.cells.every(s=>s&&!s.air&&!s.h&&!s.al); if(all&&B.lt<0) B.lt=0.22; else if(!all) B.lt=-1;
+      if(this.clatter(dt)) this.fresh(this.bbb());
+      if(!B.shut&&!B.ld){ const all=B.cells.every(s=>s&&!s.air&&!s.h&&!s.al&&s.rest); if(all&&B.lt<0) B.lt=0.22; else if(!all) B.lt=-1;
         if(B.lt>0&&(B.lt-=dt)<=0){ B.lt=-1; B.ld=1; B.ll=1.25; B.lvz=0; B.lb=0; } }
       if(B.ld){ B.lvz-=34*dt; B.ll+=B.lvz*dt; if(B.ll<=0){ B.ll=0;
           if(!B.lb&&B.lvz<-2.6){ B.lb=1; SND.lid(B.x,1); vib([12,30,8]); B.lvz=-B.lvz*0.16; }
@@ -681,8 +702,14 @@
     // maps are only touched where the fan went.
     init(){ const T=this.T=44*U, c=xa, d=xb; fill(hx,"#565656"); fill(c,"#756f66"); d.globalCompositeOperation="source-over"; d.clearRect(0,0,sw,sh);
       for(let j=0;j*T<sh+T;j++) for(let i=0;i*T<sw+T;i++){ const x=i*T+1.5*U, y=j*T+1.5*U, s=T-3*U, v=Math.floor(rnd(-7,7));
-        hx.fillStyle="#9a9a9a"; hx.fillRect(x,y,s,s); c.fillStyle=`rgb(${231+v},${220+v},${194+v})`; c.fillRect(x,y,s,s);
-        if((i+j)%2===0){ c.save(); c.translate(x+s/2,y+s/2); c.rotate(Math.PI/4); c.fillStyle=(i+j)%4?"#5d84c4":"#2f4f8f"; c.fillRect(-s*0.2,-s*0.2,s*0.4,s*0.4); c.restore(); } }
+        hx.fillStyle="#9a9a9a"; hx.fillRect(x,y,s,s); c.fillStyle=`rgb(${226+v},${222+v},${212+v})`; c.fillRect(x,y,s,s);
+        for(let q=0;q<3;q++){ c.fillStyle=`rgba(${150+v*3},${142+v*3},${128+v*3},.08)`; c.beginPath(); c.ellipse(x+rnd(0,s),y+rnd(0,s),rnd(2,7)*U,rnd(1,3)*U,rnd(0,3),0,7); c.fill(); } }      // pale limestone, each slab a little different, with the odd fossil fleck
+      // and set into the floor, one piece of polished Midnight stone in the shape of the SyberLabs mark, edged with a hairline of Electric Blue enamel
+      { const mh=Math.min(sh*0.5,sw*0.62*720/651), ms=mh/720, mx=sw/2-325.5*ms, my=sh*0.47-372*ms, L=(cc,f)=>{ cc.save(); cc.translate(mx,my); cc.scale(ms,ms); f(cc); cc.restore(); };
+        L(hx,q=>{ q.fillStyle="#9a9a9a"; q.fill(MK); q.strokeStyle="#5e5e5e"; q.lineWidth=3*U/ms; q.stroke(MK); });          // one stone, flush with the slabs, with a fine joint round it
+        L(c,q=>{ const g=q.createLinearGradient(0,0,651,720); g.addColorStop(0,"#1a2229"); g.addColorStop(0.5,"#0a1015"); g.addColorStop(1,"#141b21"); q.fillStyle=g; q.fill(MK);
+          q.save(); q.clip(MK); q.lineCap="round"; for(let n=0;n<9;n++){ q.strokeStyle="rgba(214,226,236,"+rnd(0.03,0.08).toFixed(3)+")"; q.lineWidth=rnd(1,3.5)*U/ms; q.beginPath(); let px=rnd(-80,700), py=rnd(-40,760); q.moveTo(px,py); for(let m=0;m<5;m++){ px+=rnd(40,140); py+=rnd(-60,90); q.lineTo(px,py); } q.stroke(); } q.restore();       // pale veins in the black
+          q.strokeStyle="#0297DE"; q.lineWidth=1.3*U/ms; q.stroke(MK); }); }
       d.fillStyle="rgba(44,39,33,0.94)"; d.fillRect(0,0,sw,sh); mottle(d,90,["rgba(20,18,15,1)","rgba(74,66,48,1)","rgba(40,52,38,1)"],0.5);
       this.D=Math.max(122*sw/W,96*U); this.hw=44*U; this.dd=13*U; this.ws=[]; this.dp=[]; this.snd=0;       // the fan lands about 122 screen pixels from the fingertip: clear of a thumb
       this.g=grid(12*U); this.box=[0,0,sw,sh]; this.wet=0; this.dry=0; this.clr=0; dirtyH=true; this.step(0); },
@@ -737,7 +764,7 @@
           gx=w.x-dx*13*U, gy=w.y-dy*13*U, nx=w.x+dx*w.L*0.44, ny=w.y+dy*w.L*0.44, ix=nx+dx*w.L*0.56*j, iy=ny+dy*w.L*0.56*j, h2=hw*(0.2+0.8*j), ax=ix-ca*h2, ay=iy-sa*h2, bx=ix+ca*h2, by=iy+sa*h2, sx=4.5*U, sy=6.5*U, t=7*U,
           bar=(f0,f1,wd,col,ox,oy)=>{ fc.strokeStyle=col; fc.lineWidth=wd*U; fc.beginPath(); fc.moveTo(lerp(gx,nx,f0)+ox,lerp(gy,ny,f0)+oy); fc.lineTo(lerp(gx,nx,f1)+ox,lerp(gy,ny,f1)+oy); fc.stroke(); };
         fc.lineCap="round"; fc.globalAlpha=0.3*a; fc.strokeStyle="#000"; fc.lineWidth=4.4*U; fc.beginPath(); fc.moveTo(gx+sx,gy+sy); fc.quadraticCurveTo(w.hx+sx,gy+90*U+sy,lerp(w.hx,sw/2,0.3)+sx,sh+30*U); fc.stroke(); bar(0,1,10.5,"#000",sx,sy);       // held off the stone, so their shadows fall to one side
-        fc.globalAlpha=a; fc.strokeStyle="#39404b"; fc.lineWidth=4.4*U; fc.beginPath(); fc.moveTo(gx,gy); fc.quadraticCurveTo(w.hx,gy+90*U,lerp(w.hx,sw/2,0.3),sh+30*U); fc.stroke();
+        fc.globalAlpha=a; fc.strokeStyle="#1c232a"; fc.lineWidth=4.4*U; fc.beginPath(); fc.moveTo(gx,gy); fc.quadraticCurveTo(w.hx,gy+90*U,lerp(w.hx,sw/2,0.3),sh+30*U); fc.stroke();
         if(j>0.03){                                          // the fan: from the nozzle out to the line where it lands, a thick sheet of water, seen from above
           const t2=hw*0.34*j, pts=[[nx-3.4*U,ny],[nx+3.4*U,ny],[ax+nl*t,ay+nm*t],[ax-nl*t,ay-nm*t],[bx+nl*t,by+nm*t],[bx-nl*t,by-nm*t],[ix+nl*t2,iy+nm*t2],[ix-nl*t2,iy-nm*t2]];    // the sheet has some thickness of its own, so seen edge on it is still a body of water, not a thread
           let g=fc.createLinearGradient(nx,ny,ix,iy); g.addColorStop(0,"rgba(240,246,255,.9)"); g.addColorStop(1,"rgba(214,230,255,.5)"); fc.globalAlpha=1; fc.fillStyle=g; hull(pts); fc.fill();
@@ -748,7 +775,8 @@
           fc.lineCap="round"; if(w.grit>0.05){ fc.globalAlpha=0.6*w.grit*j; fc.strokeStyle="#927c56"; fc.lineWidth=13*U; fc.beginPath(); fc.moveTo(ax+w.mx*11*U,ay+w.my*11*U); fc.lineTo(bx+w.mx*11*U,by+w.my*11*U); fc.stroke(); }       // dirty water banked up ahead of the clean edge
           for(const q of [[24,0.32,"#8fb0ea"],[8,0.95,"#fff"]]){ fc.globalAlpha=q[1]*j; fc.strokeStyle=q[2]; fc.lineWidth=q[0]*U; fc.beginPath(); for(let i=0;i<=12;i++){ const o=i%12?(Math.random()-0.5)*8*U:0; fc.lineTo(lerp(ax,bx,i/12)+nl*o,lerp(ay,by,i/12)+nm*o); } fc.stroke(); }
           fc.fillStyle="#fff"; fc.globalAlpha=0.85*j; fc.beginPath(); for(let i=0;i<11;i++){ const f=Math.random(), o=rnd(-8,8)*U, r=rnd(1.5,4)*U, X=lerp(ax,bx,f)+nl*o, Y=lerp(ay,by,f)+nm*o; fc.moveTo(X+r,Y); fc.arc(X,Y,r,0,7); } fc.fill(); }       // and froth boiling along it
-        fc.globalAlpha=a; fc.lineCap="round"; bar(0,1,10.5,"#23262d",0,0); fc.lineCap="butt"; bar(0.16,0.42,11.6,"#e9dcba",0,0); bar(0.2,0.24,11.6,"#b9ad8e",0,0); bar(0.34,0.38,11.6,"#b9ad8e",0,0); bar(0.84,0.93,9,"#3f66ad",0,0); bar(0.93,1.02,12.5,"#3f66ad",0,0);       // black plastic, a ribbed cream grip, a blue nozzle
+        fc.globalAlpha=a; fc.lineCap="round"; bar(0,1,10.5,"#12171c",0,0); fc.lineCap="butt"; bar(0.16,0.42,11.6,"#ece9e2",0,0); bar(0.2,0.24,11.6,"#c4c0b8",0,0); bar(0.34,0.38,11.6,"#c4c0b8",0,0); bar(0.84,0.93,9,"#0297DE",0,0); bar(0.93,1.02,12.5,"#0280bd",0,0);       // matte black, a ribbed off-white grip, an Electric Blue nozzle
+        { const px=lerp(gx,nx,0.08), py=lerp(gy,ny,0.08), on=j>0.5; if(on){ fc.globalAlpha=0.35*a; fc.fillStyle="#FC734D"; fc.beginPath(); fc.arc(px,py,5*U,0,7); fc.fill(); } fc.globalAlpha=a; fc.fillStyle=on?"#FC734D":"#5a3a30"; fc.beginPath(); fc.arc(px,py,2*U,0,7); fc.fill(); }       // the pilot light: lit while it sprays
         fc.globalAlpha=0.34*a; fc.lineCap="round"; bar(0.02,0.98,1.4,"#fff",-3*U,0); }
       fc.globalAlpha=1; return true; },
     settle(){ this.g.all(); },                             // what is left of the dirt lifts by itself: see finish
@@ -759,21 +787,29 @@
       let lo=-this.D, hi=sh+2*this.D; for(let i=0;i<16;i++){ const m=(lo+hi)/2; if(m-this.reach(m)<iy) lo=m; else hi=m; } return [sw/2+(r-(n-1)/2+(r<n-1?o:0))*sw/n,(lo+hi)/2,o===0]; } },
 
   { name:"Pop", hint:"Tap or drag to pop every one", mat:[10,90,0.9,0.02], dur:24, near:0.9,
-    init(){ fill(hx,"#6c6c6c"); fill(cx,"#3a5788"); const r=this.r=19*U, dxs=r*2.18, dys=dxs*0.866, cells=this.cells=[];
-      const rows=Math.floor((sh-r*2.3)/dys)+1, cols=Math.floor((sw-r*2.3-dxs/2)/dxs)+1, x0=(sw-(cols-1)*dxs-dxs/2)/2, y0=(sh-(rows-1)*dys)/2;
-      for(let j=0;j<rows;j++){ const line=[]; for(let i=0;i<cols;i++) line.push({x:x0+i*dxs+(j%2?dxs/2:0),y:y0+j*dys,i,on:1,t:0,gap:rnd(0.86,1.1)}); if(j%2) line.reverse(); line[0].gap=1.5; cells.push(...line); }
+    // A sheet of clear film on a Midnight card.  The bubbles inside the SyberLabs mark are Electric Blue, so the mark stands in the sheet,
+    // drawn in bubbles; one bubble beside it is Cantaloupe.  Under the sheet, at its foot, the card carries the name, printed small.
+    init(){ fill(hx,"#6c6c6c"); fill(cx,"#070c11"); const r=this.r=19*U, dxs=r*2.18, dys=dxs*0.866, cells=this.cells=[], band=BOT()+34*U, ah=sh-band;
+      const rows=Math.floor((ah-r*2.3)/dys)+1, cols=Math.floor((sw-r*2.3-dxs/2)/dxs)+1, x0=(sw-(cols-1)*dxs-dxs/2)/2, y0=(ah-(rows-1)*dys)/2+r*0.2;
+      for(let j=0;j<rows;j++){ const line=[]; for(let i=0;i<cols;i++) line.push({x:x0+i*dxs+(j%2?dxs/2:0),y:y0+j*dys,i,on:1,t:0,k:0,gap:rnd(0.86,1.1)}); if(j%2) line.reverse(); line[0].gap=1.5; cells.push(...line); }
+      const mh=Math.min(ah*0.6,sw*0.74*720/651), ms=mh/720, mx=sw/2-325.5*ms, my=ah/2-372*ms+r*0.2, ctx=document.createElement("canvas").getContext("2d");
+      for(const c of cells) if(ctx.isPointInPath(MK,(c.x-mx)/ms,(c.y-my)/ms)) c.k=1;                                  // the mark, in blue bubbles
+      const ox=mx+651*ms+r*1.4, oy=my+690*ms; let o=null, od=1e9; for(const c of cells) if(!c.k){ const d=Math.hypot(c.x-ox,c.y-oy); if(d<od){ od=d; o=c; } } if(o) o.k=2;       // and one in Cantaloupe, just off its foot
+      const tw=Math.min(118*U,sw*0.32), st=tw/306, by=sh-BOT()-17*U; cx.save(); cx.fillStyle="rgba(236,233,226,.62)"; cx.translate(sw/2-tw/2-114.7*st+7*U,by-46.6*st); cx.scale(st,st); for(const P of WORD) cx.fill(P); cx.restore();
+      const ks=10*U/720; cx.save(); cx.fillStyle="rgba(2,151,222,.9)"; cx.translate(sw/2-tw/2-6*U-325.5*ks,by-372*ks); cx.scale(ks,ks); cx.fill(MK); cx.restore();
       const sum=cells.reduce((s,c)=>s+c.gap,0); for(const c of cells){ c.gap*=cells.length*0.97/sum; this.dome(c,0); }       // the watching hand keeps a rhythm, never a metronome, with a breath at each row end
       this.n=0; this.acc=0; this.lu=0; this.sa=0; this.wait=Math.min(0.09,this.dur/cells.length*0.5); },
     dome(c,pressed){ const r=this.r; let g=hx.createRadialGradient(c.x,c.y,0,c.x,c.y,r); if(pressed){ g.addColorStop(0,"#a8a8a8"); g.addColorStop(0.44,"#e4e4e4"); } else g.addColorStop(0,"#f6f6f6");
       g.addColorStop(0.72,"#bdbdbd"); g.addColorStop(1,"#6c6c6c"); hx.fillStyle=g; hx.beginPath(); hx.arc(c.x,c.y,r,0,7); hx.fill();
-      g=cx.createRadialGradient(c.x,c.y,0,c.x,c.y,r); g.addColorStop(0,"#86a7dd"); g.addColorStop(1,"#3a5788"); cx.fillStyle=g; cx.beginPath(); cx.arc(c.x,c.y,r,0,7); cx.fill(); dirtyH=dirtyC=true; },
+      const C=[["#2b3640","#0d141a"],["#6cc8f2","#026fa6"],["#ffb595","#de5530"]][c.k||0];                       // smoked clear film, Electric Blue, Cantaloupe
+      g=cx.createRadialGradient(c.x-r*0.2,c.y-r*0.25,0,c.x,c.y,r); g.addColorStop(0,C[0]); g.addColorStop(1,C[1]); cx.fillStyle=g; cx.beginPath(); cx.arc(c.x,c.y,r,0,7); cx.fill(); dirtyH=dirtyC=true; },
     press(c,wait){ c.on=2; c.t=wait; this.dome(c,1); },         // it dimples under the finger first, then it goes
     give(c){ const r=this.r, a=rnd(0,6.28), ox=Math.cos(a)*r*1.1, oy=Math.sin(a)*r*1.1; c.on=0; this.n++;
       hx.fillStyle="#656565"; hx.beginPath(); hx.arc(c.x,c.y,r*1.02,0,7); hx.fill(); hx.lineCap="round"; hx.lineWidth=1.6*U;           // the film lies slack: a low rim and one fold across it
       hx.strokeStyle="#7b7b7b"; hx.beginPath(); hx.arc(c.x,c.y,r*0.88,0,7); hx.stroke();
       hx.strokeStyle="#565656"; hx.beginPath(); hx.arc(c.x-ox,c.y-oy,r*1.25,a-0.5,a+0.5); hx.stroke(); hx.strokeStyle="#7e7e7e"; hx.beginPath(); hx.arc(c.x-ox,c.y-oy,r*1.25+1.9*U,a-0.42,a+0.42); hx.stroke();
-      cx.fillStyle="#324c7a"; cx.beginPath(); cx.arc(c.x,c.y,r*1.02,0,7); cx.fill(); dirtyH=dirtyC=true;
-      bits.push({k:3,x:c.x,y:c.y,vx:0,vy:0,s:r,l:1,dl:7,fr:0,c:"#dfe8f8"}); SND.pop(rise([0,2,1,3][c.i&3]),c.x); vib(7); },
+      cx.fillStyle=["#121a21","#05476b","#7c2f1d"][c.k||0]; cx.beginPath(); cx.arc(c.x,c.y,r*1.02,0,7); cx.fill(); dirtyH=dirtyC=true;
+      bits.push({k:3,x:c.x,y:c.y,vx:0,vy:0,s:r,l:1,dl:7,fr:0,c:["#dfe8f8","#bfe8ff","#ffd6c4"][c.k||0]}); SND.pop(rise([0,2,1,3][c.i&3]+(c.k===1?5:0)),c.x); if(c.k===2) SND.chime(rise(7),c.x); vib(c.k?9:7); },
     hit(x,y,h){ const r=this.r; for(const c of this.cells) if(c.on===1&&(c.x-x)*(c.x-x)+(c.y-y)*(c.y-y)<r*r*0.8) this.press(c,h.auto?this.wait:0.035); },
     down(x,y,h){ this.hit(x,y,h); }, touch(x,y,px,py,_s,_d,h){ along(px,py,x,y,this.r*0.5,(a,b)=>this.hit(a,b,h)); },
     step(dt){ for(const c of this.cells) if(c.on===2&&(c.t-=dt)<=0) this.give(c); },
