@@ -197,13 +197,25 @@
     tick(x,v){ if(!live()) return; burst(rnd(3400,5600),3,rnd(0.014,0.022),v*rnd(0.6,1),when(),x); },
     // a stone in the hand.  z is its size (1 is the middle one): a bigger stone sounds lower and heavier.
     lift(z,x){ if(!live()) return; const t=when(); burst(1700*rnd(0.85,1.15),0.6,0.2,0.22,t,x,"bandpass",0.03); burst(rnd(3800,5200),2,0.03,0.06,t+0.05,x); tone(215/z*cents(30),118/z,0.075,0.15*z,t+0.012,x); },      // sand lets go of it, with a small low knock
-    thud(z,x,w){ if(!live()) return; const t=when(), j=cents(35), g=Math.min(1.15,z)*(w||1);                         // set down on sand: deep, muffled and heavy, with a short scatter of grains on top.  The upper body is there for small speakers, which have no bottom
-      tone(150/z*j,50/z,0.24,0.42*g,t,x); tone(310/z*j,128/z,0.17,0.46*g,t,x); burst(460/z,0.7,0.12,0.42*g,t,x,"lowpass",0.004);
-      burst(2600,0.5,0.14,0.05,t+0.012,x,"highpass",0.02); for(let i=0;i<5;i++) burst(rnd(3200,5600),2.5,rnd(0.012,0.025),rnd(0.02,0.05),t+0.03+i*rnd(0.014,0.028),x); },
-    knock(za,zb,v,x){ if(!live()) return; const t=when(), zm=Math.max(za,zb), hit=(t,g,d)=>{       // stone on stone: each rings in three short modes of its own, over a click and a low body
-        for(const z of [za,zb]){ const f=2050/z*cents(25)*d; tone(f,f*0.985,0.09,0.11*g,t,x,1); tone(f*1.52,f*1.5,0.06,0.075*g,t,x); tone(f*2.31,f*2.28,0.04,0.045*g,t,x); }
-        burst(5000,1.2,0.006,0.12*g,t,x); tone(260/zm,150/zm,0.055,0.14*g,t,x); };
-      hit(t,v,1); hit(t+rnd(0.08,0.115),v*0.3,0.97); },                                                    // and a softer second tick as it settles
+    thud(z,x,w){ if(!live()) return; const t=when(), j=cents(35), g=Math.min(1.1,z)*(w||1);                          // a die set down on sand: lighter than a stone, a short soft knock and a scatter of grains.  The upper body is there for small speakers, which have no bottom
+      tone(235/z*j,96/z,0.12,0.26*g,t,x); tone(500/z*j,230/z,0.075,0.24*g,t,x); burst(760/z,0.8,0.07,0.3*g,t,x,"lowpass",0.003); burst(1900,0.9,0.045,0.07*g,t,x);
+      for(let i=0;i<7;i++) burst(rnd(3600,7200),2.5,rnd(0.009,0.02),rnd(0.025,0.06)*g,t+0.012+i*rnd(0.01,0.022),x); },
+    // a die turning over one face as it rolls: a small dull tock in the sand
+    tock(z,x,v){ if(!live()) return; const t=when(); tone(340/z*cents(40),185/z,0.05,0.15*v,t,x); burst(1500,1.2,0.018,0.1*v,t,x); burst(rnd(4200,6400),2,0.007,0.045*v,t,x); },
+    // wood: the walnut box struck by a die (hollow body modes, a bright click of the die on top), tapped by a finger (no click), or its lid set down
+    wood(z,x,v,soft){ if(!live()) return; const t=when(), j=cents(30), F=[205,342,575,910], A=[0.24,0.16,0.095,0.05];
+      for(let i=0;i<4;i++){ const f=F[i]*j/Math.sqrt(z); tone(f,f*0.985,0.17-0.03*i,A[i]*v,t,x,i<2?1:0); }
+      burst(1900*j,1.4,0.012,0.22*v,t,x); if(!soft){ burst(5600,2,0.005,0.1*v,t,x); tone(3000*j,2950*j,0.03,0.05*v,t,x); } },
+    rattle(x,n,v){ if(!live()) return; let t=when(); for(let i=0;i<n;i++){ t+=rnd(0.022,0.06); burst(rnd(2600,4400),3,0.008,0.11*v*rnd(0.6,1),t,x); tone(rnd(720,1150),rnd(600,700),0.03,0.05*v,t,x); } },
+    felt(z,x){ if(!live()) return; const t=when(); tone(150/z,92/z,0.08,0.16,t,x); burst(520,0.7,0.05,0.14,t,x,"lowpass",0.003); },
+    lid(x,v){ if(!live()) return; const t=when(), j=cents(20), F=[148,251,433,690], A=[0.34,0.22,0.12,0.06];
+      for(let i=0;i<4;i++) tone(F[i]*j,F[i]*j*0.98,0.26-0.04*i,A[i]*v,t,x,1); burst(900,0.7,0.07,0.32*v,t,x,"lowpass",0.003); burst(2400,1.2,0.02,0.12*v,t,x); },
+    latch(x){ if(!live()) return; const t=when()+0.11; for(const [d,g] of [[0,1],[0.045,0.55]]){ tone(3400,3300,0.035,0.065*g,t+d,x,1); tone(5100,5000,0.02,0.04*g,t+d,x); burst(6200,2,0.004,0.13*g,t+d,x); } },
+    nudge(x){ if(!live()) return; const t=when(); burst(700,1.1,0.12,0.06,t,x,"bandpass",0.03); tone(230,200,0.05,0.05,t+0.1,x); },
+    knock(za,zb,v,x){ if(!live()) return; const t=when(), zm=Math.max(za,zb), hit=(t,g,d)=>{       // die on die: a bright clack, each ringing in three short high modes of its own, over a sharp click and a little body
+        for(const z of [za,zb]){ const f=3000/Math.sqrt(z)*cents(30)*d; tone(f,f*0.99,0.055,0.095*g,t,x,1); tone(f*1.47,f*1.46,0.035,0.065*g,t,x); tone(f*2.09,f*2.07,0.025,0.04*g,t,x); }
+        burst(7200,1.5,0.004,0.17*g,t,x); burst(3300,3,0.01,0.08*g,t,x); tone(430/zm,260/zm,0.03,0.08*g,t,x); };
+      hit(t,v,1); hit(t+rnd(0.05,0.08),v*0.3,1.02); },                                                    // and a softer second tick as it settles
     pick(x){ if(!live()) return; const j=cents(60); tone(520*j,640*j,0.05,0.07,when(),x); },
     chime(p,x){ if(!live()) return; const t=when(); tone(p,p,1.1,0.075,t,x,1); tone(p*2,p*2,0.35,0.018,t,x,1); },      // a stroke is finished
     bell(f,v,x,t){ tone(f,f,1.7,v,t,x,1); tone(f*2.76,f*2.76,0.7,v*0.22,t,x,1); },
@@ -377,17 +389,84 @@
   const faceUp=(D,num,spin)=>{ const f=D.F.find(g=>g.num===num), z=[0,0,1], ax=V3.cross(f.n,z), sn=Math.hypot(...ax), M=sn<1e-6?(f.n[2]>0?[[1,0,0],[0,1,0],[0,0,1]]:V3.rot([1,0,0],Math.PI)):V3.rot(V3.n(ax),Math.atan2(sn,V3.dot(f.n,z)));
     return V3.mul(V3.rot(z,spin),M); };
   const SCENES=[
-  { name:"Rake", hint:"Drag to comb, lift a die to move it", mat:[10,14,0.07,1.0], dur:30, smooth:0.05, near:0.86,
+  { name:"Rake", hint:"Comb the sand, box the dice, swipe the box away", mat:[10,14,0.07,1.0], dur:40, smooth:0.05, near:0.86,
     // XA is the sand's own relief and XB its colour, with no stones on them.  The rake works on XA, and a stone is only ever painted over the
     // two, so it can be lifted off, carried over whatever has been combed (and over the other stones) and dropped anywhere: onto the sand, or onto
     // another stone to bounce off it.  One stone starts out of place, for the watching hand to set.
     init(){ fill(xa,"#808080"); fill(cx,"#d9c69d"); mottle(cx,60,["rgba(196,176,134,1)","rgba(232,216,178,1)"],0.35);
       mottle(xa,44,["rgba(152,152,152,1)","rgba(100,100,100,1)"],0.28);                       // the sand starts out smooth and untouched, only gently uneven: the rake's lines are the first marks on it
       xb.globalCompositeOperation="source-over"; xb.drawImage(CC,0,0);
-      this.sp=11*U; this.g=grid(this.sp*1.3); this.sa=0; this.hh={np:1}; this.db=null; this.lu=0; this.ap=null; this.ag=0; this.home=[0.71*sw,0.53*sh];
-      this.st=[[0.30,0.29,30,0.4,"d20"],[0.8,0.85,20,-0.7,"d8"],[0.36,0.76,25,1.9,"d12"]].map(s=>{ const D=DICE[s[4]];       // three SyberLabs dice, each set down with its marked face up
+      this.sp=11*U; this.g=grid(this.sp*1.3); this.sa=0; this.hh={np:1}; this.db=null; this.lu=0; this.seg=-1; this.ag=0;
+      // the walnut box: three felt wells in a row, at the foot of the sand.  It sits where it sits, so the sand under it counts as done
+      const cw=76*U, gp=7*U, t=12*U, bw=3*cw+2*gp+2*t, bh=cw+2*t, by=sh-BOT()-bh/2-20*U;
+      this.bx={w:bw,h:bh,cw,gp,t,x:sw/2,y:by,hx:sw/2,hy:by,px:sw/2,py:by,mvx:0,mvy:0,cells:[null,null,null],shut:0,ld:0,ll:0,lvz:0,lb:0,lt:-1,hd:null,gx:0,gy:0,fl:0,fv:[0,0],sp:0,svx:0,svy:0,gone:0,stamped:0,idle:0,nudges:0,rt:0,ck:0,cache:null};
+      for(let y=by-bh/2;y<=by+bh/2;y+=5*U) for(let x=sw/2-bw/2;x<=sw/2+bw/2;x+=5*U) this.g.mark(x,y,2.5*U);
+      this.st=[[0.28,0.27,30,0.4,"d20"],[0.73,0.40,20,-0.7,"d8"],[0.36,0.55,25,1.9,"d12"]].map(s=>{ const D=DICE[s[4]];       // three SyberLabs dice, each set down with its marked face up
         return {x:s[0]*sw,y:s[1]*sh,r:s[2]*U,a:s[2]*U*1.07,z:s[2]/25,rot:0,q:1,die:D,M:faceUp(D,D.N,s[3]),ax:[1,0,0],al:null,hull:null,l:0,h:null,bb:null,moved:0,air:0,vx:0,vy:0,vz:0,cvx:0,cvy:0,hop:0,w:0,roll:0,sk:0}; });
-      for(const s of this.st){ this.shape(s); this.seat(s,1); } hx.drawImage(XA,0,0); for(const s of this.st) this.stone(s); },
+      for(const s of this.st){ this.shape(s); this.seat(s,1); } hx.drawImage(XA,0,0); cx.drawImage(XB,0,0); this.boxR(); for(const s of this.st) this.stone(s); },
+    // ---- the box ----
+    // a rounded rectangle, the shape of the box, its lid and its wells
+    rr(c,x,y,w,h,r,keep){ if(!keep) c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); },
+    cell(i){ const B=this.bx; return [B.x-B.w/2+B.t+i*(B.cw+B.gp)+B.cw/2,B.y]; },
+    bbb(){ const B=this.bx; if(B.gone) return null; const m=6*U; return [B.x-B.w/2-m,B.y-B.h/2-m,B.x+B.w/2+m,B.y+B.h/2+m]; },
+    onBox(x,y,m){ const B=this.bx; return !B.gone&&Math.abs(x-B.x)<B.w/2+m&&Math.abs(y-B.y)<B.h/2+m; },
+    taking(){ const B=this.bx; return !B.gone&&!B.shut&&!B.ld&&!B.hd&&!B.fl&&B.cells.some(c=>!c); },
+    nearCell(x){ const B=this.bx; let k=-1, kd=1e9; for(let i=0;i<3;i++) if(!B.cells[i]){ const d=Math.abs(this.cell(i)[0]-x); if(d<kd){ kd=d; k=i; } } return k; },
+    // on the relief layer the box is a raised slab with three hollows (or, shut, a flat lid): the low sun lights its edges and it throws its shadow on the sand
+    boxR(){ const B=this.bx; if(B.gone) return; const x0=B.x-B.w/2, y0=B.y-B.h/2, R=9*U;
+      this.rr(hx,x0,y0,B.w,B.h,R); hx.fillStyle="rgb(204,204,204)"; hx.fill(); this.rr(cx,x0,y0,B.w,B.h,R); cx.fillStyle="#5b3a24"; cx.fill();
+      if(B.shut){ this.rr(hx,x0+3*U,y0+3*U,B.w-6*U,B.h-6*U,R-2*U); hx.fillStyle="rgb(212,212,212)"; hx.fill(); }
+      else for(let i=0;i<3;i++){ const c=this.cell(i); this.rr(hx,c[0]-B.cw/2,c[1]-B.cw/2,B.cw,B.cw,6*U); hx.fillStyle="rgb(158,158,158)"; hx.fill(); this.rr(cx,c[0]-B.cw/2,c[1]-B.cw/2,B.cw,B.cw,6*U); cx.fillStyle="#1d3a2e"; cx.fill(); }
+      dirtyH=dirtyC=true; },
+    // a walnut slab: a soft fall of colour, long wavering grain, and open pores
+    wood(c,x,y,w,h,r,T,seed){ this.rr(c,x,y,w,h,r); c.save(); c.clip(); const g=c.createLinearGradient(x,y,x+w*0.25,y+h); g.addColorStop(0,T[0]); g.addColorStop(0.55,T[1]); g.addColorStop(1,T[2]); c.fillStyle=g; c.fillRect(x,y,w,h);
+      let sd=seed; const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+      for(let i=0;i<64;i++){ const yy=y+R()*h, a=(0.6+R()*2.4)*U, f=(0.006+R()*0.012)/U, ph=R()*6.28, dark=R()<0.62; let first=true;
+        c.strokeStyle=dark?"rgba(28,14,6,"+(0.05+R()*0.13).toFixed(3)+")":"rgba(246,206,156,"+(0.03+R()*0.06).toFixed(3)+")"; c.lineWidth=(0.35+R()*1.5)*U; c.beginPath();
+        for(let xx=x-4*U;xx<=x+w+4*U;xx+=3*U){ const yv=yy+Math.sin(xx*f+ph)*a+Math.sin(xx*f*3.3+ph*2)*a*0.3; if(first){ c.moveTo(xx,yv); first=false; } else c.lineTo(xx,yv); } c.stroke(); }
+      for(let i=0;i<260;i++){ c.fillStyle="rgba(22,10,4,"+(0.12+R()*0.22).toFixed(3)+")"; c.fillRect(x+R()*w,y+R()*h,(0.8+R()*2.6)*U,0.45*U); }
+      const sh=c.createLinearGradient(x,y,x,y+h); sh.addColorStop(0,"rgba(255,232,200,.10)"); sh.addColorStop(0.4,"rgba(255,232,200,0)"); sh.addColorStop(1,"rgba(0,0,0,.16)"); c.fillStyle=sh; c.fillRect(x,y,w,h);
+      c.restore(); const eg=c.createLinearGradient(x,y,x+w*0.3,y+h); eg.addColorStop(0,"rgba(255,226,186,.5)"); eg.addColorStop(0.5,"rgba(255,226,186,.08)"); eg.addColorStop(1,"rgba(10,4,0,.45)");
+      c.strokeStyle=eg; c.lineWidth=1.5*U; this.rr(c,x+0.75*U,y+0.75*U,w-1.5*U,h-1.5*U,r-0.75*U); c.stroke(); c.strokeStyle="rgba(20,9,3,.6)"; c.lineWidth=0.7*U; this.rr(c,x,y,w,h,r); c.stroke(); },
+    // the box drawn sharp, once for each scale: the open box with its felt wells, and the lid with the SyberLabs mark and name burned into it
+    boxCache(k){ const B=this.bx, m=4*U, W=B.w+2*m, H=B.h+2*m, mk=()=>{ const c=document.createElement("canvas"); c.width=Math.ceil(W*k); c.height=Math.ceil(H*k); const x=c.getContext("2d"); x.setTransform(k,0,0,k,0,0); return [c,x]; };
+      const [bc,b]=mk(), [lc,l]=mk(), R=9*U;
+      this.wood(b,m,m,B.w,B.h,R,["#6b4429","#55351f","#3c2414"],1234567);
+      for(let i=0;i<3;i++){ const c=this.cell(i), wx=c[0]-B.x+B.w/2+m-B.cw/2, wy=m+B.t, ws=B.cw, r=6*U;
+        const fg=b.createRadialGradient(wx+ws*0.55,wy+ws*0.6,ws*0.1,wx+ws/2,wy+ws/2,ws*0.75); fg.addColorStop(0,"#25473a"); fg.addColorStop(1,"#11251d");
+        this.rr(b,wx,wy,ws,ws,r); b.fillStyle=fg; b.fill(); b.save(); this.rr(b,wx,wy,ws,ws,r); b.clip();
+        let sd=99+i*7; const Rn=()=>(sd=(sd*16807)%2147483647)/2147483647; for(let n=0;n<420;n++){ b.fillStyle=Rn()<0.5?"rgba(120,170,140,.07)":"rgba(0,0,0,.12)"; b.fillRect(wx+Rn()*ws,wy+Rn()*ws,0.7*U,0.7*U); }       // the nap of the felt
+        b.shadowColor="rgba(0,0,0,.8)"; b.shadowBlur=7*U*k; b.shadowOffsetX=2.5*U*k; b.shadowOffsetY=3.2*U*k; b.beginPath(); b.rect(wx-30*U,wy-30*U,ws+60*U,ws+60*U); this.rr(b,wx,wy,ws,ws,r,1); b.fillStyle="#000"; b.fill("evenodd"); b.restore();       // the wall's shadow falls into the well, away from the light
+        const lg=b.createLinearGradient(wx,wy,wx+ws,wy+ws); lg.addColorStop(0,"rgba(0,0,0,.5)"); lg.addColorStop(0.55,"rgba(255,220,180,0)"); lg.addColorStop(1,"rgba(255,220,180,.38)"); b.strokeStyle=lg; b.lineWidth=1.1*U; this.rr(b,wx,wy,ws,ws,r); b.stroke(); }
+      this.wood(l,m,m,B.w,B.h,R,["#74492c","#5c3a22","#432817"],7654321);
+      l.strokeStyle="rgba(232,204,158,.42)"; l.lineWidth=0.8*U; this.rr(l,m+7*U,m+7*U,B.w-14*U,B.h-14*U,R-4*U); l.stroke();                               // a fine maple inlay round the panel
+      l.strokeStyle="rgba(20,9,3,.35)"; l.lineWidth=0.6*U; this.rr(l,m+7.9*U,m+7.9*U,B.w-15.8*U,B.h-15.8*U,R-4.5*U); l.stroke();
+      const th=B.h*0.24, st=th/46.8, tw=306*st, mh=th*1.42, ms=mh/720, mw=651*ms, gap=th*0.42, x0=m+B.w/2-(mw+gap+tw)/2, cy=m+B.h/2;
+      const burn=(dx,dy,col)=>{ l.save(); l.fillStyle=col; l.translate(x0+dx,cy-mh/2+dy); l.scale(ms,ms); l.fill(MK); l.restore(); l.save(); l.fillStyle=col; l.translate(x0+mw+gap-114.7*st+dx,cy-46.6*st+dy); l.scale(st,st); for(const P of WORD) l.fill(P); l.restore(); };
+      burn(0.7*U,0.7*U,"rgba(255,214,168,.2)"); burn(0,0,"rgba(30,16,8,.9)");                                                                            // burned in, with the far lip of each cut catching the light
+      B.cache={b:bc,l:lc,m,W,H}; B.ck=k; },
+    drawBox(c,k){ const B=this.bx; if(B.gone) return; if(!B.cache||B.ck!==k) this.boxCache(k); const C=B.cache; c.drawImage(C.b,B.x-B.w/2-C.m,B.y-B.h/2-C.m,C.W,C.H); },
+    drawLid(c){ const B=this.bx, C=B.cache; if(B.gone||!C||!(B.shut||B.ld)) return; const l=B.shut?0:B.ll, e=1+0.06*l, w=C.W*e, h=C.H*e, k=B.ck;
+      c.save(); c.globalAlpha=clamp((1.3-l)/0.18,0,1); c.shadowColor="rgba(30,20,8,"+(0.5-0.14*Math.min(l,1.5)).toFixed(3)+")"; c.shadowBlur=(3+14*l)*U*k; c.shadowOffsetX=(2+9*l)*U*k; c.shadowOffsetY=(3+12*l)*U*k;
+      c.drawImage(C.l,B.x-3*U*l-w/2,B.y-4*U*l-h/2,w,h); c.restore(); },
+    // the box moved: the sand it left and the sand it is on are put right, and the dice in it go with it
+    moveBox(x,y){ const B=this.bx, a=this.bbb(); B.x=x; B.y=y; B.cells.forEach((s,i)=>{ if(s&&!s.air&&!s.h){ const c=this.cell(i); s.x=c[0]; s.y=c[1]; } }); const b=this.bbb()||a;
+      this.fresh([Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]); },
+    // where the box sat it leaves a flat, pressed panel with a soft lip
+    print(){ const B=this.bx, x0=B.hx-B.w/2, y0=B.hy-B.h/2; xa.save(); xa.lineJoin="round";
+      for(let i=0;i<5;i++){ xa.strokeStyle="rgba(178,178,178,"+(0.06+0.03*i)+")"; xa.lineWidth=(16-3*i)*U; this.rr(xa,x0,y0,B.w,B.h,9*U); xa.stroke(); }
+      xa.globalAlpha=0.6; xa.fillStyle="rgb(140,140,140)"; this.rr(xa,x0+2*U,y0+2*U,B.w-4*U,B.h-4*U,8*U); xa.fill(); xa.restore(); B.stamped=1; },
+    // a die comes down over the open box: it is drawn into the nearest free well, knocks on the felt a time or two, and turns to sit square, mark up
+    intoBox(s,dt){ const c=this.cell(s.bxc), BL=0.18;
+      for(let n=0,N=Math.ceil(dt/0.004);n<N;n++){ const d=dt/N, k=1-Math.exp(-d*16); s.vz-=46*d; s.l+=s.vz*d; s.x+=(c[0]-s.x)*k; s.y+=(c[1]-s.y)*k; if(s.w) s.M=V3.mul(V3.rot(s.ax,s.w*d),s.M);
+        if(s.l>BL||s.vz>0) continue; const sp=-s.vz; s.l=BL;
+        if(sp>1.8&&s.hop<2){ s.hop++; s.vz=sp*0.3; s.w*=0.5; SND.wood(s.z,s.x,clamp(sp/7,0.3,1)); SND.rattle(s.x,1,0.4); vib(10); }
+        else { s.air=0; s.vz=0; s.w=0; s.hop=0; s.x=c[0]; s.y=c[1]; s.al=this.square(s); SND.felt(s.z,s.x); SND.rattle(s.x,2,0.45); vib(14); break; } } },
+    // the turn that brings a die from where it is to sitting square in its well with the SyberLabs mark up, as an axis and an angle
+    square(s){ const D=s.die, M0=faceUp(D,D.N,0), f=D.F.find(g=>g.num===D.N), u=V3.ap(M0,f.u), T=V3.mul(V3.rot([0,0,1],-Math.PI/2-Math.atan2(u[1],u[0])),M0), M=s.M;
+      const R=[0,1,2].map(i=>[0,1,2].map(j=>T[i][0]*M[j][0]+T[i][1]*M[j][1]+T[i][2]*M[j][2])), ca=clamp((R[0][0]+R[1][1]+R[2][2]-1)/2,-1,1), a=Math.acos(ca), sn=Math.sin(a);
+      if(a<1e-3) return null; if(sn<1e-3){ s.M=T; return null; }
+      return {ax:V3.n([(R[2][1]-R[1][2])/(2*sn),(R[0][2]-R[2][0])/(2*sn),(R[1][0]-R[0][1])/(2*sn)]),t:a}; },
     // A die, as it is now.  Off the sand it comes nearer the eye and the light, and its shadow falls further off and softer the higher it is
     // (l is its height: 0 on the sand, 1 carried, more over another die, anything between as it falls and bounces).  It is the solid it is,
     // turned by its matrix M and seen from straight above.  On the relief layer each face facing up is a flat ramp at its own height and tilt, so
@@ -410,7 +489,8 @@
         // colour: slate, lighter as the face turns to the light, a little darker as it turns away from the eye
         const lit=0.74+0.36*Math.max(0,V3.dot(nn,Ln))-0.12*(1-nn[2]), C=[92,99,112].map(v=>Math.round(clamp(v*lit,0,255)));
         cx.fillStyle="rgb("+C+")"; path(cx); cx.fill(); }
-      const e=Math.max(1,l); s.bb=[s.x-s.r*1.14*e-5*U*e,s.y-s.r*1.14*e-6*U*e,s.x+s.r*1.3*e+11*U*e,s.y+s.r*1.3*e+14*U*e]; dirtyH=dirtyC=true; },
+      const e=Math.max(1,l), q=s.bb; if(q) s.pb=s.pb?[Math.min(s.pb[0],q[0]),Math.min(s.pb[1],q[1]),Math.max(s.pb[2],q[2]),Math.max(s.pb[3],q[3])]:q.slice();       // where it was drawn before, until its patch is put right (see step)
+      s.bb=[s.x-s.r*1.14*e-5*U*e,s.y-s.r*1.14*e-6*U*e,s.x+s.r*1.3*e+11*U*e,s.y+s.r*1.3*e+14*U*e]; dirtyH=dirtyC=true; },
     // The die drawn sharp, at the screen's own resolution, over the lit surface: each face slate, lighter toward the light with a soft gloss, a fine
     // bright edge, and its number (on the top face, the SyberLabs mark) inlaid in cream, cut into the stone with a hairline of shadow on the side
     // away from the light.  Everything engraved is laid out on the face's own axes, so it turns and foreshortens with the die.
@@ -428,7 +508,10 @@
             c.fillText(f.num===6||f.num===9?f.num+".":String(f.num),0,f.inr*6); }                                                                  // 6 and 9 carry a dot, so they cannot be mistaken
           c.restore(); } } },
     // not during a change of scene or over the tray: then the lit surface's own copy of the dice shows, and slides with it
-    above(dt,k){ if(menu||switching) return false; fc.setTransform(k,0,0,k,0,0); for(const s of this.st.slice().sort((a,b)=>a.l-b.l)) this.die(fc,s,k); return true; },
+    above(dt,k){ if(menu||switching) return false; fc.setTransform(k,0,0,k,0,0); const B=this.bx, inb=s=>s.bxc!=null&&!s.air&&!s.h;
+      this.drawBox(fc,k); if(!B.shut) for(const s of this.st) if(inb(s)){ const g=fc.createRadialGradient(s.x+3*U,s.y+4*U,s.r*0.3,s.x+3*U,s.y+4*U,s.r*1.12); g.addColorStop(0,"rgba(0,8,4,.55)"); g.addColorStop(1,"rgba(0,8,4,0)"); fc.fillStyle=g; fc.beginPath(); fc.arc(s.x+3*U,s.y+4*U,s.r*1.12,0,7); fc.fill(); this.die(fc,s,k); }       // each sits in the felt with a soft shadow of its own
+      this.drawLid(fc);
+      for(const s of this.st.filter(s=>!inb(s)).sort((a,b)=>a.l-b.l)) this.die(fc,s,k); return true; },
     // what a stone does to the sand, on the sand's own layer: where it is set down it presses the furrows flat and throws up a soft lip,
     // and where it is lifted from it leaves a clean round socket.  Either way that patch wants combing again, so the rings follow the stones.
     // a (0..1) lays it on only partly, toward the full print, and k scales it: so a print can be pressed in over a few frames, or a hop leave a faint dent
@@ -442,16 +525,21 @@
       this.g.clear(s.x,s.y,s.a*2.3); this.fresh([s.x-R,s.y-R,s.x+R,s.y+R]); },
     wipe(b){ const x=Math.max(0,Math.floor(b[0])), y=Math.max(0,Math.floor(b[1])), w=Math.min(sw,Math.ceil(b[2]))-x, hh=Math.min(sh,Math.ceil(b[3]))-y; if(w>0&&hh>0){ hx.drawImage(XA,x,y,w,hh,x,y,w,hh); cx.drawImage(XB,x,y,w,hh,x,y,w,hh); dirtyH=dirtyC=true; } },
     // a patch of sand has changed: show it, and put back whatever stones stand on it, the ones in the air last
-    fresh(b){ this.wipe(b); for(const up of [0,1]) for(const s of this.st) if(s.bb&&(s.l>0)==up&&s.bb[0]<b[2]&&s.bb[2]>b[0]&&s.bb[1]<b[3]&&s.bb[3]>b[1]) this.stone(s); },
+    fresh(b){ const q=this.bbb(), ov=q&&q[0]<b[2]&&q[2]>b[0]&&q[1]<b[3]&&q[3]>b[1], B=this.bx; if(ov) b=[Math.min(b[0],q[0]),Math.min(b[1],q[1]),Math.max(b[2],q[2]),Math.max(b[3],q[3])];
+      this.wipe(b); if(ov) this.boxR(); const hid=s=>s.bxc!=null&&!s.air&&(B.shut||B.gone);       // the box sits on the sand, and the dice in it on the box; under its lid they are not drawn
+      for(const up of [0,1]) for(const s of this.st) if(s.bb&&!hid(s)&&(s.l>0)==up&&s.bb[0]<b[2]&&s.bb[2]>b[0]&&s.bb[1]<b[3]&&s.bb[3]>b[1]) this.stone(s); },
     rad(s,a){ return s.r*0.98; },       // how far a die reaches in any direction: near enough round, seen from above
     // the sand flows round a stone like water round an island: every point near one is pushed out past its edge,
     // so any stroke, in any direction, bends itself into rings.  Far from a stone the lines stay dead straight.
     warp(x,y){ for(const s of this.st) if(!s.l){ const dx=x-s.x, dy=y-s.y, r2=dx*dx+dy*dy, R=s.a*3.2; if(r2<R*R){ const r=Math.sqrt(r2)||0.01, t=clamp((r-s.a*1.3)/(R-s.a*1.3),0,1), q=Math.sqrt(r2+s.a*s.a*(1-t*t*(3-2*t)))/r; x=s.x+dx*q; y=s.y+dy*q; } } this.wx=x; this.wy=y; },
     // a finger that comes down on a stone takes it; anywhere else it is the rake.  The watching hand only takes one when it means to.
-    down(x,y,h){ h.px=x; h.py=y; h.d=null; h.tk=0; h.got=0; h.s=null; if(h.np||(h.auto&&!this.ag)) return;
-      let b=null, bd=1e9; for(const s of this.st){ const d=Math.hypot(x-s.x,y-s.y); if(!s.h&&d<Math.max(s.r*1.12,23*U)&&d<bd){ bd=d; b=s; } } if(!b) return;
+    down(x,y,h){ h.px=x; h.py=y; h.d=null; h.tk=0; h.got=0; h.s=null; h.bx=0; h.kn=0; if(h.np||(h.auto&&!this.ag)) return; const B=this.bx;
+      if(B.shut&&!B.hd&&!B.fl&&this.onBox(x,y,10*U)){ B.hd=h; h.bx=1; B.gx=B.x-x; B.gy=B.y-y; B.sp=0; B.idle=0; SND.wood(1.3,B.x,0.22,1); SND.rattle(B.x,2,0.3); vib(10); return; }       // the shut box is taken whole
+      let b=null, bd=1e9; for(const s of this.st){ if(s.bxc!=null&&(B.shut||B.ld||B.gone)) continue; const d=Math.hypot(x-s.x,y-s.y); if(!s.h&&d<Math.max(s.r*1.12,23*U)&&d<bd){ bd=d; b=s; } }
+      if(!b){ if(this.onBox(x,y,0)){ h.kn=1; SND.wood(1.2,x,0.32,1); vib(6); } return; }                                                       // a tap on the box knocks on wood, and does not rake
       if(b.al){ b.M=V3.mul(V3.rot(b.al.ax,b.al.t),b.M); b.al=null; this.shape(b); }
-      if(b.l<=0&&!b.air) this.seat(b,0); b.sk=0; b.h=h; b.air=0; b.roll=0; b.w=0; b.moved=1; b.cvx=b.cvy=0; h.s=b; h.gx=b.x-x; h.gy=b.y-y; SND.lift(b.z,b.x); vib(8); },       // a stone can be caught again while it is still bouncing
+      const fromBox=b.bxc!=null; if(fromBox){ B.cells[b.bxc]=null; b.bxc=null; B.lt=-1; }
+      if(b.l<=0&&!b.air) this.seat(b,0); b.sk=0; b.h=h; b.air=0; b.roll=0; b.w=0; b.moved=1; b.cvx=b.cvy=0; h.s=b; h.gx=b.x-x; h.gy=b.y-y; if(fromBox) SND.rattle(b.x,1,0.35); else SND.lift(b.z,b.x); vib(8); },       // a stone can be caught again while it is still bouncing
     // carried, a stone goes where the finger goes, over the sand and over the other stones too: it is lifted higher to clear one (see step).
     // The hand's own speed is kept, so a stone let go on the move carries a little of it into the fall.
     carry(x,y,dt,h){ const s=h.s, nx=clamp(x+h.gx,s.r,sw-s.r), ny=clamp(y+h.gy,s.r,sh-s.r), k=1-Math.exp(-dt*14);
@@ -462,7 +550,7 @@
     // flat and lifting the lip round it a little more each frame, so the print grows under it instead of appearing.
     land(s,w){ w=w||1; s.sk=0.001; SND.thud(s.z,s.x,w); vib(Math.round(22*w));
       for(let i=0;i<16*w&&bits.length<150;i++){ const a=rnd(0,6.28), v=rnd(50,210)*U; bits.push({k:1,x:s.x+Math.cos(a)*s.r,y:s.y+Math.sin(a)*s.r*s.q,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:rnd(1.1,2.3)*U,l:1,dl:rnd(3,5),fr:6,c:Math.random()<0.5?"#f2e4c1":"#b7a178"}); } },
-    touch(x,y,_a,_b,spd,dt,h){ if(h.s){ this.carry(x,y,dt,h); return; }
+    touch(x,y,_a,_b,spd,dt,h){ if(h.s){ this.carry(x,y,dt,h); return; } if(h.bx){ const B=this.bx; this.moveBox(x+B.gx,y+B.gy); if(!B.stamped&&Math.hypot(B.x-B.hx,B.y-B.hy)>2*U){ this.print(); this.fresh([B.hx-B.w/2-20*U,B.hy-B.h/2-20*U,B.hx+B.w/2+20*U,B.hy+B.h/2+20*U]); } return; } if(h.kn) return;
       const dx=x-h.px, dy=y-h.py, d=Math.hypot(dx,dy), v=clamp(spd/(800*U),0,1);
       SND.hiss(0.42*v,1300+1500*v,x,0.22*v); if(d<1.5*U) return;
       const tx=dx/d, ty=dy/d, sp=this.sp, hw=sp*2.56, n=Math.max(1,Math.ceil(d/(5*U))), turn=1-Math.exp(-d/n/(9*U)), pt=(x,y)=>{ this.warp(x,y); xa.lineTo(this.wx,this.wy); }; if(!h.d) h.d=[tx,ty];
@@ -479,20 +567,31 @@
       if(spd>240*U&&bits.length<150&&Math.random()<d/(5*U)){ const o=Math.round(rnd(-2,2))*sp, k=rnd(0.25,0.7); this.warp(x+mx*o,y+my*o);     // a little sand jumps at the tines
         bits.push({k:1,x:this.wx,y:this.wy,vx:dx/dt*k+rnd(-70,70)*U,vy:dy/dt*k+rnd(-70,70)*U,s:rnd(1.1,2.2)*U,l:1,dl:3.6,fr:5,c:Math.random()<0.5?"#f2e4c1":"#b7a178"}); }
       h.tk+=d; if(h.tk>rnd(20,32)*U){ h.tk=0; SND.tick(x,0.06); } },
-    up(h){ if(h.s){ const s=h.s; s.h=null; h.s=null; s.air=1; s.vz=0; s.hop=0; const v=Math.hypot(s.cvx,s.cvy), m=Math.min(1,260*U/Math.max(v,1e-3))*0.35; s.vx=s.cvx*m; s.vy=s.cvy*m; return; } if(h.got>40) SND.chime(rise(),h.px); h.got=0; },      // a stone let go falls (see step)
+    up(h){ if(h.s){ const s=h.s; s.h=null; h.s=null; s.air=1; s.vz=0; s.hop=0; const v=Math.hypot(s.cvx,s.cvy), m=Math.min(1,260*U/Math.max(v,1e-3))*0.35; s.vx=s.cvx*m; s.vy=s.cvy*m; return; }
+      if(h.bx){ h.bx=0; this.release(); return; } if(h.kn){ h.kn=0; return; } if(h.got>40) SND.chime(rise(),h.px); h.got=0; },
+    // let go, the box either flies on off the screen, if it was thrown (or is already mostly off), or slides back to its place
+    release(){ const B=this.bx; B.hd=null; const v=Math.hypot(B.mvx,B.mvy), dx=B.x-B.hx, dy=B.y-B.hy, d=Math.hypot(dx,dy), off=B.x+B.w*0.15<0||B.x-B.w*0.15>sw||B.y+B.h*0.15<0||B.y-B.h*0.15>sh;
+      if(v>520*U||(d>0.26*Math.min(sw,sh)&&v>140*U)||off){ const ux=v>40*U?B.mvx/v:dx/(d||1), uy=v>40*U?B.mvy/v:dy/(d||1), sp=Math.max(v,1100*U); B.fv=[ux*sp,uy*sp]; B.fl=1; SND.rattle(B.x,3,0.6); vib(12); }
+      else { B.sp=1; B.svx=B.mvx; B.svy=B.mvy; } },      // a stone let go falls (see step)
     rest(){ SND.hiss(0,1300,sw/2,0); },
     // A stone rises into the hand, higher when it is over another, and when it is let go it falls.  Falling, it meets either the sand (a thud, a small
     // hop if it came down hard, then it settles into its seat) or the top of another stone, which it strikes with a clack and bounces off, rolling away
     // from the middle of that stone until it is clear and drops to the sand beside it.  While one is off the sand its patch is put right every frame.
     step(dt){ if(this.db){ this.fresh(this.db); this.db=null; }       // what the rake did this frame, shown once, with any stone on it put back
       for(const s of this.st){
-        if(s.al&&!s.h&&!s.air){ const b=s.bb, st=Math.min(s.al.t,dt*7); s.M=V3.mul(V3.rot(s.al.ax,st),s.M); s.al.t-=st; if(s.al.t<=1e-4) s.al=null; this.stone(s); this.fresh([Math.min(b[0],s.bb[0]),Math.min(b[1],s.bb[1]),Math.max(b[2],s.bb[2]),Math.max(b[3],s.bb[3])]); }     // tipping onto its face
+        if(s.al&&!s.h&&!s.air){ const b=s.pb||s.bb, st=Math.min(s.al.t,dt*7); s.M=V3.mul(V3.rot(s.al.ax,st),s.M); s.al.t-=st; if(s.al.t<=1e-4) s.al=null; this.stone(s); this.fresh([Math.min(b[0],s.bb[0]),Math.min(b[1],s.bb[1]),Math.max(b[2],s.bb[2]),Math.max(b[3],s.bb[3])]); s.pb=null; }     // tipping onto its face
         if(s.sk>0&&s.sk<1&&!s.h&&!s.air){ const c0=ease(s.sk); s.sk=Math.min(1,s.sk+dt/0.42); const c1=ease(s.sk); this.seat(s,1,s.sk>=1?1:(c1-c0)/(1-c0),0.9+0.1*c1); }      // settling in: each frame lays the print on a little further toward full, so it ends exactly the print a stone set down would leave
-        if(!s.h&&!s.air) continue; const b=s.bb;
-        if(s.h){ const u=this.under(s), want=u?1.5:1; s.l+=(want-s.l)*(1-Math.exp(-dt*(s.l<1&&!u?9:12))); }
+        if(!s.h&&!s.air) continue; const b=s.pb||s.bb;       // a die redrawn where it now is by another's patch still has its old place to clear
+        if(s.h){ const u=this.under(s), ob=this.onBox(s.x,s.y,s.r*0.5), want=u?1.5:ob?1.3:1; s.l+=(want-s.l)*(1-Math.exp(-dt*(s.l<1&&!u?9:12))); }
         else if(s.roll) this.rolling(s,dt);
+        else if(s.air===2) this.intoBox(s,dt);
         else for(let n=0,N=Math.ceil(dt/0.004);n<N;n++){ const d=dt/N; s.vz-=46*d; s.l+=s.vz*d; s.x=clamp(s.x+s.vx*d,s.r,sw-s.r); s.y=clamp(s.y+s.vy*d,s.r,sh-s.r);
           if(s.w) s.M=V3.mul(V3.rot(s.ax,s.w*d),s.M);                                     // tumbling end over end about the axis the knock gave it
+          if(this.onBox(s.x,s.y,s.r*0.55)){ const B=this.bx;                                    // over the box: into a free well if it is open, or off its rim (or its lid) if not
+            if(this.taking()){ const k=this.nearCell(s.x); B.cells[k]=s; s.bxc=k; s.air=2; s.vx=s.vy=0; s.w*=0.5; s.hop=0; break; }
+            if(s.l>0.42||s.vz>0) continue; s.l=0.42; const sp=-s.vz, dx=s.x-B.x, dy=s.y-B.y, ex=Math.abs(dx)/B.w, ey=Math.abs(dy)/B.h, p=(150+60*Math.random())*U;
+            SND.wood(s.z,s.x,clamp(sp/7,0.3,1)); vib(12); s.vz=Math.max(sp*0.4,2.4); if(ex>ey){ s.vx=Math.sign(dx||1)*p; s.vy*=0.5; } else { s.vy=Math.sign(dy||1)*p; s.vx*=0.5; }
+            s.ax=V3.n([-s.vy,s.vx,rnd(-0.3,0.3)]); s.w=rnd(9,14); continue; }
           const u=this.under(s), top=u?0.5*Math.min(1,u[1]*1.6+0.25):0;                    // the top of a stone is a dome: lower toward its edge
           if(s.l>top||s.vz>0) continue; s.l=top; const sp=-s.vz;
           if(u){ const o=u[0]; let dx=s.x-o.x, dy=s.y-o.y, dl=Math.hypot(dx,dy); if(dl<1){ const a=rnd(0,6.28); dx=Math.cos(a); dy=Math.sin(a); dl=1; }       // dead centre: it falls off one way or another
@@ -502,16 +601,39 @@
             else { s.l=0; s.vz=0; s.roll=1; SND.thud(s.z,s.x,0.35); this.puff(s,4); this.seat(s,1,0.25,0.8); break; } }
           else if(sp>3.6&&s.hop<2){ s.hop++; s.vz=sp*0.24; s.vx*=0.4; s.vy*=0.4; SND.thud(s.z,s.x,0.55-0.2*s.hop); vib(10); this.puff(s,6); this.seat(s,1,0.35,0.85); }                     // came down hard: a small hop out of the sand
           else { this.halt(s,1); break; } }
-        this.stone(s); this.fresh([Math.min(b[0],s.bb[0]),Math.min(b[1],s.bb[1]),Math.max(b[2],s.bb[2]),Math.max(b[3],s.bb[3])]); } },
+        this.stone(s); this.fresh([Math.min(b[0],s.bb[0]),Math.min(b[1],s.bb[1]),Math.max(b[2],s.bb[2]),Math.max(b[3],s.bb[3])]); s.pb=null; }
+      this.boxStep(dt); },
+    // The box: its lid comes down once all three dice sit square in their wells; shut, it can be taken and thrown.  Thrown, it scrapes on off the
+    // screen with the dice rattling in it; let go gently, it slides back to its place.  Shut and left alone, it gives a small nudge now and then.
+    boxStep(dt){ const B=this.bx; if(B.gone) return;
+      const mx=(B.x-B.px)/dt, my=(B.y-B.py)/dt, kv=1-Math.exp(-dt*18); B.mvx+=(mx-B.mvx)*kv; B.mvy+=(my-B.mvy)*kv; B.px=B.x; B.py=B.y;
+      if(!B.shut&&!B.ld){ const all=B.cells.every(s=>s&&!s.air&&!s.h&&!s.al); if(all&&B.lt<0) B.lt=0.22; else if(!all) B.lt=-1;
+        if(B.lt>0&&(B.lt-=dt)<=0){ B.lt=-1; B.ld=1; B.ll=1.25; B.lvz=0; B.lb=0; } }
+      if(B.ld){ B.lvz-=34*dt; B.ll+=B.lvz*dt; if(B.ll<=0){ B.ll=0;
+          if(!B.lb&&B.lvz<-2.6){ B.lb=1; SND.lid(B.x,1); vib([12,30,8]); B.lvz=-B.lvz*0.16; }
+          else { B.ld=0; B.shut=1; B.lvz=0; if(!B.lb) SND.lid(B.x,0.8); SND.latch(B.x+B.w*0.3); vib(8); this.fresh(this.bbb()); } } }
+      const sp=Math.hypot(B.mvx,B.mvy), lv=clamp(sp/(900*U),0,1);
+      if(B.fl){ const v=Math.hypot(B.fv[0],B.fv[1]), f=Math.max(800*U,v*Math.exp(-dt*0.5))/(v||1); B.fv[0]*=f; B.fv[1]*=f; this.moveBox(B.x+B.fv[0]*dt,B.y+B.fv[1]*dt);
+        if(B.x-B.w/2>sw+24*U||B.x+B.w/2<-24*U||B.y-B.h/2>sh+24*U||B.y+B.h/2<-24*U){ const a=[B.x-B.w/2-6*U,B.y-B.h/2-6*U,B.x+B.w/2+6*U,B.y+B.h/2+6*U]; B.gone=1; B.fl=0; SND.hiss(0,700,sw/2,0); this.fresh(a); return; } }
+      else if(B.sp&&!B.hd){ const w=13; for(let n=0,N=Math.ceil(dt/0.004);n<N;n++){ const d=dt/N; B.svx+=(-(B.x-B.hx)*w*w-2*w*B.svx)*d; B.svy+=(-(B.y-B.hy)*w*w-2*w*B.svy)*d; B.x+=B.svx*d; B.y+=B.svy*d; }
+        const nx=B.x, ny=B.y; B.x=B.px; B.y=B.py; this.moveBox(nx,ny); B.px=B.x; B.py=B.y;
+        if(Math.hypot(B.x-B.hx,B.y-B.hy)<0.3*U&&Math.hypot(B.svx,B.svy)<8*U){ B.sp=0; this.moveBox(B.hx,B.hy); if(B.nd) B.nd=0; else SND.wood(1.3,B.x,0.2,1); } }
+      if(B.hd||B.fl||B.sp){ SND.hiss(0.34*lv,520+650*lv,B.x,0.14*lv,1.3); if(lv>0.05&&(B.rt-=dt)<=0){ B.rt=rnd(0.07,0.16)/(0.4+lv); SND.rattle(B.x,1,0.18+0.4*lv); } }
+      else if(B.was) SND.hiss(0,700,B.x,0); B.was=B.hd||B.fl||B.sp;
+      if(B.shut&&!B.hd&&!B.fl&&!B.sp&&!menu){ if((B.idle+=dt)>(B.nudges?5:2.6)&&B.nudges<3){ B.idle=0; B.nudges++; B.nd=1; B.sp=1; B.svx=330*U; B.svy=0; SND.nudge(B.x); } } else if(B.hd) B.idle=0; },
     // Rolling on the sand after a tumble: it slows as the sand drags at it, still spinning and turning over, and ploughs a faint track that will want
     // combing again; it rocks back onto its flat side as it stops.  It glances off any stone in its way with a softer clack.
     rolling(s,dt){ for(let n=0,N=Math.ceil(dt/0.004);n<N;n++){ const d=dt/N, hv=Math.hypot(s.vx,s.vy), dv=Math.max(0,hv-(hv*3.3+95*U)*d), f=hv>0?dv/hv:0, px=s.x, py=s.y;
         s.vx*=f; s.vy*=f; s.w*=Math.exp(-d*3); s.x=clamp(s.x+s.vx*d,s.r,sw-s.r); s.y=clamp(s.y+s.vy*d,s.r,sh-s.r);
         const t=clamp(dv/(70*U),0,1); if(dv>1e-3) s.M=V3.mul(V3.rot(V3.n([-s.vy,s.vx,0]),dv*d/s.r),s.M);         // over and over in the way it is going, as far as it has rolled
-        for(const o of this.st) if(o!==s&&!o.air){ let dx=s.x-o.x, dy=s.y-o.y; const dl=Math.hypot(dx,dy)||0.01, a=Math.atan2(dy,dx), need=(this.rad(s,a+Math.PI)+this.rad(o,a))*1.02;
+        const stp=s.die.N===20?0.73:s.die.N===12?1.107:1.23; s.ra=(s.ra||0)+dv*d/s.r; if(s.ra>stp){ s.ra-=stp; SND.tock(s.z,s.x,clamp(dv/(160*U),0.15,0.7)); }      // a tock each time it turns over onto the next face
+        const B=this.bx; if(!B.gone){ const hw=B.w/2+s.r*0.9, hh=B.h/2+s.r*0.9, ex=s.x-B.x, ey=s.y-B.y;
+          if(Math.abs(ex)<hw&&Math.abs(ey)<hh){ if(hw-Math.abs(ex)<hh-Math.abs(ey)){ const sx=Math.sign(ex)||1; s.x=B.x+sx*hw; if(s.vx*sx<0){ if(Math.abs(s.vx)>40*U) SND.wood(s.z,s.x,clamp(Math.abs(s.vx)/(500*U),0.15,0.5)); s.vx=-s.vx*0.5; } }
+            else { const sy=Math.sign(ey)||1; s.y=B.y+sy*hh; if(s.vy*sy<0){ if(Math.abs(s.vy)>40*U) SND.wood(s.z,s.x,clamp(Math.abs(s.vy)/(500*U),0.15,0.5)); s.vy=-s.vy*0.5; } } } }
+        for(const o of this.st) if(o!==s&&!o.air&&o.bxc==null){ let dx=s.x-o.x, dy=s.y-o.y; const dl=Math.hypot(dx,dy)||0.01, a=Math.atan2(dy,dx), need=(this.rad(s,a+Math.PI)+this.rad(o,a))*1.02;
           if(dl<need){ dx/=dl; dy/=dl; s.x=o.x+dx*need; s.y=o.y+dy*need; const vn=s.vx*dx+s.vy*dy; if(vn<0){ s.vx-=1.4*vn*dx; s.vy-=1.4*vn*dy; if(-vn>40*U){ SND.knock(s.z,o.z,clamp(-vn/(420*U),0.2,0.6),(s.x+o.x)/2); vib(8); } } } }
         xa.fillStyle="rgba(118,118,118,0.06)"; xa.beginPath(); xa.ellipse(s.x,s.y,s.r*0.55,s.r*0.42,Math.atan2(s.vy,s.vx),0,7); xa.fill();       // the furrow it presses as it goes
-        s.trk=(s.trk||0)+Math.hypot(s.x-px,s.y-py); if(s.trk>7*U){ s.trk=0; SND.tick(s.x,0.03+0.05*t); }
+        s.trk=(s.trk||0)+Math.hypot(s.x-px,s.y-py); if(s.trk>9*U){ s.trk=0; SND.tick(s.x,0.02+0.03*t); }
         if(dv<10*U){ this.halt(s,0.45); return; } }
       SND.hiss(0.22*clamp(Math.hypot(s.vx,s.vy)/(220*U),0,1),1100,s.x,0.25); },                // the grind of a stone rolling in sand
     // a stone comes to rest where it is: flat on the sand, seated, and nothing left spinning
@@ -521,20 +643,33 @@
     tip(s){ let b=null, bz=-2; for(const f of s.die.F){ const nn=V3.ap(s.M,f.n); if(nn[2]>bz){ bz=nn[2]; b=nn; } }
       const ax=V3.cross(b,[0,0,1]), sn=Math.hypot(...ax); s.al=sn>1e-4?{ax:V3.n(ax),t:Math.atan2(sn,b[2])}:null; },
     // two stones never end up one inside the other: one that comes to rest overlapping is eased out to lie against its neighbour
-    clear(s){ for(let n=0;n<3;n++) for(const o of this.st) if(o!==s&&!o.air){ const dx=s.x-o.x, dy=s.y-o.y, d=Math.hypot(dx,dy)||0.01, a=Math.atan2(dy,dx), need=(this.rad(s,a+Math.PI)+this.rad(o,a))*1.035; if(d<need){ s.x=clamp(o.x+dx/d*need,s.r,sw-s.r); s.y=clamp(o.y+dy/d*need,s.r,sh-s.r); } } },
+    clear(s){ const B=this.bx; if(!B.gone){ const hw=B.w/2+s.r*0.95, hh=B.h/2+s.r*0.95, ex=s.x-B.x, ey=s.y-B.y; if(Math.abs(ex)<hw&&Math.abs(ey)<hh){ if(hw-Math.abs(ex)<hh-Math.abs(ey)) s.x=B.x+(Math.sign(ex)||1)*hw; else s.y=B.y+(Math.sign(ey)||1)*hh; s.x=clamp(s.x,s.r,sw-s.r); s.y=clamp(s.y,s.r,sh-s.r); } }
+      for(let n=0;n<3;n++) for(const o of this.st) if(o!==s&&!o.air&&o.bxc==null){ const dx=s.x-o.x, dy=s.y-o.y, d=Math.hypot(dx,dy)||0.01, a=Math.atan2(dy,dx), need=(this.rad(s,a+Math.PI)+this.rad(o,a))*1.035; if(d<need){ s.x=clamp(o.x+dx/d*need,s.r,sw-s.r); s.y=clamp(o.y+dy/d*need,s.r,sh-s.r); } } },
     puff(s,n){ for(let i=0;i<n&&bits.length<150;i++){ const a=rnd(0,6.28), v=rnd(40,140)*U; bits.push({k:1,x:s.x+Math.cos(a)*s.r,y:s.y+Math.sin(a)*s.r*s.q,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:rnd(1,2)*U,l:1,dl:rnd(3,5),fr:6,c:Math.random()<0.5?"#f2e4c1":"#b7a178"}); } },
     // whatever a hand has left (the corners, the strip under the buttons, the place a stone was moved from or to) is combed in, patch by patch, on the same rows the watching hand would use
     settle(dt){ if((this.sa+=dt)<0.07) return; this.sa=0; const q=this.g.gap(), P=this.sp*5, n=Math.ceil(sh/P), h=this.hh; if(!q) return;
       const y=sh/2+(clamp(Math.round((q[2]-sh/2)/P+(n-1)/2),0,n-1)-(n-1)/2)*P, x0=q[0]-this.sp, x1=q[1]+this.sp; this.down(x0,y,h); along(x0,y,x1,y,6*U,(a,b)=>this.touch(a,b,0,0,0,0.016,h)); },
-    progress(){ return this.g.frac(); },
-    // the watching hand sets the stray stone in its place first, then combs
-    auto(u,h){ const s=this.st[1], T=this.home; if(u<this.lu||this.ap===null){ this.ap=s.moved||s.h?0:0.085; this.a0=[h.x,h.y]; this.as=[s.x,s.y]; } this.lu=u; this.ag=0;
-      if(u>=this.ap) return passes((u-this.ap)/(1-this.ap),Math.ceil(sh/(this.sp*5)),true,this.sp*3,this.sp*5);
-      const f=u/this.ap, A=this.as; if(s.h!==h&&(s.h||s.moved)) return [h.x,h.y,false];                 // someone else has it, or it is done
-      if(f<0.26){ const e=ease(f/0.26); return [lerp(this.a0[0],A[0],e),lerp(this.a0[1],A[1],e),false]; }
-      this.ag=1; if(f<0.36) return [A[0],A[1],true];
-      if(f<0.86){ const e=ease((f-0.36)/0.5); return [lerp(A[0],T[0],e),lerp(A[1],T[1],e),true]; }
-      return [T[0],T[1],false]; } },
+    // the sand combed, the dice boxed, and the box gone
+    progress(){ const B=this.bx; let n=0; for(const s of this.st) if(s.bxc!=null&&!s.air) n++; return Math.min(1,0.8*this.g.frac()+0.1*n/3+(B.gone?0.1:0)); },
+    // the watching hand boxes the dice one by one, combs, and throws the box away
+    auto(u,h){ if(u<this.lu) this.seg=-1; this.lu=u; this.ag=0; const A=0.27, Z=0.86;
+      if(u<A){ const i=Math.min(2,Math.floor(u/A*3)); return this.ferry(i,u/A*3-i,h); }
+      if(u<Z) return passes((u-A)/(Z-A),Math.ceil(sh/(this.sp*5)),true,this.sp*3,this.sp*5);
+      return this.fling((u-Z)/(1-Z),h); },
+    ferry(i,f,h){ const s=this.st[i], B=this.bx;
+      if(this.seg!==i){ this.seg=i; this.a0=[h.x,h.y]; this.as=[s.x,s.y]; const k=B.cells.indexOf(null); this.at=k<0?null:this.cell(k); }
+      if(!this.at||(s.bxc!=null&&!s.h)||(s.h&&s.h!==h)||B.shut||B.gone) return [h.x,h.y,false];                 // in the box already, or someone else has it
+      const P=this.as, T=this.at;
+      if(f<0.28){ const e=ease(f/0.28); return [lerp(this.a0[0],P[0],e),lerp(this.a0[1],P[1],e),false]; }
+      this.ag=1; if(f<0.36) return [P[0],P[1],true];
+      if(f<0.84){ const e=ease((f-0.36)/0.48); return [lerp(P[0],T[0],e),lerp(P[1],T[1],e),true]; }
+      return [T[0],T[1],false]; },
+    fling(f,h){ const B=this.bx; if(B.gone||!B.shut||(B.hd&&B.hd!==h)||B.fl) return [h.x,h.y,false];
+      if(this.seg!==9){ this.seg=9; this.a0=[h.x,h.y]; } const P=[B.hx,B.hy];
+      if(f<0.25){ const e=ease(f/0.25); return [lerp(this.a0[0],P[0],e),lerp(this.a0[1],P[1],e),false]; }
+      this.ag=1; if(f<0.34) return [P[0],P[1],true];
+      if(f<0.6){ const e=Math.pow((f-0.34)/0.26,2.6); return [P[0]+e*(sw-B.w*0.12-P[0]),P[1],true]; }
+      return [h.x,h.y,false]; } },
 
   { name:"Wash", hint:"Drag to wash the stone", mat:[7,70,0.4,0.3], dur:20, smooth:0.012, near:0.86,
     // A pressure washer.  The finger holds the grip of a hard plastic lance, and the water leaves the nozzle at its far end as a wide flat fan,
