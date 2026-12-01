@@ -788,13 +788,12 @@
 
   { name:"Pop", hint:"Tap or drag to pop every one", mat:[10,120,0.32,0.02], dur:24, near:0.9,
     // A sheet of clear film on a Midnight card.  The bubbles inside the SyberLabs mark are Electric Blue, so the mark stands in the sheet,
-    // drawn in bubbles; one bubble beside it is Cantaloupe.  Under the sheet, at its foot, the card carries the name, printed small.
+    // drawn in bubbles.  Under the sheet, at its foot, the card carries the name, printed small.
     init(){ fill(hx,"#6c6c6c"); fill(cx,"#070c11"); const r=this.r=19*U*(sw>sh*1.2?0.8:1), dxs=r*2.18, dys=dxs*0.866, cells=this.cells=[], band=BOT()+34*U, ah=sh-band;
       const rows=Math.floor((ah-r*2.3)/dys)+1, cols=Math.floor((sw-r*2.3-dxs/2)/dxs)+1, x0=(sw-(cols-1)*dxs-dxs/2)/2, y0=(ah-(rows-1)*dys)/2+r*0.2;
       for(let j=0;j<rows;j++){ const line=[]; for(let i=0;i<cols;i++) line.push({x:x0+i*dxs+(j%2?dxs/2:0),y:y0+j*dys,i,on:1,t:0,k:0,gap:rnd(0.86,1.1)}); if(j%2) line.reverse(); line[0].gap=1.5; cells.push(...line); }
       const mh=Math.min(ah*(sw>sh?0.82:0.6),sw*0.74*720/651), ms=mh/720, mx=sw/2-325.5*ms, my=ah/2-372*ms+r*0.2, ctx=document.createElement("canvas").getContext("2d");
       for(const c of cells) if(ctx.isPointInPath(MK,(c.x-mx)/ms,(c.y-my)/ms)) c.k=1;                                  // the mark, in blue bubbles
-      const ox=mx+651*ms+r*1.4, oy=my+690*ms; let o=null, od=1e9; for(const c of cells) if(!c.k){ const d=Math.hypot(c.x-ox,c.y-oy); if(d<od){ od=d; o=c; } } if(o) o.k=2;       // and one in Cantaloupe, just off its foot
       const tw=Math.min(96*U,sw*0.3), st=tw/306, by=sh-BOT()-17*U; cx.save(); cx.fillStyle="rgba(236,233,226,.62)"; cx.translate(sw/2-tw/2-114.7*st+7*U,by-46.6*st); cx.scale(st,st); for(const P of WORD) cx.fill(P); cx.restore();
       const ks=10*U/720; cx.save(); cx.fillStyle="rgba(2,151,222,.9)"; cx.translate(sw/2-tw/2-6*U-325.5*ks,by-372*ks); cx.scale(ks,ks); cx.fill(MK); cx.restore();
       const sum=cells.reduce((s,c)=>s+c.gap,0); for(const c of cells){ c.gap*=cells.length*0.97/sum; this.dome(c,0); }       // the watching hand keeps a rhythm, never a metronome, with a breath at each row end
