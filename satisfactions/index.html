@@ -401,8 +401,9 @@
       const t=12*U, iw=272*U, ih=100*U, bw=iw+2*t, bh=ih+2*t, by=sh-BOT()-bh/2-18*U;
       this.bx={w:bw,h:bh,iw,ih,t,pmx:0,pmy:0,x:sw/2,y:by,hx:sw/2,hy:by,px:sw/2,py:by,mvx:0,mvy:0,cells:[null,null,null],shut:0,ld:0,ll:0,lvz:0,lb:0,lt:-1,hd:null,gx:0,gy:0,fl:0,fv:[0,0],sp:0,svx:0,svy:0,gone:0,stamped:0,idle:0,nudges:0,rt:0,ck:0,cache:null};
       for(let y=by-bh/2;y<=by+bh/2;y+=5*U) for(let x=sw/2-bw/2;x<=sw/2+bw/2;x+=5*U) this.g.mark(x,y,2.5*U);
-      this.st=[[0.28,0.27,30,0.4,"d20"],[0.73,0.40,20,-0.7,"d8"],[0.36,0.55,25,1.9,"d12"]].map(s=>{ const D=DICE[s[4]];       // three SyberLabs dice, each set down with its marked face up
-        return {x:s[0]*sw,y:s[1]*sh,r:s[2]*U,a:s[2]*U*1.07,z:s[2]/25,rot:0,q:1,die:D,M:faceUp(D,D.N,s[3]),ax:[1,0,0],al:null,hull:null,l:0,h:null,bb:null,moved:0,air:0,vx:0,vy:0,vz:0,cvx:0,cvy:0,hop:0,w:0,roll:0,sk:0}; });
+      const ym=by-bh/2-14*U;                                                                 // the dice start on open sand above the box, whatever the shape of the screen
+      this.st=[[0.28,0.38,30,0.4,"d20"],[0.73,0.58,20,-0.7,"d8"],[0.36,0.84,25,1.9,"d12"]].map(s=>{ const D=DICE[s[4]];       // three SyberLabs dice, each set down with its marked face up
+        return {x:s[0]*sw,y:clamp(s[1]*ym,44*U+s[2]*U,ym-s[2]*U*1.3),r:s[2]*U,a:s[2]*U*1.07,z:s[2]/25,rot:0,q:1,die:D,M:faceUp(D,D.N,s[3]),ax:[1,0,0],al:null,hull:null,l:0,h:null,bb:null,moved:0,air:0,vx:0,vy:0,vz:0,cvx:0,cvy:0,hop:0,w:0,roll:0,sk:0}; });
       for(const s of this.st){ this.shape(s); this.seat(s,1); } hx.drawImage(XA,0,0); cx.drawImage(XB,0,0); this.boxR(); for(const s of this.st) this.stone(s); },
     // ---- the box ----
     // a rounded rectangle, the shape of the box, its lid and its wells
