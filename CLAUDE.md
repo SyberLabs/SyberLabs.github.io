@@ -31,6 +31,16 @@ published at `/kit/v2/` unchanged, and the site does not load it.
   Menu opens it fetches the Menu's field ("The Menu's field" below).
 - Every typeface is served from `/fonts/` (`fonts/README.md`). No page may load a font, stylesheet or script from
   another origin; CI fails if one does, and `/privacy/` tells visitors so.
+- One script is outside this repository: Cloudflare adds its Web Analytics script
+  (`static.cloudflareinsights.com/beacon.min.js`, which reports to `syberlabs.io/cdn-cgi/rum`) to every public page
+  as it serves the page. It is a setting on the Cloudflare zone (Web Analytics, automatic setup). It is not in `dist/`,
+  so CI cannot see it, and a page fetched by a script comes without it: look at a page loaded in a browser. Until
+  December 1, 2026 `/privacy/` said the site had no analytics; a check of the live site that day found the script on
+  every public page tried. `/privacy/` ("Analytics") now says what the script is and what Cloudflare's documentation
+  says it sends and keeps. Keep that section true, and remove it if the setting is turned off. While the setting is
+  on, no public page may say that a page contacts nothing or sends nothing: name the actor ("the game contacts
+  nothing", "Waves sends nothing"). The staff pages' content security policy blocks the script, so sign-in and admin
+  pages are not reported.
 - Write links to local stylesheets and scripts without a `?v=` token. `scripts/stamp.mjs` adds each file's content
   hash to its links in `dist/` at the end of the build. It leaves the game's own files (they share a token set by
   hand, see PSYCHO SYBER) and the Lacuna pages as they are. Two links are outside its reach: the staff pages' links to
@@ -260,11 +270,12 @@ overview page and that game's title do not: one more button on the title pushes 
   server, opened by an invite link and a reply link; on November 20 the owner found that his network refused it and
   asked for a design that plays on any network. Do not bring back a direct link, a STUN or TURN server, or a
   third-party broker without the owner's direction.
-- The page talks to syberlabs.io only. The script builds the relay's address from the page's own origin and names no
+- The game talks to syberlabs.io only. The script builds the relay's address from the page's own origin and names no
   other; `window.__arenaRelay` is read only on a page served from `localhost` or `127.0.0.1`, for the browser test.
   The relay is not part of the Pages project: `dist/` holds none of it, and a preview copy of the site has no duel.
-- Nothing is contacted until the visitor presses `Start a duel` or `Join`. Opening a duel's link (`#j=CODE`) only
-  shows its code. Keep it so.
+- The game contacts nothing until the visitor presses `Start a duel` or `Join`, and the page says it in those words
+  (Cloudflare's script, above, reports the page view like on any page). Opening a duel's link (`#j=CODE`) only shows
+  its code. Keep it so.
 - The relay keeps what decides a duel: the countdown, both players' health, the rounds and the score. Each browser
   still reports its own hits; the relay counts them only in a live round and caps one hit and one second of hits
   (`LIMITS` in `workers/duel/room.js`). It does not check aim, and the page says so. Do not move a decision about
