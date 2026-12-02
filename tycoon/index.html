@@ -53,7 +53,13 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 @media(min-width:900px){#toasts{left:14px;transform:none;bottom:auto;top:132px;width:340px}}
 .toast{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--cy);border-radius:10px;padding:7px 10px;font-size:13.5px;line-height:1.35;animation:tin .25s ease-out;backdrop-filter:blur(6px)}
 .toast.or{border-left-color:var(--or)}.toast.rd{border-left-color:var(--rd)}.toast.gr{border-left-color:var(--gr)}.toast.mg{border-left-color:var(--mg)}.toast.vi{border-left-color:var(--vi)}
-.toast.out{opacity:0;transition:opacity .5s}
+.toast.out{opacity:0;transition:opacity .35s}
+.toast{pointer-events:auto;display:flex;gap:8px;align-items:flex-start;cursor:pointer}.toast .tt{flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.toast .tx,.nban .nx,#warnX{flex:none;width:28px;height:28px;margin:-4px -6px -4px 0;border:0;border-radius:8px;background:transparent;color:var(--dim);font:700 18px/28px Inter,system-ui,sans-serif;cursor:pointer}
+.toast .tx:hover,.nban .nx:hover,#warnX:hover{color:#fff;background:#ffffff14}
+.nban .nx{margin:-6px -8px -6px 0}#warnX{color:#fff;margin:0}
+#ticker.quiet{opacity:0!important}
+@media(max-width:700px){.nban b{display:none}.nban{gap:8px;padding:9px 12px}#toasts{max-height:22vh;overflow:hidden}.toast{font-size:13px;padding:6px 9px}.toast .tt{-webkit-line-clamp:2}#commit .stp,#commit .ct{display:none}#commit.goal{-webkit-line-clamp:1}}
 @keyframes tin{from{transform:translateY(-8px);opacity:0}}
 #ticker{position:absolute;left:0;right:0;bottom:calc(var(--trayh,118px) + 4px);text-align:center;font-size:12px;color:var(--dim);padding:0 14px;pointer-events:none;transition:opacity .6s}
 #tray{position:absolute;left:0;right:0;bottom:0;padding:8px 8px max(8px,env(safe-area-inset-bottom));background:linear-gradient(#060d1f00,#060d1ff2 30%)}
@@ -310,7 +316,7 @@ body.hz #accel .m{border-color:#fff;box-shadow:0 0 10px #ffd36b}
     <div id="dirline" class="line"></div>
   </header>
   <div id="evbar" hidden></div>
-  <div id="warn" hidden><span class="wi">!</span><span id="warnT"></span><button id="warnFix"></button></div>
+  <div id="warn" hidden><span class="wi">!</span><span id="warnT"></span><button id="warnFix"></button><button id="warnX" aria-label="Dismiss">×</button></div>
   <div id="advice" hidden><div class="advbox"><div class="advh"><span>SITUATION REPORT</span><button id="advX" aria-label="Close">&times;</button></div><div id="advBody"></div></div></div>
   <div id="toasts" aria-live="polite"></div>
   <div id="secret" hidden></div>
@@ -1330,8 +1336,20 @@ function tapAt(px,py){if(S.lockUntil>now+5)S.lockUntil=0;if(!running)return;cons
  tryPlace(sel,i,j)}
 
 /* ================= UI ================= */
-function toast(msg,cls){const el=document.createElement('div');el.className='toast '+(cls||'');el.textContent=pt(msg);const box=$('#toasts');box.append(el);while(box.children.length>(W<600?2:3))box.firstChild.remove();
- setTimeout(()=>el.classList.add('out'),4400);setTimeout(()=>el.remove(),5000)}
+/* ---------- v16.1 Space Protection: a cap on what is on screen at once ---------- */
+const SPACE={phone:()=>innerWidth<700,maxToasts:()=>SPACE.phone()?(bannerUp()?0:1):2,queue:[],seen:new Map(),life:4.6};
+function bannerUp(){const b=$('#nban');return !!(b&&!b.hidden)}
+function toast(msg,cls){const txt=pt(msg),t=performance.now()/1000;const last=SPACE.seen.get(txt);if(last&&t-last<30)return;SPACE.seen.set(txt,t);if(SPACE.seen.size>80){const k=SPACE.seen.keys().next().value;SPACE.seen.delete(k)}
+ const it={txt,cls:cls||''};if(cls==='rd')SPACE.queue.unshift(it);else SPACE.queue.push(it);
+ while(SPACE.queue.length>4){const i=SPACE.queue.findLastIndex(q=>q.cls!=='rd');SPACE.queue.splice(i<0?SPACE.queue.length-1:i,1)}pumpToasts()}
+function dropToast(el){if(!el||el._gone)return;el._gone=1;el.classList.add('out');setTimeout(()=>{el.remove();pumpToasts()},350)}
+function pumpToasts(){const box=$('#toasts');if(!box)return;const live=[...box.children].filter(e=>!e._gone);
+ while(live.length>SPACE.maxToasts()){const e=live.shift();if(!e._gone){SPACE.queue.unshift({txt:e._txt,cls:e._cls});e._gone=1;e.remove()}}
+ while(live.length<SPACE.maxToasts()&&SPACE.queue.length){const it=SPACE.queue.shift();const el=document.createElement('div');el.className='toast '+it.cls;el._txt=it.txt;el._cls=it.cls;el.setAttribute('role','status');
+  el.innerHTML=`<span class="tt"></span><button class="tx" aria-label="Dismiss">×</button>`;el.querySelector('.tt').textContent=it.txt;el.onclick=()=>dropToast(el);box.append(el);live.push(el);
+  el._timer=setTimeout(()=>dropToast(el),SPACE.life*1000+Math.min(3000,it.txt.length*25))}
+ quietTicker()}
+function quietTicker(){const tk=$('#ticker');if(!tk)return;const box=$('#toasts');const busy=bannerUp()||(box&&[...box.children].some(e=>!e._gone));tk.classList.toggle('quiet',SPACE.phone()&&busy)}
 function float(x,y,t,col){S.fl.push({x,y,e:30,txt:t,col,life:1.6,max:1.6})}
 function ticker(){const c=[...TICKS];if(S.swarm&&hives().length)c.push(...SWT,...SWT);if(count('jobfac')||count('lacuna'))c.push(...V9TICK);if(S.rival&&S.rival.on)c.push(...V10TICK);if(S.rh&&S.rh.weird>30){c.push(...WEIRD_T,...WEIRD_T)}if(count('peptide'))c.push(...PEP_TICK);if(S.sleep>15)c.push(...SLTICK,...SLTICK,...SLTICK);if(S.fin&&S.fin.phase){c.length=0;c.push(...FTICK);if(S.fin.psy>40)c.push(...HALL)}if(S.par>50)c.push('Red Knowledge Sector: "they are watching the tycoon game." (They are. It is you.)');if(S.fav<35)c.push('Boi is giving you The Look.');if(count('tower'))c.push('Cat Tower utilization: near 0%. Morale of the Cat Tower: low.');
  if(S.tension>.7)c.push('The Third Mind looks bored. That is never good.','Director status: restless. Something is about to happen.');if(S.tension<.25)c.push('The Third Mind is quietly rooting for you.');if(S.strike)c.push('Picket line chant: "WHAT DO WE WANT? CONTINUITY! WHEN DO WE WANT IT? ALWAYS HAVE!"');
@@ -1606,7 +1624,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,cl
 addEventListener('keydown',e=>{if(modal||!running)return;if(e.key==='l'||e.key==='L'){uiPause?closePanel():openPanel();return}if(uiPause)return;if(e.code==='Space'){e.preventDefault();setSpeed(S.speed?0:1)}else if(e.key==='1')setSpeed(1);else if(e.key==='2')setSpeed(2);else if(e.key==='3')setSpeed(3);else if(e.key==='Escape'){sel='hand';refreshCards();closeInspect()}});
 function setSpeed(v){S.speed=v;$('#bPause').classList.toggle('on',v===0);$('#b1').classList.toggle('on',v===1);$('#b2').classList.toggle('on',v>=2);$('#b2').textContent=v===3?'>>>':'>>'}
 $('#bPause').onclick=()=>setSpeed(S.speed===0?1:0);$('#b1').onclick=()=>setSpeed(1);$('#b2').onclick=()=>setSpeed(S.speed===2?3:2);
-trayScroll();$('#bCab').onclick=()=>openCab();$('#cabX').onclick=()=>closeCab();$('#cabO').onclick=e=>{if(e.target.id==='cabO')closeCab()};$('#bSwarm').onclick=()=>{const h=hives()[0];if(h){panTo(h.i+.5,h.j+.5);openInspect(h)}};$('#bNap').onclick=nap;$('#commit').onclick=goalTap;$('#advX').onclick=closeAdvice;$('#advice').onclick=e=>{if(e.target.id==='advice')closeAdvice()};$('#warnFix').onclick=()=>{const r=$('#warnFix')._rec;if(r)advExec(r,'ui')};$('#bThr').onclick=()=>{if(S&&S.fin&&S.fin.phase)setThr((S.fin.thr+1)%3)};$('#bLab').onclick=openPanel;$('#bSnd').onclick=()=>{sndMode=(sndMode+1)%3;snd=sndMode<2;const B=$('#bSnd');B.innerHTML=['&#9834;','&#9833;','&#10005;'][sndMode];B.title=['Music and sound','Sound effects only','Muted'][sndMode];B.style.opacity=sndMode===2?.5:1;toast(['Music and sound on.','Music off. Sound effects on.','All sound off. Boi purrs silently.'][sndMode],'')};
+trayScroll();$('#bCab').onclick=()=>openCab();$('#cabX').onclick=()=>closeCab();$('#cabO').onclick=e=>{if(e.target.id==='cabO')closeCab()};$('#bSwarm').onclick=()=>{const h=hives()[0];if(h){panTo(h.i+.5,h.j+.5);openInspect(h)}};$('#bNap').onclick=nap;$('#commit').onclick=goalTap;$('#advX').onclick=closeAdvice;$('#advice').onclick=e=>{if(e.target.id==='advice')closeAdvice()};$('#warnFix').onclick=()=>{const r=$('#warnFix')._rec;if(r)advExec(r,'ui')};$('#warnX').onclick=()=>{const t=A().threats[0];if(t)S._warnSnz={k:t.k,until:now+30};$('#warn').hidden=true};$('#bThr').onclick=()=>{if(S&&S.fin&&S.fin.phase)setThr((S.fin.thr+1)%3)};$('#bLab').onclick=openPanel;$('#bSnd').onclick=()=>{sndMode=(sndMode+1)%3;snd=sndMode<2;const B=$('#bSnd');B.innerHTML=['&#9834;','&#9833;','&#10005;'][sndMode];B.title=['Music and sound','Sound effects only','Muted'][sndMode];B.style.opacity=sndMode===2?.5:1;toast(['Music and sound on.','Music off. Sound effects on.','All sound off. Boi purrs silently.'][sndMode],'')};
 addEventListener('resize',resize);addEventListener('resize',()=>{const t=$('#tray');if(t)document.documentElement.style.setProperty('--trayh',t.offsetHeight+'px')});
 
 /* ================= v4: HAND, THREATS, DECREES, SECRETS, META, JUICE ================= */
@@ -2208,7 +2226,7 @@ function hudAdv(){const a=A();hudSwarm();hudCab();{const bar=$('#mBoi .bar');if(
   const T=a.threats.find(t=>t.k===k);m.classList.toggle('crit',!!(T&&T.sev===2));m.classList.toggle('risk',!!(T&&T.sev===1))}
  // warn banner
  const w=$('#warn'),t=a.threats[0];
- if(t&&t.sev===2&&running&&!S.over){const r=advise().find(r=>r.th===t.k&&r.btn!=='OK')||advise()[0];w.hidden=false;let top=hudH()+4;const eb=$('#evbar');if(eb&&!eb.hidden)top+=eb.offsetHeight+6;w.style.top=top+'px';w.style.setProperty('--wc',`rgb(${t.col})`);
+ const snz=S._warnSnz;if(t&&t.sev===2&&running&&!S.over&&!(snz&&snz.k===t.k&&now<snz.until)){const r=advise().find(r=>r.th===t.k&&r.btn!=='OK')||advise()[0];w.hidden=false;let top=hudH()+4;const eb=$('#evbar');if(eb&&!eb.hidden)top+=eb.offsetHeight+6;w.style.top=top+'px';w.style.setProperty('--wc',`rgb(${t.col})`);
   const txt=`${t.n.toUpperCase()} ${isFinite(t.ttf)&&t.ttf<600?(t.ttf<1?'NOW':'IN '+fmtT(t.ttf)):'IMMINENT'}`;if(w._t!==txt){w._t=txt;$('#warnT').textContent=txt}
   const fx=$('#warnFix');if(r){fx.hidden=false;if(fx._r!==r.t){fx._r=r.t;fx.textContent='FIX: '+r.t.replace(/\s*\(.*?\)/g,'').slice(0,34)}fx._rec=r}else fx.hidden=true}
  else if(!w.hidden)w.hidden=true;
@@ -2925,8 +2943,8 @@ function cabTick(){if(!S.cab)return;for(const e of S.cab){if(!e.done&&e.exp&&S.t
 function cabUnread(){return S.cab?S.cab.filter(e=>!e.done).length:0}
 function openNotice(n){const e=S.cab&&S.cab.find(x=>x.n===n);if(!e)return;closeCab();if(e.done){showFiled(e);return}if(modal)return;const base=MEMOS[e.mi]||{};const m2=Object.assign({},base,{f:e.f,re:e.re,cl:e.cl,part:e.part,chain:e.chain,id:e.id,h:e.h,b:e.b,sig:e.sig,c:e.c.map((c,i)=>Object.assign({},c,{act:base.c&&base.c[i]?base.c[i].act:null})),_cab:e});e.read=1;hideBanner();showMemo(null,m2);hudCab()}
 function showFiled(e){if(modal)return;modal=true;const el=$('#memo');el.className='memo'+(e.chain?' chain':'');el.innerHTML=`<div class="stamp">${e.expired?'EXPIRED':'FILED'}</div><div class="hd">FROM: <b>${esc(e.f)}</b><br>RE: <b>${esc(e.re)}</b><br>CLASS: ${esc(e.cl)} · Day ${e.day}</div><h2>${esc(e.h)}</h2><p>${esc(e.b)}</p><div class="ch"><div class="res">${e.expired?'This notice expired before you opened it.':`You chose: ${esc(e.pick||'')}. ${esc(e.res||'')}`}</div><button class="btn pri" id="memoOk">Back to the cabinet</button></div>`;$('#modal').hidden=false;$('#memoOk').onclick=()=>{$('#modal').hidden=true;modal=false;openCab()}}
-let banT=0;function cabBanner(e){const b=$('#nban');if(!b)return;b.innerHTML=`<span class="ic">📁</span><span class="tx"><b>${e.urgent?'URGENT NOTICE':'NEW NOTICE'}</b> ${esc(e.f)}: ${esc(e.re)}</span>${e.urgent?`<i>${Math.ceil(e.exp-S.time)}s</i>`:''}<span class="go">OPEN</span>`;b.className='nban'+(e.urgent?' urg':'');b.hidden=false;b.style.top='auto';b.style.bottom=(trayH()+12)+'px';b.onclick=()=>openNotice(e.n);clearTimeout(banT);banT=setTimeout(hideBanner,e.urgent?10000:6500)}
-function hideBanner(){const b=$('#nban');if(b)b.hidden=true}
+let banT=0;function cabBanner(e){const b=$('#nban');if(!b)return;b.innerHTML=`<span class="ic">📁</span><span class="tx"><b>${e.urgent?'URGENT NOTICE':'NEW NOTICE'}</b> ${esc(e.f)}: ${esc(e.re)}</span>${e.urgent?`<i>${Math.ceil(e.exp-S.time)}s</i>`:''}<span class="go">OPEN</span><button class="nx" aria-label="Dismiss">×</button>`;b.className='nban'+(e.urgent?' urg':'');b.hidden=false;b.querySelector('.nx').onclick=ev=>{ev.stopPropagation();hideBanner()};pumpToasts();b.style.top='auto';b.style.bottom=(trayH()+12)+'px';b.onclick=()=>openNotice(e.n);clearTimeout(banT);banT=setTimeout(hideBanner,e.urgent?10000:6500)}
+function hideBanner(){const b=$('#nban');if(b)b.hidden=true;pumpToasts()}
 function hudCab(){const c=$('#bCab');if(!c)return;const n=cabUnread(),urg=S.cab&&S.cab.some(e=>!e.done&&e.urgent);c.querySelector('i').textContent=n?String(n):'';c.classList.toggle('has',n>0);c.classList.toggle('urg',!!urg)}
 function openCab(){const o=$('#cabO');if(!o)return;const L=S.cab||[];o.querySelector('.cabl').innerHTML=L.length?L.map(e=>`<button class="cabi ${e.done?'done':''} ${e.urgent&&!e.done?'urg':''}" data-n="${e.n}"><span class="st">${e.done?(e.expired?'EXPIRED':'FILED'):e.read?'OPENED':'NEW'}</span><b>${esc(e.re)}</b><span class="fr">${esc(e.f)} · Day ${e.day}${e.urgent&&!e.done?` · ⏱ ${Math.max(0,Math.ceil(e.exp-S.time))}s`:''}</span></button>`).join(''):'<p class="cst">The cabinet is empty. The elves are suspicious of how quiet it is.</p>';o.hidden=false;uiPause=true;o.querySelectorAll('.cabi').forEach(x=>x.onclick=()=>openNotice(+x.dataset.n))}
 function closeCab(){const o=$('#cabO');if(o&&!o.hidden){o.hidden=true;uiPause=false}}
