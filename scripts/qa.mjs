@@ -13,11 +13,14 @@
 //   - files the CI workflow tests for (`test -s dist/...`) that are missing
 //   - the word "host" in public copy (banned: CLAUDE.md)
 //   - a homepage without its name, its line, Book a consultation or its link to the overview page
-// Exits non-zero on broken internal links, missing files, the banned word or an incomplete homepage; everything else
-// is a warning.
+//   - a link into a private SyberLabs repository on a page that does not say the repository is private, and a
+//     product page that calls a private repository public source or offers View source
+// Exits non-zero on broken internal links, missing files, the banned word, an incomplete homepage or a source that a
+// reader cannot open and is not told so; everything else is a warning.
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { existsSync, statSync } from 'node:fs';
 import { resolve, join, relative, posix } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const root = resolve(process.argv[2] || 'dist');
 const ORIGIN = 'https://syberlabs.io';
@@ -198,6 +201,27 @@ for (const [rel, { html, list }] of parsed) {
       ['a link to the overview page', /href="\/overview\/"/],
     ];
     for (const [what, re] of needs) if (!re.test(above)) report('index.html', `the homepage is missing ${what}`, true);
+  }
+}
+
+// Sources a reader can open (CLAUDE.md, "Sources a reader can open"). An address under a private SyberLabs repository
+// gives a signed-out visitor GitHub's 404 page. PRIVATE_REPOS in projects/site-data.js lists those repositories: a
+// page that links into one must carry PRIVATE_NOTE, and a product whose repository is on the list must not be called
+// public or open source, or offer View source.
+{
+  const { PRIVATE_REPOS, PRIVATE_NOTE, projects } = await import(pathToFileURL(resolve('projects/site-data.js')).href);
+  const isPrivate = name => PRIVATE_REPOS.some(r => r.toLowerCase() === String(name).toLowerCase());
+  const repoOf = href => (/^https:\/\/github\.com\/SyberLabs\/([^/#?]+)/i.exec(href) || [])[1];
+  for (const [rel, { html, list }] of parsed) {
+    const repos = new Set(list.filter(t => t.name === 'a').map(t => repoOf(decode(t.attrs.href || ''))).filter(r => r && isPrivate(r)));
+    if (repos.size && !html.includes(PRIVATE_NOTE)) report(rel, `links into ${[...repos].map(r => `SyberLabs/${r}`).join(', ')}, which is private, and the page does not say "${PRIVATE_NOTE}"`, true);
+  }
+  for (const p of projects) {
+    const repo = (/^SyberLabs\/([^@\s]+)@/.exec(p.reflects || '') || [])[1];
+    if (!repo || !isPrivate(repo)) continue;
+    const said = [p.status.label, p.primary?.label, p.secondary?.label, ...p.facts.map(([, v]) => (typeof v === 'string' ? v : v.label))].filter(Boolean);
+    const wrong = said.find(text => /\b(public|open)[- ]source\b|\bview source\b/i.test(text));
+    if (wrong) report(`projects/${p.slug}/index.html`, `SyberLabs/${repo} is private, and the page says "${wrong}"`, true);
   }
 }
 
