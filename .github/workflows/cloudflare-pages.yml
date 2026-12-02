@@ -233,6 +233,9 @@ jobs:
           test -s dist/tycoon/orientation/poster.jpg
           grep -Fq 'href="/tycoon/"' dist/index.html
           grep -Fq 'href="/tycoon/orientation/"' dist/tycoon/index.html
+          # SyberZoo Parade (/parade/): one standalone file, published as it is, and the Menu's link to it.
+          test -s dist/parade/index.html
+          grep -Fq 'href="/parade/"' dist/index.html
           test -s dist/privacy/index.html
           test -s dist/plus/index.html
           test -s dist/plus/plus.css

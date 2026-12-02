@@ -411,6 +411,26 @@ file whole.
 - The Menu lists the game under Company, after Satisfactions, and both pages are in `sitemap.xml`. CI requires the
   game, the film page, the film, its poster, the Menu's link to the game and the game's link to the film.
 
+## SyberZoo Parade
+
+Since December 2, 2026 the site carries SyberZoo Parade at `/parade/` (`parade/index.html`), by the owner's direction
+("lets get these creatures up on syberlabs.io i want them like marching in a line somewhere on the site"). It is a
+choreography sandbox for the creatures of SyberZoo, a game made outside this repository: each creature is grown in the
+browser from its genome by the SyberZoo engine and drawn by its direct pixel renderer, then marches through a routine of
+moves (march, line up, ranks, wedge, ring, serpent, bow and others) on a beat. The page opens on the procession, a single
+file looping across the ground; the routine, the cast and the look can be changed below the stage.
+
+- Like Satisfactions it is one standalone file with no outside requests, published as it is (`scripts/assemble-dist.sh`
+  copies `parade/`), with no header, footer or Menu of the site, and a small link to the homepage above its title. Its
+  title face, Silkscreen (SIL Open Font License 1.1), is embedded as a data URL, the same face SYBER TYCOON embeds; other
+  text uses the visitor's system fonts.
+- It is built outside this repository from the SyberZoo sources (the parade's `build.py` writes `site/index.html`).
+  Edit it at its source and replace the file whole.
+- The routine, cast and look a visitor sets are kept in `localStorage` under `syberlabs.parade.v1`. The drum is
+  synthesised in the browser and is off until the visitor turns it on. The page has no form and makes no request.
+- The Menu lists it under Company, after SYBER TYCOON, and it is in `sitemap.xml`. CI requires the page and the Menu's
+  link to it.
+
 ## Overview page
 
 `/overview/` (`src/overview/page.js`, `src/overview/main.js`, `src/overview/overview.css`) is the homepage as it was
