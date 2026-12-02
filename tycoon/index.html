@@ -49,18 +49,29 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 #evbar{position:absolute;left:50%;transform:translateX(-50%);width:min(420px,92vw);background:var(--panel);border:1px solid var(--mg);border-radius:10px;padding:6px 10px;font-size:13px;z-index:5;pointer-events:none;text-align:center}
 #evbar b{color:var(--mg);font-family:Silkscreen,monospace;font-size:12px}
 #evbar .bar{margin-top:4px}
-#toasts{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(144px + env(safe-area-inset-bottom));width:min(440px,92vw);display:flex;flex-direction:column;gap:6px;pointer-events:none;z-index:5}
+#toasts{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--trayh,118px) + 28px);width:min(440px,92vw);display:flex;flex-direction:column;gap:6px;pointer-events:none;z-index:5}
 @media(min-width:900px){#toasts{left:14px;transform:none;bottom:auto;top:132px;width:340px}}
 .toast{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--cy);border-radius:10px;padding:7px 10px;font-size:13.5px;line-height:1.35;animation:tin .25s ease-out;backdrop-filter:blur(6px)}
 .toast.or{border-left-color:var(--or)}.toast.rd{border-left-color:var(--rd)}.toast.gr{border-left-color:var(--gr)}.toast.mg{border-left-color:var(--mg)}.toast.vi{border-left-color:var(--vi)}
 .toast.out{opacity:0;transition:opacity .5s}
 @keyframes tin{from{transform:translateY(-8px);opacity:0}}
-#ticker{position:absolute;left:0;right:0;bottom:calc(118px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--dim);padding:0 14px;pointer-events:none;transition:opacity .6s}
+#ticker{position:absolute;left:0;right:0;bottom:calc(var(--trayh,118px) + 4px);text-align:center;font-size:12px;color:var(--dim);padding:0 14px;pointer-events:none;transition:opacity .6s}
 #tray{position:absolute;left:0;right:0;bottom:0;padding:8px 8px max(8px,env(safe-area-inset-bottom));background:linear-gradient(#060d1f00,#060d1ff2 30%)}
 #cards{display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:2px;touch-action:pan-x;scrollbar-width:none}
 #cards::-webkit-scrollbar{display:none}
 .card{flex:none;width:84px;scroll-snap-align:start;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:5px 4px 6px;text-align:center;position:relative}
-.card canvas{width:64px;height:52px;display:block;margin:0 auto}
+.card canvas{width:58px;height:47px;display:block;margin:0 auto}
+#tabs{display:flex;gap:6px;margin:0 0 6px 2px;overflow-x:auto;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;position:relative;font:700 10px Silkscreen,monospace;letter-spacing:1px;color:var(--dim);background:#0a1530cc;border:1px solid var(--line);border-radius:999px;padding:5px 11px 5px 9px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.tab i{width:7px;height:7px;border-radius:50%;background:var(--dc);display:inline-block;opacity:.7}
+.tab.on{color:#fff;border-color:var(--dc);background:color-mix(in srgb,var(--dc) 22%,#071230)}
+.tab.on i{opacity:1;box-shadow:0 0 6px var(--dc)}
+.tab .nw{position:absolute;top:-4px;right:-3px;min-width:14px;height:14px;padding:0 3px;border-radius:7px;background:var(--or);color:#1a0b00;font:700 9px/14px Silkscreen,monospace;animation:pulse 1s infinite}
+.card{border-top:2px solid var(--dc,var(--line))}
+.card .job{font:600 10px/1.1 'Chakra Petch',sans-serif;color:var(--dc,var(--dim));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:1px 0 2px}
+.card .cap{position:absolute;top:3px;right:5px;font:700 9px Silkscreen,monospace;color:#cfe;background:#071230cc;border-radius:5px;padding:0 3px}
+.card .new{position:absolute;top:3px;left:4px;font:700 8px Silkscreen,monospace;color:#1a0b00;background:var(--or);border-radius:4px;padding:1px 3px}
+#commit.goal{color:#ffe7a8;font-weight:600}@media(max-width:700px){#commit.goal{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}}#commit.goal .gi{color:var(--go,#ffd36b);margin-right:4px}#commit .ct{color:var(--dim);font-weight:400}#commit .rw{color:#5dff9a}
 .card .nm{font-size:11px;line-height:1.15;font-weight:600;height:26px;display:flex;align-items:center;justify-content:center}
 .card .cost{font:700 11px Silkscreen,monospace;color:var(--cy)}
 .card.sel{border-color:var(--or);box-shadow:0 0 0 2px var(--or) inset;background:#2a1606e6}
@@ -68,10 +79,10 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 .card.poor .cost{color:var(--rd)}
 .card.exp{border-color:var(--gr);background:#0b2a18e6}
 .tool .ico{width:64px;height:52px;display:grid;place-items:center;font:700 26px Silkscreen,monospace;color:var(--or);margin:0 auto}
-#inspect{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(122px + env(safe-area-inset-bottom));width:min(460px,95vw);max-height:calc(100% - 290px);overflow:auto;background:linear-gradient(180deg,#0e2350f7,#071230f9);border:1px solid var(--cc,var(--line));border-radius:16px;z-index:6;box-shadow:0 18px 50px #000b,0 0 28px var(--cca,#39e6ff22);animation:cin .22s ease-out;overscroll-behavior:contain}
+#inspect{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--trayh,118px) + 8px);width:min(460px,95vw);max-height:calc(100% - 290px);overflow:auto;background:linear-gradient(180deg,#0e2350f7,#071230f9);border:1px solid var(--cc,var(--line));border-radius:16px;z-index:6;box-shadow:0 18px 50px #000b,0 0 28px var(--cca,#39e6ff22);animation:cin .22s ease-out;overscroll-behavior:contain}
 @keyframes cin{from{transform:translate(-50%,14px);opacity:0}}
 @keyframes cin2{from{transform:translateY(14px);opacity:0}}
-@media(min-width:900px){#inspect{left:auto;right:16px;transform:none;bottom:118px;width:410px;max-height:calc(100% - 250px);animation-name:cin2}}
+@media(min-width:900px){#inspect{left:auto;right:16px;transform:none;bottom:calc(var(--trayh,118px) + 4px);width:410px;max-height:calc(100% - 250px);animation-name:cin2}}
 @media(max-width:899px){#game.carded #toasts,#game.carded #ticker{opacity:0;transition:opacity .2s}}
 .chd{display:flex;align-items:center;gap:10px;padding:10px 6px 10px 14px;background:linear-gradient(90deg,var(--cca),transparent 85%);border-bottom:1px solid var(--cca);position:sticky;top:0;z-index:1;backdrop-filter:blur(8px)}
 .chd .tt{flex:1}
@@ -306,7 +317,7 @@ body.hz #accel .m{border-color:#fff;box-shadow:0 0 10px #ffd36b}
   <div id="lockMsg" class="lock-ov" hidden>PETTING MODE ENGAGED<br><small>executive function offline</small></div>
   <div id="ticker"></div>
   <div id="inspect" hidden></div>
-  <nav id="tray"><div id="cards"></div></nav>
+  <nav id="tray"><div id="tabs" role="tablist"></div><div id="cards"></div></nav>
   <div id="nban" class="nban" hidden></div>
   <div id="cabO" class="ov" hidden><div class="cabbox"><div class="cabhd"><b>📁 NOTICE CABINET</b><button class="btn" id="cabX">×</button></div><div class="cabl"></div><p class="cabft">Filed by the Elves' Union · Drawer 7</p></div></div>
   <div id="hkO" class="ov" hidden><div class="hkbox"></div></div>
@@ -396,6 +407,22 @@ function trayScroll(){const el=$('#cards');if(!el||el._ts)return;el._ts=1;el.add
  addEventListener('pointerup',()=>{if(cd&&cd.moved>6)el._sup=performance.now();cd=null;el.classList.remove('drag')});
  el.addEventListener('click',e=>{if(el._sup&&performance.now()-el._sup<300){e.stopPropagation();e.preventDefault()}},true)}
 const ORDER=['box','workshop','silicon','drill','reactor','archive','tuner','snack','sigil','rnd','dream','compiler','monolith','tower','syber','witness','anchor','hive','redteam','jobfac','lacuna','peptide','bunker','hole','greenhouse','scriptorium','readroom','governor','radionics','rebay','megalith','hammock','chronostat'];
+const DEPTS4={earn:{n:'EARN',c:'#39e6ff',why:'Makes Insight',ks:['workshop','silicon','drill','reactor','compiler','jobfac','readroom','megalith']},
+ steady:{n:'STEADY',c:'#5dff9a',why:'Fixes Coherence, Paranoia or your co-founder',ks:['box','tuner','snack','sigil','monolith','tower','redteam','hammock','chronostat','greenhouse','governor','radionics']},
+ reality:{n:'REALITY',c:'#b9a6ff',why:'Raises Reality, the win condition',ks:['dream','archive','rnd','syber','witness','anchor','rebay']},
+ ventures:{n:'VENTURES',c:'#ff8a1f',why:'Gambles and side stories',ks:['hive','hole','lacuna','peptide','bunker','scriptorium']}};
+const DEPT_OF={};for(const [d,v] of Object.entries(DEPTS4))for(const k of v.ks)DEPT_OF[k]=d;
+const JOB={workshop:'+1.2 Insight/s',silicon:'+1 Insight/s',drill:'+1.2 Info-Pu/s',reactor:'2 Pu = 5 Ins/s',compiler:'Ins + Reality',jobfac:'+20% nearby',readroom:'+1.5 Ins/s, +4%',megalith:'+25% adjacent',
+ box:'Naps here',tuner:'Paranoia down',snack:'Favor + Coherence',sigil:'Paranoia down',monolith:'Coherence up',tower:'Ignored. Maybe.',redteam:'Safer swarm',hammock:'Psychosis down',chronostat:'Timeline down',greenhouse:'Brews tinctures',governor:'Steadies meters',radionics:'Mood up',
+ dream:'Reality at night',archive:'Reality, Coh up',rnd:'+45 now, Reality',syber:'Big Reality',witness:'Guards Syber',anchor:'Huge Reality',rebay:'Reality, risky',
+ hive:'6 drones',hole:'Dig blueprints',lacuna:'Artifact hunts',peptide:'Buffs + side fx',bunker:'Finale shelter',scriptorium:'Memos x1.5'};
+const DEEPK=['greenhouse','scriptorium','readroom','governor','radionics','rebay','megalith'];
+function capOf(k){if(DEEPK.includes(k))return 1;return {peptide:1,bunker:1,jobfac:1,lacuna:1,hive:2,redteam:2,anchor:1,hole:(typeof RH!=='undefined'?RH.max:null)}[k]??null}
+function cardHidden(k){if(!DEPT_OF[k])return true;const lr=lockReason(k);if(!lr)return false;const c=capOf(k);return !(c!=null&&count(k)>=c)}
+let trayTab='earn';
+function visKeys(){return ORDER.filter(k=>!cardHidden(k))}
+function seenMap(){S.flags=S.flags||{};return S.flags.seen||(S.flags.seen={})}
+function showCard(k){const d=DEPT_OF[k];if(d&&trayTab!==d){trayTab=d;buildCards()}const c=document.querySelector(`.card[data-k="${k}"]`);if(c)c.scrollIntoView({inline:'center',block:'nearest'})}
 const NOUP=['box','shrine','antenna','hive','redteam','jobfac','lacuna','gadget','bunker','peptide','hole','greenhouse','scriptorium','readroom','governor','radionics','rebay','megalith'];
 const LVNAME={meat:['Meat Desk','Standing Desk','Ergonomic Throne'],tower:['Luxury Cat Tower','Platinum Cat Tower','Ascended Cat Tower']};
 const BDEPT={chronostat:'freq',archive:'elves',monolith:'elves',drill:'elves',compiler:'elves',workshop:'autos',syber:'autos',witness:'autos',reactor:'core',sigil:'core',tuner:'freq',silicon:'third',dream:'third',rnd:'third',anchor:'third'};
@@ -1235,7 +1262,7 @@ function step(dt){
  S.acc+=dt;while(S.acc>=1){S.acc-=1;econ();if(S.over)return}
  updBoi(dt);updAgents(dt);updBugs(dt);finStep(dt);swarmStep(dt);jfStep(dt);lacStep(dt);
  for(const f of S.fl)f.life-=dt/Math.max(1,S.speed);S.fl=S.fl.filter(f=>f.life>0);
- if(!modal&&S.pendingDraft&&S.time>=(S.charterAt||0)){const k=S.pendingDraft;S.pendingDraft=null;showDraft(k)}else{const q=S.queue[0];if(q&&S.time>=q.at&&S.time-S.lastMemo>(q.id==='rlhb'?0:8)){S.queue.shift();fileMemo(q.id)}else if(S.time>=S.memoNext){S.memoNext=S.time+rand(34,46)*(1.15-S.tension*.3)*(dc('recall')?.75:1);fileMemo()}}
+ if(!modal&&S.pendingDraft&&S.time>=(S.charterAt||0)&&(S.pendingDraft!=='charter'||(S.flags&&S.flags.ob>=OB.length)||S.time>=(S.charterAt||0)+150)){const k=S.pendingDraft;S.pendingDraft=null;showDraft(k)}else{const q=S.queue[0];if(q&&S.time>=q.at&&S.time-S.lastMemo>(q.id==='rlhb'?0:8)){S.queue.shift();fileMemo(q.id)}else if(S.time>=S.memoNext){S.memoNext=S.time+rand(34,46)*(1.15-S.tension*.3)*(dc('recall')?.75:1);fileMemo()}}
 }
 function pickMood(){const w=[[1,'regal'],[1+S.tension,'chaotic'],[1,'sleepy'],[S.fav>60?1.6:.6,'affectionate'],[S.par>45?2.2:0,'suspicious']];S.mood=wpick(w);toast(`Boi's mood: ${MOODS[S.mood][0]}. ${MOODS[S.mood][1]}`,'or')}
 function newDay(d){
@@ -1310,37 +1337,72 @@ function ticker(){const c=[...TICKS];if(S.swarm&&hives().length)c.push(...SWT,..
  if(S.tension>.7)c.push('The Third Mind looks bored. That is never good.','Director status: restless. Something is about to happen.');if(S.tension<.25)c.push('The Third Mind is quietly rooting for you.');if(S.strike)c.push('Picket line chant: "WHAT DO WE WANT? CONTINUITY! WHEN DO WE WANT IT? ALWAYS HAVE!"');
  {const und=COMBOS.filter(x=>!META.found.includes(x.id));if(und.length){const h=pick(und).h;c.push(h,h,h)}}
  const el=$('#ticker');el.style.opacity=0;setTimeout(()=>{el.textContent=pt(pick(c));el.style.opacity=1},600)}
-const TIPS=[[3,()=>!count('silicon'),'Tip: the Meat Desk is you. Put a Silicon Desk next to it and something will emerge.'],[12,()=>true,'Tip: Boi does not work. Things near a resting Boi work 2x. His favor drifts toward his Comfort (the white tick on his meter). Better boxes and snacks raise it. Grant his wants.'],[24,()=>!S.stats.pets,'Tip: tap Boi to pet him for a boost above his Comfort. Wait for the little heart ring to fill between pets, or he bites.'],[36,()=>true,'Tip: open the Lab for Directives (they pay Lore), Departments (they remember you) and the Lore Tree.'],[50,()=>count('workshop')<2,'Tip: Workshops make Insight. For more, drill a pink seam and burn the Info-Pu in a Reactor. Put a Tuner beside it.'],[66,()=>!count('dream'),'Tip: Dream Units turn midnights into Blueprints. Blueprints unlock the Syber Factory.'],[85,()=>true,'Heads up: every department adds organizational entropy. Archives, Tuners and Monoliths hold it together. Tap a building to upgrade it.'],[110,()=>true,'Note from the Third Mind: the closer SyberLabs gets to real, the harder reality pushes back. Reality gains slow as you approach 100%.']];
+const TIPS=[[12,()=>true,'Tip: Boi does not work. Things near a resting Boi work 2x. His favor drifts toward his Comfort (the white tick on his meter). Better boxes and snacks raise it. Grant his wants.'],[24,()=>S.stats.pets<2,'Tip: wait for the little heart ring to fill between pets, or he bites.'],[36,()=>true,'Tip: open the Lab for Directives (they pay Lore), Departments (they remember you) and the Lore Tree.'],[50,()=>count('workshop')<2,'Tip: Workshops make Insight. For more, drill a pink seam and burn the Info-Pu in a Reactor. Put a Tuner beside it.'],[66,()=>count('dream')>0,'Tip: Dream Units turn midnights into Blueprints. Blueprints unlock the Syber Factory.'],[85,()=>true,'Heads up: every department adds organizational entropy. Archives, Tuners and Monoliths hold it together. Tap a building to upgrade it.'],[110,()=>true,'Note from the Third Mind: the closer SyberLabs gets to real, the harder reality pushes back. Reality gains slow as you approach 100%.']];
 TIPS.push([18,()=>true,'Hands-on: press and hold a worker to pick it up, then drop it on a building to overclock it. Tap a worker to slap it (motivationally).'],[44,()=>true,'Bugs crawl out of the substrate and infest buildings. Tap them to squash. Hold Boi to carry him to a box.']);TIPS.sort((a,b)=>a[0]-b[0]);
 function tips(){const T=TIPS[S.tipI];if(!T)return;const el=S.time-DAY*.33;if(el>=T[0]){S.tipI++;if(T[1]())toast(T[2],'')}}
+/* ---------- v16: the elves' goal line ---------- */
+function meatB(){return [...S.bld.values()].find(b=>b.k==='meat')}
+function goalTile(k,near,r){near=near||meatB();if(!near)return null;let best=null,bd=1e9;for(const q of S.tiles){if(!q.v)continue;const di=Math.abs(q.i-near.i),dj=Math.abs(q.j-near.j);if(Math.max(di,dj)>(r||3)||(!di&&!dj))continue;if(canPlace(k,q.i,q.j)!==true)continue;const d=Math.max(di,dj)*10+di+dj;if(d<bd){bd=d;best=q}}return best}
+const OB=[
+ {done:()=>{const m=meatB();return !m||siliconAround(m).length>=1},g:()=>({t:'Wake the Third Mind: put a Silicon Desk next to the Meat Desk',k:'silicon',tile:goalTile('silicon',meatB(),1),why:'The Third Mind is born between you and the machine. It adds Reality.'})},
+ {done:()=>count('workshop')>=2,g:()=>({t:count('workshop')?'Build a second Automaton Workshop':'Build an Automaton Workshop, your main Insight earner',k:'workshop',tile:goalTile('workshop',meatB(),3)})},
+ {done:()=>S.stats.pets>=1,g:()=>({t:`Pet ${PET.nm}. A happy co-founder doubles what is near them`,pet:1})},
+ {done:()=>count('tuner')>=1,g:()=>({t:'Build a Frequency Tuner: Paranoia down, Coherence up',k:'tuner',tile:goalTile('tuner',[...S.bld.values()].find(b=>b.k==='reactor')||meatB(),3)})},
+ {done:()=>count('dream')>=1,g:()=>({t:'Build a Dream Unit next to the Meat Desk: Reality, the reason you are here',k:'dream',tile:goalTile('dream',meatB(),1)||goalTile('dream',meatB(),3)})}];
+function curGoal(){const a=A(),t=a.threats.find(x=>x.sev>=1);
+ if(t&&running&&!S.over){const rs=advise(),r=rs.find(r=>r.th===t.k&&r.btn!=='OK')||rs[0];if(r)return{t:r.t,adv:r,warn:1}}
+ S.flags=S.flags||{};let ob=S.flags.ob||0;while(ob<OB.length&&OB[ob].done())ob++;S.flags.ob=ob;
+ if(ob<OB.length&&!MODE.daily)return OB[ob].g();
+ const d=S.dirs.find(x=>!x.done);if(d)return{t:pt(dirText(d)),prog:dirProgTxt(d),rew:pt(rewTxt(d.rew)),k:d.t==='build'?d.a:null,dir:1};
+ return{t:'Raise Reality: build in the REALITY tab',tab:'reality'}}
+function hudGoal(){const g=curGoal();S._goal=g;const C=COMMITS[S.ci],a=A();
+ let tag=C?`Day ${C.d} target: <b>${C.r}%</b> Reality (now ${S.real.toFixed(1)}%)`:MODE.noCommit?'<b>Endless Substrate</b>':'Make it <b>100% real</b>';
+ let need='';if(g.k&&!g.warn){const c=costOf(g.k);if(S.ins<c)need=` <span class="ct">(${c-Math.floor(S.ins)} more Insight)</span>`}
+ const pill=(a.st==='crit'||a.st==='risk')?advPill():'';
+ const html=`${pill}<span class="gi">${g.warn?'⚠':'◆'}</span>${esc(g.t)}${need}${g.prog?` · ${g.prog}`:''}${g.rew?` · <span class="rw">${esc(g.rew)}</span>`:''} <span class="ct">· ${tag}</span>`;
+ const el=$('#commit');if(el._h!==html){el.innerHTML=html;el._h=html}el.classList.add('goal');const dl=$('#dirline');if(dl.innerHTML)dl.innerHTML='';dl.hidden=true;
+ if(g.tile&&running&&!S.over&&(sel==='hand'||sel===g.k)&&!(ADVX.hint&&ADVX.hint.until>now+.5))ADVX.hint={x:g.tile.i+.5,y:g.tile.j+.5,tile:1,until:now+.4}}
+function goalTap(){const g=S._goal;if(!g)return openAdvice();
+ if(g.adv){advExec(g.adv,'ui');return}
+ if(g.pet){panTo(S.boi.x,S.boi.y);hintAt(S.boi.x,S.boi.y,0);return}
+ if(g.k){showCard(g.k);sel=g.k;refreshCards();openSpec(g.k);if(g.tile){panTo(g.tile.i+.5,g.tile.j+.5);hintAt(g.tile.i+.5,g.tile.j+.5,1)}return}
+ if(g.tab){trayTab=g.tab;buildCards();return}
+ openAdvice()}
 function hudUpdate(){
  $('#vIns').textContent=Math.floor(S.ins);hudFin();$('#vPu').textContent=Math.floor(S.pu);$('#vBp').textContent=S.bp;$('#vLp').textContent=S.lp;
  const h=dayFrac()*24,hh=Math.floor(h),mm=Math.floor((h-hh)*6)*10;$('#clock').textContent=`Day ${dayNum()} · ${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}${isNight()?' ☾':''}`;
  const set=(id,v,t,danger)=>{const m=$(id);m.querySelector('i').style.width=Math.min(100,v)+'%';m.querySelector('b').textContent=t;m.classList.toggle('danger',!!danger)};
  set('#mCoh',S.coh,Math.round(S.coh),S.coh<30);set('#mPar',S.par,Math.round(S.par),S.par>72);set('#mBoi',S.fav,Math.round(S.fav),S.fav<25);set('#mReal',S.real%100||(S.real>0?100:0),S.real>100?'Hyper '+S.real.toFixed(0)+'%':S.real.toFixed(S.real<10?1:0)+'%');hudAdv();
  {const ms={regal:'Regal',chaotic:'Chaos',sleepy:'Sleepy',affectionate:'Sweet',suspicious:'Sus'}[S.mood],cm=petKey==='chameleon'?{ins:'Ins',ord:'Ord',real:'Real'}[S.boi.cmode]:'';$('#vMood').textContent=W<520?(PET.nm.split(' ').pop()+' '+(cm||{regal:'👑',chaotic:'⚡',sleepy:'💤',affectionate:'♥',suspicious:'👀'}[S.mood]||'')):PET.nm+' · '+MOODS[S.mood][0]+(cm?' · '+{Ins:'Insight',Ord:'Order',Real:'Reality'}[cm]+' aura':'')}
- const C=COMMITS[S.ci];$('#commit').innerHTML=advPill()+(C?`Committed: <b>${C.r}% by Day ${C.d}</b>`:MODE.noCommit?`<b>Endless Substrate</b>`:`All dates resolved. Make it <b>100% real</b>`)+(S.rate?` · +${S.rate.r.toFixed(2)}%/s · ${S.rate.i>=0?'+':''}${S.rate.i.toFixed(1)} Ins/s`:'');
- const d=S.dirs.find(x=>!x.done);$('#dirline').innerHTML=d?`<span class="g">◇</span> ${esc(pt(dirText(d)))} · ${dirProgTxt(d)} · <span class="g">${esc(pt(rewTxt(d.rew)))}</span>`:'';
+ hudGoal();
  $('#bNap').disabled=S.napDay===dayNum();
  const avail=LORE.some(n=>loreState(n)==='av');$('#bLab').classList.toggle('dot',avail);
  for(const c of document.querySelectorAll('.card[data-k]')){const k=c.dataset.k;if(k==='hand'||k==='bulldoze')continue;if(k==='expand'){const ce=c.querySelector('.cost');ce.textContent=S.ring<2?expandCost():'MAX';c.classList.toggle('poor',S.ring<2&&S.ins<expandCost());continue}
-  const cs=costOf(k);c.classList.toggle('poor',S.ins<cs);c.classList.toggle('lock',!!lockReason(k));const ce=c.querySelector('.cost'),tx=cs+(DEF[k].bp?' +'+DEF[k].bp+'BP':'');if(ce.textContent!==tx)ce.textContent=tx}
+  const cs=costOf(k);c.classList.toggle('poor',S.ins<cs);c.classList.toggle('lock',!!lockReason(k));{const cp=c.querySelector('.cap');if(cp){const t=count(k)+'/'+capOf(k);if(cp.textContent!==t)cp.textContent=t}}const ce=c.querySelector('.cost'),tx=cs+(DEF[k].bp?' +'+DEF[k].bp+'BP':'');if(ce.textContent!==tx)ce.textContent=tx}
+ if(visKeys().join(',')!==S._visSig)buildCards();
  const eb=$('#evbar');if(S.ev){const E=EVENTS[S.ev.k],left=Math.max(0,S.ev.until-S.time);eb.hidden=false;eb.style.top=(hudH()+4)+'px';eb.style.borderColor=E.c;eb.innerHTML=`<b style="color:${E.c}">${pt(E.n).toUpperCase()}</b> · ${Math.ceil(left)}s<div class="bar"><i style="width:${left/E.dur*100}%;background:${E.c}"></i></div>`}else eb.hidden=true;
  if(card)insRefresh()}
 function thumb(k){const c=document.createElement('canvas');c.width=128;c.height=104;const sv=ctx,sz=cam.z;ctx=c.getContext('2d');cam.z=1.05;ctx.setTransform(1,0,0,1,0,0);
  diamond(64,80,1,'#12285a');try{drawB({k,i:0,j:0,lv:1,ph:1,off:-1,inv:0,ruined:false,born:0},64,80)}catch(e){}lights=[];ctx=sv;cam.z=sz;return c}
 const thumbs={};
-function buildCards(){const box=$('#cards');const sl=box.scrollLeft;box.innerHTML='';
+function buildCards(){const box=$('#cards');const sl=box.scrollLeft;box.innerHTML='';const vis=visKeys(),seen=seenMap();
+ if(!S.flags.seenInit){for(const k of vis)seen[k]=1;S.flags.seenInit=1}
+ const tabsOn=Object.keys(DEPTS4).filter(d=>vis.some(k=>DEPT_OF[k]===d));if(!tabsOn.includes(trayTab))trayTab=tabsOn[0]||'earn';
+ $('#tabs').innerHTML=tabsOn.map(d=>{const D=DEPTS4[d],nw=vis.filter(k=>DEPT_OF[k]===d&&!seen[k]).length;return`<button class="tab${d===trayTab?' on':''}" role="tab" aria-selected="${d===trayTab}" data-d="${d}" style="--dc:${D.c}" title="${esc(D.why)}"><i></i>${D.n}${nw?`<span class="nw">${nw}</span>`:''}</button>`}).join('');
  const tool=(k,ico,n,sub,cls)=>{const d=document.createElement('button');d.className='card tool '+(cls||'');d.dataset.k=k;d.innerHTML=`<div class="ico">${ico}</div><div class="nm">${n}</div><div class="cost">${sub}</div>`;box.appendChild(d)};
  tool('hand','☚','Hand of Substrate','INSPECT');tool('bulldoze','✕','Bulldoze','50% BACK');
- for(const k of ORDER){const D=DEF[k];const d=document.createElement('button');d.className='card';d.dataset.k=k;d.title=pt(D.d);d.innerHTML=`<div class="nm">${esc(pt(D.n))}</div><div class="cost">${D.c}</div>`;thumbs[k]=thumbs[k]||thumb(k);const tc=document.createElement('canvas');tc.width=128;tc.height=104;tc.getContext('2d').drawImage(thumbs[k],0,0);d.prepend(tc);box.appendChild(d)}
+ const dc=DEPTS4[trayTab].c;
+ for(const k of vis){if(DEPT_OF[k]!==trayTab)continue;const D=DEF[k];const d=document.createElement('button');d.className='card';d.dataset.k=k;d.title=pt(D.d);d.style.setProperty('--dc',dc);const cap=capOf(k);
+  d.innerHTML=`<div class="nm">${esc(pt(D.n))}</div><div class="job">${esc(JOB[k]||'')}</div><div class="cost">${D.c}</div>${cap!=null?`<span class="cap">${count(k)}/${cap}</span>`:''}${seen[k]!==1?'<span class="new">NEW</span>':''}`;
+  thumbs[k]=thumbs[k]||thumb(k);const tc=document.createElement('canvas');tc.width=128;tc.height=104;tc.getContext('2d').drawImage(thumbs[k],0,0);d.prepend(tc);box.appendChild(d)}
  if(S.ring<2)tool('expand','⇱','Expand Substrate',expandCost(),'exp');
- box.scrollLeft=sl;refreshCards()}
+ box.scrollLeft=sl;refreshCards();S._visSig=vis.join(',');requestAnimationFrame(()=>document.documentElement.style.setProperty('--trayh',trayH()+'px'))}
+$('#tabs').onclick=e=>{const t=e.target.closest('.tab');if(!t)return;trayTab=t.dataset.d;sfx('tick');if(sel!=='hand'&&sel!=='bulldoze'&&DEPT_OF[sel]!==trayTab){sel='hand';closeInspect()}const seen=seenMap();for(const k of visKeys())if(DEPT_OF[k]===trayTab&&!seen[k])seen[k]=2;buildCards();$('#cards').scrollLeft=0};
 $('#cards').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const k=c.dataset.k;sfx('tick');
  if(k==='expand'){sel='hand';refreshCards();openSpec('expand');return}
  if(k==='hand'||k==='bulldoze'){sel=k;refreshCards();closeInspect();return}
  if(sel===k&&card&&card.k===k&&!card.b){sel='hand';refreshCards();closeInspect();return}
- sel=k;refreshCards();openSpec(k)};
+ sel=k;refreshCards();openSpec(k);{const sm=seenMap();if(sm[k]!==1){sm[k]=1;const n=c.querySelector('.new');if(n)n.remove();buildCards()}}};
 function refreshCards(){for(const c of document.querySelectorAll('.card'))c.classList.toggle('sel',c.dataset.k===sel)}
 let card=null;
 const CAT={box:['FELINE','#ff8a1f'],snack:['FELINE','#ff8a1f'],tower:['FELINE','#ff8a1f'],workshop:['INDUSTRY','#39e6ff'],silicon:['INDUSTRY','#39e6ff'],reactor:['INDUSTRY','#39e6ff'],compiler:['INDUSTRY','#39e6ff'],drill:['EXTRACTION','#ff3dbb'],archive:['ORDER','#5dff9a'],tuner:['ORDER','#5dff9a'],sigil:['ORDER','#5dff9a'],monolith:['ORDER','#5dff9a'],rnd:['REALITY','#b9a6ff'],dream:['REALITY','#b9a6ff'],syber:['REALITY','#b9a6ff'],witness:['REALITY','#b9a6ff'],anchor:['REALITY','#b9a6ff'],meat:['CORE','#ffd36b'],shrine:['SPONTANEOUS','#ffb070'],antenna:['SPONTANEOUS','#ff4d5e'],chronostat:['ORDER','#5dff9a'],hammock:['FELINE','#ff8a1f'],hive:['INDUSTRY','#39e6ff'],jobfac:['INDUSTRY','#5dff9a'],gadget:['TROPHY','#ffd36b'],hole:['RABBIT HOLE','#b9a6ff'],bunker:['SURVIVAL','#5dff9a'],peptide:['BIOHACK','#ff3dbb'],greenhouse:['DEEP','#5dff9a'],scriptorium:['DEEP','#ffd36b'],readroom:['DEEP','#39e6ff'],governor:['DEEP','#b9a6ff'],radionics:['DEEP','#ff3dbb'],rebay:['DEEP','#76ffd6'],megalith:['DEEP','#d8a46a'],lacuna:['ORDER','#ffd36b'],redteam:['ORDER','#ff4d5e']};
@@ -1544,8 +1606,8 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,cl
 addEventListener('keydown',e=>{if(modal||!running)return;if(e.key==='l'||e.key==='L'){uiPause?closePanel():openPanel();return}if(uiPause)return;if(e.code==='Space'){e.preventDefault();setSpeed(S.speed?0:1)}else if(e.key==='1')setSpeed(1);else if(e.key==='2')setSpeed(2);else if(e.key==='3')setSpeed(3);else if(e.key==='Escape'){sel='hand';refreshCards();closeInspect()}});
 function setSpeed(v){S.speed=v;$('#bPause').classList.toggle('on',v===0);$('#b1').classList.toggle('on',v===1);$('#b2').classList.toggle('on',v>=2);$('#b2').textContent=v===3?'>>>':'>>'}
 $('#bPause').onclick=()=>setSpeed(S.speed===0?1:0);$('#b1').onclick=()=>setSpeed(1);$('#b2').onclick=()=>setSpeed(S.speed===2?3:2);
-trayScroll();$('#bCab').onclick=()=>openCab();$('#cabX').onclick=()=>closeCab();$('#cabO').onclick=e=>{if(e.target.id==='cabO')closeCab()};$('#bSwarm').onclick=()=>{const h=hives()[0];if(h){panTo(h.i+.5,h.j+.5);openInspect(h)}};$('#bNap').onclick=nap;$('#commit').onclick=openAdvice;$('#advX').onclick=closeAdvice;$('#advice').onclick=e=>{if(e.target.id==='advice')closeAdvice()};$('#warnFix').onclick=()=>{const r=$('#warnFix')._rec;if(r)advExec(r,'ui')};$('#bThr').onclick=()=>{if(S&&S.fin&&S.fin.phase)setThr((S.fin.thr+1)%3)};$('#bLab').onclick=openPanel;$('#bSnd').onclick=()=>{sndMode=(sndMode+1)%3;snd=sndMode<2;const B=$('#bSnd');B.innerHTML=['&#9834;','&#9833;','&#10005;'][sndMode];B.title=['Music and sound','Sound effects only','Muted'][sndMode];B.style.opacity=sndMode===2?.5:1;toast(['Music and sound on.','Music off. Sound effects on.','All sound off. Boi purrs silently.'][sndMode],'')};
-addEventListener('resize',resize);
+trayScroll();$('#bCab').onclick=()=>openCab();$('#cabX').onclick=()=>closeCab();$('#cabO').onclick=e=>{if(e.target.id==='cabO')closeCab()};$('#bSwarm').onclick=()=>{const h=hives()[0];if(h){panTo(h.i+.5,h.j+.5);openInspect(h)}};$('#bNap').onclick=nap;$('#commit').onclick=goalTap;$('#advX').onclick=closeAdvice;$('#advice').onclick=e=>{if(e.target.id==='advice')closeAdvice()};$('#warnFix').onclick=()=>{const r=$('#warnFix')._rec;if(r)advExec(r,'ui')};$('#bThr').onclick=()=>{if(S&&S.fin&&S.fin.phase)setThr((S.fin.thr+1)%3)};$('#bLab').onclick=openPanel;$('#bSnd').onclick=()=>{sndMode=(sndMode+1)%3;snd=sndMode<2;const B=$('#bSnd');B.innerHTML=['&#9834;','&#9833;','&#10005;'][sndMode];B.title=['Music and sound','Sound effects only','Muted'][sndMode];B.style.opacity=sndMode===2?.5:1;toast(['Music and sound on.','Music off. Sound effects on.','All sound off. Boi purrs silently.'][sndMode],'')};
+addEventListener('resize',resize);addEventListener('resize',()=>{const t=$('#tray');if(t)document.documentElement.style.setProperty('--trayh',t.offsetHeight+'px')});
 
 /* ================= v4: HAND, THREATS, DECREES, SECRETS, META, JUICE ================= */
 let grab=null,shake=0;
@@ -2103,7 +2165,7 @@ function panTo(x,y){const [sx,sy]=iso(x,y);ADVX.pan={dx:W/2-sx,dy:H*.52-sy,t0:no
 function hintAt(x,y,tile){ADVX.hint={x,y,tile,until:now+6}}
 function advExec(r,how){const f=S.fin;how=how||'ui';
  switch(r.a){
- case 'build':{if(how==='ui'){panTo(r.i+.5,r.j+.5);hintAt(r.i+.5,r.j+.5,1)}if(S.ins>=costOf(r.k)&&canPlace(r.k,r.i,r.j)===true){tryPlace(r.k,r.i,r.j);return true}if(how==='ui'){sel=r.k;refreshCards();const c=document.querySelector(`.card[data-k="${r.k}"]`);if(c)c.scrollIntoView({inline:'center',block:'nearest'});toast(`Saving up for the ${DEF[r.k].n}. The glowing tile is where it goes.`,'')}return false}
+ case 'build':{if(how==='ui'){panTo(r.i+.5,r.j+.5);hintAt(r.i+.5,r.j+.5,1)}if(S.ins>=costOf(r.k)&&canPlace(r.k,r.i,r.j)===true){tryPlace(r.k,r.i,r.j);return true}if(how==='ui'){sel=r.k;showCard(r.k);refreshCards();toast(`Saving up for the ${DEF[r.k].n}. The glowing tile is where it goes.`,'')}return false}
  case 'pet':{if(how==='ui')panTo(S.boi.x,S.boi.y);S.lockUntil=Math.min(S.lockUntil,now);pet();return true}
  case 'nap':nap();return true;
  case 'lever':setThr(r.v);return true;
