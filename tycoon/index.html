@@ -59,6 +59,9 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 .toast .tx:hover,.nban .nx:hover,#warnX:hover{color:#fff;background:#ffffff14}
 .nban .nx{margin:-6px -8px -6px 0}#warnX{color:#fff;margin:0}
 #ticker.quiet{opacity:0!important}
+#bLab b{font:700 10px Silkscreen,monospace;color:#5dff9a;margin-left:5px}#bLab b:empty{display:none}
+#mReal .bar{position:relative}#mReal .bar i{background:linear-gradient(90deg,#b9a6ff,#ffd36b)!important}
+#mReal .goaltk{position:absolute;top:-3px;bottom:-3px;width:2px;background:#ffd36b;box-shadow:0 0 6px #ffd36b;transform:translateX(-1px)}
 @media(max-width:700px){.nban b{display:none}.nban{gap:8px;padding:9px 12px}#toasts{max-height:22vh;overflow:hidden}.toast{font-size:13px;padding:6px 9px}.toast .tt{-webkit-line-clamp:2}#commit .stp,#commit .ct{display:none}#commit.goal{-webkit-line-clamp:1}}
 @keyframes tin{from{transform:translateY(-8px);opacity:0}}
 #ticker{position:absolute;left:0;right:0;bottom:calc(var(--trayh,118px) + 4px);text-align:center;font-size:12px;color:var(--dim);padding:0 14px;pointer-events:none;transition:opacity .6s}
@@ -287,16 +290,16 @@ body.hz #accel .m{border-color:#fff;box-shadow:0 0 10px #ffd36b}
   <header id="hud">
     <div class="row1">
       <div class="res" title="Insight: the currency of a consciousness company"><span class="badge b-ins">INS</span><span id="vIns">0</span></div>
-      <div class="res" title="Info-Plutonium: dangerous, delicious"><span class="badge b-pu">Pu</span><span id="vPu">0</span></div>
-      <div class="res" title="Blueprints from holofission dreams"><span class="badge b-bp">BP</span><span id="vBp">0</span></div>
-      <div class="res" title="Lore: spend it in the Lab"><span class="badge b-lp">LORE</span><span id="vLp">0</span></div>
+      <div class="res" id="rPu" title="Info-Plutonium: dangerous, delicious"><span class="badge b-pu">Pu</span><span id="vPu">0</span></div>
+      <div class="res" id="rBp" title="Blueprints from holofission dreams"><span class="badge b-bp">BP</span><span id="vBp">0</span></div>
+      <div class="res" id="rLp" title="Lore: spend it in the Lab"><span class="badge b-lp">LORE</span><span id="vLp">0</span></div>
       <span id="clock">Day 1</span>
       <div class="ctl">
         <button id="bPause" aria-label="Pause">II</button>
         <button id="b1" class="on" aria-label="Normal speed">&gt;</button>
         <button id="b2" aria-label="Fast">&gt;&gt;</button>
         <button id="bNap" title="Executive Substrate takes a nap. Once per day.">Nap</button>
-        <button id="bLab" title="Directives, Departments, Lore Tree, Log">Lab<i></i></button><button id="bCab" title="Notice cabinet">📁<i></i></button><button id="bSwarm" class="sw s1" hidden title="Agent Swarm: safety and neighbor relations">🐝</button>
+        <button id="bLab" title="Directives, Departments, Lore Tree, Log">Lab<b id="labLp"></b><i></i></button><button id="bCab" title="Notice cabinet">📁<i></i></button><button id="bSwarm" class="sw s1" hidden title="Agent Swarm: safety and neighbor relations">🐝</button>
         <button id="bSnd" aria-label="Sound">&#9834;</button>
       </div>
     </div>
@@ -672,6 +675,11 @@ const isNight=()=>{const h=dayFrac()*24;return h>=20||h<5};
 const realCap=()=>MODE.noLose?999:100;
 const nm=b=>b.k==='box'?nestName(b):LVNAME[b.k]?LVNAME[b.k][b.lv-1]:DEF[b.k].n;
 function adj(b,k){for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const o=bAt(b.i+di,b.j+dj);if(o&&o.k===k&&o.off<=S.time)return o}return null}
+/* v16.2: which neighbours make a tile better for the card being placed */
+function adjPairs(k){const out=[];for(const s of SYN){if(s.a===k)out.push({o:s.b,t:s.t,c:s.c});else if(s.b===k)out.push({o:s.a,t:s.t,c:s.c})}if(k==='silicon')out.push({o:'meat',t:'Third Mind',c:'#b9a6ff',l:'+REAL'});return out}
+function adjLabel(t){const m=t.match(/[+\-x]\s?\d+(?:\.\d+)?%?/i);return m?m[0].replace(/\s/g,'').toUpperCase():t.split(':')[0].toUpperCase().slice(0,12)}
+function hexRgb(h){const n=parseInt(h.slice(1),16);return`${n>>16&255},${n>>8&255},${n&255}`}
+function adjBonusAt(pairs,i,j){for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const o=bAt(i+di,j+dj);if(!o)continue;for(const p of pairs)if(o.k===p.o)return{l:p.l||adjLabel(p.t),c:p.c,rgb:hexRgb(p.c)}}return null}
 function adjN(b,k){let n=0;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const o=bAt(b.i+di,b.j+dj);if(o&&o.k===k&&o.off<=S.time)n++}return n}
 function place(k,i,j,free){
  const b={k,i,j,lv:1,off:0,inv:0,pr:0,ruined:false,sits:0,ph:Math.random()*6,born:free?0:now};
@@ -1061,7 +1069,8 @@ function render(){
   ctx.globalAlpha=1}
  drawHazards();drawGround5();
  // placement highlight
- if(sel&&sel!=='hand'&&sel!=='bulldoze'){for(const q of S.tiles){if(!q.v)continue;if(canPlace(sel,q.i,q.j)===true){const [cx,cy]=iso(q.i+.5,q.j+.5);diamond(cx,cy,.9,'rgba(57,230,255,.07)')}}}
+ if(sel&&sel!=='hand'&&sel!=='bulldoze'){const pairs=adjPairs(sel);for(const q of S.tiles){if(!q.v)continue;if(canPlace(sel,q.i,q.j)===true){const [cx,cy]=iso(q.i+.5,q.j+.5);const bo=pairs.length?adjBonusAt(pairs,q.i,q.j):null;
+   if(bo){diamond(cx,cy,.92,`rgba(${bo.rgb},${.2+.08*Math.sin(now*4)})`,bo.c);txt(bo.l,cx,cy+3.5*z,Math.max(9,5.2*z),'#fff')}else diamond(cx,cy,.9,'rgba(57,230,255,.07)')}}}
  if(hover){const [cx,cy]=iso(hover[0]+.5,hover[1]+.5);const ok=sel==='hand'||sel==='bulldoze'?true:canPlace(sel,hover[0],hover[1])===true;ctx.lineWidth=2*z;diamond(cx,cy,1,ok?'rgba(57,230,255,.18)':'rgba(255,77,94,.2)',ok?'#39e6ff':'#ff4d5e')}
  // synergy links
  const tops=new Map();
@@ -1087,6 +1096,9 @@ function render(){
   txt(S.flags.tmname==='interface'?'THE INTERFACE':S.flags.tmname==='gerald'?'GERALD':'THIRD MIND',mx,ay-r-5*z,Math.max(9,5*z),'#e6dcff')}}
  // ghost preview (desktop hover)
  if(hover&&sel&&DEF[sel]&&canPlace(sel,hover[0],hover[1])===true){const [cx,cy]=iso(hover[0]+.5,hover[1]+.5);ctx.save();ctx.globalAlpha=.45;drawB({k:sel,i:hover[0],j:hover[1],lv:1,ph:0,off:-1,born:0,ghost:false},cx,cy);ctx.restore()}
+ // v16.2 readiness bubbles
+ for(const b of S.bld.values()){const r=readyOf(b);if(!r)continue;const [bx,by]=iso(b.i+.5,b.j+.5),yy=by-(46+3*Math.sin(now*3+b.i))*z,fs=Math.max(9,5*z);ctx.font=`700 ${fs}px Silkscreen,monospace`;const w=ctx.measureText(r.t).width+10*z;
+  ctx.fillStyle=r.c;ctx.beginPath();ctx.roundRect(bx-w/2,yy-8*z,w,13*z,5*z);ctx.fill();ctx.beginPath();ctx.moveTo(bx-3*z,yy+5*z);ctx.lineTo(bx+3*z,yy+5*z);ctx.lineTo(bx,yy+9*z);ctx.fill();txt(r.t,bx,yy+2.5*z,fs,'#0a0f1f')}
  // floaters
  for(const f of S.fl){const [sx,sy0]=iso(f.x,f.y);const k=1-f.life/f.max,sy=sy0-(f.e+k*24)*z;ctx.globalAlpha=Math.min(1,f.life/f.max*1.6);
   if(f.smoke){ctx.fillStyle=f.smoke===2?'rgba(255,120,140,.35)':'rgba(190,210,230,.35)';ctx.beginPath();ctx.arc(sx+k*6*z,sy,(3+k*7)*z,0,7);ctx.fill()}
@@ -1373,7 +1385,10 @@ function curGoal(){const a=A(),t=a.threats.find(x=>x.sev>=1);
  if(ob<OB.length&&!MODE.daily)return OB[ob].g();
  const d=S.dirs.find(x=>!x.done);if(d)return{t:pt(dirText(d)),prog:dirProgTxt(d),rew:pt(rewTxt(d.rew)),k:d.t==='build'?d.a:null,dir:1};
  return{t:'Raise Reality: build in the REALITY tab',tab:'reality'}}
-function hudGoal(){const g=curGoal();S._goal=g;const C=COMMITS[S.ci],a=A();
+function readyOf(b){if(b.off>S.time)return null;if(b.k==='lacuna'&&typeof lacReady==='function'&&lacReady())return{t:'SWEEP READY',c:'#ffd36b'};if(b.k==='hole'&&!b.topic)return{t:'PICK A TOPIC',c:'#b9a6ff'};if(b.k==='jobfac'&&S.jobs&&S.jobs.offer)return{t:'OFFER',c:'#5dff9a'};return null}
+function hudTrim(){const pu=count('drill')+count('reactor')>0||S.pu>=1,bp=count('dream')>0||S.bp>=1;$('#rPu').hidden=!pu;$('#rBp').hidden=!bp;$('#rLp').hidden=true;const ll=$('#labLp'),lt=S.lp>=1?String(Math.floor(S.lp)):'';if(ll.textContent!==lt)ll.textContent=lt;
+ const C=COMMITS[S.ci],bar=$('#mReal .bar');if(bar){let tk=bar.querySelector('.goaltk');if(C){if(!tk){tk=document.createElement('s');tk.className='goaltk';bar.appendChild(tk)}const L=clamp(C.r,1,99)+'%';if(tk.style.left!==L)tk.style.left=L;tk.title=`Day ${C.d} target: ${C.r}%`}else if(tk)tk.remove()}}
+function hudGoal(){hudTrim();const g=curGoal();S._goal=g;const C=COMMITS[S.ci],a=A();
  let tag=C?`Day ${C.d} target: <b>${C.r}%</b> Reality (now ${S.real.toFixed(1)}%)`:MODE.noCommit?'<b>Endless Substrate</b>':'Make it <b>100% real</b>';
  let need='';if(g.k&&!g.warn){const c=costOf(g.k);if(S.ins<c)need=` <span class="ct">(${c-Math.floor(S.ins)} more Insight)</span>`}
  const pill=(a.st==='crit'||a.st==='risk')?advPill():'';
