@@ -432,7 +432,7 @@ Parade. The header's `Games` item and the Menu (under Company, before PSYCHO SYB
   headings. The banned word, the name guard, the ban on third-party requests, no forms and no em dashes apply here.
 - At large lists the games published on this site, each with a link. In quarantine lists games in development, with
   no link: their builds are in the private repository SyberLabs/games, and nothing here says when one will open.
-- The pictures in `games/img/` are stills captured from each game's own build (Ink Gun's is its own sprites on one of
+- The pictures in `games/img/` are stills captured from each game's own build (Astrogunner's is its own sprites on one of
   its backdrops). Replace a still when a game's look changes. `og/games.png` is the Parade still cut to 1200 by 630.
 - CI requires the page, its stylesheet, its main picture, the Silkscreen file and the Menu's link to it.
 
