@@ -51,6 +51,7 @@ header.top { display: flex; align-items: baseline; justify-content: space-betwee
 .stage-wrap.strip .hud .count { display: none; }
 
 .tag { position: absolute; right: 12px; bottom: 12px; width: min(320px, calc(100% - 24px)); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.tag[hidden] { display: none; }
 .stage-wrap.strip .tag { top: 8px; bottom: auto; padding: 6px 10px; }
 .tag canvas { image-rendering: pixelated; background: var(--ground); border-radius: 3px; width: 72px; height: 72px; }
 .tag .nm { font-weight: 600; }
@@ -3536,7 +3537,7 @@ function createParade() {
     paint();
     return paint;
   }
-  seg('#loopSeg', 'loop', v => { P.loop = v === '1'; });
+  const paintLoop = seg('#loopSeg', 'loop', v => { P.loop = v === '1'; });
   seg('#soundSeg', 'sound', v => { if (v === '1') { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) { } } });
   const bpm = $('#bpm'), bpmVal = $('#bpmVal');
   bpm.value = S.bpm; bpmVal.textContent = S.bpm + ' bpm';
@@ -3663,9 +3664,9 @@ function createParade() {
 
   // ---------- look ----------
   seg('#stageSeg', 'stage', v => { P.strip = v === 'strip'; wrapEl.classList.toggle('strip', P.strip); requestAnimationFrame(() => { resize(); P.enterStep(P.stepAt(P.beat)[0]); }); });
-  seg('#pxSeg', 'px', () => { for (const a of P.actors) { a.ck = JSON.stringify(a.g) + '|' + S.px; a.spr = cache.get(a.ck) || null; a.bmp = null; } queue = P.actors.filter(a => !a.spr && !a.fail); growTotal = queue.length; });
-  seg('#zoomSeg', 'zoom', v => { P.zoom = +v; P.enterStep(P.stepAt(P.beat)[0]); });
-  seg('#floorSeg', 'floor', v => { P.floor = v; });
+  const paintPx = seg('#pxSeg', 'px', () => { for (const a of P.actors) { a.ck = JSON.stringify(a.g) + '|' + S.px; a.spr = cache.get(a.ck) || null; a.bmp = null; } queue = P.actors.filter(a => !a.spr && !a.fail); growTotal = queue.length; });
+  const paintZoom = seg('#zoomSeg', 'zoom', v => { P.zoom = +v; P.enterStep(P.stepAt(P.beat)[0]); });
+  const paintFloor = seg('#floorSeg', 'floor', v => { P.floor = v; });
   seg('#namesSeg', 'names', v => { P.names = v === '1'; });
 
   // ---------- meet a creature ----------
@@ -3728,6 +3729,11 @@ function createParade() {
     if (!steps.length) { note.textContent = 'No moves found in it. It needs a "steps" list.'; return; }
     if (o.bpm) { S.bpm = P.bpm = Math.max(60, Math.min(180, +o.bpm)); bpm.value = S.bpm; bpmVal.textContent = S.bpm + ' bpm'; }
     if (o.cast) { S.src = ['ref', 'mix', 'wild'].includes(o.cast.source) ? o.cast.source : S.src; S.count = Math.max(4, Math.min(36, +o.cast.count || S.count)); S.seed = +o.cast.seed || S.seed; S.order = o.cast.order || S.order; cnt.value = S.count; cntVal.textContent = S.count; seedIn.value = S.seed; orderSel.value = S.order; document.querySelectorAll('#srcSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.src))); }
+    if (o.loop !== undefined) { S.loop = o.loop ? '1' : '0'; P.loop = !!o.loop; paintLoop(); }
+    const lk = o.look || {};
+    if (['0.55', '0.45', '0.34'].includes(String(lk.detail))) { S.px = String(lk.detail); paintPx(); }
+    if (['1', '2', '3'].includes(String(lk.zoom))) { S.zoom = String(lk.zoom); P.zoom = +S.zoom; paintZoom(); }
+    if (['grid', 'dust', 'void'].includes(lk.floor)) { S.floor = lk.floor; P.floor = S.floor; paintFloor(); }
     S.preset = 'custom'; presetSel.value = 'custom';
     loadSteps(steps); buildCast(false);
     P.beat = 0; P.stepIdx = -1; P.playing = true; syncPlay();
