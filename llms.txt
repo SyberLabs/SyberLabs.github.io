@@ -30,23 +30,21 @@ This file is generated from the site’s own data (projects/site-data.js in gith
   - Evidence, implemented: The included procurement case runs end to end against a separate reference system, with a real order POST under an idempotency key and manager sign-off.
   - Evidence, not yet: The service binds to loopback and has no deployment beyond one machine. No outside project consumes the SDK. The model-versus-patch benchmark has had one pilot against a real model, on three fixtures that proved too easy; it has no general result yet.
 - [Attest](https://syberlabs.io/projects/attest/): Documentation testing. Give Attest a README, a quickstart, an AI assistant’s how-to answer or a product spec. It runs every step against the running app: commands in a scratch directory, browser steps in Chrome. It returns the document with each step marked proven, stale, broken, unverifiable or skipped, and the evidence for each mark.
-  - Status: Public source · early
+  - Status: Private source · early
   - Reflects: SyberLabs/attest@274b8e7 · verified 2026-11-05
-  - Source: https://github.com/SyberLabs/attest
   - Evidence, measured: At Kane CLI Hack Day in San Francisco on 24 October 2026, Attest proved 9 documents across 23 turns, with 31 browser claims proven by Kane, each with a screenshot.
   - Evidence, measured: Outdated text it found that day: Vite’s starter page now reads “Get started”, not “Vite + React”, and GitHub’s “Security & analysis” is now “Advanced Security”.
   - Evidence, tested: Unit tests and red-team cases cover forged approvals, attempts to weaken a protected promise and path-escape attacks on the apply step.
-  - Evidence, not yet: There is no hosted service. Attest runs locally as a command-line tool. Shell steps run directly on your machine, with no sandbox. No outside team runs it in production yet.
+  - Evidence, not yet: There is no hosted service. Attest runs locally as a command-line tool, and its repository is private, so running it yourself needs access to the repository. Shell steps run directly on your machine, with no sandbox. No outside team runs it in production yet.
 - [RISE](https://syberlabs.io/projects/rise/): Reading app. A reading app that runs in your browser. Words appear over time at a pace you set, with sound and moving visuals, or you can switch to a page view.
   - Status: Live · open beta
   - Reflects: SyberLabs/RISE@998d725 · verified 2026-10-05
-  - Source: https://github.com/SyberLabs/RISE
   - Live: https://rise.syberlabs.io/ (No account, no key and no install. Pick a reading and press Begin.)
   - Evidence, deployed: The reader, Library, Chapel, Make rooms and the interactive sample run at rise.syberlabs.io.
   - Evidence, tested: Unit, integration and browser suites run in CI; the first-load budget and the design diagram are checked on every release.
   - Evidence, measured: Composer in ChatGPT: a controlled developer-mode session on 2026-10-04 produced an admitted Current and narration the reader confirmed hearing. That is partial acceptance on one release, not a public listing.
   - Evidence, tested: RISE Plus voice, an optional ElevenLabs voice ($8.99 a month): implementation merged; paid launch pending verification. It runs in production on Stripe test mode: on 2026-10-08 a test purchase unlocked it and the voice was heard reading the buyer's own file.
-  - Evidence, not yet: No reader study has been run; release evidence still records zero real-device and stranger-testing records.
+  - Evidence, not yet: No reader study has been run; release evidence still records zero real-device and stranger-testing records. The RISE repository is private, so running RISE locally needs access to it.
 - [FLYSPACE](https://syberlabs.io/projects/flyspace/): Data canvas for AI assistants. FLYSPACE is a canvas where you connect data sources to AI assistants, and each answer lists the sources it used. AI answers require running FLYSPACE locally with your own model, for example through Ollama. Formerly OmniOS.
   - Status: Live preview
   - Reflects: SyberLabs/Flyspace@e95ae73 · verified 2026-10-05

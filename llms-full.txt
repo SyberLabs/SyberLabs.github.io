@@ -114,9 +114,8 @@ The provider claimed c1 passed its tests with 0.97 confidence, but checks run on
 ## Attest: Documentation testing
 
 Page: https://syberlabs.io/projects/attest/
-Status: Public source · early
+Status: Private source · early
 Reflects: SyberLabs/attest@274b8e7 · verified 2026-11-05
-Source: https://github.com/SyberLabs/attest
 
 Give Attest a README, a quickstart, an AI assistant’s how-to answer or a product spec. It runs every step against the running app: commands in a scratch directory, browser steps in Chrome. It returns the document with each step marked proven, stale, broken, unverifiable or skipped, and the evidence for each mark.
 
@@ -126,9 +125,9 @@ Headline: Runs every step in your docs and marks the ones that fail.
 
 A failed step goes to an agent. A policy file decides what the agent may change, then the browser check runs again. A case closes only when the fix passes. Each case writes a receipt file that SyberWork can read.
 
-Primary link: [View source](https://github.com/SyberLabs/attest)
+Primary link: [Discuss a pilot](mailto:syberlabs.support@gmail.com?subject=AI%20consultation)
 
-Secondary link: [Discuss a pilot](mailto:syberlabs.support@gmail.com?subject=AI%20consultation)
+Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pilot)
 
 ### Why test a document?
 
@@ -158,22 +157,21 @@ Python 3.11 or newer. Browser steps use Kane CLI, TestMu’s browser agent.
 - measured: At Kane CLI Hack Day in San Francisco on 24 October 2026, Attest proved 9 documents across 23 turns, with 31 browser claims proven by Kane, each with a screenshot.
 - measured: Outdated text it found that day: Vite’s starter page now reads “Get started”, not “Vite + React”, and GitHub’s “Security & analysis” is now “Advanced Security”.
 - tested: Unit tests and red-team cases cover forged approvals, attempts to weaken a protected promise and path-escape attacks on the apply step.
-- not yet: There is no hosted service. Attest runs locally as a command-line tool. Shell steps run directly on your machine, with no sandbox. No outside team runs it in production yet.
+- not yet: There is no hosted service. Attest runs locally as a command-line tool, and its repository is private, so running it yourself needs access to the repository. Shell steps run directly on your machine, with no sandbox. No outside team runs it in production yet.
 
 ### Facts
 
-- Stage: Public-source command-line tool, version 0.1.0
+- Stage: Command-line tool, version 0.1.0
 - Technology: Python 3.11+, OpenAI structured outputs, Kane CLI and Chrome
 - Works with: [SyberWork](https://syberlabs.io/projects/syberwork/)
 - License: MIT, declared in pyproject.toml
-- Source: [github.com/SyberLabs/attest](https://github.com/SyberLabs/attest)
+- Source: github.com/SyberLabs/attest. Private repository; authorized access required.
 
 ## RISE: Reading app
 
 Page: https://syberlabs.io/projects/rise/
 Status: Live · open beta
 Reflects: SyberLabs/RISE@998d725 · verified 2026-10-05
-Source: https://github.com/SyberLabs/RISE
 
 A reading app that runs in your browser. Words appear over time at a pace you set, with sound and moving visuals, or you can switch to a page view.
 
@@ -247,7 +245,7 @@ Text version of the interactive map: This map needs JavaScript.
 - tested: Unit, integration and browser suites run in CI; the first-load budget and the design diagram are checked on every release.
 - measured: Composer in ChatGPT: a controlled developer-mode session on 2026-10-04 produced an admitted Current and narration the reader confirmed hearing. That is partial acceptance on one release, not a public listing.
 - tested: RISE Plus voice, an optional ElevenLabs voice ($8.99 a month): implementation merged; paid launch pending verification. It runs in production on Stripe test mode: on 2026-10-08 a test purchase unlocked it and the voice was heard reading the buyer's own file.
-- not yet: No reader study has been run; release evidence still records zero real-device and stranger-testing records.
+- not yet: No reader study has been run; release evidence still records zero real-device and stranger-testing records. The RISE repository is private, so running RISE locally needs access to it.
 
 ### Facts
 
@@ -260,7 +258,7 @@ Text version of the interactive map: This map needs JavaScript.
 - Earlier evidence: [Jev integration in RISE](https://syberlabs.io/jev/)
 - Your own model: [Reader-owned AI: Jev and Kev](https://syberlabs.io/kev/)
 - RISE Plus: [Optional voice, your own reading read aloud: paid launch pending verification](https://syberlabs.io/plus/)
-- Source: [github.com/SyberLabs/RISE](https://github.com/SyberLabs/RISE)
+- Source: github.com/SyberLabs/RISE. Private repository; authorized access required.
 
 ## FLYSPACE: Data canvas for AI assistants
 

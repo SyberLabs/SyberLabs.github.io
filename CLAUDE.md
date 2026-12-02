@@ -122,6 +122,27 @@ the answer is nothing, delete it.
   focused), no claims about feelings or experience.
 - Keep limits and "not yet" statements. They are facts.
 
+## Sources a reader can open
+
+Product pages and research pages point a reader at their evidence. A link the reader cannot open is not evidence.
+
+- A SyberLabs repository that is private gives a signed-out visitor GitHub's 404 page for every address under it.
+  `PRIVATE_REPOS` in `projects/site-data.js` lists the private repositories that public pages name. On December 1, 2026
+  they were RISE, attest and grokcell-execution: a signed-out request for every GitHub link on the site found 15 dead
+  links on five pages, the Attest page's main button (`View source`) among them, and that page called Attest
+  "Public source".
+- A page that links into one of them carries the sentence in `PRIVATE_NOTE`: "Private repository; authorized access
+  required." `/research/jev-execution/` had it first. `scripts/qa.mjs` fails the build if a page has such a link and
+  not the sentence.
+- A product whose repository is on the list is not called public source or open source, and neither of its buttons
+  is `View source`: its buttons go to something a visitor can use (Attest: `Discuss a pilot`, and the pilot's scope
+  on `/services/`). Its `Source` fact names the repository as text, with the sentence, and its "not yet" line says
+  that running it needs access. `qa.mjs` checks the labels.
+- When a repository is made public, take it off the list and put its links back. When one is made private, add it
+  the same day. Check with a request that is not signed in to GitHub: a signed-in member sees the page either way,
+  which is how these went unseen.
+- The list records which repositories are private. It does not decide which should be: that is the owner's decision.
+
 ## Lacuna Institute
 
 Since November 16, 2026 Lacuna Institute is part of SyberLabs: its research institute, beside the four products. Its

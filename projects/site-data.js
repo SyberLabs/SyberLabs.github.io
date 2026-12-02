@@ -13,6 +13,12 @@ export const EMAIL = 'syberlabs.support@gmail.com';
 export const CONTACT = `mailto:${EMAIL}`;
 export const CONSULT = `${CONTACT}?subject=${encodeURIComponent('AI consultation')}`;
 export const GITHUB = 'https://github.com/SyberLabs';            // the company's organisation
+// SyberLabs repositories that public pages name and that are private: a signed-out visitor gets GitHub's 404 page
+// for any address under them. A page that links to one says so with PRIVATE_NOTE, and a product whose repository is
+// here does not call itself public source or offer View source (scripts/qa.mjs fails the build on both; CLAUDE.md,
+// "Sources a reader can open"). Take a name off this list on the day its repository is made public.
+export const PRIVATE_REPOS = ['RISE', 'attest', 'grokcell-execution'];
+export const PRIVATE_NOTE = 'Private repository; authorized access required.';
 
 // Public tools and previews. Linked from the hero, the Atlas, the footer and each project page.
 export const RISE_APP = 'https://rise.syberlabs.io/';
@@ -118,9 +124,9 @@ export const projects = [
     headline: 'Runs every step in your docs and marks the ones that fail.',
     intro: 'Give Attest a README, a quickstart, an AI assistant’s how-to answer or a product spec. It runs every step against the running app: commands in a scratch directory, browser steps in Chrome. It returns the document with each step marked proven, stale, broken, unverifiable or skipped, and the evidence for each mark.',
     summary: 'A failed step goes to an agent. A policy file decides what the agent may change, then the browser check runs again. A case closes only when the fix passes. Each case writes a receipt file that SyberWork can read.',
-    status: { kind: 'wip', label: 'Public source · early' },
-    primary: { label: 'View source', href: 'https://github.com/SyberLabs/attest', external: true },
-    secondary: { label: 'Discuss a pilot', href: CONSULT },
+    status: { kind: 'wip', label: 'Private source · early' },
+    primary: { label: 'Discuss a pilot', href: CONSULT },
+    secondary: { label: 'What the pilot covers', href: '/services/#attest-pilot' },
     why: { title: 'Why test a document?',
       paragraphs: [
         'Docs, quickstarts and specs tell the reader to run a command, click a button or expect a label. The product changes, the document does not, and a customer is usually the first to find out.',
@@ -145,14 +151,14 @@ export const projects = [
       ['measured', 'At Kane CLI Hack Day in San Francisco on 24 October 2026, Attest proved 9 documents across 23 turns, with 31 browser claims proven by Kane, each with a screenshot.'],
       ['measured', 'Outdated text it found that day: Vite’s starter page now reads “Get started”, not “Vite + React”, and GitHub’s “Security & analysis” is now “Advanced Security”.'],
       ['tested', 'Unit tests and red-team cases cover forged approvals, attempts to weaken a protected promise and path-escape attacks on the apply step.'],
-      ['not yet', 'There is no hosted service. Attest runs locally as a command-line tool. Shell steps run directly on your machine, with no sandbox. No outside team runs it in production yet.'],
+      ['not yet', 'There is no hosted service. Attest runs locally as a command-line tool, and its repository is private, so running it yourself needs access to the repository. Shell steps run directly on your machine, with no sandbox. No outside team runs it in production yet.'],
     ],
     facts: [
-      ['Stage', 'Public-source command-line tool, version 0.1.0'],
+      ['Stage', 'Command-line tool, version 0.1.0'],
       ['Technology', 'Python 3.11+, OpenAI structured outputs, Kane CLI and Chrome'],
       ['Works with', { label: 'SyberWork', href: '/projects/syberwork/' }],
       ['License', 'MIT, declared in pyproject.toml'],
-      ['Source', { label: 'github.com/SyberLabs/attest', href: 'https://github.com/SyberLabs/attest' }],
+      ['Source', `github.com/SyberLabs/attest. ${PRIVATE_NOTE}`],
     ],
   },
   {
@@ -218,7 +224,7 @@ export const projects = [
       RISE_PLUS.state === 'live'
         ? ['deployed', `RISE Plus voice (optional) runs at rise.syberlabs.io: an ElevenLabs voice for a reading of your own, ${RISE_PLUS.price} a month through Stripe, with no account.`]
         : ['tested', `RISE Plus voice, an optional ElevenLabs voice (${RISE_PLUS.price} a month): implementation merged; paid launch pending verification. It runs in production on Stripe test mode: on 2026-10-08 a test purchase unlocked it and the voice was heard reading the buyer's own file.`],
-      ['not yet', 'No reader study has been run; release evidence still records zero real-device and stranger-testing records.'],
+      ['not yet', 'No reader study has been run; release evidence still records zero real-device and stranger-testing records. The RISE repository is private, so running RISE locally needs access to it.'],
     ],
     facts: [
       ['Runs in', 'Any modern browser at rise.syberlabs.io'],
@@ -230,7 +236,7 @@ export const projects = [
       ['Earlier evidence', { label: 'Jev integration in RISE', href: '/jev/' }],
       ['Your own model', { label: 'Reader-owned AI: Jev and Kev', href: '/kev/' }],
       ['RISE Plus', { label: RISE_PLUS.state === 'live' ? 'Optional voice, your own reading read aloud: live in RISE' : 'Optional voice, your own reading read aloud: paid launch pending verification', href: '/plus/' }],
-      ['Source', { label: 'github.com/SyberLabs/RISE', href: 'https://github.com/SyberLabs/RISE' }],
+      ['Source', `github.com/SyberLabs/RISE. ${PRIVATE_NOTE}`],
     ],
   },
   {
