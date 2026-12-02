@@ -421,9 +421,12 @@ from four on December 2, asked for the games' plain titles on its cards, and ask
 Parade. The header's `Games` item and the Menu (under Company, before PSYCHO SYBER) link here, and `/game` redirects here.
 
 - Its look is its own and lives in `games/games.css`: the SyberZoo night (`#0b1220` ground, `#111a2b` and `#172238`
-  panels, `#24324d` lines), drum-major brass `#f1b75b` for actions and counts, signal blue `#84d6ff` for labels,
-  Silkscreen for titles, IBM Plex Mono for labels and the visitor's system fonts for text. Both faces are served from
-  `/fonts/v1/`. The page does not link `/syberlabs.css` and has no shared header, footer or Menu. Its top link,
+  panels, `#24324d` lines), drum-major brass `#f1b75b` for actions and counts, signal blue `#84d6ff` for labels, IBM
+  Plex Mono for labels and the visitor's system fonts for text. Two display faces, by the owner's direction on December
+  2 ("only syberzoo at bottom and top pixelated and in between high fidelity"): Silkscreen, the pixel face, only at the
+  top (the recording's labels and the pause button) and the bottom (the SyberZoo panel and the curator's count), and
+  IM Fell English, an inked serif from the Escaped Specimens direction, for the title and everything between. All
+  three faces are served from `/fonts/v1/`. The page does not link `/syberlabs.css` and has no shared header, footer or Menu. Its top link,
   "Part of SyberLabs", goes to the homepage, and its footer links the homepage, the overview page and `/privacy/`.
 - Its voice is playful, by the owner's direction ("a somewhat independent more humorous offshoot of syberlabs"), so,
   as at Lacuna, the "no slogans" rule stops at `games/`. Every count, status, genre and platform it states is still a
@@ -432,9 +435,19 @@ Parade. The header's `Games` item and the Menu (under Company, before PSYCHO SYB
   headings. The banned word, the name guard, the ban on third-party requests, no forms and no em dashes apply here.
 - At large lists the games published on this site, each with a link. In quarantine lists games in development, with
   no link: their builds are in the private repository SyberLabs/games, and nothing here says when one will open.
+- The top of the page plays Stampede, the SyberZoo Parade's opening, by the owner's direction on December 2 ("i dont
+  want a still as banner i wanted the full sequence"). It is one 29.5-second loop recorded from the Parade frame by
+  frame under a stepped clock (`tools/parade/record.py` in SyberLabs/games): `games/media/stampede-v1.mp4` (1600 by
+  640) and, for screens 640px wide and narrower, `stampede-square-v1.mp4` (960 by 960), for which the Parade lays the
+  scene out again. Each is H.264 at CRF 30, about 3 MB; the posters are `games/img/stampede.webp` and
+  `stampede-square.webp`. `games/games.js` adds the clip over the poster only when motion is allowed and the visitor
+  has not asked to save data, plays it only while it is on screen, and has a pause button. Without it, with reduced
+  motion and before the clip plays, the poster shows the finished title. When the Parade's opening changes, record it
+  again and give the files a new version in their names.
 - The pictures in `games/img/` are stills captured from each game's own build (Astrogunner's is its own sprites on one of
   its backdrops). Replace a still when a game's look changes. `og/games.png` is the Parade still cut to 1200 by 630.
-- CI requires the page, its stylesheet, its main picture, the Silkscreen file and the Menu's link to it.
+- CI requires the page, its stylesheet and script, the poster and both cuts, the Silkscreen and IM Fell files and the
+  Menu's link to it.
 
 ### SyberZoo Parade
 

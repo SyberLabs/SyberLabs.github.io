@@ -17,39 +17,49 @@
   <meta name="twitter:image" content="https://syberlabs.io/og/games.png">
   <link rel="icon" href="/favicon-32x32.png?v=prism" type="image/png" sizes="32x32">
   <title>Escaped Specimens: the SyberLabs games</title>
-  <link rel="preload" href="/fonts/v1/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/v1/im-fell-english-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/games/games.css">
 </head>
 <body>
 <!--email_off-->
 <div class="g-wrap">
 
-<header class="g-top">
+<div class="g-bar">
   <a class="g-home" href="/">Part of SyberLabs</a>
-  <h1 class="g-brand">ESCAPED <span>SPECIMENS</span></h1>
-  <p class="g-sub">The games that got out of SyberLabs. They run in your browser, on desktop or phone. Please do not feed them.</p>
-</header>
+  <span class="g-gene">SYBERLABS · DEPT. OF CONTAINMENT</span>
+</div>
 
 <main id="main" class="g-main">
-<figure class="g-stage">
-  <img src="/games/img/parade-stage.webp" width="1246" height="453" alt="A still from the SyberZoo Parade: candy-coloured pixel dinosaurs marching across a jungle clearing at dusk">
-  <div class="g-hud">
-    <div>
-      <p class="g-hud__now"><span class="g-brass">3 AT LARGE</span> · 5 IN QUARANTINE · 0 RECAPTURED</p>
-      <div class="g-count" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<figure class="g-stage" data-stage>
+  <div class="g-stage__media">
+    <picture>
+      <source media="(max-width: 640px)" srcset="/games/img/stampede-square.webp" width="960" height="960">
+      <img src="/games/img/stampede.webp" width="1600" height="640" alt="The SyberZoo Parade's opening: a ship with the SyberLabs mark crashed in a jungle clearing at night, the words SYBERLABS GAMES in candy-coloured pixel letters, and pixel dinosaurs running past" fetchpriority="high">
+    </picture>
+    <div class="g-hud">
+      <div>
+        <p class="g-hud__now"><span class="g-brass">3 AT LARGE</span> · 5 IN QUARANTINE · 0 RECAPTURED</p>
+        <div class="g-count" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <span class="g-hud__state">CONTAINMENT: FAILED</span>
     </div>
-    <span class="g-hud__state">CONTAINMENT: FAILED</span>
   </div>
-  <figcaption class="g-tag">
-    <p class="g-tag__name">SyberZoo, in rehearsal</p>
-    <p class="g-tag__text">Thirty dinosaur species and the SyberZoo creatures, each grown in the browser by the SyberZoo engine and drawn in its own candy colour.</p>
-    <span class="g-gene">STILL FROM THE SYBERZOO PARADE</span>
-    <a class="g-btn" href="#at-large">Observe the games</a>
+  <figcaption>
+    <p><span class="g-gene">STAMPEDE</span>The opening of the SyberZoo Parade: 24 dinosaurs, each grown in the browser by the SyberZoo engine, run from a ship that crashes out of the sky. Recorded from the engine frame by frame.</p>
   </figcaption>
 </figure>
 
+<header class="g-title">
+  <span class="g-gene">A FIELD GUIDE TO THE SYBERLABS GAMES</span>
+  <h1 class="g-brand">Escaped Specimens</h1>
+  <div class="g-title__side">
+    <p class="g-sub">The games that got out of SyberLabs. They run in your browser, on desktop or phone. Please do not feed them.</p>
+    <a class="g-btn" href="#at-large">Observe the games</a>
+  </div>
+</header>
+
 <section class="g-card" id="at-large" aria-labelledby="h-large">
-  <h2 id="h-large">AT LARGE <small>3 specimens · playable now</small></h2>
+  <h2 id="h-large">At large <small>3 specimens · playable now</small></h2>
   <div class="g-grid">
     <article class="g-spec">
       <img src="/games/img/tycoon.webp" width="960" height="540" alt="SYBER TYCOON title screen" loading="lazy" style="object-position: top">
@@ -94,7 +104,7 @@
 </section>
 
 <section class="g-card" aria-labelledby="h-held">
-  <h2 id="h-held">IN QUARANTINE <small>5 specimens · in development, not yet on the site</small></h2>
+  <h2 id="h-held">In quarantine <small>5 specimens · in development, not yet on the site</small></h2>
   <div class="g-grid g-grid--small">
     <article class="g-spec g-spec--held">
       <div class="g-pic"><img src="/games/img/syberverse.webp" width="720" height="405" alt="SyberVerse title art: a pixel time traveler" loading="lazy"><span class="g-status">PLAYABLE IN THE LAB</span></div>
@@ -129,15 +139,15 @@
     </div>
   </section>
   <aside class="g-log" aria-labelledby="h-log">
-    <h2 id="h-log">CURATOR'S LOG</h2>
-    <p class="g-big">RECAPTURED: <span class="g-brass">0</span></p>
+    <h2 id="h-log">Curator's log</h2>
+    <p class="g-big">Recaptured: <span class="g-brass">0</span></p>
     <p>The specimens are not dangerous. Mostly. If you see one, observe it and tell a friend.</p>
   </aside>
 </div>
 </main>
 
 <footer class="g-foot">
-  <span><b>ESCAPED SPECIMENS</b> · the games of SyberLabs</span>
+  <span><b>Escaped Specimens</b> · the games of SyberLabs</span>
   <nav aria-label="Footer">
     <a href="/">SyberLabs</a>
     <a href="/overview/">What we make</a>
@@ -147,5 +157,6 @@
 
 </div>
 <!--/email_off-->
+<script src="/games/games.js" defer></script>
 </body>
 </html>

@@ -6,7 +6,8 @@ Every typeface the site uses is served from this directory, so no page asks anot
   (`vite.config.js`), so a page that links the shared stylesheet needs nothing else.
 - `lacuna.css`: Cormorant Garamond, IBM Plex Mono and Marcellus, linked by the Lacuna pages.
 - `rise.css`: Rubik Mono One and Literata, RISE's own typefaces, linked by the RISE product page.
-- Silkscreen and IBM Plex Mono are also declared by `/games/games.css`, the games hub's own stylesheet.
+- Silkscreen, IM Fell English (regular and italic, Fontsource 5.3.0) and IBM Plex Mono are also declared by
+  `/games/games.css`, the games hub's own stylesheet.
 - `v1/`: the `.woff2` files. They are the Latin (and, for Lacuna, Latin Extended) subsets published by Fontsource 5.3.0,
   copied unchanged. `_headers` lets browsers keep them for a year, so a changed file goes in a new directory (`v2/`)
   and the three stylesheets point there.
