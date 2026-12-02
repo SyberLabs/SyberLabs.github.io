@@ -1351,13 +1351,13 @@ function tapAt(px,py){if(S.lockUntil>now+5)S.lockUntil=0;if(!running)return;cons
 /* ---------- v16.1 Space Protection: a cap on what is on screen at once ---------- */
 const SPACE={phone:()=>innerWidth<700,maxToasts:()=>SPACE.phone()?(bannerUp()?0:1):2,queue:[],seen:new Map(),life:4.6};
 function bannerUp(){const b=$('#nban');return !!(b&&!b.hidden)}
-function toast(msg,cls){const txt=pt(msg),t=performance.now()/1000;const last=SPACE.seen.get(txt);if(last&&t-last<30)return;SPACE.seen.set(txt,t);if(SPACE.seen.size>80){const k=SPACE.seen.keys().next().value;SPACE.seen.delete(k)}
+function toast(msg,cls){const txt=pt(msg),t=performance.now()/1000;if(!txt)return;const last=SPACE.seen.get(txt);if(last&&t-last<30)return;SPACE.seen.set(txt,t);if(SPACE.seen.size>80){const k=SPACE.seen.keys().next().value;SPACE.seen.delete(k)}
  const it={txt,cls:cls||''};if(cls==='rd')SPACE.queue.unshift(it);else SPACE.queue.push(it);
  while(SPACE.queue.length>4){const i=SPACE.queue.findLastIndex(q=>q.cls!=='rd');SPACE.queue.splice(i<0?SPACE.queue.length-1:i,1)}pumpToasts()}
 function dropToast(el){if(!el||el._gone)return;el._gone=1;el.classList.add('out');setTimeout(()=>{el.remove();pumpToasts()},350)}
-function pumpToasts(){const box=$('#toasts');if(!box)return;const live=[...box.children].filter(e=>!e._gone);
- while(live.length>SPACE.maxToasts()){const e=live.shift();if(!e._gone){SPACE.queue.unshift({txt:e._txt,cls:e._cls});e._gone=1;e.remove()}}
- while(live.length<SPACE.maxToasts()&&SPACE.queue.length){const it=SPACE.queue.shift();const el=document.createElement('div');el.className='toast '+it.cls;el._txt=it.txt;el._cls=it.cls;el.setAttribute('role','status');
+function pumpToasts(){const box=$('#toasts');if(!box)return;const live=[...box.children].filter(e=>!e._gone&&e._txt!=null);
+ while(live.length>SPACE.maxToasts()){const e=live.shift();if(!e._gone){if(e._txt)SPACE.queue.unshift({txt:e._txt,cls:e._cls});e._gone=1;e.remove()}}
+ while(live.length<SPACE.maxToasts()&&SPACE.queue.length){const it=SPACE.queue.shift();if(!it||!it.txt)continue;const el=document.createElement('div');el.className='toast '+it.cls;el._txt=it.txt;el._cls=it.cls;el.setAttribute('role','status');
   el.innerHTML=`<span class="tt"></span><button class="tx" aria-label="Dismiss">×</button>`;el.querySelector('.tt').textContent=it.txt;el.onclick=()=>dropToast(el);box.append(el);live.push(el);
   el._timer=setTimeout(()=>dropToast(el),SPACE.life*1000+Math.min(3000,it.txt.length*25))}
  quietTicker()}
