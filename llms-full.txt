@@ -357,7 +357,7 @@ Text version of the interactive map: This map needs JavaScript.
 ## Account
 
 - [Subscriber account](https://rise.syberlabs.io/plus/): Existing RISE subscribers
-- [Privacy](https://syberlabs.io/privacy/): What syberlabs.io does with visitor data: a static site with no accounts, forms, cookies or analytics for visitors, and an invite-only staff sign-in.
+- [Privacy](https://syberlabs.io/privacy/): What syberlabs.io does with visitor data: a static site with no accounts, forms or cookies for visitors, page views counted by Cloudflare Web Analytics, and an invite-only staff sign-in.
 
 ## Design system
 

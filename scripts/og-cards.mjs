@@ -70,7 +70,7 @@ const pages = [
   { slug: 'research', path: '/research/', eyebrow: 'SyberLabs · Research', headline: 'Reports, notes and working papers.',
     line: 'Each card states the claim, the evidence state it has reached, what it does not establish, and its\u00a0source.', seed: 'research', accent: RESEARCH },
   { slug: 'privacy', path: '/privacy/', eyebrow: 'SyberLabs · Privacy', headline: 'What this site does with your data.',
-    line: 'A static site with no accounts, forms, cookies or analytics.', seed: 'privacy', accent: ICE },
+    line: 'A static site with no accounts, forms or cookies. Page views are counted by Cloudflare.', seed: 'privacy', accent: ICE },
 ];
 
 const logo = `data:image/png;base64,${(await readFile(resolve(root, 'syber-logo-96.png'))).toString('base64')}`;
