@@ -701,13 +701,17 @@
     // A wand w is {x,y (the grip), a (the fan's angle), L (reach), j (the jet: it builds when the trigger is pulled and collapses when let go)}.
     // XA is the clean stone, XB the dirt lying on it.  Lance, fan, froth, spray and runoff are drawn flat above the relief (see above), so the
     // maps are only touched where the fan went.
-    init(){ const T=this.T=44*U, c=xa, d=xb; fill(hx,"#565656"); fill(c,"#756f66"); d.globalCompositeOperation="source-over"; d.clearRect(0,0,sw,sh);
-      for(let j=0;j*T<sh+T;j++) for(let i=0;i*T<sw+T;i++){ const x=i*T+1.5*U, y=j*T+1.5*U, s=T-3*U, v=Math.floor(rnd(-7,7));
+    // The floor is laid out from the mark.  The mark's straight sides are 632 apart and its top and bottom points 701 apart, which is 9 to 10 within
+    // a fifth of a percent, so the mark is made exactly nine slabs wide and the grid is set so that both its sides and both its points fall on joints.
+    init(){ const N=9, mw=Math.min(sw*0.66,sh*0.5*632/701), T=this.T=mw/N, gr=Math.max(2*U,T*0.07), ms=mw/632, Lx=(sw-mw)/2, Ty=sh*0.47-5*T, c=xa, d=xb;
+      const ox=((Lx%T)+T)%T, oy=((Ty%T)+T)%T; this.mk=[Lx-10*ms,Ty-9*ms+0.008*T,ms];           // the mark's left side on a joint, its top point on a joint (and its bottom within half a pixel of one)
+      fill(hx,"#565656"); fill(c,"#756f66"); d.globalCompositeOperation="source-over"; d.clearRect(0,0,sw,sh);
+      for(let y0=oy-T;y0<sh+T;y0+=T) for(let x0=ox-T;x0<sw+T;x0+=T){ const x=x0+gr/2, y=y0+gr/2, s=T-gr, v=Math.floor(rnd(-7,7));
         hx.fillStyle="#9a9a9a"; hx.fillRect(x,y,s,s); c.fillStyle=`rgb(${226+v},${222+v},${212+v})`; c.fillRect(x,y,s,s);
         for(let q=0;q<3;q++){ c.fillStyle=`rgba(${150+v*3},${142+v*3},${128+v*3},.08)`; c.beginPath(); c.ellipse(x+rnd(0,s),y+rnd(0,s),rnd(2,7)*U,rnd(1,3)*U,rnd(0,3),0,7); c.fill(); } }      // pale limestone, each slab a little different, with the odd fossil fleck
       // and set into the floor, one piece of polished cobalt stone in the shape of the SyberLabs mark, edged with a hairline of Electric Blue enamel
-      { const mh=Math.min(sh*0.5,sw*0.62*720/651), ms=mh/720, mx=sw/2-325.5*ms, my=sh*0.47-372*ms, L=(cc,f)=>{ cc.save(); cc.translate(mx,my); cc.scale(ms,ms); f(cc); cc.restore(); };
-        L(hx,q=>{ q.fillStyle="#9a9a9a"; q.fill(MK); q.strokeStyle="#5e5e5e"; q.lineWidth=3*U/ms; q.stroke(MK); });          // one stone, flush with the slabs, with a fine joint round it
+      { const [mx,my,ms]=this.mk, L=(cc,f)=>{ cc.save(); cc.translate(mx,my); cc.scale(ms,ms); f(cc); cc.restore(); };
+        L(hx,q=>{ q.fillStyle="#9a9a9a"; q.fill(MK); q.strokeStyle="#565656"; q.lineWidth=gr/ms; q.stroke(MK); });          // one stone, flush with the slabs, with a fine joint round it
         L(c,q=>{ const g=q.createLinearGradient(0,0,651,720); g.addColorStop(0,"#1a6ad2"); g.addColorStop(0.5,"#004fb8"); g.addColorStop(1,"#063f98"); q.fillStyle=g; q.fill(MK);
           q.save(); q.clip(MK); q.lineCap="round"; for(let n=0;n<9;n++){ q.strokeStyle="rgba(214,232,255,"+rnd(0.04,0.1).toFixed(3)+")"; q.lineWidth=rnd(1,3.5)*U/ms; q.beginPath(); let px=rnd(-80,700), py=rnd(-40,760); q.moveTo(px,py); for(let m=0;m<5;m++){ px+=rnd(40,140); py+=rnd(-60,90); q.lineTo(px,py); } q.stroke(); } q.restore();       // pale veins in the black
           q.strokeStyle="#0297DE"; q.lineWidth=1.3*U/ms; q.stroke(MK); }); }
