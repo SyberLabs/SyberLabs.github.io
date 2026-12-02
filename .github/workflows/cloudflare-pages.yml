@@ -236,8 +236,12 @@ jobs:
           # Games hub (/games/): the page, its stylesheet and images, the Menu's link to it, and no /parade/ page.
           test -s dist/games/index.html
           test -s dist/games/games.css
-          test -s dist/games/img/parade-stage.webp
+          test -s dist/games/img/stampede.webp
+          test -s dist/games/media/stampede-v1.mp4
+          test -s dist/games/media/stampede-square-v1.mp4
+          test -s dist/games/games.js
           test -s dist/fonts/v1/silkscreen-latin-400-normal.woff2
+          test -s dist/fonts/v1/im-fell-english-latin-400-normal.woff2
           grep -Fq 'href="/games/"' dist/index.html
           test ! -e dist/parade
           test -s dist/privacy/index.html
