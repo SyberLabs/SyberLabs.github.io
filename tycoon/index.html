@@ -59,6 +59,14 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 .toast .tx:hover,.nban .nx:hover,#warnX:hover{color:#fff;background:#ffffff14}
 .nban .nx{margin:-6px -8px -6px 0}#warnX{color:#fff;margin:0}
 #ticker.quiet{opacity:0!important}
+#bClear{font:700 11px Silkscreen,monospace;color:#e6dcff;background:#1a1240cc;border:1px solid #b9a6ff66;border-radius:9px;padding:6px 9px;margin-right:6px;cursor:pointer}
+#bClear.rdy{color:#1a0b00;background:#ffd36b;border-color:#ffd36b;animation:pulse 1s infinite}
+.memo.clear h3{margin:.3em 0 .4em}.memo.clear .clbar{position:relative;height:18px;border-radius:9px;background:#0a1530;border:1px solid var(--line);overflow:hidden;margin:10px 0}
+.memo.clear .clbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#b9a6ff,#ffd36b)}.memo.clear .clbar span{position:relative;display:block;text-align:center;font:600 11px/18px 'Chakra Petch',sans-serif;color:#fff}
+.memo.clear .clks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.memo.clear .clk{display:grid;grid-template-columns:36px 1fr;column-gap:8px;align-items:center;border:1px solid var(--line);border-top:3px solid var(--dc);border-radius:10px;padding:6px 8px;background:#ffffff80;border-color:#0000001f}
+.memo.clear .clk img{grid-row:span 2;width:36px;height:30px;object-fit:contain}.memo.clear .clk b{font-size:12px}.memo.clear .clk span{font-size:11px;font-weight:600;color:color-mix(in srgb,var(--dc) 45%,#000)}
+.memo.clear .warnp{color:#ffd36b}.memo.clear .ch{display:flex;gap:8px;flex-wrap:wrap}.memo.clear .btn[disabled]{opacity:.5}
 #bLab b{font:700 10px Silkscreen,monospace;color:#5dff9a;margin-left:5px}#bLab b:empty{display:none}
 #mReal .bar{position:relative}#mReal .bar i{background:linear-gradient(90deg,#b9a6ff,#ffd36b)!important}
 #mReal .goaltk{position:absolute;top:-3px;bottom:-3px;width:2px;background:#ffd36b;box-shadow:0 0 6px #ffd36b;transform:translateX(-1px)}
@@ -293,7 +301,7 @@ body.hz #accel .m{border-color:#fff;box-shadow:0 0 10px #ffd36b}
       <div class="res" id="rPu" title="Info-Plutonium: dangerous, delicious"><span class="badge b-pu">Pu</span><span id="vPu">0</span></div>
       <div class="res" id="rBp" title="Blueprints from holofission dreams"><span class="badge b-bp">BP</span><span id="vBp">0</span></div>
       <div class="res" id="rLp" title="Lore: spend it in the Lab"><span class="badge b-lp">LORE</span><span id="vLp">0</span></div>
-      <span id="clock">Day 1</span>
+      <button id="bClear" title="The Third Mind: Clearance level and what opens next">◬ 1</button><span id="clock">Day 1</span>
       <div class="ctl">
         <button id="bPause" aria-label="Pause">II</button>
         <button id="b1" class="on" aria-label="Normal speed">&gt;</button>
@@ -416,6 +424,28 @@ function trayScroll(){const el=$('#cards');if(!el||el._ts)return;el._ts=1;el.add
  addEventListener('pointerup',()=>{if(cd&&cd.moved>6)el._sup=performance.now();cd=null;el.classList.remove('drag')});
  el.addEventListener('click',e=>{if(el._sup&&performance.now()-el._sup<300){e.stopPropagation();e.preventDefault()}},true)}
 const ORDER=['box','workshop','silicon','drill','reactor','archive','tuner','snack','sigil','rnd','dream','compiler','monolith','tower','syber','witness','anchor','hive','redteam','jobfac','lacuna','peptide','bunker','hole','greenhouse','scriptorium','readroom','governor','radionics','rebay','megalith','hammock','chronostat'];
+/* ---------- v17: the Third Mind's Clearance levels ---------- */
+const CLEAR=[null,{n:'Founding',g:0,sys:'Earning Insight, keeping Coherence up, petting your co-founder'},{n:'Subspace',g:5,sys:'Info-Pu flowing from drills to reactors; hackathons'},{n:'Swarm',g:15,sys:'The agent swarm, its safety setting and the biscuit Co-op'},{n:'Rabbit Holes',g:25,sys:'Rabbit holes, Lacuna missions, Demo Day and the rival'},{n:'Acceleration',g:40,sys:'The finale begins'},{n:'Fracture',g:65,sys:'The bunker and the push to 100% Reality'}];
+const CLEAR_OF={drill:2,reactor:2,archive:2,sigil:2,monolith:2,hive:3,redteam:3,rnd:3,compiler:3,tower:3,hole:4,jobfac:4,lacuna:4,greenhouse:4,scriptorium:4,readroom:4,governor:4,radionics:4,rebay:4,megalith:4,syber:5,witness:5,peptide:5,hammock:5,anchor:6,chronostat:6,bunker:6};
+function clOf(k){return CLEAR_OF[k]||1}
+function CL(){return S.clear||1}
+function clearReady(){return running&&!S.over&&CL()<6&&S.thirdOn&&S.real>=CLEAR[CL()+1].g}
+function clearUp(){if(!clearReady())return false;S.clear=CL()+1;const C=CLEAR[S.clear];sfx('lvl');shakeIt&&shakeIt(3);
+ if(S.clear===4&&S.demo&&typeof DD!=='undefined'){for(const d of DD.days)if(d<dayNum()&&!S.demo.done.includes(d))S.demo.done.push(d)}
+ const opened=ORDER.filter(k=>clOf(k)===S.clear&&!cardHidden(k)).map(k=>pt(DEF[k].n));
+ toast(`CLEARANCE ${S.clear}: ${C.n.toUpperCase()}. The Third Mind widens. ${opened.length?'New: '+opened.join(', ')+'.':''}`,'mg');log(`Clearance ${S.clear} (${C.n}).`);
+ const first=ORDER.find(k=>clOf(k)===S.clear&&!cardHidden(k));if(first){trayTab=DEPT_OF[first]||trayTab}buildCards();save();return true}
+function openClearCard(){if(modal)return;modal=true;const el=$('#memo');el.className='memo clear';const c=CL(),n=Math.min(6,c+1),N=CLEAR[n],ready=clearReady();
+ const ks=c<6?ORDER.filter(k=>clOf(k)===n):[];const pct=c<6?clamp(S.real/N.g*100,0,100):100;
+ el.innerHTML=`<div class="from">THE THIRD MIND · CLEARANCE ${c}: ${esc(CLEAR[c].n.toUpperCase())}</div>
+ <h3>${c>=6?'Full Clearance. Push Reality to 100%.':ready?`Clearance ${n} is ready`:`Next: Clearance ${n}, ${esc(N.n)}`}</h3>
+ ${c<6?`<p>${ready?'Raise it to open':'Opens at '+N.g+'% Reality'}: ${esc(N.sys)}.</p>
+ <div class="clbar"><i style="width:${pct}%"></i><span>${ready?'Gate passed: ':''}${S.real.toFixed(1)}% of ${N.g}% Reality</span></div>
+ <div class="clks">${ks.map(k=>`<div class="clk" style="--dc:${(DEPTS4[DEPT_OF[k]]||{}).c||'#9fdcff'}"><img src="${tu(k)}" alt=""><b>${esc(pt(DEF[k].n))}</b><span>${esc(JOB[k]||'')}</span></div>`).join('')}</div>`:''}
+ ${!S.thirdOn?'<p class="warnp">The Third Mind is asleep. Put a Silicon Desk next to the Meat Desk to wake it.</p>':''}
+ <div class="ch"><button class="btn pri" id="clUp" ${ready?'':'disabled'}>${ready?`Raise to Clearance ${n}`:'Not yet'}</button><button class="btn" id="clX">Close</button></div>`;
+ $('#modal').hidden=false;sfx('memo');
+ const close=()=>{$('#modal').hidden=true;modal=false};$('#clX').onclick=close;$('#clUp').onclick=()=>{close();clearUp()}}
 const DEPTS4={earn:{n:'EARN',c:'#39e6ff',why:'Makes Insight',ks:['workshop','silicon','drill','reactor','compiler','jobfac','readroom','megalith']},
  steady:{n:'STEADY',c:'#5dff9a',why:'Fixes Coherence, Paranoia or your co-founder',ks:['box','tuner','snack','sigil','monolith','tower','redteam','hammock','chronostat','greenhouse','governor','radionics']},
  reality:{n:'REALITY',c:'#b9a6ff',why:'Raises Reality, the win condition',ks:['dream','archive','rnd','syber','witness','anchor','rebay']},
@@ -454,7 +484,7 @@ const MODES={standard:{n:'Standard Shift',d:'The classic. Balance everything. Hi
  cat:{n:'Needy Season',d:'Your co-founder needs 30% more attention. Boxes are free. Moods shift twice a day.',boiMul:1.3,boxFree:1,mood2:1},
  endless:{n:'Endless Substrate',d:'No losing, no deadlines. Push Reality past 100% into Hyperreality.',noLose:1,noCommit:1},
  daily:{n:'Daily Substrate',d:'Same island for everyone today: shuffled seams and ruins, and a seeded Founding Charter.',daily:1},
- rush:{n:'Biscuit Rush',d:'The Swarm SDK ships on Day 1. Hives cost 40% less. Biscuits cost double, and the Co-op knows it.',swarmDay:1,hiveMul:.6,bisMul:2}};
+ rush:{n:'Biscuit Rush',d:'Starts at Clearance 3 with the Swarm open. Hives cost 40% less. Biscuits cost double, and the Co-op knows it.',startClear:3,hiveMul:.6,bisMul:2}};
 const LORE=[
  {id:'drawer8',br:0,n:'Drawer 8',c:1,d:'Archives +50% Coherence. Grievances cost half.'},
  {id:'ancient',br:0,n:'Ancient Protocols',c:2,d:'Monoliths stop slowing Workshops and get +50%.'},
@@ -656,7 +686,7 @@ function newState(mk){
   rel:{elves:50,autos:50,core:50,freq:50,third:50},lore:new Set(),dirs:[],ring:0,mood:'affectionate',tension:.4,ev:null,evNext:DAY*.33+70,ghost:null,strike:false,tmT:0,aidCD:0,boredCD:0,log:[],hyper:false,rate:null,
   stats:{pets:0,bites:0,boxes:0,shrines:0,ant:0,memos:0,hits:0,griev:0,prints:0,tower:0,earned:0,events:0,dirs:0,chains:0,ups:0},
   boi:{x:7.5,y:8.5,tx:7.5,ty:8.5,st:'idle',tm:3,face:1,box:null,rest:0,cmode:'ins'}};
- if(META.proFounder)S.ins+=100;Object.assign(S,{pep:pepInit(),bk:bkInit(),rh:rhInit(),rival:rvInit(),demo:ddInit(),hk:hkInit(),hn:null,jobs:jfInit(),lac:lacInit(),sleep:0,snooze:0,swarm:swInit(),adv:advInit(),fin:finInit(),bugs:[],leaks:{},glitches:{},decrees:[],combos:[],zaps:[],pendingDraft:'charter',charterAt:DAY*.33+3,leakT:0,glT:0,recap:null});Object.assign(S.stats,{bugs:0,slaps:0,drops:0,relocs:0,ocs:0,drafts:0,secrets:0,stars:0,starsTotal:0});
+ if(META.proFounder)S.ins+=100;Object.assign(S,{clear:MODE.startClear||1,pep:pepInit(),bk:bkInit(),rh:rhInit(),rival:rvInit(),demo:ddInit(),hk:hkInit(),hn:null,jobs:jfInit(),lac:lacInit(),sleep:0,snooze:0,swarm:swInit(),adv:advInit(),fin:finInit(),bugs:[],leaks:{},glitches:{},decrees:[],combos:[],zaps:[],pendingDraft:'charter',charterAt:DAY*.33+3,leakT:0,glT:0,recap:null});Object.assign(S.stats,{bugs:0,slaps:0,drops:0,relocs:0,ocs:0,drafts:0,secrets:0,stars:0,starsTotal:0});
  addRel(PET.rel);S.lp+=PET.lp||0;
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const dx=i+.5-N/2,dy=j+.5-N/2;const d=Math.hypot(dx,dy)+Math.sin(i*1.7+j)*.25;const ring=d<5?0:d<6?1:d<6.85?2:9;S.tiles.push({i,j,ring,v:ring===0,k:'sub',rise:0})}
  const T=(i,j)=>S.tiles[j*N+i];
@@ -1093,7 +1123,7 @@ function render(){
   for(let k=0;k<nb.length*2;k++){const an=t*.8+k*Math.PI*2/(nb.length*2);ctx.fillStyle='#e6dcff';ctx.beginPath();ctx.arc(mx+Math.cos(an)*r*1.6,ay+Math.sin(an)*r*.6,1.3*z,0,7);ctx.fill()}
   ctx.strokeStyle='#e6dcff';ctx.lineWidth=1.8*z;ctx.beginPath();ctx.moveTo(mx,ay-r);ctx.lineTo(mx+r*.9,ay+r*.55);ctx.lineTo(mx-r*.9,ay+r*.55);ctx.closePath();ctx.stroke();
   ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(mx,ay+r*.1,r*.42,r*.24,0,0,7);ctx.fill();ctx.fillStyle=S.flags.tmname==='orange'?'#ff8a1f':'#7d55c9';ctx.beginPath();ctx.arc(mx,ay+r*.1,r*.17,0,7);ctx.fill();
-  txt(S.flags.tmname==='interface'?'THE INTERFACE':S.flags.tmname==='gerald'?'GERALD':'THIRD MIND',mx,ay-r-5*z,Math.max(9,5*z),'#e6dcff')}}
+  txt((S.flags.tmname==='interface'?'THE INTERFACE':S.flags.tmname==='gerald'?'GERALD':'THIRD MIND')+' · CL'+CL(),mx,ay-r-5*z,Math.max(9,5*z),clearReady()&&Math.sin(t*5)>0?'#ffd36b':'#e6dcff')}}
  // ghost preview (desktop hover)
  if(hover&&sel&&DEF[sel]&&canPlace(sel,hover[0],hover[1])===true){const [cx,cy]=iso(hover[0]+.5,hover[1]+.5);ctx.save();ctx.globalAlpha=.45;drawB({k:sel,i:hover[0],j:hover[1],lv:1,ph:0,off:-1,born:0,ghost:false},cx,cy);ctx.restore()}
  // v16.2 readiness bubbles
@@ -1129,7 +1159,7 @@ function auraR(){return PET.aura+(has('purr')?1:0)+(dc('worship')?1:0)+(petKey==
 function auraOn(b){if(!boiResting())return false;if(Math.max(Math.abs(Math.floor(S.boi.x)-b.i),Math.abs(Math.floor(S.boi.y)-b.j))>auraR())return false;if(petKey==='chameleon'&&!S._st4){const c=(CAT[b.k]||[''])[0],m=S.boi.cmode;return m==='ins'?(c==='INDUSTRY'||c==='EXTRACTION'):m==='ord'?c==='ORDER':c==='REALITY'}return true}
 const BAL=Object.assign({real:.52,memo:.42,resist:118,favBase:.3,favDay:.025,favCap:8,parBld:.006,parDay:.045,entDay:.12,bugBase:.007,bugDay:.0025,bugBld:.0003,leakPar:45,glCoh:42,ins:1,costG:1.22,dayCap:10},window.__BAL||{});
 function costOf(k){const D=DEF[k];if(k==='bunker')return bkCost();if(k==='box')return MODE.boxFree||dc('nesteco')?0:D.c;let c=D.c*Math.pow(BAL.costG,count(k));if(k==='reactor'&&MODE.reactorMul)c*=MODE.reactorMul;if(k==='hive'&&MODE.hiveMul)c*=MODE.hiveMul;if(dc('hypergrowth'))c*=.75;if(dc('diversity')&&count(k)>=2)c*=1.15;return Math.round(c)}
-function lockReason(k){const D=DEF[k];if(k==='peptide'){if(dayNum()<3)return'The grey market ships on Day 3. Discreet packaging.';if(count('peptide')>=1)return'One Biohacker Lab. The neighbors are already asking questions.'}if(k==='bunker'){if(!S.fin||!S.fin.phase)return'The bunker contractor only takes calls once the finale starts.';if(count('bunker')>=1)return'One bunker. You are not that kind of founder. Yet.'}if(k==='hole'){if(dayNum()<2)return'Rabbit holes open on Day 2. You are not curious enough yet.';if(count('hole')>=RH.max)return`${RH.max} rabbit holes is the legal limit of curiosity.`}if(['greenhouse','scriptorium','readroom','governor','radionics','rebay','megalith'].includes(k)){const tp=Object.values(RHT).find(t=>t.deep===k);if(!S.rh||!S.rh.deep.includes(k))return`Needs a Deep Blueprint. Dig ${tp.n} to depth ${RH.deepAt}.`;if(count(k)>=1)return'There is only one of these in this timeline.'}if(k==='jobfac'){if(dayNum()<2)return'You are not desperate yet. (Day 2)';if(count('jobfac')>=1)return'One Job Factory is already too many.'}if(k==='lacuna'){if(dayNum()<3)return'The Lacuna Institute opens a field office on Day 3.';if(!count('hive'))return'The Institute needs drones. Build a Swarm Hive first.';if(count('lacuna')>=1)return'One field office is plenty.'}if(k==='hive'){if(dayNum()<(MODE.swarmDay||2))return'The Swarm SDK ships on Day 2.';if(count('hive')>=2)return'Two hives is already a lot of hives.'}if(k==='redteam'){if(!count('hive'))return'Nothing to red-team yet. Build a Swarm Hive first.';if(count('redteam')>=2)return'Two red teams is enough paranoia.'}if(k==='hammock'&&F().phase<1)return'Unlocks at The Acceleration (40% Reality).';if(k==='chronostat'&&F().phase<2)return'Unlocks at Timeline Fracture (65% Reality).';if(D.needs&&!count(D.needs))return'Needs a '+DEF[D.needs].n;if(D.bp&&S.bp<D.bp)return`Needs ${D.bp} Blueprint${D.bp>1?'s':''} (dream for them)`;if(D.unique&&count(k))return'Only one. Reality can only be anchored once.';return null}
+function lockReason(k){const D=DEF[k];{const cl=clOf(k);if(cl>CL())return`Opens at Clearance ${cl} (${CLEAR[cl].n}). Raise the Third Mind.`}if(k==='peptide'){if(count('peptide')>=1)return'One Biohacker Lab. The neighbors are already asking questions.'}if(k==='bunker'){if(!S.fin||!S.fin.phase)return'The bunker contractor only takes calls once the finale starts.';if(count('bunker')>=1)return'One bunker. You are not that kind of founder. Yet.'}if(k==='hole'){if(count('hole')>=RH.max)return`${RH.max} rabbit holes is the legal limit of curiosity.`}if(['greenhouse','scriptorium','readroom','governor','radionics','rebay','megalith'].includes(k)){const tp=Object.values(RHT).find(t=>t.deep===k);if(!S.rh||!S.rh.deep.includes(k))return`Needs a Deep Blueprint. Dig ${tp.n} to depth ${RH.deepAt}.`;if(count(k)>=1)return'There is only one of these in this timeline.'}if(k==='jobfac'){if(count('jobfac')>=1)return'One Job Factory is already too many.'}if(k==='lacuna'){if(!count('hive'))return'The Institute needs drones. Build a Swarm Hive first.';if(count('lacuna')>=1)return'One field office is plenty.'}if(k==='hive'){if(count('hive')>=2)return'Two hives is already a lot of hives.'}if(k==='redteam'){if(!count('hive'))return'Nothing to red-team yet. Build a Swarm Hive first.';if(count('redteam')>=2)return'Two red teams is enough paranoia.'}if(k==='hammock'&&F().phase<1)return'Unlocks at The Acceleration (40% Reality).';if(k==='chronostat'&&F().phase<2)return'Unlocks at Timeline Fracture (65% Reality).';if(D.needs&&!count(D.needs))return'Needs a '+DEF[D.needs].n;if(D.bp&&S.bp<D.bp)return`Needs ${D.bp} Blueprint${D.bp>1?'s':''} (dream for them)`;if(D.unique&&count(k))return'Only one. Reality can only be anchored once.';return null}
 function canPlace(k,i,j){const q=tileAt(i,j);if(!q||!q.v)return'Off the substrate. That is just space.';if(bAt(i,j)||(S.ghost&&S.ghost.i===i&&S.ghost.j===j))return'Occupied. Substrate is single-tenant.';
  const D=DEF[k];if(D.req==='seam'&&q.k!=='seam')return'Drills need a glowing subspace seam.';if(D.req==='ruins'&&q.k!=='ruins'&&!dc('bronze'))return'Monoliths only go on Bronze Age ruins.';
  if(D.req!=='seam'&&q.k==='seam'&&k!=='box')return'Seams are for drills. The elves were very clear.';return true}
@@ -1383,10 +1413,11 @@ function curGoal(){const a=A(),t=a.threats.find(x=>x.sev>=1);
  if(t&&running&&!S.over){const rs=advise(),r=rs.find(r=>r.th===t.k&&r.btn!=='OK')||rs[0];if(r)return{t:r.t,adv:r,warn:1}}
  S.flags=S.flags||{};let ob=S.flags.ob||0;while(ob<OB.length&&OB[ob].done())ob++;S.flags.ob=ob;
  if(ob<OB.length&&!MODE.daily)return OB[ob].g();
+ if(clearReady())return{t:`Clearance ${CL()+1} is ready: raise the Third Mind`,clear:1};
  const d=S.dirs.find(x=>!x.done);if(d)return{t:pt(dirText(d)),prog:dirProgTxt(d),rew:pt(rewTxt(d.rew)),k:d.t==='build'?d.a:null,dir:1};
  return{t:'Raise Reality: build in the REALITY tab',tab:'reality'}}
 function readyOf(b){if(b.off>S.time)return null;if(b.k==='lacuna'&&typeof lacReady==='function'&&lacReady())return{t:'SWEEP READY',c:'#ffd36b'};if(b.k==='hole'&&!b.topic)return{t:'PICK A TOPIC',c:'#b9a6ff'};if(b.k==='jobfac'&&S.jobs&&S.jobs.offer)return{t:'OFFER',c:'#5dff9a'};return null}
-function hudTrim(){const pu=count('drill')+count('reactor')>0||S.pu>=1,bp=count('dream')>0||S.bp>=1;$('#rPu').hidden=!pu;$('#rBp').hidden=!bp;$('#rLp').hidden=true;const ll=$('#labLp'),lt=S.lp>=1?String(Math.floor(S.lp)):'';if(ll.textContent!==lt)ll.textContent=lt;
+function hudTrim(){{const bc=$('#bClear'),t=`◬ ${CL()}`;if(bc.textContent!==t)bc.textContent=t;bc.classList.toggle('rdy',clearReady())}const pu=count('drill')+count('reactor')>0||S.pu>=1,bp=count('dream')>0||S.bp>=1;$('#rPu').hidden=!pu;$('#rBp').hidden=!bp;$('#rLp').hidden=true;const ll=$('#labLp'),lt=S.lp>=1?String(Math.floor(S.lp)):'';if(ll.textContent!==lt)ll.textContent=lt;
  const C=COMMITS[S.ci],bar=$('#mReal .bar');if(bar){let tk=bar.querySelector('.goaltk');if(C){if(!tk){tk=document.createElement('s');tk.className='goaltk';bar.appendChild(tk)}const L=clamp(C.r,1,99)+'%';if(tk.style.left!==L)tk.style.left=L;tk.title=`Day ${C.d} target: ${C.r}%`}else if(tk)tk.remove()}}
 function hudGoal(){hudTrim();const g=curGoal();S._goal=g;const C=COMMITS[S.ci],a=A();
  let tag=C?`Day ${C.d} target: <b>${C.r}%</b> Reality (now ${S.real.toFixed(1)}%)`:MODE.noCommit?'<b>Endless Substrate</b>':'Make it <b>100% real</b>';
@@ -1397,6 +1428,7 @@ function hudGoal(){hudTrim();const g=curGoal();S._goal=g;const C=COMMITS[S.ci],a
  if(g.tile&&running&&!S.over&&(sel==='hand'||sel===g.k)&&!(ADVX.hint&&ADVX.hint.until>now+.5))ADVX.hint={x:g.tile.i+.5,y:g.tile.j+.5,tile:1,until:now+.4}}
 function goalTap(){const g=S._goal;if(!g)return openAdvice();
  if(g.adv){advExec(g.adv,'ui');return}
+ if(g.clear){openClearCard();return}
  if(g.pet){panTo(S.boi.x,S.boi.y);hintAt(S.boi.x,S.boi.y,0);return}
  if(g.k){showCard(g.k);sel=g.k;refreshCards();openSpec(g.k);if(g.tile){panTo(g.tile.i+.5,g.tile.j+.5);hintAt(g.tile.i+.5,g.tile.j+.5,1)}return}
  if(g.tab){trayTab=g.tab;buildCards();return}
@@ -1566,7 +1598,7 @@ function save(){if(!running||S.over)return;try{const o={};for(const k in S)if(![
  localStorage.setItem(SAVE,JSON.stringify(o))}catch(e){}}
 function load(){try{const o=JSON.parse(localStorage.getItem(SAVE));if(!o||o.v!==3)return false;o.lockUntil=0;o.petWarn=0;if(o.swarm){o.swarm.drones=[];o.swarm.rogue=null}if(o.jobs){o.jobs.planes=[];o.jobs.mail=[]}o.hn=null;if(o.lac&&o.lac.away){o.lac.away=null;o.lac.next=0}if(o.fin&&o.fin.items)o.fin.items.forEach(it=>it.born=-9);if(o.fin&&o.fin.basil)o.fin.basil.blink=0;petKey=PETS[o.pet]?o.pet:'cat';PET=PETS[petKey];delete thumbs.box;delete turl.box;newState(o.mode||'standard');S.bld.clear();S.dirs=[];
  for(const k in o)if(!['bld','memoUsed','lore','boi','v','mode','ev'].includes(k))S[k]=o[k];
- for(const b of o.bld){const nb=place(b.k,b.i,b.j,true);Object.assign(nb,b,{off:0})}S.memoUsed=new Set(o.memoUsed);S.lore=new Set(o.lore);S.boi.x=o.boi.x;S.boi.y=o.boi.y;S.boi.st='idle';S.boi.tm=1;S.boi.box=null;S.ev=null;S.evNext=S.time+40;S.pk=[];S.ghost=null;S.over=false;
+ for(const b of o.bld){const nb=place(b.k,b.i,b.j,true);Object.assign(nb,b,{off:0})}if(o.clear==null){let c=1;for(let n=2;n<=6;n++)if(S.real>=CLEAR[n].g)c=n;for(const b of S.bld.values())c=Math.max(c,clOf(b.k));S.clear=c}S.memoUsed=new Set(o.memoUsed);S.lore=new Set(o.lore);S.boi.x=o.boi.x;S.boi.y=o.boi.y;S.boi.st='idle';S.boi.tm=1;S.boi.box=null;S.ev=null;S.evNext=S.time+40;S.pk=[];S.ghost=null;S.over=false;
  for(const q of S.tiles)q.v=q.ring<=S.ring;S.zaps=[];S.bugs=S.bugs||[];S.leaks=S.leaks||{};S.glitches=S.glitches||{};S.decrees=S.decrees||[];S.combos=S.combos||[];for(const g of S.bugs){const b=g.st==='infest'&&S.bld.get(g.t);if(b)b.bugs=(b.bugs||0)+1;else g.st='walk'}if(!S.dirs||!S.dirs.length)S.dirs=[genDir(),genDir(),genDir()];return true}catch(e){return false}}
 function hasSave(){try{const o=JSON.parse(localStorage.getItem(SAVE));return o&&o.v===3?o:null}catch(e){return null}}
 addEventListener('visibilitychange',()=>{if(document.hidden)save()});
@@ -1639,7 +1671,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,cl
 addEventListener('keydown',e=>{if(modal||!running)return;if(e.key==='l'||e.key==='L'){uiPause?closePanel():openPanel();return}if(uiPause)return;if(e.code==='Space'){e.preventDefault();setSpeed(S.speed?0:1)}else if(e.key==='1')setSpeed(1);else if(e.key==='2')setSpeed(2);else if(e.key==='3')setSpeed(3);else if(e.key==='Escape'){sel='hand';refreshCards();closeInspect()}});
 function setSpeed(v){S.speed=v;$('#bPause').classList.toggle('on',v===0);$('#b1').classList.toggle('on',v===1);$('#b2').classList.toggle('on',v>=2);$('#b2').textContent=v===3?'>>>':'>>'}
 $('#bPause').onclick=()=>setSpeed(S.speed===0?1:0);$('#b1').onclick=()=>setSpeed(1);$('#b2').onclick=()=>setSpeed(S.speed===2?3:2);
-trayScroll();$('#bCab').onclick=()=>openCab();$('#cabX').onclick=()=>closeCab();$('#cabO').onclick=e=>{if(e.target.id==='cabO')closeCab()};$('#bSwarm').onclick=()=>{const h=hives()[0];if(h){panTo(h.i+.5,h.j+.5);openInspect(h)}};$('#bNap').onclick=nap;$('#commit').onclick=goalTap;$('#advX').onclick=closeAdvice;$('#advice').onclick=e=>{if(e.target.id==='advice')closeAdvice()};$('#warnFix').onclick=()=>{const r=$('#warnFix')._rec;if(r)advExec(r,'ui')};$('#warnX').onclick=()=>{const t=A().threats[0];if(t)S._warnSnz={k:t.k,until:now+30};$('#warn').hidden=true};$('#bThr').onclick=()=>{if(S&&S.fin&&S.fin.phase)setThr((S.fin.thr+1)%3)};$('#bLab').onclick=openPanel;$('#bSnd').onclick=()=>{sndMode=(sndMode+1)%3;snd=sndMode<2;const B=$('#bSnd');B.innerHTML=['&#9834;','&#9833;','&#10005;'][sndMode];B.title=['Music and sound','Sound effects only','Muted'][sndMode];B.style.opacity=sndMode===2?.5:1;toast(['Music and sound on.','Music off. Sound effects on.','All sound off. Boi purrs silently.'][sndMode],'')};
+trayScroll();$('#bCab').onclick=()=>openCab();$('#cabX').onclick=()=>closeCab();$('#cabO').onclick=e=>{if(e.target.id==='cabO')closeCab()};$('#bSwarm').onclick=()=>{const h=hives()[0];if(h){panTo(h.i+.5,h.j+.5);openInspect(h)}};$('#bNap').onclick=nap;$('#commit').onclick=goalTap;$('#bClear').onclick=openClearCard;$('#advX').onclick=closeAdvice;$('#advice').onclick=e=>{if(e.target.id==='advice')closeAdvice()};$('#warnFix').onclick=()=>{const r=$('#warnFix')._rec;if(r)advExec(r,'ui')};$('#warnX').onclick=()=>{const t=A().threats[0];if(t)S._warnSnz={k:t.k,until:now+30};$('#warn').hidden=true};$('#bThr').onclick=()=>{if(S&&S.fin&&S.fin.phase)setThr((S.fin.thr+1)%3)};$('#bLab').onclick=openPanel;$('#bSnd').onclick=()=>{sndMode=(sndMode+1)%3;snd=sndMode<2;const B=$('#bSnd');B.innerHTML=['&#9834;','&#9833;','&#10005;'][sndMode];B.title=['Music and sound','Sound effects only','Muted'][sndMode];B.style.opacity=sndMode===2?.5:1;toast(['Music and sound on.','Music off. Sound effects on.','All sound off. Boi purrs silently.'][sndMode],'')};
 addEventListener('resize',resize);addEventListener('resize',()=>{const t=$('#tray');if(t)document.documentElement.style.setProperty('--trayh',t.offsetHeight+'px')});
 
 /* ================= v4: HAND, THREATS, DECREES, SECRETS, META, JUICE ================= */
@@ -2610,7 +2642,7 @@ function rvPlace(){const port=H>W*1.1,vis=S&&S.tiles?S.tiles.filter(q=>q.v):[];i
 function rvInit(){return{on:false,copy:[],pend:[],hype:20,funded:0,launches:0,robbed:0,next:0}}
 function RS(){if(!S.rival)S.rival=rvInit();return S.rival}
 const RV_LAUNCH=['TechCrunch called it "visionary."','It has a waitlist of 40,000. 39,000 are bots. 1,000 are Brayden.','He did a 14-tweet thread about it. Tweet 9 is your README.','He renamed it with a .ai domain. Valuation doubled.','A podcast called him "the Steve Jobs of copying you."','His mascot did a dance on the launch video. It was choreographed by your elves, who were paid in exposure.'];
-function rvTick(){if(window.__OFF&&__OFF.rv)return;const R=RS(),T=S.time;if(!R.on){if(dayNum()>=3){R.on=true;R.next=T+rand(60,90);R.copy=[...new Set([...S.bld.values()].map(b=>b.k).filter(k=>ORDER.includes(k)))].slice(0,6);toast('A new island appeared. Brayden raised $40M for "SyberLabs, but with a mascot." He is copying everything you build, one day late.','or');sfx('rift')}return}
+function rvTick(){if(window.__OFF&&__OFF.rv)return;const R=RS(),T=S.time;if(!R.on){if(CL()>=4){R.on=true;R.next=T+rand(60,90);R.copy=[...new Set([...S.bld.values()].map(b=>b.k).filter(k=>ORDER.includes(k)))].slice(0,6);toast('A new island appeared. Brayden raised $40M for "SyberLabs, but with a mascot." He is copying everything you build, one day late.','or');sfx('rift')}return}
  R.hype=Math.min(100,R.hype+.015+.004*R.copy.length+.01*R.funded);if(R.hype>80)addStat('par',.02);
  if(T>=R.next){R.next=T+rand(70,110);if(R.copy.length){const k=pick(R.copy);R.launches++;R.hype=Math.min(100,R.hype+5);addStat('par',1);toast(`Brayden launched "${DEF[k]?DEF[k].n:k}™". ${pick(RV_LAUNCH)} (Paranoia +1)`,'or')}}}
 function rvNewDay(){const R=S.rival;if(!R||!R.on)return;R.copy=R.pend.length?R.pend:R.copy;R.pend=[...new Set([...S.bld.values()].map(b=>b.k).filter(k=>ORDER.includes(k)))].slice(-6)}
@@ -2629,7 +2661,7 @@ const VC_LINES=['The VC checks his phone.','The VC says "interesting" in the bad
 function ddInit(){return{done:[],on:null,funded:0,fails:0}}
 function DDS(){if(!S.demo)S.demo=ddInit();return S.demo}
 function ddTick(){if(window.__OFF&&__OFF.dd)return;const D=DDS(),T=S.time;
- if(!D.on){for(const d of DD.days)if(dayNum()>=d&&!D.done.includes(d)&&dayFrac()>.3&&!S.over){D.done.push(d);const m=MEMO_BY_ID.demoday;m.b=`A partner from Sand Hill Void Capital is floating over to watch your island for 60 seconds. Keep bugs off the island, keep Coherence up, and tap him to pitch. If he sees too many problems, he leaves and funds Brayden instead.`;queue('demoday',2);break}return}
+ if(!D.on){for(const d of DD.days)if(CL()>=4&&dayNum()>=d&&!D.done.includes(d)&&dayFrac()>.3&&!S.over){D.done.push(d);const m=MEMO_BY_ID.demoday;m.b=`A partner from Sand Hill Void Capital is floating over to watch your island for 60 seconds. Keep bugs off the island, keep Coherence up, and tap him to pitch. If he sees too many problems, he leaves and funds Brayden instead.`;queue('demoday',2);break}return}
  const O=D.on;if(O.fake){O.doubt=8}else{O.doubt=clamp(O.doubt+1*S.bugs.length+(S.coh<40?.5:S.coh>60?-.5:0)-.3+(S.rival&&S.rival.hype>60?.2:0),0,100);if(Math.random()<.06)toast(pick(VC_LINES),'')}
  if(O.doubt>=100||T>=O.end)ddEnd()}
 function ddStart(fake){const D=DDS();D.on={end:S.time+DD.dur,doubt:fake?8:25,fake,pitchT:0};sfx('event');toast(fake?'You pointed the dashboard at a spreadsheet you made last night. Every line goes up and to the right. Some go up and to the left. Hopefully he does not notice.':'DEMO DAY. The VC has arrived on a cloud. Squash bugs, keep Coherence up, tap him to pitch.','mg')}
@@ -2672,7 +2704,7 @@ const HK_RES=['3rd place! The judges loved it. The winner was a to-do app.','3rd
 function hkInit(){return{n:0,away:null,nextDay:2,got:[]}}
 function HK(){if(!S.hk)S.hk=hkInit();return S.hk}
 function hkTick(){if(window.__OFF&&__OFF.hk)return;const K=HK(),T=S.time;if(K.away){if(T>=K.away.end)hkEnd();return}
- if(dayNum()>=K.nextDay&&dayFrac()>.45&&!(S.jobs&&S.jobs.job)&&!(S.demo&&S.demo.on)){K.nextDay=dayNum()+1;const m=MEMO_BY_ID.hackathon;m.h=pick(['There is a hackathon this weekend.','SF hackathon. Free pizza. Bad wifi.','Hackathon at a tower full of founders.']);queue('hackathon',1)}}
+ if(CL()>=2&&dayNum()>=K.nextDay&&dayFrac()>.45&&!(S.jobs&&S.jobs.job)&&!(S.demo&&S.demo.on)){K.nextDay=dayNum()+1;const m=MEMO_BY_ID.hackathon;m.h=pick(['There is a hackathon this weekend.','SF hackathon. Free pizza. Bad wifi.','Hackathon at a tower full of founders.']);queue('hackathon',1)}}
 function gadgetTick(){for(const b of S.bld.values()){if(b.k!=='gadget')continue;switch(b.g){case 8:S.ins+=.6;break;case 11:addStat('coh',.03);break;case 12:S.fav=clamp(S.fav+.03,0,100);break;case 0:S.fav=clamp(S.fav+.02,0,100);break;case 1:addStat('coh',.02);break;case 4:addStat('par',.01);break;case 5:S.ins+=.3;break;case 6:if(Math.random()<1/240){S.lp++;float(b.i+.5,b.j+.5,'+1 Lore (peer reviewed)','#b9a6ff')}break}}}
 function gadgetMul(){let m=META.proFounder?1.05:1;for(const b of S.bld.values())if(b.k==='gadget'){if(b.g===4)m*=1.05;else if(b.g===9)m*=1.1;else if(b.g===10)m*=1.08;else if(b.g===13)m*=1.1}if(S.hk&&S.hk.away)m*=.8;return m}
 function hasGadget(g){for(const b of S.bld.values())if(b.k==='gadget'&&b.g===g)return true;return false}
@@ -2997,7 +3029,7 @@ function frame(ts){const rdt=Math.min(.05,(ts-last)/1000);last=ts;now=ts/1000;tr
  musicTick();camTick();render();if(card)drawPreview();hudT+=rdt;if(hudT>.12){hudT=0;hudUpdate()}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 window.__bed=a=>bedAct(a);window.__syber={NB_POS,place,randomEmpty,cam,META,COMBOS,DECREES,spawnBug,squash,showDraft,checkCombos,checkAch,startGrab,dropGrab,slap,get grab(){return grab},get S(){return S},costOf,iso,endGame,step,econ,tryPlace,startGame,showMemo,pet,nap,count,canPlace,bAt,upgrade,buyLore,expand,startEvent,openPanel,closePanel,save,load,LORE,genDir};
-Object.assign(window.__syber,{FIN,F:()=>S.fin,sedate,collapseEcho,blink,takeItem,extinguish,setThr,dropItem,spawnEcho,finTick,finTap,skyPos,shuffle2,fileMemo,openNotice,openCab,closeCab,cabUnread,buyBiscuits,useVial,VIALS,bkBeans,bkBrag,bkSell,bkForever,bkClockTxt,bkSecurity,bkSeal,bkCost,bkSealed,setTopic,rhDoor,holes,drinkTinct,RHT,hkSim,hkFinish,HKG:()=>HKG,ddStart,ddEnd,hnStart,hnEnd,hkStart,hkEnd,rvTick,RV_POS,GADGETS,jfTick,jfOffer,startJob,endJob,lacLaunch,lacReady,lacResolve,openBed,bedAct,hives,setSafety,recallHack,apologize,startHack,swarmTick,SAFE,swRiskHr,comfort,advise,advExec,A,openAdvice,advTick,nestUp,nestUpCost,nests,lowestNest,wantDone,giveTreat,wantTick});
+Object.assign(window.__syber,{clearUp,clearReady,openClearCard,CL,CLEAR,FIN,F:()=>S.fin,sedate,collapseEcho,blink,takeItem,extinguish,setThr,dropItem,spawnEcho,finTick,finTap,skyPos,shuffle2,fileMemo,openNotice,openCab,closeCab,cabUnread,buyBiscuits,useVial,VIALS,bkBeans,bkBrag,bkSell,bkForever,bkClockTxt,bkSecurity,bkSeal,bkCost,bkSealed,setTopic,rhDoor,holes,drinkTinct,RHT,hkSim,hkFinish,HKG:()=>HKG,ddStart,ddEnd,hnStart,hnEnd,hkStart,hkEnd,rvTick,RV_POS,GADGETS,jfTick,jfOffer,startJob,endJob,lacLaunch,lacReady,lacResolve,openBed,bedAct,hives,setSafety,recallHack,apologize,startHack,swarmTick,SAFE,swRiskHr,comfort,advise,advExec,A,openAdvice,advTick,nestUp,nestUpCost,nests,lowestNest,wantDone,giveTreat,wantTick});
 }
 </script>
 </body>
