@@ -318,7 +318,7 @@ export const siteMap = [
     { label: 'PSYCHO SYBER', note: 'Browser game: six stages, and the last has no exit', href: '/psycho-syber/' },
     { label: 'Satisfactions', note: 'Fifteen tactile scenes with sound, in three rounds', href: '/satisfactions/' },
     { label: 'SYBER TYCOON', note: 'Isometric browser game: build and run an AI lab', href: '/tycoon/' },
-    { label: 'SyberZoo Parade', note: 'Pixel creatures grown from genomes, marching in routines you edit', href: '/parade/' },
+    { label: 'SyberZoo Parade', note: 'Candy dinosaurs and zoo creatures, marching in routines you edit', href: '/parade/' },
     { label: 'Email', note: EMAIL, href: CONTACT },
   ] },
   { title: 'Account', items: [

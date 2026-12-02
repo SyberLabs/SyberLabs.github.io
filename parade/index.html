@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SyberZoo Parade</title>
-<meta name="description" content="SyberZoo Parade: pixel creatures grown in the browser from SyberZoo genomes, marching in drill routines you can edit beat by beat. Your routine is kept on this device.">
+<meta name="description" content="SyberZoo Parade: thirty dinosaur species and the SyberZoo creatures, grown in the browser in candy colours and marching in drill routines you can edit beat by beat. Your routine is kept on this device.">
 <link rel="canonical" href="https://syberlabs.io/parade/">
 <meta name="theme-color" content="#0b1220">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -107,7 +107,7 @@ details.io textarea { width: 100%; min-height: 110px; font-family: var(--f-mono)
   <header class="top">
     <p class="home"><a href="/">SyberLabs</a></p>
     <h1 class="brand">SYBERZOO <span>PARADE</span></h1>
-    <p class="sub">Every marcher is grown live from its genome by the SyberZoo engine and drawn by the direct pixel renderer. Stack moves into a routine below; tap a creature on the ground to meet it.</p>
+    <p class="sub">Thirty dinosaur species and the SyberZoo creatures, each grown live on the zoo's skeleton kit and drawn in its own candy flavour. Stack moves into a routine below; tap a marcher to meet it.</p>
   </header>
 
   <section class="stage-wrap" id="stageWrap">
@@ -152,10 +152,11 @@ details.io textarea { width: 100%; min-height: 110px; font-family: var(--f-mono)
     <div class="col">
       <section class="card" aria-labelledby="hCast">
         <h2 id="hCast">CAST</h2>
-        <div class="row"><span class="lbl">Who</span><div class="seg" id="srcSeg" role="group" aria-label="Who marches"><button type="button" data-v="ref">One per class</button><button type="button" data-v="mix">Mixed</button><button type="button" data-v="wild">Wild</button></div></div>
-        <div class="row"><label class="lbl" for="count2">How many</label><input type="range" id="count2" min="4" max="36" step="1"><span class="val" id="countVal"></span></div>
+        <div class="row"><span class="lbl">Who</span><div class="seg" id="srcSeg" role="group" aria-label="Who marches"><button type="button" data-v="dino">Dinosaurs</button><button type="button" data-v="mix">Mixed</button><button type="button" data-v="ref">Zoo classes</button><button type="button" data-v="wild">Wild</button></div></div>
+        <div class="row"><span class="lbl">Colour</span><div class="seg" id="colourSeg" role="group" aria-label="Colours"><button type="button" data-v="candy">Candy</button><button type="button" data-v="genome">From genes</button></div></div>
+        <div class="row"><label class="lbl" for="count2">How many</label><input type="range" id="count2" min="4" max="48" step="1"><span class="val" id="countVal"></span></div>
         <div class="row"><label class="lbl" for="seed">Seed</label><input type="number" id="seed" min="1" max="999999"><button class="btn" id="reroll" type="button">New cast</button></div>
-        <div class="row"><label class="lbl" for="order">Order</label><select id="order"><option value="cast">As grown</option><option value="phylum">By phylum</option><option value="size">Biggest first</option><option value="small">Smallest first</option><option value="hue">By colour</option><option value="speed">Fastest first</option></select></div>
+        <div class="row"><label class="lbl" for="order">Order</label><select id="order"><option value="cast">As grown</option><option value="phylum">By kind</option><option value="size">Biggest first</option><option value="small">Smallest first</option><option value="hue">By colour</option><option value="speed">Fastest first</option></select></div>
       </section>
       <section class="card" aria-labelledby="hLook">
         <h2 id="hLook">LOOK</h2>
@@ -2892,6 +2893,344 @@ function pxMirror(fr, w, h) {
   return o;
 }
 
+// ---------- Parade dinosaurs: 30 species on the SyberZoo skeleton kit, plus a candy palette ----------
+// Built from the same primitives as phyla.js (pCap, pEll, pTri, ik2, phyBase, phyFinish), so the
+// pixel renderer draws them exactly like the zoo's own vertebrates. Lives in the parade folder only.
+
+// plan: biped, quad or flyer. P overrides the plan's proportions (in units of z). F lists features.
+const DINO_BIPED = { T: 2.2, rT: 0.72, legL: 2.2, armL: 0.9, neckL: 0.8, neckA: -0.7, neckR: 0.6, hl: 0.9, hh: 0.62, snout: 0.6, tailL: 3.0, tailR: 0.55, tilt: 0.15, tailDrop: 0.05 };
+const DINO_QUAD = { T: 3.0, rT: 0.95, legH: 1.9, legF: 1.7, neckL: 0.9, neckA: -0.4, neckR: 0.6, hl: 0.8, hh: 0.65, snout: 0.4, tailL: 2.8, tailR: 0.6, arch: 0.1, tailDrop: 0.1 };
+const DINO_FLYER = { T: 1.6, rT: 0.55, neckL: 1.0, neckA: -0.8, neckR: 0.5, hl: 0.95, hh: 0.5, snout: 1.4, span: 4.0, legL: 0.9, tailL: 0.4, tailR: 0.4 };
+const DINOS = [
+  { name: 'Tyrannosaurus', clade: 'Theropoda', plan: 'biped', z: 2.4, sc: 3, pred: 1, P: { rT: 0.75, hl: 1.6, hh: 0.75, snout: 0.5, armL: 0.45, neckL: 0.55, neckA: -0.45, legL: 2.3, tailL: 3.2 }, F: ['teeth'] },
+  { name: 'Velociraptor', clade: 'Dromaeosauridae', plan: 'biped', z: 1.25, sc: 1, pred: 1, P: { rT: 0.45, hl: 0.8, hh: 0.5, snout: 0.75, armL: 1.15, legL: 2.0, tailL: 3.4, tailR: 0.4, tailDrop: -0.04 }, F: ['teeth', 'feathers', 'sickle'] },
+  { name: 'Deinonychus', clade: 'Dromaeosauridae', plan: 'biped', z: 1.6, sc: 1, pred: 1, P: { rT: 0.52, hl: 0.95, hh: 0.58, snout: 0.6, armL: 1.25, legL: 2.1, tailL: 3.3, tailR: 0.42, tailDrop: -0.03 }, F: ['teeth', 'feathers', 'sickle'] },
+  { name: 'Allosaurus', clade: 'Theropoda', plan: 'biped', z: 2.0, sc: 2, pred: 1, P: { rT: 0.65, hl: 1.2, hh: 0.62, snout: 0.7, armL: 0.8 }, F: ['teeth', 'browKnobs'] },
+  { name: 'Carnotaurus', clade: 'Theropoda', plan: 'biped', z: 1.9, sc: 2, pred: 1, P: { rT: 0.6, hl: 1.0, hh: 0.85, snout: 0.35, armL: 0.3, legL: 2.4 }, F: ['teeth', 'bullHorns'] },
+  { name: 'Dilophosaurus', clade: 'Theropoda', plan: 'biped', z: 1.7, sc: 2, pred: 1, P: { rT: 0.52, neckL: 1.05, hl: 1.0, hh: 0.55, snout: 0.75 }, F: ['teeth', 'crestDouble'] },
+  { name: 'Spinosaurus', clade: 'Theropoda', plan: 'biped', z: 2.5, sc: 3, pred: 1, P: { rT: 0.62, snout: 1.35, hh: 0.45, hl: 1.1, tilt: 0.25, neckL: 1.0, armL: 1.0 }, F: ['teeth', 'sail'] },
+  { name: 'Baryonyx', clade: 'Theropoda', plan: 'biped', z: 2.0, sc: 2, pred: 1, P: { rT: 0.6, snout: 1.15, hh: 0.45, hl: 1.0, neckL: 1.1, armL: 1.2 }, F: ['teeth', 'thumbClaw'] },
+  { name: 'Gallimimus', clade: 'Ornithomimidae', plan: 'biped', z: 1.6, sc: 1, pred: 0, P: { rT: 0.66, legL: 2.6, neckL: 1.6, neckA: -1.0, hl: 0.7, hh: 0.5, snout: 0.8, armL: 0.95, tailL: 2.6 }, F: ['beak'] },
+  { name: 'Compsognathus', clade: 'Theropoda', plan: 'biped', z: 0.95, sc: 0, pred: 1, P: { rT: 0.45, neckL: 1.0, hl: 0.75, hh: 0.55, tailL: 3.3, tailR: 0.45 }, F: ['teeth'] },
+  { name: 'Therizinosaurus', clade: 'Therizinosauria', plan: 'biped', z: 2.2, sc: 3, pred: 0, P: { rT: 1.0, tilt: 0.45, neckL: 1.4, neckA: -0.9, hl: 0.65, hh: 0.55, snout: 0.5, armL: 1.6, tailL: 1.8, legL: 2.0 }, F: ['beak', 'claws', 'feathers'] },
+  { name: 'Oviraptor', clade: 'Oviraptorosauria', plan: 'biped', z: 1.3, sc: 1, pred: 0, P: { rT: 0.5, neckL: 1.1, neckA: -0.9, hl: 0.7, hh: 0.9, snout: 0.25, armL: 1.0, tailL: 2.4 }, F: ['beak', 'crestOvi', 'feathers'] },
+  { name: 'Pachycephalosaurus', clade: 'Pachycephalosauria', plan: 'biped', z: 1.6, sc: 2, pred: 0, P: { rT: 0.62, hl: 0.8, hh: 0.8, snout: 0.35, armL: 0.6 }, F: ['beak', 'dome'] },
+  { name: 'Parasaurolophus', clade: 'Hadrosauridae', plan: 'biped', z: 2.1, sc: 3, pred: 0, P: { rT: 0.75, armL: 1.3, tilt: -0.05, neckL: 1.0, hl: 0.95, snout: 0.7 }, F: ['duckbill', 'crestTube'] },
+  { name: 'Corythosaurus', clade: 'Hadrosauridae', plan: 'biped', z: 2.0, sc: 3, pred: 0, P: { rT: 0.75, armL: 1.3, tilt: -0.05, neckL: 1.0, hl: 0.9, snout: 0.65 }, F: ['duckbill', 'crestHelmet'] },
+  { name: 'Iguanodon', clade: 'Ornithopoda', plan: 'biped', z: 2.1, sc: 3, pred: 0, P: { rT: 0.8, armL: 1.45, tilt: 0.05, snout: 0.75, hl: 1.0 }, F: ['beak', 'thumbSpike'] },
+  { name: 'Ouranosaurus', clade: 'Ornithopoda', plan: 'biped', z: 2.0, sc: 3, pred: 0, P: { rT: 0.72, armL: 1.35, tilt: 0.05, snout: 0.8, hl: 0.95 }, F: ['duckbill', 'hump', 'thumbSpike'] },
+  { name: 'Edmontosaurus', clade: 'Hadrosauridae', plan: 'quad', z: 2.2, sc: 3, pred: 0, P: { legF: 1.35, legH: 2.1, neckL: 1.1, neckA: -0.55, hl: 1.0, snout: 0.85, tailL: 3.2, arch: 0.2 }, F: ['duckbill'] },
+  { name: 'Brachiosaurus', clade: 'Sauropoda', plan: 'quad', z: 2.6, sc: 3, pred: 0, P: { legF: 2.6, legH: 2.1, neckL: 3.4, neckA: -1.15, neckR: 0.55, hl: 0.55, snout: 0.3, tailL: 2.3, rT: 0.9 }, F: ['nasalArch', 'pillar'] },
+  { name: 'Diplodocus', clade: 'Sauropoda', plan: 'quad', z: 2.4, sc: 3, pred: 0, P: { legF: 1.6, legH: 2.0, neckL: 3.6, neckA: -0.25, tailL: 5.0, tailR: 0.5, hl: 0.5, snout: 0.45, rT: 0.85, arch: 0.25 }, F: ['pillar', 'whip'] },
+  { name: 'Apatosaurus', clade: 'Sauropoda', plan: 'quad', z: 2.6, sc: 3, pred: 0, P: { legF: 1.8, legH: 2.0, rT: 1.1, neckL: 2.8, neckA: -0.45, neckR: 0.75, tailL: 4.0, hl: 0.55, snout: 0.4, arch: 0.2 }, F: ['pillar', 'whip'] },
+  { name: 'Stegosaurus', clade: 'Stegosauria', plan: 'quad', z: 2.2, sc: 3, pred: 0, P: { legF: 1.1, legH: 2.0, arch: 0.35, neckL: 0.55, neckA: 0.15, hl: 0.5, hh: 0.6, snout: 0.35, tailL: 2.6 }, F: ['beak', 'plates', 'thagomizer'] },
+  { name: 'Kentrosaurus', clade: 'Stegosauria', plan: 'quad', z: 1.7, sc: 2, pred: 0, P: { legF: 1.2, legH: 1.9, arch: 0.3, neckL: 0.55, neckA: 0.1, hl: 0.5, snout: 0.35, tailL: 2.7 }, F: ['beak', 'platesSmall', 'spikes', 'thagomizer'] },
+  { name: 'Ankylosaurus', clade: 'Ankylosauria', plan: 'quad', z: 2.1, sc: 3, pred: 0, P: { T: 3.2, rT: 1.05, legF: 1.0, legH: 1.1, neckL: 0.3, neckA: 0, hl: 0.7, hh: 0.7, snout: 0.3, tailL: 2.6, arch: 0.15 }, F: ['beak', 'armor', 'club'] },
+  { name: 'Triceratops', clade: 'Ceratopsidae', plan: 'quad', z: 2.3, sc: 3, pred: 0, P: { rT: 1.0, legF: 1.4, legH: 1.7, neckL: 0.3, neckA: 0.05, hl: 1.3, hh: 0.8, snout: 0.45, tailL: 2.2 }, F: ['beak', 'frill', 'horns3'] },
+  { name: 'Styracosaurus', clade: 'Ceratopsidae', plan: 'quad', z: 2.1, sc: 3, pred: 0, P: { rT: 0.95, legF: 1.4, legH: 1.7, neckL: 0.3, neckA: 0.05, hl: 1.2, hh: 0.8, snout: 0.45, tailL: 2.2 }, F: ['beak', 'frill', 'frillSpikes', 'noseHorn'] },
+  { name: 'Protoceratops', clade: 'Ceratopsia', plan: 'quad', z: 1.3, sc: 1, pred: 0, P: { rT: 0.8, legF: 1.3, legH: 1.6, neckL: 0.3, neckA: 0.05, hl: 1.1, hh: 0.85, snout: 0.35, tailL: 2.0 }, F: ['beak', 'frillSmall'] },
+  { name: 'Pteranodon', clade: 'Pterosauria', plan: 'flyer', z: 1.6, sc: 2, pred: 1, P: { span: 4.2, snout: 1.6 }, F: ['beak', 'crestBack'] },
+  { name: 'Quetzalcoatlus', clade: 'Pterosauria', plan: 'flyer', z: 2.0, sc: 3, pred: 1, P: { span: 5.0, neckL: 2.0, neckA: -0.6, snout: 1.8, hh: 0.55 }, F: ['beak', 'crestSmall'] },
+  { name: 'Archaeopteryx', clade: 'Avialae', plan: 'flyer', z: 1.0, sc: 0, pred: 1, P: { span: 3.0, snout: 0.5, hl: 0.7, hh: 0.6, neckL: 0.6, tailL: 2.0, tailR: 0.35 }, F: ['teeth', 'feathers', 'featherWing'] },
+];
+const DINO_PLAN = { biped: DINO_BIPED, quad: DINO_QUAD, flyer: DINO_FLYER };
+const DINO_CLADES = [...new Set(DINOS.map(d => d.clade))];
+
+// Nerds-style candy colours, each its own flavour
+const CANDY = [
+  ['Cherry', '#ff2d55'], ['Grape', '#9b4dff'], ['Blue Raspberry', '#1e8bff'], ['Lemon', '#ffe11a'], ['Orange', '#ff8a1a'],
+  ['Lime', '#7ce81e'], ['Strawberry', '#ff6fb0'], ['Tropical Punch', '#ff2bd6'], ['Green Apple', '#20d860'], ['Teal Twist', '#18d6c8'],
+  ['Peach', '#ffab7a'], ['Berry', '#5a4cff'], ['Bubblegum', '#ff9be0'], ['Sky', '#5cd0ff'], ['Mango', '#ffc21a'],
+  ['Plum', '#c13cff'], ['Cotton Candy', '#b9a0ff'], ['Fruit Punch', '#ff3b2f'], ['Lilac', '#e0a8ff'], ['Seafoam', '#7af5c8'],
+  ['Tangerine', '#ff6a00'], ['Raspberry', '#d4145a'], ['Blueberry', '#2f56ff'], ['Banana', '#fff27a'],
+];
+function hex2hsl(x) {
+  const n = parseInt(x.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  if (!d) return [0, 0, l * 100];
+  const s = d / (1 - Math.abs(2 * l - 1));
+  let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(h * 60 + 360) % 360, s * 100, l * 100];
+}
+function candyPalette(g, tr, o) {
+  const base = pxPalette0(g, tr, o);
+  const [h, s0] = hex2hsl(CANDY[g.candy % CANDY.length][1]);
+  const s = Math.max(80, s0);
+  const yel = Math.max(0, Math.cos((h - 75) * Math.PI / 90)); // yellows need a darker floor to keep their shape
+  const body = pxRamp(h, s, { lo: 18 - yel * 4, hi: 78 + yel * 8, cool: 16, warm: 4, warmTo: h });
+  const alt = pxRamp(h, s * 0.9, { lo: 40, hi: 92, cool: 6, warm: 4, warmTo: h });   // the sugar bumps: a lighter tint
+  const limb = pxRamp(h, s, { lo: 14, hi: 82, cool: 22, warm: 4, warmTo: h });
+  return Object.assign(base, {
+    h, h2: h, s, body, alt, limb, hue: h,
+    rim: hsl2rgb(h, s * 0.8, 34), ink: hsl2rgb(hueToward(h, 262, 50), 55, 9), inkLit: hsl2rgb(h, Math.min(90, s), 22),
+    pupil: [20, 14, 34], iris: hsl2rgb((h + 180) % 360, 70, 45),
+  });
+}
+const pxPalette0 = pxPalette;
+pxPalette = function (g, tr, o) { return g && g.candy !== undefined ? candyPalette(g, tr, o) : pxPalette0(g, tr, o); };
+
+// ---------- the rig ----------
+function dinoParams(sp, g) {
+  const rnd = mulberry32(((g.hash || 1) ^ 0x5bd1e995) >>> 0);
+  const P = Object.assign({}, DINO_PLAN[sp.plan], sp.P);
+  const j = (lo, hi) => lo + rnd() * (hi - lo);
+  for (const k of ['T', 'rT', 'legL', 'legH', 'legF', 'armL', 'neckL', 'hl', 'snout', 'tailL', 'span']) if (P[k] !== undefined) P[k] *= j(0.9, 1.1);
+  P.disp = (g.sex ? 1.18 : 0.9) * j(0.9, 1.1);   // display parts: crests, frills, sails, plates
+  P.zj = j(0.92, 1.08);
+  return P;
+}
+function dinoMorph(key, g, tr) {
+  const sp = DINOS[g.dino % DINOS.length];
+  const tr2 = Object.assign({}, tr, { phy: 4, cls: 0, sizeClass: sp.sc, predator: !!sp.pred, eyes: 2 });
+  const m = phyBase('dino' + g.dino + ':' + g.hash, g, tr2);
+  const P = dinoParams(sp, g), F = new Set(sp.F);
+  m.z = Math.max(1.5, sp.z * 1.3) * P.zj; m.rays = false; m.halo = false; m.glitch = 0; m.pred = !!sp.pred;
+  m.eyeCh = sp.pred ? '●' : '◉';
+  const pats = [3, 3, 3, 9, 1, 0];
+  m.pat = pats[(g.hash >>> 3) % pats.length];
+  m.k = 0.26;
+  m.parts.push(sp.name, sp.clade);
+  if (sp.plan === 'flyer') dinoFlyer(m, P, F); else dinoWalker(m, P, F, sp.plan === 'biped');
+  const big = F.has('sail') || F.has('crestTube') || F.has('frill') || F.has('frillSpikes') || F.has('plates');
+  return phyFinish(m, [1.4 + (F.has('club') || F.has('thagomizer') ? 0.8 : 0), 1.3, 1.4 + (big ? 1.2 : 0.4), 0.8]);
+}
+
+// head on the end of the neck: skull, snout, jaw, and whatever the species wears on its head
+function dinoHead(m, P, F, nt, f, Pr) {
+  const z = m.z, hl = P.hl * z * 1.12, hh = hl * P.hh, D = P.disp;
+  const hc = [nt[0] + hl * 0.25, nt[1] - hh * 0.1];
+  const sl = hl * P.snout;
+  const sn = [hc[0] + hl * 0.4 + sl, hc[1] + hh * (F.has('duckbill') ? 0.2 : 0.12)];
+  const tipR = F.has('beak') ? hh * 0.13 : F.has('duckbill') ? hh * 0.3 : hh * 0.24;
+  Pr.push(pEll(hc[0], hc[1], hl * 0.6, hh * 0.52, { front: 1 }));
+  Pr.push(pCap(hc[0] + hl * 0.2, hc[1] - hh * 0.05, sn[0], sn[1], hh * 0.42, tipR, { front: 1 }));
+  const open = m.pred && f % 2 ? 0.3 : 0.07;
+  const jt = [sn[0] - 0.12 * z - sl * 0.1, sn[1] + hh * 0.2 + open * Math.max(hl, sl)];
+  Pr.push(pCap(hc[0], hc[1] + hh * 0.28, jt[0], jt[1], hh * 0.3, Math.min(tipR, hh * 0.16), { dim: 0.8 }));
+  if (F.has('dome')) Pr.push(pEll(hc[0] - hl * 0.05, hc[1] - hh * 0.42, hl * 0.55 * D, hh * 0.55 * D, { pat: 1 }));
+  if (F.has('crestTube')) Pr.push(pCap(hc[0], hc[1] - hh * 0.35, hc[0] - hl * 1.4 * D, hc[1] - hh * 1.25 * D, hh * 0.2, hh * 0.15, { pat: 1, k: 0.1 }));
+  if (F.has('crestHelmet')) Pr.push(pEll(hc[0] + hl * 0.05, hc[1] - hh * 0.75, hl * 0.45 * D, hh * 0.6 * D, { pat: 1 }));
+  if (F.has('crestDouble')) for (const dx of [-0.25, 0.05]) Pr.push(pTri(hc[0] + hl * (dx - 0.35), hc[1] - hh * 0.4, hc[0] + hl * (dx + 0.75), hc[1] - hh * 0.35, hc[0] + hl * (dx - 0.1), hc[1] - hh * 1.25 * D, { pat: 1, k: 0.08 }));
+  if (F.has('crestOvi')) Pr.push(pTri(hc[0] - hl * 0.35, hc[1] - hh * 0.3, hc[0] + hl * 0.35, hc[1] - hh * 0.35, hc[0] - hl * 0.05, hc[1] - hh * 1.4 * D, { pat: 1, k: 0.1 }));
+  if (F.has('crestBack')) Pr.push(pTri(hc[0] - hl * 0.1, hc[1] - hh * 0.35, hc[0] + hl * 0.25, hc[1] - hh * 0.25, hc[0] - hl * 1.9 * D, hc[1] - hh * 1.0 * D, { pat: 1, k: 0.06 }));
+  if (F.has('crestSmall')) Pr.push(pTri(hc[0] - hl * 0.2, hc[1] - hh * 0.35, hc[0] + hl * 0.4, hc[1] - hh * 0.3, hc[0] - hl * 0.3, hc[1] - hh * 1.1 * D, { pat: 1, k: 0.06 }));
+  if (F.has('nasalArch')) Pr.push(pEll(hc[0] + hl * 0.1, hc[1] - hh * 0.45, hl * 0.32, hh * 0.38, { pat: 1 }));
+  if (F.has('frill') || F.has('frillSmall')) {
+    const fs = F.has('frill') ? 1 : 0.65;
+    Pr.push(pEll(hc[0] - hl * 0.55, hc[1] - hh * 0.35 * fs, hl * 0.5 * fs * D, hh * 1.3 * fs * D, { pat: 1, dim: 0.85 }));
+  }
+  if (F.has('frillSpikes')) for (let i = 0; i < 5; i++) {
+    const an = -2.6 + i * 0.42, cx = hc[0] - hl * 0.55, cy = hc[1] - hh * 0.35, ra = hl * 0.5 * D, rb = hh * 1.3 * D;
+    const bx = cx + Math.cos(an) * ra * 0.85, by = cy + Math.sin(an) * rb * 0.85, tx = cx + Math.cos(an) * (ra + hl * 0.55), ty = cy + Math.sin(an) * (rb + hl * 0.55);
+    Pr.push(pTri(bx - hl * 0.1, by, bx + hl * 0.1, by, tx, ty, { pat: 1, k: 0.05 }));
+  }
+  return { hc, sn, jt, hl, hh };
+}
+function dinoHeadDetails(m, F, H, api) {
+  const { hc, sn, jt, hl, hh } = H, z = m.z;
+  api.mark(hc[0] + hl * 0.15, hc[1] - hh * 0.15, m.eyeCh, 'eye'); api.A(hc[0] + hl * 0.15, hc[1] - hh * 0.15, 'eye');
+  if (F.has('teeth')) { api.mark(lerp(hc[0], sn[0], 0.6), sn[1] + hh * 0.28, 'W', 'mouth'); api.A(lerp(hc[0], sn[0], 0.6), sn[1] + hh * 0.28, 'toothed jaws'); }
+  else api.A(sn[0] - 0.1, sn[1], F.has('duckbill') ? 'duck bill' : 'beak');
+  if (F.has('horns3') || F.has('noseHorn')) { const b = [lerp(hc[0], sn[0], 0.62), sn[1] - hh * 0.35]; api.poly([b, [b[0] + hl * 0.15, b[1] - hh * (F.has('noseHorn') ? 1.1 : 0.55)]], 3, 0.2); api.A(b[0], b[1], 'nose horn'); }
+  if (F.has('horns3')) { for (const dx of [0, 0.18]) api.poly([[hc[0] + hl * (dx - 0.05), hc[1] - hh * 0.45], [hc[0] + hl * (dx + 0.35), hc[1] - hh * 1.2], [hc[0] + hl * (dx + 0.95), hc[1] - hh * 1.45]], 3, 0.2); api.A(hc[0] + hl * 0.3, hc[1] - hh * 1.1, 'brow horns'); }
+  if (F.has('bullHorns')) { api.poly([[hc[0] - hl * 0.05, hc[1] - hh * 0.45], [hc[0] - hl * 0.25, hc[1] - hh * 1.0], [hc[0] + hl * 0.05, hc[1] - hh * 1.25]], 3, 0.24); api.A(hc[0], hc[1] - hh * 1.0, 'bull horns'); }
+  if (F.has('browKnobs')) { api.poly([[hc[0] + hl * 0.05, hc[1] - hh * 0.42], [hc[0] + hl * 0.22, hc[1] - hh * 0.8]], 3, 0.18); api.A(hc[0] + hl * 0.1, hc[1] - hh * 0.7, 'brow knobs'); }
+  if (F.has('dome')) api.A(hc[0], hc[1] - hh * 0.8, 'bone dome');
+  if (F.has('crestTube')) api.A(hc[0] - hl * 0.8, hc[1] - hh * 0.9, 'tube crest');
+  if (F.has('crestHelmet')) api.A(hc[0], hc[1] - hh * 1.0, 'helmet crest');
+  if (F.has('crestDouble')) api.A(hc[0], hc[1] - hh * 0.9, 'twin crests');
+  if (F.has('frill') || F.has('frillSmall')) api.A(hc[0] - hl * 0.6, hc[1] - hh * 0.9, 'neck frill');
+}
+// four-legged and two-legged walkers share one rig
+function dinoWalker(m, P, F, biped) {
+  const z = m.z, D = P.disp;
+  const T = P.T * z, rT = P.rT * z, tailL = P.tailL * z, neckL = P.neckL * z;
+  const legH = (biped ? P.legL : P.legH) * z, legF = biped ? 0 : P.legF * z, armL = biped ? P.armL * z : 0;
+  m.build = f => {
+    const ph = f * Math.PI / 2, bob = f % 2 ? -0.06 * z : 0, Pr = [], G = {};
+    let hip, sh, mid, ground;
+    if (biped) {
+      hip = [0, bob]; ground = rT * 0.3 + legH * 0.93;
+      sh = [T * Math.cos(P.tilt), bob - T * Math.sin(P.tilt)];
+      mid = [(hip[0] + sh[0]) / 2, (hip[1] + sh[1]) / 2 + rT * 0.15];
+    } else {
+      hip = [-T / 2, bob]; ground = rT * 0.35 + legH * 0.93;
+      sh = [T / 2, ground - rT * 0.35 - legF * 0.93 + bob];
+      mid = [0, (hip[1] + sh[1]) / 2 - rT * P.arch];
+    }
+    G.ground = ground;
+    const leg = (hx, hy, phase, front, far, L, r0) => {
+      const pillar = F.has('pillar');
+      const stride = (biped ? 0.55 : 0.42) * z * (pillar ? 0.7 : 1);
+      const fx = hx + (front ? 0.1 : -0.05) * z + Math.cos(phase) * stride, fy = ground - Math.max(0, Math.sin(phase)) * 0.35 * z;
+      const k = ik2(hx, hy, fx, fy, L * 0.52, L * 0.53, biped || !front ? 1 : -1);
+      const o = far ? { dim: 0.55 } : { front: 1 };
+      const toe = pillar ? 0.18 : biped ? 0.5 : 0.35;
+      Pr.push(pCap(hx, hy, k[0], k[1], r0, r0 * 0.68, o), pCap(k[0], k[1], k[2], k[3], r0 * 0.6, r0 * (pillar ? 0.55 : 0.4), o), pCap(k[2], k[3], k[2] + toe * z, k[3] + 0.04, r0 * (pillar ? 0.5 : 0.34), r0 * 0.24, o));
+      return { knee: [k[0], k[1]], foot: [k[2], k[3]] };
+    };
+    const off = 0.28 * z;
+    if (biped) {
+      const r0 = rT * 0.62;
+      G.legs = [leg(hip[0] + off, hip[1] + rT * 0.3, ph + Math.PI, false, true, legH, r0), leg(hip[0], hip[1] + rT * 0.35, ph, false, false, legH, r0)];
+    } else {
+      const rh = rT * 0.52, rf = rT * (F.has('pillar') ? 0.5 : 0.45);
+      G.legs = [leg(hip[0] + off, hip[1] + rT * 0.3, ph + Math.PI, false, true, legH, rh), leg(sh[0] + off, sh[1] + rT * 0.3, ph, true, true, legF, rf),
+        leg(hip[0], hip[1] + rT * 0.35, ph, false, false, legH, rh), leg(sh[0], sh[1] + rT * 0.35, ph + Math.PI, true, false, legF, rf)];
+    }
+    // tail
+    const tp = [hip], trr = [rT * 0.75], nS = F.has('whip') ? 7 : 5;
+    for (let s = 1; s <= nS; s++) {
+      const u = s / nS, droop = P.tailDrop + (F.has('whip') ? 0.12 * u : 0);
+      tp.push([hip[0] - tailL * u, hip[1] + tailL * u * droop + Math.sin(ph + u * 2.6) * 0.28 * z * u]);
+      trr.push(lerp(rT * P.tailR * 1.1, (F.has('whip') ? 0.05 : 0.11) * z, Math.pow(u, 0.75)));
+    }
+    Pr.push(...pChain(tp, trr));
+    G.tp = tp;
+    // body
+    Pr.push(pCap(hip[0], hip[1], mid[0], mid[1], rT * 0.92, rT), pCap(mid[0], mid[1], sh[0], sh[1], rT, rT * (biped ? 0.7 : 0.85)));
+    // neck and head
+    const nb = [sh[0] + rT * (biped ? 0.2 : 0.3), sh[1] - rT * 0.15];
+    const nt = [nb[0] + Math.cos(P.neckA) * neckL, nb[1] + Math.sin(P.neckA) * neckL + (f % 2 ? 0.05 : 0)];
+    const nm = [(nb[0] + nt[0]) / 2 + 0.08 * z, (nb[1] + nt[1]) / 2 - 0.12 * z * (neckL > 2 * z ? 2 : 1)];
+    const nR = rT * P.neckR, hh0 = P.hl * z * P.hh;
+    Pr.push(pCap(nb[0], nb[1], nm[0], nm[1], nR, lerp(nR, hh0 * 0.5, 0.5)), pCap(nm[0], nm[1], nt[0], nt[1], lerp(nR, hh0 * 0.5, 0.5), hh0 * 0.45));
+    const H = dinoHead(m, P, F, nt, f, Pr);
+    // arms on a biped
+    if (biped) {
+      G.arms = [];
+      for (let i = 0; i < 2; i++) {
+        const far = i === 0, sp0 = [sh[0] - rT * 0.1 + (far ? 0.2 * z : 0), sh[1] + rT * 0.45];
+        const phase = ph + (far ? 0 : Math.PI);
+        const hx = sp0[0] + armL * 0.55 + Math.sin(phase) * 0.12 * z, hy = sp0[1] + armL * 0.7;
+        const k = ik2(sp0[0], sp0[1], hx, hy, armL * 0.5, armL * 0.52, -1), o = far ? { dim: 0.55 } : { front: 1 };
+        const ar = Math.max(0.14 * z, rT * 0.28);
+        Pr.push(pCap(sp0[0], sp0[1], k[0], k[1], ar, ar * 0.8, o), pCap(k[0], k[1], k[2], k[3], ar * 0.8, ar * 0.6, o));
+        G.arms.push({ elbow: [k[0], k[1]], hand: [k[2], k[3]] });
+      }
+    }
+    // backs
+    const back = u => { const x = lerp(hip[0], sh[0], u), y = (u < 0.5 ? lerp(hip[1], mid[1], u * 2) : lerp(mid[1], sh[1], u * 2 - 1)); return [x, y - rT * 0.85]; };
+    if (F.has('plates') || F.has('platesSmall')) {
+      const n = F.has('plates') ? 8 : 6, big = (F.has('plates') ? 1.1 : 0.7) * rT * D;
+      G.plates = [];
+      for (let i = 0; i < n; i++) {
+        const u = -0.25 + i / (n - 1) * 1.15, [x, y] = u < 0 ? [lerp(hip[0], tp[2][0], -u * 2), lerp(hip[1], tp[2][1], -u * 2) - trr[1] * 0.85] : back(Math.min(1, u));
+        const s = big * (0.55 + Math.sin(clamp((u + 0.25) / 1.15, 0, 1) * Math.PI) * 0.6) * (i % 2 ? 0.82 : 1);
+        Pr.push(pTri(x - s * 0.55, y + 0.25, x + s * 0.55, y + 0.25, x - s * 0.05, y - s * 1.15, { pat: 1, k: 0.1 }));
+        G.plates.push([x, y - s * 0.8]);
+      }
+    }
+    if (F.has('sail')) { const sh2 = rT * 2.3 * D; G.sail = [mid[0], mid[1] - rT * 0.6 - sh2 * 0.42, T * 0.42, sh2 * 0.55]; Pr.push(pEll(G.sail[0], G.sail[1], G.sail[2], G.sail[3], { pat: 1 })); }
+    if (F.has('hump')) Pr.push(pEll(mid[0], mid[1] - rT * 0.95, T * 0.45, rT * 0.7 * D, { pat: 1 }));
+    if (F.has('armor')) {
+      G.armor = [];
+      for (let i = 0; i < 7; i++) { const [x, y] = back(i / 6); Pr.push(pEll(x, y + rT * 0.2, rT * 0.28, rT * 0.2, { pat: 1, k: 0.08 })); G.armor.push([x, y + rT * 0.15]); }
+    }
+    if (F.has('club')) Pr.push(pEll(tp[nS][0], tp[nS][1], 0.6 * z, 0.42 * z, { pat: 1 }));
+    return Object.assign(G, { P: Pr, hip, sh, mid, nb, nt, nm, H });
+  };
+  m.details = (f, ph, api) => {
+    const G = m.G[f], H = G.H;
+    dinoHeadDetails(m, F, H, api);
+    const nS = G.tp.length - 1, e = G.tp[nS];
+    if (F.has('thagomizer')) { for (let i = 0; i < 4; i++) { const t = G.tp[nS - (i >> 1)], an = (i % 2 ? -2.1 : -2.6) + (i >> 1) * 0.3; api.line(t[0], t[1], t[0] + Math.cos(an) * 0.9 * z, t[1] + Math.sin(an) * 0.9 * z, 3, 0.18); } api.A(e[0], e[1] - 0.4 * z, 'thagomizer'); }
+    if (F.has('spikes')) { for (let i = 0; i < 4; i++) { const t = G.tp[1 + i]; api.line(t[0], t[1] - 0.2 * z, t[0] - 0.3 * z, t[1] - 0.9 * z, 3, 0.15); } api.mark(G.hip[0], G.hip[1], '^', 'horn'); api.A(G.tp[2][0], G.tp[2][1] - 0.6 * z, 'tail spikes'); }
+    if (F.has('armor')) { for (let i = 1; i < 6; i++) { const a = G.armor[i]; api.line(a[0], a[1] + rT * 0.6, a[0] - 0.2 * z, a[1] + rT * 0.95, 3, 0.15); } api.A(G.mid[0], G.mid[1] - rT, 'osteoderm armour'); }
+    if (F.has('club')) api.A(e[0], e[1], 'tail club');
+    if (F.has('sail')) { const [sx, sy, sa, sb] = G.sail; for (let i = 0; i < 6; i++) { const x = sx - sa * 0.8 + i / 5 * sa * 1.6; api.line(x, sy + sb * 0.6, x + 0.1, sy - sb * 0.85 * Math.sqrt(Math.max(0, 1 - Math.pow((x - sx) / sa, 2))), 3, 0.13); } api.A(sx, sy, 'spined sail'); }
+    if (F.has('hump')) api.A(G.mid[0], G.mid[1] - rT * 1.2, 'back hump');
+    if (G.plates) api.A(G.plates[3][0], G.plates[3][1], 'back plates');
+    if (F.has('feathers')) {
+      for (let i = 0; i < 6; i++) { if ((i + f) % 2) continue; const u = i / 5, x = lerp(G.nb[0], G.hip[0], u), y = lerp(G.nm[1], G.hip[1], u) - rT * 0.9; api.line(x, y, x - 0.45 * z, y - 0.35 * z, 2, 0.14); }
+      const t = G.tp[G.tp.length - 2]; for (let i = -1; i <= 1; i++) api.line(t[0], t[1], t[0] - 0.6 * z, t[1] + i * 0.35 * z, 2, 0.14);
+      if (G.arms) { const a = G.arms[1]; for (let i = 0; i < 3; i++) api.line(lerp(a.elbow[0], a.hand[0], i / 2), lerp(a.elbow[1], a.hand[1], i / 2), lerp(a.elbow[0], a.hand[0], i / 2) - 0.3 * z, lerp(a.elbow[1], a.hand[1], i / 2) + 0.45 * z, 2, 0.13); }
+      api.A(G.nb[0], G.nm[1] - rT, 'feathers');
+    }
+    if (F.has('sickle')) { const t = G.legs[1].foot; api.poly([[t[0] + 0.15 * z, t[1] - 0.05], [t[0] + 0.35 * z, t[1] - 0.45 * z], [t[0] + 0.6 * z, t[1] - 0.3 * z]], 3, 0.15); api.A(t[0], t[1], 'sickle claw'); }
+    if (G.arms) {
+      const a = G.arms[1].hand;
+      if (F.has('claws')) { for (let i = 0; i < 3; i++) api.line(a[0], a[1], a[0] + (0.55 + i * 0.15) * z, a[1] + (0.75 - i * 0.12) * z, 3, 0.14); api.A(a[0], a[1], 'scythe claws'); }
+      else if (F.has('thumbClaw')) { api.poly([[a[0], a[1]], [a[0] + 0.4 * z, a[1] + 0.2 * z], [a[0] + 0.55 * z, a[1] + 0.6 * z]], 3, 0.17); api.A(a[0], a[1], 'hooked thumb claw'); }
+      else if (F.has('thumbSpike')) { api.line(a[0], a[1], a[0] + 0.15 * z, a[1] - 0.45 * z, 3, 0.17); api.A(a[0], a[1], 'thumb spike'); }
+      else api.line(a[0], a[1], a[0] + 0.2 * z, a[1] + 0.25 * z, 1, 0.12);
+      api.A(G.arms[1].elbow[0], G.arms[1].elbow[1], 'arms');
+    }
+    if (m.pred && !F.has('sickle')) { const t = G.legs[G.legs.length - (biped ? 1 : 2)].foot; api.line(t[0] + 0.45 * z, t[1], t[0] + 0.75 * z, t[1] + 0.2, 3, 0.14); }
+    if (neckL > 2 * z) api.A(G.nm[0], G.nm[1], 'long neck');
+    api.A(G.mid[0], G.mid[1], PAT_NAME[m.pat] + ' hide');
+    api.A(G.tp[3][0], G.tp[3][1], F.has('whip') ? 'whip tail' : 'tail');
+  };
+  m.parts.push(biped ? 'walks on two legs' : 'walks on four legs');
+  for (const f of F) if (DINO_PART[f]) m.parts.push(DINO_PART[f]);
+}
+const DINO_PART = { teeth: 'toothed jaws', feathers: 'feathers', sickle: 'sickle claw', browKnobs: 'brow knobs', bullHorns: 'bull horns', crestDouble: 'twin crests', sail: 'spined sail', thumbClaw: 'hooked thumb claw', beak: 'beak', claws: 'scythe claws', crestOvi: 'casque crest', dome: 'bone dome', duckbill: 'duck bill', crestTube: 'tube crest', crestHelmet: 'helmet crest', thumbSpike: 'thumb spike', hump: 'back hump', nasalArch: 'nasal arch', whip: 'whip tail', plates: 'back plates', platesSmall: 'back plates', thagomizer: 'thagomizer', spikes: 'tail spikes', armor: 'osteoderm armour', club: 'tail club', frill: 'neck frill', frillSmall: 'small frill', horns3: 'three horns', frillSpikes: 'spiked frill', noseHorn: 'nose horn', crestBack: 'swept crest', crestSmall: 'small crest', featherWing: 'feathered wings' };
+
+// pterosaurs and early birds: flap in place, legs tucked
+function dinoFlyer(m, P, F) {
+  const z = m.z, T = P.T * z, rT = P.rT * z, neckL = P.neckL * z, span = P.span * z, legL = P.legL * z, tailL = P.tailL * z;
+  const feath = F.has('featherWing');
+  m.build = f => {
+    const ph = f * Math.PI / 2, lift = Math.sin(ph) * 0.35 * z, Pr = [], G = {};
+    const hip = [-T / 2, lift], sh = [T / 2, lift - rT * 0.2], mid = [0, lift];
+    Pr.push(pCap(hip[0], hip[1], mid[0], mid[1], rT * 0.8, rT), pCap(mid[0], mid[1], sh[0], sh[1], rT, rT * 0.75));
+    const tp = [hip], tr = [rT * 0.5];
+    for (let s = 1; s <= 3; s++) { const u = s / 3; tp.push([hip[0] - tailL * u, hip[1] + Math.sin(ph + u * 2) * 0.12 * z]); tr.push(lerp(rT * P.tailR, 0.07 * z, u)); }
+    Pr.push(...pChain(tp, tr)); G.tp = tp;
+    // wings: far wing dim behind, near wing in front; the tip sweeps up and down over four frames
+    const flap = [-0.95, -0.2, 0.6, -0.2][f];
+    for (let i = 0; i < 2; i++) {
+      const far = i === 0, s0 = [sh[0] - rT * 0.3 + (far ? 0.25 * z : 0), sh[1] - rT * 0.1];
+      const el = [s0[0] + span * 0.06, s0[1] + flap * span * 0.2 - 0.25 * z];
+      const tip = [s0[0] - span * 0.3 + (far ? 0.1 : 0) * z, s0[1] + flap * span * 0.42 - span * 0.04];
+      const back = [hip[0] + 0.1 * z, hip[1] + rT * 0.2];
+      const o = far ? { dim: 0.55, pat: 1, k: 0.05 } : { pat: 1, k: 0.05, front: 1 };
+      Pr.push(pTri(s0[0], s0[1], el[0], el[1], tip[0], tip[1], o), pTri(s0[0], s0[1], tip[0], tip[1], back[0], back[1], o));
+      Pr.push(pCap(s0[0], s0[1], el[0], el[1], rT * 0.22, rT * 0.18, far ? { dim: 0.55 } : { front: 1 }), pCap(el[0], el[1], tip[0], tip[1], rT * 0.16, rT * 0.08, far ? { dim: 0.55 } : { front: 1 }));
+      if (!far) G.wing = { s0, el, tip, back };
+    }
+    // legs tucked under
+    G.legs = [];
+    for (let i = 0; i < 2; i++) { const hx = hip[0] + 0.15 * z + i * 0.2 * z, hy = hip[1] + rT * 0.5, k = [hx - legL * 0.2, hy + legL * 0.5], ft = [hx - legL * 0.55, hy + legL * 0.85]; Pr.push(pCap(hx, hy, k[0], k[1], rT * 0.22, rT * 0.16, i ? { front: 1 } : { dim: 0.55 }), pCap(k[0], k[1], ft[0], ft[1], rT * 0.15, rT * 0.1, i ? { front: 1 } : { dim: 0.55 })); G.legs.push({ knee: k, foot: ft }); }
+    const nb = [sh[0] + rT * 0.3, sh[1] - rT * 0.1];
+    const nt = [nb[0] + Math.cos(P.neckA) * neckL, nb[1] + Math.sin(P.neckA) * neckL];
+    const nm = [(nb[0] + nt[0]) / 2, (nb[1] + nt[1]) / 2 - 0.1 * z];
+    const hh0 = P.hl * z * P.hh, nR = rT * P.neckR;
+    Pr.push(pCap(nb[0], nb[1], nm[0], nm[1], nR, nR * 0.8), pCap(nm[0], nm[1], nt[0], nt[1], nR * 0.8, hh0 * 0.4));
+    const H = dinoHead(m, P, F, nt, f, Pr);
+    // a hanging ground shadow line keeps flyers readable at the same height as walkers
+    G.ground = lift + legL + rT;
+    return Object.assign(G, { P: Pr, hip, sh, mid, nb, nt, nm, H });
+  };
+  m.details = (f, ph, api) => {
+    const G = m.G[f];
+    dinoHeadDetails(m, F, G.H, api);
+    const w = G.wing;
+    if (feath) { for (let i = 0; i < 5; i++) { const u = i / 4, x = lerp(w.tip[0], w.back[0], u), y = lerp(w.tip[1], w.back[1], u); api.line(x, y, x - 0.35 * z, y + 0.35 * z, 2, 0.13); } const t = G.tp[3]; for (let i = -1; i <= 1; i++) api.line(t[0], t[1], t[0] - 0.55 * z, t[1] + i * 0.3 * z, 2, 0.13); }
+    else api.line(w.el[0], w.el[1], w.back[0], w.back[1], 2, 0.1);
+    api.A(w.el[0], w.el[1], feath ? 'feathered wings' : 'membrane wings');
+    if (F.has('crestBack')) api.A(G.H.hc[0] - G.H.hl, G.H.hc[1] - G.H.hh * 0.8, 'swept crest');
+    api.A(G.tp[2][0], G.tp[2][1], 'tail');
+  };
+  m.parts.push(feath ? 'feathered wings' : 'membrane wings', 'flies');
+  for (const f of F) if (DINO_PART[f] && f !== 'featherWing') m.parts.push(DINO_PART[f]);
+}
+
+// route dinosaur genomes to the rig; every other genome grows as the zoo grows it
+const morph0 = morph;
+morph = function (key, g, tr) { return g && g.dino !== undefined ? dinoMorph(key, g, tr) : morph0(key, g, tr); };
+function dinoName(g) {
+  const sp = DINOS[g.dino % DINOS.length];
+  return (g.candy !== undefined ? CANDY[g.candy % CANDY.length][0] + ' ' : '') + sp.name;
+}
+function dinoGenome(sp, rnd) {
+  const s = DINOS[sp];
+  const w = s.plan === 'flyer' ? { L: 0.3, F: 0.5, B: 0.2 } : s.pred ? { F: 0.5, M: 0.35, B: 0.15 } : { M: 0.55, B: 0.3, F: 0.15 };
+  const g = castG(w, { mag: 3.2, hops: 30, chir: 0.05 });
+  g.dino = sp;
+  return g;
+}
+
 // ---------- Parade cast: genomes only. Recipes follow the Field Study plates and the pixel thread's wild sampler ----------
 function castG(w, o) {
   o = o || {};
@@ -2933,21 +3272,31 @@ function castIndividual(g, rnd, keepAl) {
   g.sex = rnd() < 0.5 ? 0 : 1;
   return g;
 }
-// source: 'ref' (one per class), 'wild', or 'mix'
-function makeCast(source, count, seed) {
+// source: 'dino' (dinosaurs), 'ref' (one per zoo class), 'wild', or 'mix' (all three)
+// colour: 'candy' gives every marcher its own candy flavour; 'genome' keeps the zoo's own colours
+function gcdN(a, b) { return b ? gcdN(b, a % b) : a; }
+function makeCast(source, count, seed, colour) {
   const rnd = mulberry32(seed >>> 0 || 1);
+  const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const out = [];
   const ref = castReference();
-  const order = ref.map((_, i) => i);
-  for (let i = order.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [order[i], order[j]] = [order[j], order[i]]; }
-  let ri = 0;
+  const order = shuf(ref.map((_, i) => i));
+  const dorder = shuf(DINOS.map((_, i) => i));
+  let ri = 0, di = 0;
   for (let i = 0; i < count; i++) {
     let g;
-    const useRef = source === 'ref' || (source === 'mix' && i % 2 === 0);
-    if (useRef) g = JSON.parse(JSON.stringify(ref[order[ri++ % order.length]]));
+    const kind = source === 'dino' ? 'dino' : source === 'ref' ? 'ref' : source === 'wild' ? 'wild' : ['dino', 'ref', 'dino', 'wild'][i % 4];
+    if (kind === 'dino') g = dinoGenome(dorder[di++ % dorder.length], rnd);
+    else if (kind === 'ref') g = JSON.parse(JSON.stringify(ref[order[ri++ % order.length]]));
     else g = castWild(rnd);
     castIndividual(g, rnd);
     out.push(g);
+  }
+  // candy: walk the colour wheel in big strides so neighbours in line never share a shade
+  if (colour !== 'genome') {
+    const byHue = CANDY.map((c, i) => [hex2hsl(c[1])[0], i]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+    const n = byHue.length, st = [7, 5, 11, 13].find(k => gcdN(k, n) === 1) || 1, o = (rnd() * n) | 0;
+    out.forEach((g, i) => { g.candy = byHue[(o + i * st) % n]; });
   }
   return out;
 }
@@ -3382,7 +3731,7 @@ function createParade() {
   const $ = s => document.querySelector(s);
   const el = (t, cls, text) => { const e = document.createElement(t); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const SITE = typeof PARADE_SITE !== 'undefined';
-  const KEY = SITE ? 'syberlabs.parade.v1' : 'syberzoo.parade.v1';
+  const KEY = SITE ? 'syberlabs.parade.v2' : 'syberzoo.parade.v2';
   const store = {
     load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } },
     save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { } },
@@ -3401,7 +3750,7 @@ function createParade() {
   };
   const clone = o => JSON.parse(JSON.stringify(o));
   const DEF0 = SITE ? 'procession' : 'drill';
-  const DEF = { preset: DEF0, steps: clone(PRESETS[DEF0].steps), bpm: PRESETS[DEF0].bpm, loop: 1, sound: 0, src: 'mix', count: 16, seed: 2026, order: 'cast', stage: 'full', px: '0.45', zoom: '2', floor: 'grid', names: '0' };
+  const DEF = { preset: DEF0, steps: clone(PRESETS[DEF0].steps), bpm: PRESETS[DEF0].bpm, loop: 1, sound: 0, src: 'dino', colour: 'candy', count: 24, seed: 2026, order: 'cast', stage: 'full', px: '0.45', zoom: '2', floor: 'grid', names: '0' };
   const saved = store.load() || {};
   const S = Object.assign({}, DEF, saved);
   if (!Array.isArray(S.steps) || !S.steps.length || !S.steps.every(st => MOVES[st.m])) S.steps = clone(PRESETS[DEF0].steps);
@@ -3426,12 +3775,20 @@ function createParade() {
   let queue = [], growTotal = 0;
   const cache = new Map();   // genome json + px -> sprite
   function buildCast(keepPositions) {
-    const genomes = makeCast(S.src, +S.count, +S.seed);
+    const genomes = makeCast(S.src, +S.count, +S.seed, S.colour);
     const old = P.actors;
     P.actors = []; P.selected = null; hideTag();
     genomes.forEach((g, i) => {
-      const tr = traits(g), key = speciesKey(g, tr), name = speciesName(key, g, tr);
-      const a = P.addActor({ g, tr, key, name, phy: tr.phy, cls: tr.cls, speed: tr.speed, spr: null, size: tr.size, hue: 0 });
+      const tr = traits(g), key = speciesKey(g, tr);
+      let a;
+      if (g.dino !== undefined) {
+        const sp = DINOS[g.dino % DINOS.length], fly = sp.plan === 'flyer';
+        const clade = sp.clade + (sp.clade === 'Pterosauria' ? ' · flying reptile' : ' · Dinosauria');
+        a = P.addActor({ g, tr, key, name: dinoName(g), clade, kind: 100 + DINO_CLADES.indexOf(sp.clade), phy: 4, cls: fly ? 2 : 0, speed: fly ? 4 : sp.pred ? 3.6 : 2.4, spr: null, size: sp.z, hue: 0 });
+      } else {
+        const name = (g.candy !== undefined ? CANDY[g.candy % CANDY.length][0] + ' ' : '') + speciesName(key, g, tr);
+        a = P.addActor({ g, tr, key, name, kind: tr.phy * 10 + tr.cls, phy: tr.phy, cls: tr.cls, speed: tr.speed, spr: null, size: tr.size, hue: 0 });
+      }
       a.ck = JSON.stringify(g) + '|' + S.px;
       if (cache.has(a.ck)) a.spr = cache.get(a.ck);
       if (keepPositions && old[i]) { a.x = old[i].x; a.y = old[i].y; }
@@ -3460,7 +3817,7 @@ function createParade() {
     const A = P.actors;
     const by = {
       cast: () => 0,
-      phylum: (x, y) => A[x].phy - A[y].phy || A[x].cls - A[y].cls,
+      phylum: (x, y) => A[x].kind - A[y].kind,
       size: (x, y) => A[y].size - A[x].size,
       small: (x, y) => A[x].size - A[y].size,
       hue: (x, y) => hueOf(A[x]) - hueOf(A[y]),
@@ -3648,7 +4005,8 @@ function createParade() {
   }
 
   // ---------- cast controls ----------
-  seg('#srcSeg', 'src', () => { buildCast(true); });
+  const paintSrc = seg('#srcSeg', 'src', () => { buildCast(true); });
+  const paintColour = seg('#colourSeg', 'colour', () => { buildCast(true); });
   const cnt = $('#count2'), cntVal = $('#countVal');
   cnt.value = S.count; cntVal.textContent = S.count;
   cnt.oninput = () => { cntVal.textContent = cnt.value; };
@@ -3675,7 +4033,7 @@ function createParade() {
   function showTag(a) {
     P.selected = a;
     $('#tagName').textContent = a.name;
-    $('#tagClass').textContent = `${CLASSES[a.phy][a.cls]} · ${PHYLA[a.phy]} · ${sexOf(a.g) ? 'male' : 'female'} · marching ${a.ord + 1} of ${P.order.length}`;
+    $('#tagClass').textContent = `${a.clade || CLASSES[a.phy][a.cls] + ' · ' + PHYLA[a.phy]} · ${sexOf(a.g) ? 'male' : 'female'} · marching ${a.ord + 1} of ${P.order.length}`;
     $('#tagGenes').textContent = 'genes ' + alOf(a.g);
     const c = $('#tagImg').getContext('2d'), bm = P.bitmaps(a);
     c.clearRect(0, 0, 72, 72);
@@ -3713,7 +4071,7 @@ function createParade() {
 
   // ---------- keep it ----------
   function choreography() {
-    return { format: 'syberzoo-parade/1', bpm: P.bpm, loop: P.loop, cast: { source: S.src, count: +S.count, seed: +S.seed, order: S.order === 'custom' ? 'cast' : S.order }, look: { detail: +S.px, zoom: +S.zoom, floor: S.floor }, steps: P.steps.map(st => { const o = { m: st.m, b: st.b }; if (st.s !== undefined) o.s = st.s; if (st.p && Object.keys(st.p).length) o.p = st.p; return o; }) };
+    return { format: 'syberzoo-parade/1', bpm: P.bpm, loop: P.loop, cast: { source: S.src, colour: S.colour, count: +S.count, seed: +S.seed, order: S.order === 'custom' ? 'cast' : S.order }, look: { detail: +S.px, zoom: +S.zoom, floor: S.floor }, steps: P.steps.map(st => { const o = { m: st.m, b: st.b }; if (st.s !== undefined) o.s = st.s; if (st.p && Object.keys(st.p).length) o.p = st.p; return o; }) };
   }
   $('#copy').onclick = () => {
     const txt = JSON.stringify(choreography());
@@ -3728,7 +4086,7 @@ function createParade() {
     const steps = (o && o.steps || []).filter(st => st && MOVES[st.m] && st.b > 0).map(st => ({ m: st.m, b: Math.min(64, Math.round(st.b)), s: st.s, p: st.p || {} }));
     if (!steps.length) { note.textContent = 'No moves found in it. It needs a "steps" list.'; return; }
     if (o.bpm) { S.bpm = P.bpm = Math.max(60, Math.min(180, +o.bpm)); bpm.value = S.bpm; bpmVal.textContent = S.bpm + ' bpm'; }
-    if (o.cast) { S.src = ['ref', 'mix', 'wild'].includes(o.cast.source) ? o.cast.source : S.src; S.count = Math.max(4, Math.min(36, +o.cast.count || S.count)); S.seed = +o.cast.seed || S.seed; S.order = o.cast.order || S.order; cnt.value = S.count; cntVal.textContent = S.count; seedIn.value = S.seed; orderSel.value = S.order; document.querySelectorAll('#srcSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.src))); }
+    if (o.cast) { S.src = ['dino', 'ref', 'mix', 'wild'].includes(o.cast.source) ? o.cast.source : S.src; S.colour = ['candy', 'genome'].includes(o.cast.colour) ? o.cast.colour : S.colour; paintColour(); S.count = Math.max(4, Math.min(48, +o.cast.count || S.count)); S.seed = +o.cast.seed || S.seed; S.order = o.cast.order || S.order; cnt.value = S.count; cntVal.textContent = S.count; seedIn.value = S.seed; orderSel.value = S.order; paintSrc(); }
     if (o.loop !== undefined) { S.loop = o.loop ? '1' : '0'; P.loop = !!o.loop; paintLoop(); }
     const lk = o.look || {};
     if (['0.55', '0.45', '0.34'].includes(String(lk.detail))) { S.px = String(lk.detail); paintPx(); }
