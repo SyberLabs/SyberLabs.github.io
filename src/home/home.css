@@ -1,19 +1,25 @@
-/* The homepage: one small visual (Elan, src/visuals/elan.js) on the Midnight ground, and one link, Menu.
-   Markup: src/home/page.js. Tokens and the Menu's panel come from /syberlabs.css (src/styles/). */
+/* The homepage: one small visual (Elan, src/visuals/elan.js) on the Midnight ground, then the name, one line, two
+   links and Menu. Markup: src/home/page.js. Tokens, the buttons and the Menu's panel come from /syberlabs.css
+   (src/styles/). The whole page fits one screen at laptop and phone sizes, so nothing a first visitor needs is below
+   the fold. */
 
-.home { display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr); justify-items: center; min-height: 100vh; min-height: 100svh; background: var(--sy-ink); }
+.home { display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; min-height: 100vh; min-height: 100svh; padding: 24px var(--sy-gutter); background: var(--sy-ink); text-align: center; }
 
-/* The page's name. Elan carries no letters, so the name is in the markup for a screen reader, out of sight. */
-.home-name { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-/* The visual: a square, small on every screen. It is a link: a press opens it full screen at /elan/. */
-.home-view { grid-row: 2; display: block; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+/* The visual: a square, small on every screen, and never so tall that it pushes the words off a short one. It is a
+   link: a press opens it full screen at /elan/. */
+.home-view { display: block; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
 .home-view:focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: -6px; }
-.home-elan { display: block; width: min(72vmin, 460px); aspect-ratio: 1; cursor: pointer; touch-action: manipulation; }
+.home-elan { display: block; width: min(72vmin, 460px, 44vh); width: min(72vmin, 460px, 44svh); aspect-ratio: 1; cursor: pointer; touch-action: manipulation; }
 
-/* Menu, as one quiet link under the visual. chrome.css draws it as a bordered button in the header and hides its
+/* The name, the line and the two links. Elan carries no letters, so these are the page's words. The name keeps the
+   site's title face (main h1, src/styles/type.css) at a smaller size, because here it sits under a visual. */
+.home-name { margin: 4px 0 0; font-size: clamp(36px, 4.6vw, 60px); }
+.home-line { margin: 12px 0 0; color: var(--sy-body); font: 400 clamp(17px, 1.5vw, 20px)/1.35 var(--sy-sans); letter-spacing: -.01em; text-wrap: balance; }
+.home-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 28px 0 0; }
+
+/* Menu, as one quiet link under the rest. chrome.css draws it as a bordered button in the header and hides its
    word on phones; here it is the word alone, at every width, with a 44px target. */
-.home-menu { grid-row: 3; align-self: start; margin: 0; }
+.home-menu { margin: 20px 0 0; }
 .home-menu summary { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--sy-mist); font: 400 13px/1 var(--sy-sans); letter-spacing: .14em; text-transform: uppercase; transition: color var(--sy-t-hover); }
 .home-menu summary > span { display: inline; }
 .home-menu summary:hover { color: var(--sy-vellum); }
@@ -22,8 +28,21 @@
 /* Until the script runs, Menu itself closes the panel, so it moves to the panel's top corner while the panel is open. */
 html:not(.sy-js) .home-menu[open] > summary { position: fixed; top: 10px; right: var(--sy-gutter); color: var(--sy-vellum); }
 
-/* Without JavaScript nothing draws the visual, so the name is shown in its place. */
+/* On a narrow phone the two links stack at one width, so neither wraps or is cut. */
+@media (max-width: 420px) {
+  .home-acts { flex-direction: column; align-items: stretch; width: min(100%, 300px); }
+}
+
+/* On a short screen (a phone held sideways) the visual gives way, so the words, both links and Menu still fit. */
+@media (max-height: 480px) {
+  .home { padding-top: 12px; padding-bottom: 12px; }
+  .home-elan { width: min(72vmin, 460px, 28vh); width: min(72vmin, 460px, 28svh); }
+  .home-line { margin-top: 8px; }
+  .home-acts { margin-top: 16px; }
+  .home-menu { margin-top: 4px; }
+}
+
+/* Without JavaScript nothing draws the visual, so the page is its words. */
 @media (scripting: none) {
   .home-view { display: none; }
-  .home-name { position: static; grid-row: 2; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; color: var(--sy-vellum); font: 500 clamp(28px, 6vw, 44px)/1 var(--sy-sans); letter-spacing: -.03em; }
 }

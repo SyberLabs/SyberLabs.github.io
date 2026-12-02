@@ -6,7 +6,8 @@ The direction is the Midnight theme: Midnight Black `#02070A` surfaces, off-whit
 text, Electric Blue `#0297DE` for light, links and focus, and Cantaloupe Orange
 `#FC734D` used a little (solid action buttons, live signals), with Instrument
 Sans headings, generous whitespace and sparse actions. Since November 25, 2026
-the homepage is one small visual, Elan, with Menu under it ("Homepage" below),
+the homepage is one small visual, Elan, and since December 1 the name, one line,
+two links and Menu stand under it ("Homepage" below),
 and the overview page at `/overview/` carries the first screen, Factory, Studio,
 Lacuna and contact ("Overview page" below). `kit/v2/README.md` ("Current website
 direction: an AI lab") has an account of the look before that date; read it
@@ -42,7 +43,7 @@ published at `/kit/v2/` unchanged, and the site does not load it.
 The site is a company site: it sells SyberLabs' four products (SyberWork, Attest,
 RISE, FLYSPACE) and its consulting and design partnerships. Keep `Book a
 consultation` as the one conversion action (header, services, the overview page's
-contact part; the homepage has no header and carries no action) and
+contact part, and the homepage, which has no header and carries it under its line) and
 the single company inbox in `projects/site-data.js` (`EMAIL`). The site speaks
 only as SyberLabs: do not name individuals, their employers, résumés, phone
 numbers, personal sites or hiring pitches on any public page (CI fails if hiring
@@ -296,27 +297,40 @@ overview page and that game's title do not: one more button on the title pushes 
 
 ## Homepage
 
-Since November 25, 2026 the homepage is one small visual and one link, by the owner's direction: "minimize the
-SyberLabs.io page to be a single small visual". Its markup is `src/home/page.js`, its script `src/home/main.js` and its
-styles `src/home/home.css`. Since November 26 a press on the visual opens it full screen ("Elan, full screen" below).
+Since November 25, 2026 the homepage is one small visual, by the owner's direction: "minimize the SyberLabs.io page to
+be a single small visual". Its markup is `src/home/page.js`, its script `src/home/main.js` and its styles
+`src/home/home.css`. Since November 26 a press on the visual opens it full screen ("Elan, full screen" below).
+
+Since December 1, 2026 the page also says whose it is, what SyberLabs makes and what to do next. Until then its name
+was out of sight and its one link was the word Menu at 13px: a first visitor saw a cloud of dots, and the site's one
+conversion action was behind Menu and a choice among its 18 links. An audit of the site on that day found this to be
+its most serious fault, since the homepage is the address people are given. The visual stays; three things stand
+under it.
 
 - The visual is Elan (`src/visuals/elan.js`): loose dots dock one by one into a branching figure in which each finished
   strand forks into two; the figure lights, lets go and builds again in the next of four forms. It is drawn small,
-  in a square of at most 460px, at one scale (`fill: 0.62`, `zoom: false`), so the drifting dots stay inside the
-  canvas and nothing is cut at an edge. With reduced motion the finished figure is drawn still. The canvas is a
+  in a square of at most 460px and at most 44% of the screen's height (28% on a screen under 480px tall), at one
+  scale (`fill: 0.62`, `zoom: false`), so the drifting dots stay inside the canvas, nothing is cut at an edge and the
+  words under it stay on the first screen. With reduced motion the finished figure is drawn still. The canvas is a
   link (`.home-view`) to `/elan/`, so a press opens the full view; `press: false` keeps the visual from also
   answering it.
 - The canvas is drawn at up to three pixels for each CSS pixel and never fewer than two (`maxDpr`, `minDpr`). Elan
   lowers that only when drawing takes over 10ms or frames come more than 40ms apart, and it draws the canvas again in
   the same frame whenever it resizes it. Before November 26 a browser running at 30 frames a second was taken for a
   slow device and each change left one cleared frame, which the owner saw as flicker on a phone. Keep both rules.
-- The link is Menu, under the visual: the same `<details class="sy-menu">` and site map every other page has in its
-  header (`menu()` in `projects/project-template.js`), drawn here as the word alone. It opens and closes without
-  JavaScript. It is how a visitor reaches the products, the research, the overview page, privacy and the account
-  route, so keep it at every width.
-- The page has no header, no footer, no headline, no paragraph and no action. Its only words are the page's name, an
-  `<h1>` kept out of sight for screen readers and shown in the visual's place when scripts are off. Do not add copy,
-  another link or a second visual without the owner's direction.
+- Under the visual, in this order: the name, "SyberLabs", as the page's `<h1>` in the site's title face at a smaller
+  size; the line "Software for checking AI's work.", which is also the `<title>` and the line on the overview page;
+  and two links, `Book a consultation` (`workWithUs` in `projects/site-data.js`, the page's one solid button) and
+  `See what we make`, which goes to `/overview/`. On a phone the two links stack at one width.
+- Menu is under them: the same `<details class="sy-menu">` and site map every other page has in its header (`menu()`
+  in `projects/project-template.js`), drawn here as the word alone. It opens and closes without JavaScript. It is how
+  a visitor reaches each product, the research, privacy and the account route, so keep it at every width.
+- All of it fits one screen without scrolling at 1440 by 900, 1280 by 720, 390 by 664, 320 by 568 and 844 by 390.
+  Check those sizes after a change to the page, and keep the name, the line and both links on the first screen.
+- The page has no header and no footer, and it says each thing once. Do not add a second line, a third link, a
+  product list or a second visual: the overview page carries those. Do not take the name, the line or either link
+  away: `scripts/qa.mjs` fails the build if one is missing from the markup above Menu.
+- When scripts are off nothing draws the visual, so it is left out and the words stand alone.
 - Elan is on the homepage and on `/elan/` only. The overview page does not draw it, and CI fails if it returns there.
 
 ### Elan, full screen
@@ -423,6 +437,8 @@ Rules for the overview page:
 
 Earlier directions that changed. They are listed so they can be restored on request:
 
+- From November 25 to December 1, 2026 the homepage was Elan and the word Menu and nothing else (last at commit
+  `ce74853`): no name in sight, no line and no action. Reverting the pull request that added them restores it.
 - From November 18 to November 25, 2026 the homepage read as an AI lab's (last at commit `38f5ed2`,
   `src/home/parts/`): the headline "Take no machine at its word." with the Line beside it in the first screen, the
   recorded run with its output and `Replay the run`, the four products in one part with `Evidence` under each row,
@@ -436,6 +452,8 @@ Earlier directions that changed. They are listed so they can be restored on requ
 - The headline was once "High fidelity systems", which the owner found good but vague.
 
 CI requires `data-visual="elan"` on the homepage and fails if a header, a footer or `class="home-hero"` appears there.
+Its quality sweep (`scripts/qa.mjs`) fails if the homepage's name, line, `Book a consultation` or link to the overview
+page is missing.
 On the overview page it requires `class="home-hero"`, `data-visual="line"`, `id="products"`, `id="partners"`,
 `id="contact"` and `id="lacuna"`, and fails if Elan appears. It fails the build on personal names, so neither page's
 media may link to personal sites. It also fails if either page loads React, and it runs the Line's rules

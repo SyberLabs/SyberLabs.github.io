@@ -12,7 +12,9 @@
 //   - sitemap.xml URLs with no page, and pages (except 404.html, the kit demo and Lacuna's share pages) missing from the sitemap
 //   - files the CI workflow tests for (`test -s dist/...`) that are missing
 //   - the word "host" in public copy (banned: CLAUDE.md)
-// Exits non-zero on broken internal links, missing files or the banned word; everything else is a warning.
+//   - a homepage without its name, its line, Book a consultation or its link to the overview page
+// Exits non-zero on broken internal links, missing files, the banned word or an incomplete homepage; everything else
+// is a warning.
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { existsSync, statSync } from 'node:fs';
 import { resolve, join, relative, posix } from 'node:path';
@@ -180,6 +182,22 @@ for (const [rel, { html, list }] of parsed) {
       const atlasSite = target === 'lacuna/index.html' && parsed.get(target).html.includes(`id: "${hash}"`);
       if (targetIds && !targetIds.has(hash) && !atlasSite) report(rel, `fragment #${hash} not found on ${target}`);
     }
+  }
+}
+
+// The homepage says whose page it is, what SyberLabs makes and what to do next (CLAUDE.md, "Homepage"). Checked in
+// the markup above Menu, so the Menu's own list of links does not satisfy it.
+{
+  const home = parsed.get('index.html');
+  if (home) {
+    const above = (/<main[\s\S]*?<\/main>/.exec(home.html)?.[0] || '').split('<details')[0];
+    const needs = [
+      ['its name as a heading', /<h1[^>]*>\s*SyberLabs\s*<\/h1>/],
+      ['the line "Software for checking AI’s work."', /Software for checking AI(?:&rsquo;|’)s work\./],
+      ['Book a consultation', />Book a consultation<\/a>/],
+      ['a link to the overview page', /href="\/overview\/"/],
+    ];
+    for (const [what, re] of needs) if (!re.test(above)) report('index.html', `the homepage is missing ${what}`, true);
   }
 }
 
