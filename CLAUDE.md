@@ -417,8 +417,16 @@ Since December 2, 2026 the site carries SyberZoo Parade at `/parade/` (`parade/i
 ("lets get these creatures up on syberlabs.io i want them like marching in a line somewhere on the site"). It is a
 choreography sandbox for the creatures of SyberZoo, a game made outside this repository: each creature is grown in the
 browser from its genome by the SyberZoo engine and drawn by its direct pixel renderer, then marches through a routine of
-moves (march, line up, ranks, wedge, ring, serpent, bow and others) on a beat. The page opens on the procession, a single
-file looping across the ground; the routine, the cast and the look can be changed below the stage.
+moves (march, line up, ranks, wedge, ring, serpent, bow and others) on a beat. The routine, the cast and the look can be
+changed below the stage.
+
+The page opens on the SyberLabs title opening Stampede, chosen by the owner ("i think stampede is best") from three
+openings built at his direction ("let's build the SyberLabs sequence for the website ... maybe they march in fully then
+they run away and a SyberLabs logo falls from the sky"): the cast marches in, the ground shakes, they run off both
+sides, the SyberLabs mark falls from the sky with the letters of SYBERLABS after it, and the cast creeps back to flank
+it and bow. The other two openings stay one click away under Opening: Formation (the cast traces SYBERLABS on the
+ground in trails of their colours) and Delivery (nine of them carry the letters in and send them up into the name). The
+mark is the site's `syber-logo.png`, scaled to 80 pixels high and embedded in the page as a data URL.
 
 The cast opens on thirty dinosaur species (theropods, sauropods, ceratopsians, stegosaurs, hadrosaurs, pterosaurs and
 others), each built on the SyberZoo skeleton kit and drawn in its own candy colour, by the owner's direction ("i want way
@@ -431,7 +439,7 @@ remain one click away (Who: Mixed, Zoo classes, Wild), and Colour: From genes re
   text uses the visitor's system fonts.
 - It is built outside this repository from the SyberZoo sources (the parade's `build.py` writes `site/index.html`).
   Edit it at its source and replace the file whole.
-- The routine, cast and look a visitor sets are kept in `localStorage` under `syberlabs.parade.v2`. The drum is
+- The routine, cast and look a visitor sets are kept in `localStorage` under `syberlabs.parade.v3`. The drum is
   synthesised in the browser and is off until the visitor turns it on. The page has no form and makes no request.
 - The Menu lists it under Company, after SYBER TYCOON, and it is in `sitemap.xml`. CI requires the page and the Menu's
   link to it.
