@@ -411,6 +411,51 @@ file whole.
 - The Menu lists the game under Company, after Satisfactions, and both pages are in `sitemap.xml`. CI requires the
   game, the film page, the film, its poster, the Menu's link to the game and the game's link to the film.
 
+## SyberZoo Parade
+
+Since December 2, 2026 the site carries SyberZoo Parade at `/parade/` (`parade/index.html`), by the owner's direction
+("lets get these creatures up on syberlabs.io i want them like marching in a line somewhere on the site"). It is a
+choreography sandbox for the creatures of SyberZoo, a game made outside this repository: each creature is grown in the
+browser from its genome by the SyberZoo engine and drawn by its direct pixel renderer, then marches through a routine of
+moves (march, line up, ranks, wedge, ring, serpent, bow and others) on a beat. The routine, the cast and the look can be
+changed below the stage.
+
+The page opens on the SyberLabs title opening Stampede, chosen by the owner ("i think stampede is best") from three
+openings built at his direction ("let's build the SyberLabs sequence for the website ... maybe they march in fully then
+they run away and a SyberLabs logo falls from the sky"): the cast marches in, the ground shakes, they run off both
+sides, and a ship crashes out of the sky trailing smoke and skids to a stop. The letters of SYBERLABS thud down after
+it, with GAMES under them, the cast creeps back to flank the name and bow, and the ship's pilot, the traveler from the
+game SyberVerse, climbs out of the cockpit and says PLAY NOW in a speech bubble. The owner asked for the ship, the
+GAMES subtitle and the pilot ("have the falling object be the vehicle of the syberverse character crashing and then he
+gets out and says play now"), and for the mark to ride on it ("keep the logo tho find a way to put the high quality logo
+that exists as part of the ship or machine itself"): the ship's face is the site's `syber-logo.png`, drawn at full
+quality, set in a pixel-art hull with an engine pod either side and a domed cockpit. The mark is embedded as a 360-pixel
+high WebP data URL. PLAY NOW is not a link yet. The other two openings stay one click away under Opening: Formation
+(the cast traces SYBERLABS on the ground in trails of their colours) and Delivery (nine of them carry the letters in
+and send them up into the name).
+
+The stage is a pixel-art Jurassic setting, by the owner's direction ("i dont like the grid ground makes it look like
+its in sandbox ... pixel art envrionments like grass and plants and vegetation and those plump palms from the jurassic
+period"): a dusk sky with a smoking volcano, a treeline of monkey puzzles and tree ferns, cycads, ferns and grass, and a
+cycad and tree fern framing the front. Setting offers Jurassic dusk (the default), Jurassic day, and the old grid, dust
+and void floors. The pale flash the floor gave on every beat was removed at the owner's request.
+
+The cast opens on thirty dinosaur species (theropods, sauropods, ceratopsians, stegosaurs, hadrosaurs, pterosaurs and
+others), each built on the SyberZoo skeleton kit and drawn in its own candy colour, by the owner's direction ("i want way
+more dinosaur species and i want it to be like nerds like each a different color"). The SyberZoo creatures themselves
+remain one click away (Who: Mixed, Zoo classes, Wild), and Colour: From genes restores their own colours.
+
+- Like Satisfactions it is one standalone file with no outside requests, published as it is (`scripts/assemble-dist.sh`
+  copies `parade/`), with no header, footer or Menu of the site, and a small link to the homepage above its title. Its
+  title face, Silkscreen (SIL Open Font License 1.1), is embedded as a data URL, the same face SYBER TYCOON embeds; other
+  text uses the visitor's system fonts.
+- It is built outside this repository from the SyberZoo sources (the parade's `build.py` writes `site/index.html`).
+  Edit it at its source and replace the file whole.
+- The routine, cast and look a visitor sets are kept in `localStorage` under `syberlabs.parade.v4`. The drum is
+  synthesised in the browser and is off until the visitor turns it on. The page has no form and makes no request.
+- The Menu lists it under Company, after SYBER TYCOON, and it is in `sitemap.xml`. CI requires the page and the Menu's
+  link to it.
+
 ## Overview page
 
 `/overview/` (`src/overview/page.js`, `src/overview/main.js`, `src/overview/overview.css`) is the homepage as it was
