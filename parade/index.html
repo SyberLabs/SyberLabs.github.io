@@ -3379,8 +3379,7 @@ function createParade() {
 // ---------- SyberZoo Parade: the sandbox UI ----------
 (function () {
   const $ = s => document.querySelector(s);
-  const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const el = (t, cls, text) => { const e = document.createElement(t); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const SITE = typeof PARADE_SITE !== 'undefined';
   const KEY = SITE ? 'syberlabs.parade.v1' : 'syberzoo.parade.v1';
   const store = {
@@ -3502,8 +3501,10 @@ function createParade() {
   function hud() {
     if (!P.steps.length) return;
     const [k, lb] = P.stepAt(P.beat), st = P.steps[k];
-    const t = `<b>${String(k + 1).padStart(2, '0')}/${String(P.steps.length).padStart(2, '0')}</b> ${MOVES[st.m].name.toUpperCase()} · BEAT ${Math.min(st.b, Math.floor(lb) + 1)} OF ${st.b}`;
-    if (t !== lastHud) { nowEl.innerHTML = t; lastHud = t; }
+    const n1 = `${String(k + 1).padStart(2, '0')}/${String(P.steps.length).padStart(2, '0')}`;
+    const n2 = ` ${MOVES[st.m].name.toUpperCase()} · BEAT ${Math.min(st.b, Math.floor(lb) + 1)} OF ${st.b}`;
+    const t = n1 + n2;
+    if (t !== lastHud) { nowEl.replaceChildren(el('b', '', n1), document.createTextNode(n2)); lastHud = t; }
     const bi = Math.floor(P.beat) % 4;
     countEls.forEach((e, i) => { const on = P.playing ? i === bi : false; e.classList.toggle('on', on); e.classList.toggle('down', on && i === 0); });
     const chip = chipsEl.children[k];
@@ -3544,7 +3545,7 @@ function createParade() {
   // presets
   const presetSel = $('#preset');
   function fillPresets() {
-    presetSel.innerHTML = '';
+    presetSel.replaceChildren();
     for (const k in PRESETS) presetSel.append(new Option(PRESETS[k].name, k));
     presetSel.append(new Option('Your routine', 'custom'));
     presetSel.value = S.preset in PRESETS ? S.preset : 'custom';
@@ -3577,12 +3578,12 @@ function createParade() {
   let sel = 0;
   function renderChips() {
     const cur = P.stepIdx;
-    chipsEl.innerHTML = '';
+    chipsEl.replaceChildren();
     P.steps.forEach((st, k) => {
       const c = el('button', 'chip' + (k === sel ? ' sel' : ''));
       c.type = 'button'; c.setAttribute('role', 'listitem');
       c.setAttribute('aria-label', `Step ${k + 1}: ${MOVES[st.m].name}, ${st.b} beats${k === cur ? ', playing' : ''}`);
-      c.innerHTML = `<span class="mv">${esc(MOVES[st.m].name)}</span><span class="bt">${st.b} beats</span><span class="pg"></span>`;
+      c.append(el('span', 'mv', MOVES[st.m].name), el('span', 'bt', `${st.b} beats`), el('span', 'pg'));
       c.onclick = () => { sel = k; P.jump(k); renderChips(); renderEditor(); };
       chipsEl.append(c);
     });
@@ -3601,10 +3602,10 @@ function createParade() {
   const STAG = [[0, 'All at once'], [0.06, 'Quick ripple'], [0.12, 'Ripple'], [0.3, 'One by one']];
   function segRow(label, opts, value, onPick, idBase) {
     const row = el('div', 'row');
-    row.append(el('span', 'lbl', esc(label)));
+    row.append(el('span', 'lbl', label));
     const s = el('div', 'seg'); s.setAttribute('role', 'group'); s.setAttribute('aria-label', label);
     opts.forEach(([v, t]) => {
-      const b = el('button', '', esc(t)); b.type = 'button';
+      const b = el('button', '', t); b.type = 'button';
       b.setAttribute('aria-pressed', String(String(v) === String(value)));
       b.onclick = () => onPick(v);
       s.append(b);
@@ -3613,7 +3614,7 @@ function createParade() {
     return row;
   }
   function renderEditor() {
-    edEl.innerHTML = '';
+    edEl.replaceChildren();
     const st = P.steps[sel]; if (!st) return;
     const mv = MOVES[st.m];
     const head = el('div', 'row');
@@ -3632,7 +3633,7 @@ function createParade() {
     bwrap.append(minus, bv, plus);
     head.append(bwrap);
     edEl.append(head);
-    edEl.append(el('p', 'desc', esc(mv.desc)));
+    edEl.append(el('p', 'desc', mv.desc));
     const p = stepParams(st);
     mv.params.forEach(d => edEl.append(segRow(d.label, d.opts, p[d.k], v => { st.p = Object.assign({}, st.p || {}, { [d.k]: v }); edited(); })));
     edEl.append(segRow('Start', STAG, st.s ?? 0.12, v => { st.s = v; edited(); }));
