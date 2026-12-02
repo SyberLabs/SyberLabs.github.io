@@ -9,8 +9,9 @@ Company site for [syberlabs.io](https://syberlabs.io/).
 Static pages on Cloudflare Pages, built with Vite. `pnpm install` and `pnpm build:site` write the whole site to `dist/`;
 `pnpm dev` serves it for work on the homepage and the shared styles.
 
-- **Homepage.** One small visual and one link. `src/home/page.js` renders the page to HTML at build time (Vite
-  writes it into `index.html`): Elan's canvas and Menu, the site's one directory. `src/home/main.js` mounts Elan
+- **Homepage.** One small visual, the name, one line and two links. `src/home/page.js` renders the page to HTML at
+  build time (Vite writes it into `index.html`): Elan's canvas, "SyberLabs", "Software for checking AI's work.",
+  `Book a consultation`, a link to the overview page and Menu, the site's one directory. `src/home/main.js` mounts Elan
   (`src/visuals/elan.js`) and `src/home/home.css` styles the page. It has no header and no footer. A press on the
   visual opens `/elan/` (`elan/index.html`, `src/elan/`), the same visual over the whole screen.
 - **Overview page.** `/overview/`, rendered the same way by `src/overview/page.js` into `overview/index.html`: a first
