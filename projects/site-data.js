@@ -49,7 +49,7 @@ export const nav = [
   { id: 'factory', label: 'Factory', href: '/factory/' },
   { id: 'services', label: 'Services', href: '/services/' },
   { id: 'lacuna', label: 'Lacuna', href: LACUNA },
-  { id: 'game', label: 'Game', href: '/psycho-syber/' },
+  { id: 'games', label: 'Games', href: '/games/' },
 ];
 
 export const workWithUs = { label: 'Book a consultation', href: CONSULT };
@@ -315,10 +315,10 @@ export const siteMap = [
     { label: 'Overview', note: 'The products, the studio pieces and Lacuna Institute on one page', href: '/overview/' },
     { label: 'Consulting and partnerships', note: 'Services, engagement steps and pilots', href: '/services/' },
     { label: 'The factory', note: 'How a code change is written, tested and approved', href: '/factory/' },
+    { label: 'Games', note: 'Every SyberLabs game: three to play now, five in development', href: '/games/' },
     { label: 'PSYCHO SYBER', note: 'Browser game: six stages, and the last has no exit', href: '/psycho-syber/' },
     { label: 'Satisfactions', note: 'Fifteen tactile scenes with sound, in three rounds', href: '/satisfactions/' },
     { label: 'SYBER TYCOON', note: 'Isometric browser game: build and run an AI lab', href: '/tycoon/' },
-    { label: 'SyberZoo Parade', note: 'Candy dinosaurs and zoo creatures, marching in routines you edit', href: '/parade/' },
     { label: 'Email', note: EMAIL, href: CONTACT },
   ] },
   { title: 'Account', items: [

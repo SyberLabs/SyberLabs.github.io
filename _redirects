@@ -33,7 +33,10 @@
 /impact /projects/attest/ 301
 /impact/* /projects/attest/ 301
 /play /psycho-syber/ 301
-/game /psycho-syber/ 301
+/game /games/ 301
+/parade /games/ 301
+/parade/ /games/ 301
+/parade/* /games/ 301
 /psychosyber /psycho-syber/ 301
 /psycho-cyber /psycho-syber/ 301
 /psycho-cyber/ /psycho-syber/ 301
