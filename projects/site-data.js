@@ -319,7 +319,7 @@ export const siteMap = [
   ] },
   { title: 'Research', items: [
     { label: 'Research index', note: 'Reports, notes and working papers', href: '/research/' },
-    { label: 'Driftbench', note: 'Documentation drift as tasks for coding agents: one task, one grader', href: '/research/driftbench/' },
+    { label: 'Driftbench', note: 'Documentation drift as tasks for coding agents: 25 tasks, one grader', href: '/research/driftbench/' },
     { label: 'VERTICAL', note: 'Interactive 20-slide briefing on the intelligence explosion', href: '/vertical/' },
     { label: 'Lacuna Institute', note: 'Atlas of 21 research sites, with sources', href: LACUNA },
     { label: 'Paracas bundles', note: 'Dataset: 13 mummy bundles that left Peru', href: LACUNA_PARACAS },
