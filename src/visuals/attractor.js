@@ -194,7 +194,15 @@ export function mount(atlas, { onForm } = {}) {
     const top = head ? head.getBoundingClientRect().bottom + panel.scrollTop : 64;
     // the band holds the form, 16px of air, the caption's two lines, and room under them before the first heading
     if (band) { const h = Math.round(Math.min(340, Math.max(240, vh * 0.36))); atlas.style.setProperty('--sy-stage', `${h}px`); radius = Math.min(vw * 0.42, (h - 96) / 2); cx = vw / 2; cy = top + 14 + radius; }
-    else { atlas.style.removeProperty('--sy-stage'); const zone = p.width * 0.42; cx = p.right - zone / 2 - 8; cy = Math.max(top + 40, vh * 0.5); radius = Math.min(zone * 0.47, (vh - top - 130) * 0.47); }
+    else {
+      // The zone ends at the panel's content edge: inside its scrollbar and its right padding (the gutter), the line the
+      // close button and the head's rule end on. Until December 3, 2026 it ended at the panel's outer edge, and a wide
+      // form (Aizawa) ran under the scrollbar.
+      atlas.style.removeProperty('--sy-stage');
+      const bar = panel.offsetWidth - panel.clientWidth, pad = parseFloat(getComputedStyle(panel).paddingRight) || 0;
+      const right = p.right - bar - pad, zone = (right - p.left - pad) * 0.42;
+      cx = right - zone / 2; cy = Math.max(top + 40, vh * 0.5); radius = Math.min(zone * 0.44, (vh - top - 130) * 0.47);
+    }
     // the caption (src/site/nav.js adds it) stands under the form: these say where that is
     atlas.style.setProperty('--sy-fx', `${Math.round(cx)}px`); atlas.style.setProperty('--sy-fy', `${Math.round(cy)}px`); atlas.style.setProperty('--sy-fr', `${Math.round(radius)}px`);
     dpr = Math.min(root.devicePixelRatio || 1, 2);

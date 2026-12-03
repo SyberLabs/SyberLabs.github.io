@@ -24,5 +24,5 @@ export const renderHome = () => `<main id="main" class="home">
     <p class="home-line">Construct possibility.</p>
     <p class="home-acts"><a class="sy-btn sy-btn--solid" href="${workWithUs.href}">${workWithUs.label}</a><a class="sy-btn sy-btn--line" href="/overview/">See what we make</a></p>
     <p class="home-founder">Founded by <a href="${FOUNDER.href}">${FOUNDER.name}</a>.</p>
-    ${menu('/', { cls: 'home-menu', icon: false })}
+    ${menu('/', { cls: 'home-menu' })}
   </main>`;

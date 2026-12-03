@@ -529,8 +529,15 @@ under it.
 - Under the two links, one sentence ("The founder" above): "Founded by Mateo Robles.", his name linking to `/mateo/`
   with a 44px target. From December 2 to 3 it also said he was open to full-time roles and carried `Interview Mateo`;
   "Where the job search is said, and why" has the reason that moved to his page.
-- Menu is under them: the same `<details class="sy-menu">` and site map every other page has in its header (`menu()`
-  in `projects/project-template.js`), drawn here as the word alone. It opens and closes without JavaScript. It is how
+- Since December 3, 2026 the page has three places, each in its usual spot, by the owner's direction to arrange it
+  "according to good principles": the visual, the name, the line and the two links in the middle; Menu in the top
+  right corner; the founder's line at the foot of the screen, as a colophon. The middle stays centred in the space
+  above the foot (auto margins), so the foot never overlaps it.
+- Menu is a 44px circle with the menu mark, fixed in the top right corner at the exact place where the open Menu's
+  close button appears, so ☰ turns into ✕ in place (12px higher on screens 640px wide or less, as the panel's top
+  padding is). Its word stays for screen readers. Until December 3 it was the word MENU under the founder's line.
+  It is the same `<details class="sy-menu">` and site map every other page has in its header (`menu()`
+  in `projects/project-template.js`). It opens and closes without JavaScript. It is how
   a visitor reaches each product, the research, privacy and the account route, so keep it at every width.
 - All of it fits one screen without scrolling at 1440 by 900, 1280 by 720, 390 by 664, 320 by 568 and 844 by 390.
   Check those sizes after a change to the page, and keep the name, the line, both links and the founder's link on
