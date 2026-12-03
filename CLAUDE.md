@@ -9,7 +9,8 @@ glow, and live signals), with Instrument
 Sans headings, generous whitespace and sparse actions. Since December 2, 2026,
 by the owner's direction to be "very conscious about use of red", the header's
 `Book a consultation` is outlined in off-white and turns Electric Blue on hover,
-and no orange glows. Since November 25, 2026
+and no orange glows. Since December 3, 2026 the homepage's `Book a consultation` is an off-white pill, so the
+homepage carries no orange at all ("Homepage"). Since November 25, 2026
 the homepage is one small visual, Elan, and since December 1 the name, one line,
 two links and Menu stand under it, with the founder's sentence since December 2 ("Homepage" below),
 and the overview page at `/overview/` carries the first screen, Factory, Studio,
@@ -126,9 +127,9 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   credit and the About paragraph the same day. RISE's result names the Composer's connector, as the RISE product
   page does.
 - `FOUNDER` in `projects/site-data.js` holds his name, his title and the page's address. From it come the header's
-  `Founder` item, the line above the bar in every shared footer ("Founded by Mateo Robles. Open to full-time roles
-  in the San Francisco Bay Area. Interview Mateo", which his own page leaves out), the first entry of the Menu's
-  Company group, the link in the overview page's contact part and the sentence on the homepage. The homepage's
+  `Founder` item, the line above the bar in every shared footer ("Founded by Mateo Robles.", his name linking to his
+  page; his own page leaves the line out), the first entry of the Menu's Company group (note: "Founder. Credits for
+  his projects"), the link in the overview page's contact part and the sentence on the homepage. The homepage's
   organization data names him as `founder`. The footer's line is in `/syberlabs.css`: when it changes, change the
   staff pages' token too ("How the site is built").
 - The Roles part has one card for each group of roles (`#ai-automation`, `#qa`, `#solutions`, `#support`), so an
@@ -156,8 +157,32 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   browser can copy (`/privacy/`, "Email", says so). That address, his LinkedIn and GitHub profiles and his own site
   appear on `/mateo/` and on no other page: CI fails if they do. No phone number appears anywhere. `Book a consultation` stays the company's one conversion action on every other page.
 - The page is written in the third person, as SyberLabs, and follows Wording.
-- When he has taken a role, change the homepage's sentence, the Menu's note (`FOUNDER.open`), the line and the Roles
-  part on his page and the link preview's line, and keep his name and the credits.
+- When he has taken a role, change the line and the Roles part on his page and the link preview's line, and keep his
+  name and the credits. No other page says he is looking.
+
+### Where the job search is said, and why
+
+Since December 3, 2026 his job search is said on `/mateo/` and nowhere else, by the owner's decision. From December 2
+to 3 the homepage, every shared footer and the Menu also said "open to full-time roles" and `Interview Mateo`. The
+owner saw the homepage put `Book a consultation` and `Interview Mateo` one line apart and asked whether they
+contradicted each other. They did, and this is the reasoning, kept here so the next agent does not undo it:
+
+- The two lines ask the same visitor for opposite things. `Book a consultation` asks them to hire SyberLabs.
+  `Interview Mateo`, with "open to full-time roles", tells them its founder wants a job elsewhere. A prospective
+  client reads the second as a sign the company may not last; a hiring manager reads the first as a consultancy he
+  is running. Each weakens the other, and the footer repeated the pair on every page.
+- Each message has its own audience, so each gets its own page. The company's pages (homepage, overview, products,
+  services, footer, Menu) sell SyberLabs and carry `Book a consultation`. `/mateo/` sells him: the staff profile, the
+  credits, the résumés and `Interview Mateo`. The company's pages keep his name as attribution, "Founded by Mateo
+  Robles", with the name linking to his page, because the point of December 2 still stands: someone who follows his
+  LinkedIn to syberlabs.io must be able to tell the work is his. Attribution is a fact about the company; a job
+  search is a message to another audience.
+- Hiring traffic is sent to `/mateo/` directly: the owner is to point his LinkedIn at `https://syberlabs.io/mateo/`
+  rather than the homepage. That link does more for interviews than any line on the homepage.
+- The trade-off, accepted: a recruiter who lands on the homepage sees his linked name and nothing about roles.
+- Do not put "open to roles", `Interview Mateo` or a hiring pitch back on a company page without the owner's
+  direction. `FOUNDER.open` and `FOUNDER.action` stay in `projects/site-data.js` for his page and are used nowhere
+  else.
 
 ## The Menu's field
 
@@ -493,11 +518,17 @@ under it.
 - Under the visual, in this order: the name, "SyberLabs", as the page's `<h1>` in the site's title face at a smaller
   size; the line "Construct possibility." ("Wording"), which is also the `<title>` and the line on the overview page;
   and two links, `Book a consultation` (`workWithUs` in `projects/site-data.js`, the page's one solid button) and
-  `See what we make`, which goes to `/overview/`. On a phone the two links stack at one width.
-- Under the two links, since December 2, one sentence and one text link ("The founder" above): "Founded by Mateo
-  Robles, who is open to full-time roles in the Bay Area." and `Interview Mateo`, which goes to `/mateo/`. On a wide
-  screen they share a row. On a screen 480px wide or less the sentence is "Founded by Mateo Robles." and the link
-  stands under it. The link has a 44px target at every size.
+  `See what we make`, which goes to `/overview/`. The two links stack, centred, at every width.
+- Since December 3, 2026 the words under the line follow direction C, which the owner chose from three mock-ups (he
+  liked the name and the line and found the parts under them out of harmony with them): `Book a consultation` is one
+  off-white pill at the line's size, with no orange; `See what we make` is a quiet text link with an arrow under it (the two stack at every width, so the pair is
+  centred; side by side the owner found them off centre); the
+  founder's line and Menu share one small, quiet style (13px, `--sy-dim`), Menu in lowercase. Until then the links
+  were two boxy buttons, the first solid orange, the founder's link was Electric Blue with an arrow, and Menu was in
+  spaced capitals. Keep the four in one family: do not bring back a boxy or orange button here.
+- Under the two links, one sentence ("The founder" above): "Founded by Mateo Robles.", his name linking to `/mateo/`
+  with a 44px target. From December 2 to 3 it also said he was open to full-time roles and carried `Interview Mateo`;
+  "Where the job search is said, and why" has the reason that moved to his page.
 - Menu is under them: the same `<details class="sy-menu">` and site map every other page has in its header (`menu()`
   in `projects/project-template.js`), drawn here as the word alone. It opens and closes without JavaScript. It is how
   a visitor reaches each product, the research, privacy and the account route, so keep it at every width.

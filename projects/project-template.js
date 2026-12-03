@@ -72,7 +72,7 @@ export const header = (current = '', { sticky = true, script = true, here = '' }
 // way to his page (CLAUDE.md, "The founder"). His own page leaves it out: it says all three already.
 export const footer = (current = '') => `<footer class="sy-footer">
 <div class="sy-footer__in">${current === FOUNDER.href ? '' : `
-  <p class="sy-footer__founder"><span>Founded by ${FOUNDER.name}.</span> <span>${FOUNDER.open}.</span> <a href="${FOUNDER.href}">${FOUNDER.action}${icon('arrow', 16)}</a></p>`}
+  <p class="sy-footer__founder">Founded by <a href="${FOUNDER.href}">${FOUNDER.name}</a>.</p>`}
   <div class="sy-footer__bar">
     <a class="sy-lockup" href="/"><img src="/syber-logo-96.png" alt="" width="18" height="20">SyberLabs</a>
     <nav aria-label="Footer">${footerLinks.map(link => `<a href="${link.href}"${link.href === current ? ' aria-current="page"' : ''}>${link.label}${link.external ? ' ' + icon('external', 14) : ''}</a>`).join('')}</nav>

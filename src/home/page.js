@@ -23,6 +23,6 @@ export const renderHome = () => `<main id="main" class="home">
     <h1 class="home-name">SyberLabs</h1>
     <p class="home-line">Construct possibility.</p>
     <p class="home-acts"><a class="sy-btn sy-btn--solid" href="${workWithUs.href}">${workWithUs.label}</a><a class="sy-btn sy-btn--line" href="/overview/">See what we make</a></p>
-    <p class="home-founder"><span>Founded by ${FOUNDER.name}<span class="home-founder__open">, who is open to full&#8209;time roles in the Bay&nbsp;Area</span>.</span> <a href="${FOUNDER.href}">Interview Mateo</a></p>
+    <p class="home-founder">Founded by <a href="${FOUNDER.href}">${FOUNDER.name}</a>.</p>
     ${menu('/', { cls: 'home-menu', icon: false })}
   </main>`;

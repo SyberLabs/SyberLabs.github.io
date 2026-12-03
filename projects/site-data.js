@@ -24,6 +24,8 @@ export const FOUNDER = {
   name: 'Mateo Robles',
   role: 'Founder',
   href: '/mateo/',
+  // `open` and `action` are said on his own page (/mateo/) and nowhere else: the company's pages sell SyberLabs, and a
+  // line saying its founder wants a job, beside Book a consultation, undercuts both (CLAUDE.md, "The founder").
   open: 'Open to full-time roles in the San Francisco Bay Area',
   action: 'Interview Mateo',
 };
@@ -328,7 +330,7 @@ export const siteMap = [
     { label: 'Paracas bundles', note: 'Dataset: 13 mummy bundles that left Peru', href: LACUNA_PARACAS },
   ] },
   { title: 'Company', items: [
-    { label: FOUNDER.name, note: `${FOUNDER.role}. ${FOUNDER.open}`, href: FOUNDER.href },
+    { label: FOUNDER.name, note: `${FOUNDER.role}. Credits for his projects`, href: FOUNDER.href },
     { label: 'Overview', note: 'The products, the studio pieces and Lacuna Institute on one page', href: '/overview/' },
     { label: 'Consulting and partnerships', note: 'Services, engagement steps and pilots', href: '/services/' },
     { label: 'The factory', note: 'How a code change is written, tested and approved', href: '/factory/' },

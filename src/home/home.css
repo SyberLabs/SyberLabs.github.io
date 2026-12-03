@@ -1,5 +1,5 @@
 /* The homepage: one small visual (Elan, src/visuals/elan.js) on the Midnight ground, then the name, one line, two
-   links and Menu. Markup: src/home/page.js. Tokens, the buttons and the Menu's panel come from /syberlabs.css
+   links, the founder's name and Menu. Markup: src/home/page.js. Tokens, the buttons and the Menu's panel come from /syberlabs.css
    (src/styles/). The whole page fits one screen at laptop and phone sizes, so nothing a first visitor needs is below
    the fold. */
 
@@ -14,22 +14,33 @@
 /* The name, the line and the two links. Elan carries no letters, so these are the page's words. The name keeps the
    site's title face (main h1, src/styles/type.css) at a smaller size, because here it sits under a visual. */
 .home-name { margin: 4px 0 0; font-size: clamp(36px, 4.6vw, 60px); }
-.home-line { margin: 12px 0 0; color: var(--sy-body); font: 400 clamp(17px, 1.5vw, 20px)/1.35 var(--sy-sans); letter-spacing: -.01em; text-wrap: balance; }
-.home-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 28px 0 0; }
+.home-line { margin: 10px 0 0; color: var(--sy-body); font: 400 clamp(17px, 1.5vw, 20px)/1.35 var(--sy-sans); letter-spacing: -.01em; text-wrap: balance; }
 
-/* Who founded SyberLabs, and the way to his page (/mateo/). One sentence in a quiet colour and one link, which is
-   the page's one text link and takes the link colour. On a wide screen they share a row; on a phone the link stands
-   under the sentence, and the sentence keeps only his name. The link has a 44px target at every size. */
-.home-founder { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 10px; margin: 18px 0 0; color: var(--sy-mist); font: 400 14.5px/1.5 var(--sy-sans); }
-.home-founder a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sy-electric-hi); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--sy-electric-hi) 45%, transparent); text-underline-offset: 4px; white-space: nowrap; }
-.home-founder a::after { content: "\2192"; margin-left: 6px; }
+/* The two links, in the weight of the name and the line (direction C, chosen by the owner on December 3, 2026, from
+   three; until then two boxy buttons, the first solid orange). Book a consultation is one off-white pill, the page's
+   one solid action, with no orange: the owner asked to be "very conscious about use of red". See what we make is a
+   quiet text link with an arrow. They stack at every width, the pill above the link, so the pair is centred: side by
+   side, the pill's weight on the left and the light link on the right read as off centre (the owner, December 3). */
+.home-acts { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 34px 0 0; }
+.home-acts .sy-btn { box-shadow: none; }
+.home-acts .sy-btn--solid { min-height: 44px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--sy-vellum); color: var(--sy-midnight); font: 500 15px/1 var(--sy-sans); letter-spacing: -.005em; }
+.home-acts .sy-btn--solid:hover { background: #fff; color: var(--sy-midnight); }
+.home-acts .sy-btn--line { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--sy-mist); font: 400 15px/1 var(--sy-sans); }
+.home-acts .sy-btn--line::after { content: "\2192"; margin-left: 0; transition: transform var(--sy-t-hover); }
+.home-acts .sy-btn--line:hover { color: var(--sy-vellum); background: none; }
+.home-acts .sy-btn--line:hover::after { transform: translateX(3px); }
+
+/* Who founded SyberLabs: his name, linking to his page (/mateo/). Attribution only; his job search is said on his page
+   and not on the company's (CLAUDE.md, "The founder"). The founder's line and Menu share one small, quiet style. */
+.home-founder { margin: 36px 0 0; color: var(--sy-dim); font: 400 13px/1.5 var(--sy-sans); }
+.home-founder a { display: inline-block; padding: 12px 0; margin: -12px 0; color: var(--sy-mist); text-decoration: underline; text-decoration-color: rgba(241, 246, 249, .25); text-underline-offset: 4px; }
 .home-founder a:hover { color: var(--sy-vellum); text-decoration-color: currentColor; }
 .home-founder a:focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: 2px; }
 
-/* Menu, as one quiet link under the rest. chrome.css draws it as a bordered button in the header and hides its
-   word on phones; here it is the word alone, at every width, with a 44px target. */
-.home-menu { margin: 4px 0 0; }
-.home-menu summary { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--sy-mist); font: 400 13px/1 var(--sy-sans); letter-spacing: .14em; text-transform: uppercase; transition: color var(--sy-t-hover); }
+/* Menu, as one quiet word under the rest. chrome.css draws it as a bordered button in the header and hides its word on
+   phones; here it is the word alone, at every width, with a 44px target. */
+.home-menu { margin: 2px 0 0; }
+.home-menu summary { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--sy-dim); font: 400 13px/1 var(--sy-sans); letter-spacing: .02em; transition: color var(--sy-t-hover); }
 .home-menu summary > span { display: inline; }
 .home-menu summary:hover { color: var(--sy-vellum); }
 .home-menu summary:focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: 2px; color: var(--sy-vellum); }
@@ -37,28 +48,22 @@
 /* Until the script runs, Menu itself closes the panel, so it moves to the panel's top corner while the panel is open. */
 html:not(.sy-js) .home-menu[open] > summary { position: fixed; top: 10px; right: var(--sy-gutter); color: var(--sy-vellum); }
 
-/* On a narrow phone the two links stack at one width, so neither wraps or is cut. */
-@media (max-width: 420px) {
-  .home-acts { flex-direction: column; align-items: stretch; width: min(100%, 300px); }
-}
-
-/* On a phone held upright the visual is a little smaller and the founder's sentence is his name alone, so the name,
-   the line, both links, the founder's link and Menu stay on the first screen of a 320 by 568 phone. */
+/* On a phone held upright the visual is a little smaller, so the name, the line, both links, the founder's link and
+   Menu stay on the first screen of a 320 by 568 phone. */
 @media (max-width: 480px) {
   .home-elan { width: min(62vmin, 34vh); width: min(62vmin, 34svh); }
-  .home-acts { margin-top: 20px; }
-  .home-founder { margin-top: 12px; }
-  .home-founder__open { display: none; }
+  .home-acts { margin-top: 24px; }
+  .home-founder { margin-top: 24px; }
   .home-menu { margin-top: 0; }
 }
 
 /* On a short screen (a phone held sideways) the visual gives way, so the words, both links and Menu still fit. */
 @media (max-height: 480px) {
   .home { padding-top: 12px; padding-bottom: 12px; }
-  .home-line { margin-top: 8px; }
-  .home-acts { margin-top: 16px; }
+  .home-line { margin-top: 6px; }
+  .home-acts { margin-top: 14px; }
   .home-elan { width: min(72vmin, 460px, 25vh); width: min(72vmin, 460px, 25svh); }
-  .home-founder { margin-top: 4px; }
+  .home-founder { margin-top: 8px; }
   .home-menu { margin-top: 0; }
 }
 
