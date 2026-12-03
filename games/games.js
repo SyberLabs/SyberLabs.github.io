@@ -9,7 +9,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const saveData = navigator.connection && navigator.connection.saveData;
   if (reduced.matches || saveData) return;
-  const CUTS = { wide: '/games/media/stampede-v1.mp4', square: '/games/media/stampede-square-v1.mp4' };
+  const CUTS = { wide: '/games/media/stampede-v1.mp4', square: '/games/media/stampede-square-v2.mp4' };
   const narrow = matchMedia('(max-width: 640px)');
   const media = stage.querySelector('.g-stage__media');
   const video = document.createElement('video');

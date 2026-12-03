@@ -238,7 +238,7 @@ jobs:
           test -s dist/games/games.css
           test -s dist/games/img/stampede.webp
           test -s dist/games/media/stampede-v1.mp4
-          test -s dist/games/media/stampede-square-v1.mp4
+          test -s dist/games/media/stampede-square-v2.mp4
           test -s dist/games/games.js
           test -s dist/fonts/v1/silkscreen-latin-400-normal.woff2
           test -s dist/fonts/v1/im-fell-english-latin-400-normal.woff2
