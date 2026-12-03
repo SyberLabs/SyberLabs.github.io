@@ -141,9 +141,11 @@ the answer is nothing, delete it.
   From November 18 to November 25, 2026 the homepage's headline was the one
   exception: the owner chose "Take no machine at its word." (after the Royal
   Society's motto, "Nullius in verba": take nobody's word for it). It left the
-  site when the homepage became one visual. The homepage's `<title>` stays
-  "Software for checking AI's work", which is also the line under the wordmark
-  on the overview page. Do not add a motto anywhere.
+  site when the homepage became one visual. Since December 2, 2026 the owner's
+  headline "Construct possibility." is the one exception: it is the line under
+  the name on the homepage, the homepage's `<title>` and the line under the
+  wordmark on the overview page. The meta descriptions still say what SyberLabs
+  makes. Do not add any other motto.
 - Name the actor. SyberWork runs the checks, a person approves, the client
   logs the call. Never use the word "host" in public copy (`scripts/qa.mjs`
   fails the build on it): write SyberWork, the application or the machine.
@@ -387,7 +389,7 @@ under it.
   the same frame whenever it resizes it. Before November 26 a browser running at 30 frames a second was taken for a
   slow device and each change left one cleared frame, which the owner saw as flicker on a phone. Keep both rules.
 - Under the visual, in this order: the name, "SyberLabs", as the page's `<h1>` in the site's title face at a smaller
-  size; the line "Software for checking AI's work.", which is also the `<title>` and the line on the overview page;
+  size; the line "Construct possibility." ("Wording"), which is also the `<title>` and the line on the overview page;
   and two links, `Book a consultation` (`workWithUs` in `projects/site-data.js`, the page's one solid button) and
   `See what we make`, which goes to `/overview/`. On a phone the two links stack at one width.
 - Under the two links, since December 2, one sentence and one text link ("The founder" above): "Founded by Mateo
@@ -511,8 +513,8 @@ its number). `Products` in the header, the breadcrumb on product pages and every
 `/#products` or `/#partners` point here. It has a first screen and four parts:
 
 - First screen: the Gyre clip (`src/overview/media.js`; the clips are in `media/demos/`) under the SyberLabs wordmark
-  in chromatic blue, the line "Software for checking AI's work.", three rows naming Factory, Studio and Lacuna, and
-  the link to the game (`PSYCHO SYBER`, `Play the game`). It has no buttons.
+  in chromatic blue, the line "Construct possibility.", three rows naming Factory, Studio and Lacuna, and the link
+  to the games (`PSYCHO SYBER`, `Play the game`), which opens the games hub at `/games/`. It has no buttons.
 - Factory (`#factory`): a full-height canvas, a machine that copies a strand piece by piece
   (`src/visuals/factory.js`), then a block (`#products`) with the Line's card, SyberWork and Attest, SyberWork's
   recorded run as a table read from `run` in `projects/site-data.js`, and the GitHits design partnership
@@ -523,7 +525,9 @@ its number). `Products` in the header, the breadcrumb on product pages and every
   works. Its data (`src/visuals/atlas-data.js`) is generated from the Atlas's site list by
   `node scripts/lacuna-home.mjs`; the build fails when it is stale.
 - Contact (`#contact`): the field in which the letters of SyberLabs appear (`src/visuals/phase.js`), one sentence and
-  `Book a consultation`.
+  `Book a consultation`, and beside them the owner's artwork (`media/home/contact.jpg`, restored December 2, 2026).
+  From 900px wide the copy sits on the left and the artwork on the right; narrower, the artwork follows the links.
+  Nothing is drawn over the artwork.
 
 The Line (`src/visuals/line.js` draws it, `src/visuals/line-sim.js` holds its rules, `src/overview/line.js` joins it
 to the words and the button). A model, drawn as a small network, proposes changes. Each goes down a line of stations:

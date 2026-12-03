@@ -197,7 +197,7 @@ for (const [rel, { html, list }] of parsed) {
     const above = (/<main[\s\S]*?<\/main>/.exec(home.html)?.[0] || '').split('<details')[0];
     const needs = [
       ['its name as a heading', /<h1[^>]*>\s*SyberLabs\s*<\/h1>/],
-      ['the line "Software for checking AI’s work."', /Software for checking AI(?:&rsquo;|’)s work\./],
+      ['the line "Construct possibility."', /Construct possibility\./],
       ['Book a consultation', />Book a consultation<\/a>/],
       ['a link to the overview page', /href="\/overview\/"/],
       ['the founder’s name', /Founded by Mateo Robles/],
