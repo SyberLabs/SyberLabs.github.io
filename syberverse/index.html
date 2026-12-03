@@ -43,6 +43,7 @@ body.touch #pad { display: block; }
 .btn.opt { text-align: left; max-width: 300px; line-height: 1.55; font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0; }
 .btn.opt .ol { font-family: "Silkscreen", monospace; color: var(--gold); font-size: 11px; }
 .heard.note .txt { color: #c8f0c0; } .heard.card .txt { color: #ffd0a0; } .heard.song .txt { color: #ffb0e0; } .heard.src .txt { color: #d8d2f0; }
+/* panels (bag, gallery) open above the full-screen overlays, so the intro and ending cards can open the gallery */
 .ov { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 24px) calc(env(safe-area-inset-bottom) + 20px) calc(env(safe-area-inset-left) + 24px); box-sizing: border-box; }
 #intro { background: radial-gradient(ellipse at 50% 45%, rgba(10,24,36,.6), rgba(2,5,9,.95) 70%); cursor: pointer; }
 #introWrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -63,7 +64,7 @@ body.touch #pad { display: block; }
 #cardS b, .stats b { color: var(--ink); font-weight: normal; }
 #cardBtns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 #load { background: var(--bg); color: var(--muted); font-size: 13px; letter-spacing: .2em; }
-.panel { position: fixed; z-index: 15; top: calc(env(safe-area-inset-top) + 8px); bottom: calc(env(safe-area-inset-bottom) + 8px); left: calc(env(safe-area-inset-left) + 8px); right: calc(env(safe-area-inset-right) + 8px); max-width: 980px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.panel { position: fixed; z-index: 25; top: calc(env(safe-area-inset-top) + 8px); bottom: calc(env(safe-area-inset-bottom) + 8px); left: calc(env(safe-area-inset-left) + 8px); right: calc(env(safe-area-inset-right) + 8px); max-width: 980px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; }
 .phead { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid rgba(232,181,74,.18); flex-wrap: wrap; }
 .phead h3 { font-family: "Silkscreen", monospace; font-weight: normal; font-size: 14px; margin: 0 8px 0 0; color: var(--gold); }
 .phead .sp { flex: 1; }
