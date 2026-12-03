@@ -106,7 +106,25 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
 - His page is `/mateo/` (`mateo/index.html`, `mateo/mateo.css`, `mateo/mateo.js`, his photograph at three sizes and
   his three résumés in `mateo/resumes/`). It has the shared header and footer (`scripts/site-chrome.mjs`), is in
   `sitemap.xml`, and has a link preview with his photograph (`og/mateo.png`, the `mateo` entry in
-  `scripts/og-cards.mjs`).
+  `scripts/og-cards.mjs`; render it with `OG_PLAYWRIGHT` and `OG_CHROME` set, and give the page's `og:image` and
+  `twitter:image` a new `?v=`).
+- Since December 3, 2026 the page opens as a staff profile, by the owner's direction to present him the way a staff
+  profile published about him elsewhere does: his photograph at the left, shown without its colour, then his name,
+  "Founder of SyberLabs", the line that says he is open to roles and the ways to reach him (`.founder-id`); then one
+  paragraph under "About" (`.founder-about`), set large; then four facts. The About paragraph is a summary of the
+  credits: each thing it names links to its credit further down the page, and it may name nothing the credits do not
+  show. It has the same parts as that profile: who he is and what he directs, what his work spans, his degree.
+  Two things in that profile are left off this page: the employer that published it (see below) and "ML research",
+  which his career files cut (`truth/claims.md`, C-013, C-123, C-128); his coursework, which the files keep (C-125),
+  is one of the four facts. The page's `<meta name="description">`, its link preview and the `description` in its
+  structured data are that paragraph in short: change them together.
+- The Work part has six credits, in this order: SyberWork, PorchLight, RISE, Attest, the GitHits design partnership
+  and Engines. SyberWork's and the partnership's come from `truth/projects.md`; SyberWork's counts are dated October
+  28, 2026, the day they were taken. The partnership is named as `/overview/#partners` and `/services/` name it, and
+  its credit keeps two limits wherever it is shown: it was tested against a stand-in, and "GitHits has not reviewed
+  or endorsed this page." (C-056, C-057). When those pages change what they say of the partnership, change the
+  credit and the About paragraph the same day. RISE's result names the Composer's connector, as the RISE product
+  page does.
 - `FOUNDER` in `projects/site-data.js` holds his name, his title and the page's address. From it come the header's
   `Founder` item, the line above the bar in every shared footer ("Founded by Mateo Robles. Open to full-time roles
   in the San Francisco Bay Area. Interview Mateo", which his own page leaves out), the first entry of the Menu's
@@ -119,7 +137,7 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   SyberLabs/mateo-career on October 27, 2026; replace all three together when they are rebuilt there. They say
   "Co-founder", as the career files do.
 - The page prints: saved as a PDF from the browser it is black on white, without the header, footer and buttons, and
-  with each link's address beside it.
+  with each link's address beside it. It is three pages on Letter; check the count after a change to the page.
 - Every sentence about him comes from the private repository SyberLabs/mateo-career (`truth/claims.md`: rows marked
   `keep`, and the plain-English text of rows marked `rewrite`; `truth/projects.md`; `truth/roles.md`) or from his own
   published site, https://syberlabs.space/mateo-site/, which is built from the same files. Do not add a claim about

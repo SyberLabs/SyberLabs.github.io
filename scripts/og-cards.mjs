@@ -44,7 +44,7 @@ const pages = [
     line: 'SyberWork, Attest, RISE and FLYSPACE, plus AI consulting, custom builds and design\u00a0partnerships.', seed: 'syberlabs', accent: ICE },
   // The founder's card carries his photograph in the plate in place of a sigil (`photo`, with its caption in `name`).
   { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Founder', headline: 'Mateo Robles',
-    line: 'He directs AI coding agents to build software and checks their work before it ships. Open to full-time roles in the San\u00a0Francisco Bay\u00a0Area.', seed: 'mateo', accent: ICE,
+    line: 'He directs the AI coding agents behind SyberLabs’ software factory, documentation testing and MCP\u00a0tooling. Open to full-time roles in the San\u00a0Francisco Bay\u00a0Area.', seed: 'mateo', accent: ICE,
     photo: 'mateo/mateo-robles-640.webp', name: 'Founder of SyberLabs' },
   { slug: 'factory', path: '/factory/', eyebrow: 'SyberLabs · The factory', headline: 'How SyberWork handles a code change.',
     line: 'An AI agent proposes a commit. SyberWork runs every check on it, twenty-one rules and a person approve it, and each step is logged in a signed\u00a0record.', seed: 'syberwork', accent: ICE },
@@ -118,8 +118,8 @@ body { position: relative; color: var(--vellum); font: 400 17px/1.6 var(--sans);
 .ring::after { content: ""; position: absolute; inset: 20px; border-radius: 50%; border: 1px dashed var(--rule); }
 canvas { position: absolute; inset: 0; width: 440px; height: 440px; display: block; }
 .plate-cap { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
-/* a photograph in the plate: it fills the frame, and its caption stands on a shade so it reads over the picture */
-.plate--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* a photograph in the plate: it fills the frame without its colour, as on the founder's page, and its caption stands on a shade so it reads over the picture */
+.plate--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06); }
 .plate--photo::before { z-index: 1; background: linear-gradient(to top, rgba(2,7,10,.86), #0000 30%); }
 .plate--photo .plate-cap { z-index: 2; color: var(--vellum); }
 </style></head><body>
