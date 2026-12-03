@@ -56,13 +56,10 @@ img { max-width: 100%; }
 .g-count i { width: 9px; height: 9px; border-radius: 1px; background: var(--line); display: block; box-shadow: 0 0 0 1px #0008; }
 .g-count i.on { background: var(--brass); }
 .g-hud__state { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .06em; text-shadow: 0 1px 0 #000, 0 0 6px #000; }
-.g-stage figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap;
-  padding: 10px 14px; border-top: 1px solid var(--line); background: var(--panel); }
-.g-stage figcaption p { margin: 0; font-size: 13px; color: var(--dim); max-width: 80ch; }
-.g-stage figcaption .g-gene { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .06em; margin-right: 8px; }
-.g-motion { font: 400 12px/1 var(--f-pixel); letter-spacing: .06em; color: var(--ink); background: var(--ground);
-  border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; min-height: 32px; cursor: pointer; }
-.g-motion:hover { border-color: var(--signal); }
+.g-motion { position: absolute; right: 10px; bottom: 10px; z-index: 2; font: 400 12px/1 var(--f-pixel); letter-spacing: .06em;
+  color: var(--ink); background: rgb(11 18 32 / .72); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px;
+  min-height: 32px; cursor: pointer; opacity: .75; transition: opacity .2s, border-color .2s; }
+.g-motion:hover, .g-motion:focus-visible { opacity: 1; border-color: var(--signal); }
 
 /* ---------- between: the catalogue, set in ink ---------- */
 .g-title { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto; align-items: end; gap: 10px 32px; padding: 20px 0 6px; border-bottom: 1px solid var(--line); }

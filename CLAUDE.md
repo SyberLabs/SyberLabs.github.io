@@ -486,7 +486,8 @@ Parade. The header's `Games` item and the Menu (under Company, before PSYCHO SYB
   size, and the first cut, on a 480px stage, piled the herd onto the title on a phone (the owner, December 2: "the
   density of the dinosaurs is a bit too high"). Both cuts have the same 24 dinosaurs. Each is H.264 at CRF 30, about
   3 MB; the posters are `games/img/stampede.webp` and `stampede-square-v2.webp`. `games/games.js` adds the clip over the poster only when motion is allowed and the visitor
-  has not asked to save data, plays it only while it is on screen, and has a pause button. Without it, with reduced
+  has not asked to save data, plays it only while it is on screen, and has a pause button in its corner. The clip carries no caption and
+  no browser buttons over it, by the owner's direction on December 2 ("remove this caption and just make it clean"). Without it, with reduced
   motion and before the clip plays, the poster shows the finished title. When the Parade's opening changes, record it
   again and give the files a new version in their names.
 - The pictures in `games/img/` are stills captured from each game's own build (Astrogunner's is its own sprites on one of

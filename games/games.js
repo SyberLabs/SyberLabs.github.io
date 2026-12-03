@@ -1,7 +1,8 @@
 // /games/: plays Stampede, the SyberZoo Parade's opening, over its poster. The recording is muted, loops, and only
 // decorates: the page reads the same without it. It is added only when motion is allowed and the visitor has not asked
 // to save data, and it plays only while it is on screen and the tab is visible. Phones (640px and narrower) get the
-// square cut. If the browser refuses autoplay, the poster stays and the first tap or key press starts the clip; a media
+// square cut. The clip has no caption; its pause button sits in its corner, and the browser's own picture-in-picture
+// and cast buttons are turned off so nothing else is drawn over it. If the browser refuses autoplay, the poster stays and the first tap or key press starts the clip; a media
 // error leaves the poster. The button pauses and resumes it. The script asks this site for its own files only.
 (() => {
   const stage = document.querySelector('[data-stage]');
@@ -15,7 +16,7 @@
   const video = document.createElement('video');
   Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'none', tabIndex: -1 });
   video.className = 'g-stage__clip';
-  video.setAttribute('aria-hidden', 'true'); video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
+  video.setAttribute('aria-hidden', 'true'); video.setAttribute('disablepictureinpicture', ''); video.setAttribute('disableremoteplayback', ''); video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
   const button = document.createElement('button');
   button.type = 'button'; button.className = 'g-motion'; button.textContent = 'PAUSE'; button.hidden = true;
   button.setAttribute('aria-label', 'Pause the recording');
@@ -48,6 +49,6 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); }).observe(stage);
   setSource();
   media.append(video);
-  stage.querySelector('figcaption').append(button);
+  media.append(button);
   sync();
 })();
