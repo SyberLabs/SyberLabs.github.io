@@ -53,11 +53,13 @@ const relayDir = new URL('../../workers/duel/', import.meta.url), relay = name =
 
 { // 3. the game and the relay
   const room = await import(new URL('room.js', relayDir)), toml = relay('wrangler.toml'), worker = relay('index.js');
-  const netV = +(game.match(/const NET_V = (\d+), WIN = (\d+)/) || [])[1], win = +(game.match(/const NET_V = (\d+), WIN = (\d+)/) || [])[2];
-  rule('the game and the relay speak the same version and play to the same number of rounds', netV === room.V && win === room.WIN, `${netV} ${room.V} ${win} ${room.WIN}`);
+  const nums = (game.match(/const NET_V = (\d+), PAGE_V = (\d+), WINS = \{ duel: (\d+), sniper: (\d+) \}/) || []).slice(1).map(Number);
+  rule('the game and the relay speak the same versions and play each kind of duel to the same number of rounds', nums.join() === [room.V, room.PAGE_V, room.WINS.duel, room.WINS.sniper].join(), `${nums} ${[room.V, room.PAGE_V, room.WINS.duel, room.WINS.sniper]}`);
+  rule('the page gives the sniper duel\'s numbers as the relay and the game have them', room.WINS.sniper === 7 && html.includes('It is played to seven rounds') && html.includes('a sniper duel to seven.</p>') && /const SNIPER = \{ reload: 1\.6,/.test(game) && html.includes('fires once every 1.6 seconds'));
+  rule('the page gives the limits on the grapple\'s hold of the arena\'s edge as the game has them', game.includes('const SKY = { top: GH * BS, hold: 1.5 };') && html.includes('for a second and a half at most') && html.includes('once before you next touch the ground'));
   const CODE = '[A-HJ-NP-Z2-9]{6}';
   rule('a duel code is the same thing to the game, the Worker and the room', game.includes('#J=(' + CODE + ')$') && game.includes('^(' + CODE + ')$') && worker.includes('join\\/(' + CODE + ')') && room.isCode('K7M2QX') && !room.isCode('K7M2Q0'));
-  rule('every refusal the relay can send has words in the game', ['none', 'full', 'busy', 'wait', 'long'].every(k => new RegExp('\\b' + k + ": '").test(game)) && [...(worker + relay('room.js')).matchAll(/(?:refuse\(conn, |refuse\(|end\()'([a-z]+)'/g)].every(m => ['none', 'full', 'busy', 'wait', 'long'].includes(m[1])));
+  rule('every refusal the relay can send has words in the game', ['none', 'full', 'busy', 'wait', 'long', 'old'].every(k => new RegExp('\\b' + k + ": '").test(game)) && [...(worker + relay('room.js')).matchAll(/(?:refuse\(conn, |refuse\(|end\()'([a-z]+)'/g)].every(m => ['none', 'full', 'busy', 'wait', 'long', 'old'].includes(m[1])));
   rule('the relay takes requests from the site alone, on one path of it', /^ORIGINS = "https:\/\/syberlabs\.io"$/m.test(toml) && /^routes = \[\{ pattern = "syberlabs\.io\/duel\/\*", zone_name = "syberlabs\.io" \}\]$/m.test(toml) && /^workers_dev = false$/m.test(toml) && worker.includes("if (!allowed.includes(request.headers.get('Origin') || '')) return plain('Forbidden', 403);"));
   const kept = (worker + relay('room.js')).match(/console\.|\.storage\b|\.put\(|caches\.|\bKV\b|\[\[(d1_databases|kv_namespaces|r2_buckets)\]\]/g), stores = toml.match(/\[\[(d1_databases|kv_namespaces|r2_buckets|queues|analytics_engine_datasets)|\[observability\]|logpush/g);
   rule('the relay writes no log and has no storage', !kept && !stores, String(kept) + ' ' + String(stores));

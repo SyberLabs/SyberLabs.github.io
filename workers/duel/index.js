@@ -4,6 +4,7 @@
 // Nothing is stored: a room lives in memory while a player is connected, and the Worker writes no log.
 //
 //   GET /duel/new            (WebSocket)  open a room and take its first seat; the welcome carries the code
+//   GET /duel/new/sniper     (WebSocket)  the same, for a sniper duel
 //   GET /duel/join/CODE      (WebSocket)  take the second seat
 //   GET /duel/join/CODE?t=…  (WebSocket)  come back to a seat after a dropped connection
 //
@@ -21,7 +22,7 @@ function refuse(why, code) {
 
 export default {
   async fetch(request, env) {
-    const url = new URL(request.url), m = /^\/duel\/(?:(new)|join\/([A-HJ-NP-Z2-9]{6}))$/.exec(url.pathname);
+    const url = new URL(request.url), m = /^\/duel\/(?:(new)(?:\/(sniper))?|join\/([A-HJ-NP-Z2-9]{6}))$/.exec(url.pathname);
     if (!m) return plain('Not found', 404);
     if (request.method !== 'GET' || (request.headers.get('Upgrade') || '').toLowerCase() !== 'websocket') return plain('This address takes WebSocket connections from the game page.', 426);
     const allowed = String(env.ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -35,14 +36,14 @@ export default {
     if (m[1]) {
       for (let i = 0; i < 5; i++) {
         const code = makeCode(crypto.getRandomValues(new Uint8Array(6)));
-        const res = await env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(new Request('https://room/new/' + code, request));
+        const res = await env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(new Request('https://room/new/' + code + (m[2] ? '?k=sniper' : ''), request));
         if (res.status !== 409) return res;
       }
       return refuse('busy', 4429);
     }
-    const token = url.searchParams.get('t') || '';
+    const token = url.searchParams.get('t') || '', pageV = Math.min(99, Math.max(0, parseInt(url.searchParams.get('v'), 10) || 0));
     if (token && !/^[0-9a-f]{24}$/.test(token)) return refuse('none', 4404);
-    return env.ROOMS.get(env.ROOMS.idFromName(m[2])).fetch(new Request('https://room/join/' + m[2] + (token ? '?t=' + token : ''), request));
+    return env.ROOMS.get(env.ROOMS.idFromName(m[3])).fetch(new Request('https://room/join/' + m[3] + '?v=' + pageV + (token ? '&t=' + token : ''), request));
   },
 };
 
@@ -64,7 +65,7 @@ export class DuelRoom {
     server.addEventListener('message', ev => { if (typeof ev.data === 'string') this.room.message(conn, ev.data); else conn.close(4400, 'text only'); });
     const gone = () => this.room.leave(conn);
     server.addEventListener('close', gone); server.addEventListener('error', gone);
-    if (kind === 'new') this.room.create(conn, code); else this.room.join(conn, url.searchParams.get('t') || '');
+    if (kind === 'new') this.room.create(conn, code, url.searchParams.get('k') || 'duel'); else this.room.join(conn, url.searchParams.get('t') || '', +url.searchParams.get('v') || 0);
     if (!this.ticker) this.ticker = setInterval(() => { this.room.tick(); if (!this.room.open) { clearInterval(this.ticker); this.ticker = null; } }, 5000);
     return new Response(null, { status: 101, webSocket: client });
   }

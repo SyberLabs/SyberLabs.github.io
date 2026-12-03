@@ -9,7 +9,11 @@
 // Every message is a JSON array whose first item names it (README.md has the table).
 
 export const V = 2;                    // protocol version, sent in the welcome
-export const WIN = 5, HP = 100;
+export const PAGE_V = 3;               // what a page must say it understands to enter a sniper duel
+// Two kinds of duel. In a duel each player has their form's weapons and 100 health. In a sniper duel both carry
+// the same rifle and one hit ends the round, so its rounds are short and it is played to seven.
+export const WINS = { duel: 5, sniper: 7 };
+export const WIN = WINS.duel, HP = 100;
 export const LIMITS = {
   hit: 60,                             // most damage one hit may do (the game's largest, a slam, does 55)
   dmgPerSec: 70, dmgBurst: 90,         // most damage one seat may do at once and over time: less than full health
@@ -38,7 +42,7 @@ export class Room {
 
   clear() {
     for (const cancel of this.timers) cancel();
-    this.timers.clear(); this.code = ''; this.seats = [null, null]; this.phase = 'empty'; this.opened = 0;
+    this.timers.clear(); this.code = ''; this.kind = 'duel'; this.seats = [null, null]; this.phase = 'empty'; this.opened = 0;
     this.round = 0; this.form0 = 0; this.score = [0, 0]; this.hp = [HP, HP]; this.step = null;
   }
   get open() { return this.phase !== 'empty'; }
@@ -51,25 +55,27 @@ export class Room {
   sit(i, conn) {
     const t = this.io.now();
     this.seats[i] = { conn, token: this.io.token(), seen: t, msgs: LIMITS.msgBurst, dmg: LIMITS.dmgBurst, blocks: LIMITS.blocksBurst, fx: LIMITS.fxBurst, at: t, gone: null, sent: 0 };
-    this.send(i, ['w', V, i, this.code, this.seats[i].token, 0]);
+    this.send(i, ['w', V, i, this.code, this.seats[i].token, 0, this.kind]);
   }
   refuse(conn, why, code) { conn.send(JSON.stringify(['e', why])); conn.close(code, why); }
 
   // the first player: false if the room is already in use (index.js then tries another code)
-  create(conn, code) {
+  create(conn, code, kind) {
     if (this.open) return false;
-    this.code = code; this.phase = 'wait'; this.opened = this.io.now(); this.sit(0, conn); return true;
+    this.code = code; this.kind = kind === 'sniper' ? 'sniper' : 'duel'; this.phase = 'wait'; this.opened = this.io.now(); this.sit(0, conn); return true;
   }
   // the second player, or a player coming back with the token their welcome carried
-  join(conn, token) {
+  join(conn, token, pageV) {
     if (!this.open) return this.refuse(conn, 'none', 4404);
+    // a page whose script is older than the sniper duel would play it with the wrong weapons: tell it to reload
+    if (this.kind === 'sniper' && !(pageV >= PAGE_V)) return this.refuse(conn, 'old', 4426);
     if (token) {
       const i = this.seats.findIndex(s => s && s.token === token);
       if (i < 0) return this.refuse(conn, 'none', 4404);
       const s = this.seats[i], old = s.conn;
       if (s.gone) { s.gone(); s.gone = null; }
       s.conn = conn; s.seen = this.io.now(); if (old && old !== conn) old.close(4000, 'replaced');
-      this.send(i, ['w', V, i, this.code, s.token, 1]);
+      this.send(i, ['w', V, i, this.code, s.token, 1, this.kind]);
       this.send(i, ['S', this.round, this.form0, this.score[0], this.score[1], this.phase, this.hp[0], this.hp[1]]);
       this.send(1 - i, ['a', 1]);
       return;
@@ -86,7 +92,7 @@ export class Room {
     this.next(LIMITS.countMs, () => { this.phase = 'live'; this.both(['G']); });
   }
   endRound(winner) {
-    this.score[winner]++; const over = this.score[winner] >= WIN; this.phase = over ? 'over' : 'end';
+    this.score[winner]++; const over = this.score[winner] >= WINS[this.kind]; this.phase = over ? 'over' : 'end';
     this.both(['E', winner, this.score[0], this.score[1], over ? 1 : 0]);
     if (over) { if (this.step) { this.step(); this.step = null; } } else this.next(LIMITS.endMs, () => this.startRound());
   }
@@ -117,6 +123,10 @@ export class Room {
   }
   hit(i, m) {
     if (this.phase !== 'live' || m.length !== 5 || !m.slice(1).every(num)) return;
+    if (this.kind === 'sniper') {            // one hit ends the round, whatever damage the message names
+      if (!(m[1] > 0)) return; const j = 1 - i; this.hp[j] = 0;
+      this.both(['H', j, 0, HP, clamp(m[2], -30, 30), clamp(m[3], -30, 30), clamp(m[4], -30, 30)]); return this.endRound(i);
+    }
     const s = this.seats[i], d = r2(Math.min(clamp(m[1], 0, LIMITS.hit), s.dmg)); if (!(d > 0)) return;
     s.dmg -= d; const j = 1 - i; this.hp[j] = r2(Math.max(0, this.hp[j] - d));
     this.both(['H', j, this.hp[j], d, clamp(m[2], -30, 30), clamp(m[3], -30, 30), clamp(m[4], -30, 30)]);

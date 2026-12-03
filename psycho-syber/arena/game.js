@@ -483,6 +483,7 @@ const sfx = {
   rocket() { noise(0.25, 0.45, 'bandpass', 900, 200); tone('sawtooth', 220, 55, 0.22, 0.22); },
   boom(v) { noise(0.7, 0.9 * v, 'lowpass', 1800, 60); tone('sine', 120, 26, 0.55, 0.9 * v); tone('sine', 58, 22, 0.95, 0.95 * v); tone('square', 95, 38, 0.06, 0.3 * v); duck(v); },
   arc() { tone('square', rnd(1300, 1700), 380, 0.07, 0.07); },
+  snipe(v) { noise(0.32, 0.5 * v, 'bandpass', 1400, 220); tone('sawtooth', 520, 60, 0.26, 0.3 * v); tone('sine', 150, 40, 0.3, 0.5 * v); },
   jump() { tone('triangle', 300, 520, 0.09, 0.12); },
   djump() { tone('triangle', 420, 860, 0.1, 0.14); noise(0.1, 0.12, 'highpass', 2000, 4000); },
   dash() { noise(0.24, 0.4, 'bandpass', 500, 2600); tone('sawtooth', 90, 240, 0.2, 0.2); },
@@ -548,7 +549,7 @@ const P = {
   pos: V3(), vel: V3(), r: 0.4, h: 1.7, onGround: false, hitWall: false, wnx: 0, wnz: 0, smash: false, smashY: false,
   yaw: 0, pitch: 0, hp: 100, form: PSYCHO, inv: 0, fireCd: 0, dashCd: 0, altCd: 0, swapCd: 0, surge: 0,
   coyote: 0, wallT: 0, airJumps: 1, ramT: 0, ramId: 0, ramDir: V3(), slamming: false, blinks: 2, blinkT: 0,
-  grapple: null, gCd: 0, dip: 0, dipV: 0, roll: 0, fovKick: 0, recoil: 0, swapAnim: 0, flashT: 0, bob: 0
+  grapple: null, gCd: 0, skyUsed: false, skyT: 0, scope: false, snipeCd: 0, dip: 0, dipV: 0, roll: 0, fovKick: 0, recoil: 0, swapAnim: 0, flashT: 0, bob: 0
 };
 const In = { keys: {}, jx: 0, jy: 0, mFire: false, tFire: false, mAlt: false, tAlt: false, tJump: false, altPressed: false, jumpPressed: false, dashPressed: false, swapPressed: false, lx: 0, ly: 0 };
 const enemies = [], projs = [], picks = [], detQ = [];
@@ -558,7 +559,7 @@ const blinkCd = () => 1.3 * (1 - 0.15 * P.up.dyn);
 G.meter = 0; G.od = 0; G.hitstop = 0; G.ca = 0; G.flash = 0; G.crushing = false; G.syncHint = false; G.noAuto = false;
 
 /* ============================== HUD ============================== */
-const H = { bossn: $('bossn'), obj: $('obj'), syf: $('syf'), form: $('form'), hpf: $('hpf'), hpn: $('hpn'), score: $('score'), combo: $('combo'), wave: $('wave'), xh: $('xh'), dmg: $('dmg'), glitch: $('glitch'), boss: $('boss'), bossf: $('bossf'), hint: $('hint'), cdd: $('cdd'), cda: $('cda'), cds: $('cds2'), cddn: $('cddn'), cdan: $('cdan'), bFire: $('b-fire'), bAlt: $('b-alt'), bDash: $('b-dash') };
+const H = { bossn: $('bossn'), obj: $('obj'), syf: $('syf'), form: $('form'), hpf: $('hpf'), hpn: $('hpn'), score: $('score'), combo: $('combo'), wave: $('wave'), xh: $('xh'), dmg: $('dmg'), glitch: $('glitch'), boss: $('boss'), bossf: $('bossf'), hint: $('hint'), cdd: $('cdd'), cda: $('cda'), cdsn: $('cdsn'), cdsk: $('cdsk'), bSwap: $('b-swap'), cds: $('cds2'), cddn: $('cddn'), cdan: $('cdan'), bFire: $('b-fire'), bAlt: $('b-alt'), bDash: $('b-dash') };
 const hudCache = {};
 function setText(el, key, v) { if (hudCache[key] !== v) { hudCache[key] = v; el.textContent = v; } }
 function retrig(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
@@ -577,7 +578,8 @@ function applyFormUI() {
   stage.classList.toggle('syber', P.form === SYBER); stage.classList.toggle('psycho', P.form === PSYCHO);
   H.form.textContent = G.od > 0 ? 'Psycho Syber' : FNAME[P.form];
   H.cddn.textContent = P.form === PSYCHO ? 'RAM' : 'BLINK'; H.cdan.textContent = P.form === PSYCHO ? 'SLAM' : 'GRAPPLE';
-  H.bFire.textContent = P.form === PSYCHO ? 'ROCKET' : 'ARC'; H.bAlt.textContent = P.form === PSYCHO ? 'SLAM' : 'GRAPPLE'; H.bDash.textContent = P.form === PSYCHO ? 'RAM' : 'BLINK';
+  const rifle = sniping(); H.cdsn.textContent = rifle ? 'RIFLE' : 'SWAP'; H.cdsk.textContent = rifle ? 'Q SCOPES' : 'Q / WHEEL'; H.bSwap.textContent = rifle ? 'SCOPE' : 'SWAP';
+  H.bFire.textContent = rifle ? 'RIFLE' : P.form === PSYCHO ? 'ROCKET' : 'ARC'; H.bAlt.textContent = P.form === PSYCHO ? 'SLAM' : 'GRAPPLE'; H.bDash.textContent = P.form === PSYCHO ? 'RAM' : 'BLINK';
 }
 function updateHUD(dt) {
   setText(H.score, 'score', G.mode === 'duel' ? D.score[D.seat] + ' : ' + D.score[1 - D.seat] : String(G.score));
@@ -589,7 +591,8 @@ function updateHUD(dt) {
   const dr = P.form === PSYCHO ? 1 - P.dashCd / 1.5 : (P.blinks + (P.blinks < 2 ? 1 - P.blinkT / 1.3 : 0)) / 2;
   const ar = P.form === PSYCHO ? (P.altCd > 0 ? 1 - P.altCd / 2.2 : 1) : (P.gCd > 0 ? 0.3 : 1);
   H.cdd.style.transform = 'scaleX(' + clamp(dr, 0, 1).toFixed(2) + ')'; H.cda.style.transform = 'scaleX(' + clamp(ar, 0, 1).toFixed(2) + ')';
-  H.cds.style.transform = 'scaleX(' + clamp(1 - P.swapCd / 0.35, 0, 1).toFixed(2) + ')';
+  H.cds.style.transform = 'scaleX(' + clamp(sniping() ? 1 - P.snipeCd / SNIPER.reload : 1 - P.swapCd / 0.35, 0, 1).toFixed(2) + ')';
+  H.xh.classList.toggle('wait', sniping() && P.snipeCd > 0);
   const dw = P.form === PSYCHO ? P.dashCd > 0 : P.blinks <= 0, aw = P.form === PSYCHO ? P.altCd > 0.3 : false;
   if (hudCache.dw !== dw) { hudCache.dw = dw; H.bDash.classList.toggle('wait', dw); }
   if (hudCache.aw !== aw) { hudCache.aw = aw; H.bAlt.classList.toggle('wait', aw); }
@@ -824,6 +827,25 @@ function fireArc() {
   }
   P.recoil = Math.min(1, P.recoil + 0.35); P.flashT = 0.04; flashMat.color.setRGB(0.5, 1, 1); sfx.arc();
 }
+// The sniper duel: both players carry the same rifle. One hit ends the round, and the relay is what says so. A
+// shot from the hip strays; a scoped shot goes where it is aimed. The scope narrows the view, slows the walk and
+// the aim with it, and is on the keys that change form, which a duel locks. A shot that meets a block breaks it.
+const SNIPER = { reload: 1.6, range: 220, hip: 0.035, fov: 26, walk: 0.55 };
+const sniping = () => G.mode === 'duel' && D.kind === 'sniper';
+function setScope(on) { on = !!on && sniping() && G.state === 'play'; if (P.scope === on) return; P.scope = on; stage.classList.toggle('scope', on); if (on) tone('sine', 900, 1300, 0.06, 0.05); }
+function fireSniper() {
+  P.snipeCd = SNIPER.reload; const e0 = eyePos(), d = aimDir(AIM); if (touchMode) assist(d, 0.6);
+  if (!P.scope) { const k = SNIPER.hip; d.x += rnd(-k, k); d.y += rnd(-k, k); d.z += rnd(-k, k); d.normalize(); }
+  const hv = rayVox(e0.x, e0.y, e0.z, d.x, d.y, d.z, SNIPER.range); let t = hv ? RH.t : SNIPER.range;
+  const bx = RH.x, by = RH.y, bz = RH.z, bk = hv ? RH.kind : 0;
+  const e = rayEnemies(e0.x, e0.y, e0.z, d.x, d.y, d.z, t, 0.05); if (e) t = RE.t;
+  const hx = e0.x + d.x * t, hy = e0.y + d.y * t, hz = e0.z + d.z * t, m = muzzlePos();
+  addBeam(m.x, m.y, m.z, hx, hy, hz, 0.16, 0.5, 1, 0.95, 0.8); burst(hx, hy, hz, 10, 9, 0.35, 8, 1, 0.9, 0.7, 0);
+  D.shotN++; D.shot[0] = hx; D.shot[1] = hy; D.shot[2] = hz;
+  if (e) { SRC = 'SNIPER'; damageEnemy(e, 100, P.form, d.x * 9, 4, d.z * 9); }
+  else if (bk === 1) destroyBlock(bx, by, bz, true);
+  P.recoil = 1; P.flashT = 0.06; flashMat.color.setRGB(1, 0.95, 0.8); P.pitch = clamp(P.pitch + (P.scope ? 0.012 : 0.03), -1.5, 1.5); G.shake = Math.max(G.shake, 0.3); sfx.snipe(1);
+}
 function swapForm() {
   if (P.swapCd > 0) return; P.swapCd = 0.35;
   if (P.grapple) startMeteor();
@@ -859,14 +881,21 @@ function slamImpact(k) {
   P.vel.y = 7; P.dipV = -6; G.shake = 1.2; sfx.slam();
   if (hits) { G.hitstop = Math.max(G.hitstop, 0.07); if (k > 1) addSync(6); }
 }
+// The arena's edge is an unseen wall as tall as the sky, and the grapple takes hold of it like any wall. Left at
+// that, Syber could climb it out of reach and stay there. Three limits keep it a swing and not a perch: no hold
+// above the height the arena's own walls can reach, a hold on the edge lets go by itself, and after one such hold
+// the next needs the ground first. Blocks, the floor and enemies hold as before.
+const SKY = { top: GH * BS, hold: 1.5 };
 function fireGrapple() {
   if (P.gCd > 0) return;
   const e0 = eyePos(), d = aimDir(AIM); if (touchMode) assist(d, 0.5);
-  const hv = rayVox(e0.x, e0.y, e0.z, d.x, d.y, d.z, 75); let t = hv ? RH.t : 75;
-  const e = rayEnemies(e0.x, e0.y, e0.z, d.x, d.y, d.z, t, 0.6);
+  const hv = rayVox(e0.x, e0.y, e0.z, d.x, d.y, d.z, 75), sky = hv && RH.kind === 3; let t = hv ? RH.t : 75;
+  const e = rayEnemies(e0.x, e0.y, e0.z, d.x, d.y, d.z, t, 0.6), ay = e0.y + d.y * t;
+  const miss = () => { const m = muzzlePos(); addBeam(m.x, m.y, m.z, e0.x + d.x * 40, e0.y + d.y * 40, e0.z + d.z * 40, 0.05, 0.15, 0.2, 0.6, 0.7); P.gCd = 0.25; sfx.zip(); };
   if (e) { P.grapple = { x: 0, y: 0, z: 0, e }; sfx.grapple(); }
-  else if (hv) { P.grapple = { x: e0.x + d.x * t, y: e0.y + d.y * t, z: e0.z + d.z * t, e: null }; burst(P.grapple.x, P.grapple.y, P.grapple.z, 6, 6, 0.3, 7, 0.4, 1, 1, 0); sfx.grapple(); }
-  else { const m = muzzlePos(); addBeam(m.x, m.y, m.z, e0.x + d.x * 40, e0.y + d.y * 40, e0.z + d.z * 40, 0.05, 0.15, 0.2, 0.6, 0.7); P.gCd = 0.25; sfx.zip(); }
+  else if (sky && (ay > SKY.top || P.skyUsed)) { miss(); if (!(P.skyT > 0)) { P.skyT = 2; toast(ay > SKY.top ? 'NOTHING HOLDS THAT HIGH' : 'LAND BEFORE THE NEXT HOLD ON THE EDGE'); } }
+  else if (hv) { P.grapple = { x: e0.x + d.x * t, y: ay, z: e0.z + d.z * t, e: null, life: sky ? SKY.hold : 0 }; if (sky) P.skyUsed = true; burst(P.grapple.x, P.grapple.y, P.grapple.z, 6, 6, 0.3, 7, 0.4, 1, 1, 0); sfx.grapple(); }
+  else miss();
 }
 function releaseGrapple(boost) {
   if (!P.grapple) return; P.grapple = null; P.gCd = 0.25; rope.visible = false;
@@ -886,23 +915,25 @@ function updatePlayer(dt) {
   let ml = Math.hypot(mx, mz); if (ml > 1) { mx /= ml; mz /= ml; ml = 1; }
   const sy = Math.sin(P.yaw), cy = Math.cos(P.yaw);
   let wx = -sy * mz + cy * mx, wz = -cy * mz - sy * mx; if (ml > 0.001) { wx /= ml; wz /= ml; }
-  const maxS = (P.form === PSYCHO ? 12.5 : 14.5) * (1 + 0.07 * P.up.dyn), fz = !!P.frozen, jumpHeld = !fz && (K.Space || In.tJump);
+  const maxS = (P.form === PSYCHO ? 12.5 : 14.5) * (1 + 0.07 * P.up.dyn) * (P.scope ? SNIPER.walk : 1), fz = !!P.frozen, jumpHeld = !fz && (K.Space || In.tJump);
   if (fz) { mx = mz = ml = 0; In.swapPressed = In.dashPressed = In.altPressed = In.jumpPressed = false; }
   // timers
-  P.inv -= dt; P.fireCd -= dt; P.rocketCd -= dt; P.arcCd -= dt;
+  P.inv -= dt; P.fireCd -= dt; P.rocketCd -= dt; P.arcCd -= dt; P.snipeCd -= dt; P.skyT -= dt;
   if (G.od > 0) { P.dashCd = 0; P.altCd = Math.min(P.altCd, 0); P.blinks = 2; P.surge = Math.max(P.surge, 0.3); }
   P.dashCd -= dt; P.altCd -= dt; P.swapCd -= dt; P.surge -= dt; P.gCd -= dt;
   if (P.blinks < 2) { P.blinkT -= dt; if (P.blinkT <= 0) { P.blinks++; P.blinkT = P.blinks < 2 ? blinkCd() : 0; } }
   // actions
-  if (In.swapPressed) { if (G.mode !== 'duel') swapForm(); else if (!(D.lockT > 0)) { D.lockT = 2; toast('FORMS ARE LOCKED THIS ROUND'); } }
-  if (In.dashPressed) { if (P.form === PSYCHO) ram(); else blink(); }
+  if (In.swapPressed) { if (G.mode !== 'duel') swapForm(); else if (sniping()) setScope(!P.scope); else if (!(D.lockT > 0)) { D.lockT = 2; toast('FORMS ARE LOCKED THIS ROUND'); } }
+  if (In.dashPressed) { setScope(false); if (P.form === PSYCHO) ram(); else blink(); }
+  if (P.scope && fz) setScope(false);
   const altHeld = In.mAlt || In.tAlt;
   if (P.form === PSYCHO) { if (In.altPressed) psychoAlt(); }
   else { if (In.altPressed && !P.grapple) fireGrapple(); if (P.grapple && !altHeld) releaseGrapple(true); }
   if ((In.mFire || In.tFire) && P.ramT <= 0 && !fz) {
-    const od = G.od > 0;
-    if ((od || P.form === PSYCHO) && P.rocketCd <= 0) { fireRocket(); P.rocketCd = P.surge > 0 ? 0.3 : 0.42; }
-    if ((od || P.form === SYBER) && P.arcCd <= 0) { fireArc(); P.arcCd = 0.075; }
+    const od = G.od > 0, rifle = sniping();
+    if (rifle) { if (P.snipeCd <= 0) fireSniper(); }
+    else if ((od || P.form === PSYCHO) && P.rocketCd <= 0) { fireRocket(); P.rocketCd = P.surge > 0 ? 0.3 : 0.42; }
+    if (!rifle && (od || P.form === SYBER) && P.arcCd <= 0) { fireArc(); P.arcCd = 0.075; }
   }
   // jumping
   let jumped = false;
@@ -932,6 +963,7 @@ function updatePlayer(dt) {
   // grapple pull
   if (P.grapple) {
     const g = P.grapple; if (g.e) { if (g.e.dead) { releaseGrapple(true); } else { g.x = g.e.pos.x; g.y = g.e.pos.y + g.e.h * 0.5; g.z = g.e.pos.z; } }
+    else if (g.life > 0) { g.life -= dt; if (g.life <= 0) releaseGrapple(true); }   // a hold on the arena's edge
     if (P.grapple) {
       const dx = g.x - P.pos.x, dy = g.y - (P.pos.y + 0.9), dz = g.z - P.pos.z, d = Math.hypot(dx, dy, dz) || 0.01;
       P.vel.x += dx / d * 95 * dt; P.vel.y += dy / d * 95 * dt; P.vel.z += dz / d * 95 * dt;
@@ -951,7 +983,7 @@ function updatePlayer(dt) {
   if (P.onGround) {
     if (P.slamming) slamImpact();
     else if (wasAir && fallV < -8) { P.dipV = Math.max(-7, fallV * 0.22); if (fallV < -22) { burst(P.pos.x, P.pos.y + 0.1, P.pos.z, 8, 5, 0.3, 6, 1, 1, 1, 6); G.shake = Math.max(G.shake, 0.2); } }
-    P.coyote = 0.1; P.airJumps = 1;
+    P.coyote = 0.1; P.airJumps = 1; P.skyUsed = false;
   } else P.coyote -= dt;
   if (P.hitWall && !P.onGround) P.wallT = 0.22; else P.wallT -= dt;
   // camera spring + feel
@@ -1233,7 +1265,7 @@ function updateLabels() {
 const baseFov = () => { const a = camera.aspect; return a >= 1 ? 80 : clamp(2 * Math.atan(Math.tan(36 * Math.PI / 180) / a) * 180 / Math.PI, 80, 108); };
 function update(dt) {
   G.time += dt;
-  const ls = (touchMode ? 0.0052 : 0.0023) * G.sens;
+  const ls = (touchMode ? 0.0052 : 0.0023) * G.sens * (P.scope ? SNIPER.fov / 80 : 1);
   P.yaw -= In.lx * ls; P.pitch = clamp(P.pitch - In.ly * ls, -1.5, 1.5); In.lx = In.ly = 0;
   updatePlayer(dt); updateEnemies(dt); updateProjs(dt); updatePicks(dt); if (G.mode === 'duel') updateDuel(dt); else updateWaves(dt); updateDet(dt); updateFallers(dt);
   supportT -= dt; if (supportDirty && supportT <= 0) { supportDirty = false; supportT = 0.12; checkSupport(); }
@@ -1244,7 +1276,7 @@ function update(dt) {
   G.shake = Math.max(0, G.shake - dt * 2.6); const sh = G.shake * G.shake * 0.06;
   camera.position.set(P.pos.x, P.pos.y + 1.5 + P.dip, P.pos.z);
   camera.rotation.set(P.pitch + rnd(-sh, sh), P.yaw + rnd(-sh, sh), P.roll + rnd(-sh, sh) * 0.5);
-  const sp = Math.hypot(P.vel.x, P.vel.z), fov = baseFov() + clamp((sp - 14) / 26, 0, 1) * 13 + P.fovKick;
+  const sp = Math.hypot(P.vel.x, P.vel.z), fov = P.scope ? SNIPER.fov : baseFov() + clamp((sp - 14) / 26, 0, 1) * 13 + P.fovKick;
   camera.fov = lerp(camera.fov, fov, Math.min(1, dt * 12)); camera.updateProjectionMatrix();
   // gun
   gunPsycho.visible = P.form === PSYCHO; gunSyber.visible = P.form === SYBER;
@@ -1289,7 +1321,7 @@ function resetGame(kind, keepRun) {
   for (const p of projs) scene.remove(p.mesh); projs.length = 0; for (const p of picks) scene.remove(p.mesh); picks.length = 0;
   clearLabels(); setObj(''); buildLevel(kind || 'arena');
   P.pos.set(SPX * BS + 1, 0, SPZ * BS + 1); P.vel.set(0, 0, 0); P.yaw = 0; P.pitch = 0; P.hp = 100; P.form = PSYCHO; P.inv = 1; P.fireCd = P.dashCd = P.altCd = P.swapCd = P.surge = P.gCd = 0;
-  P.frozen = false; P.ramT = 0; P.slamming = false; P.blinks = 2; P.blinkT = 0; P.grapple = null; P.dip = P.dipV = P.roll = P.recoil = P.swapAnim = 0; P.airJumps = 1;
+  P.frozen = false; P.ramT = 0; P.slamming = false; P.blinks = 2; P.blinkT = 0; P.grapple = null; P.skyUsed = false; P.skyT = 0; P.snipeCd = 0; setScope(false); P.dip = P.dipV = P.roll = P.recoil = P.swapAnim = 0; P.airJumps = 1;
   detQ.length = 0; fallMesh.count = 0; tagMesh.count = 0; P.meteor = null; P.rocketCd = P.arcCd = 0; rope.visible = false;
   G.meter = 0; G.od = 0; G.hitstop = 0; G.ca = 0; G.flash = 0; stage.classList.remove('od', 'ready');
   if (!keepRun) { G.score = 0; G.smashed = 0; P.up = { sto: 0, dyn: 0, gen: 0, geo: 0, exp: 0 }; }
@@ -1305,6 +1337,7 @@ function requestLock() {
   setTimeout(() => { if (!document.pointerLockElement && G.state === 'play') noLock = true; }, 700);
 }
 function leavePlay(state, sec) {
+  setScope(false);
   G.state = state; stage.classList.remove('play'); if (sec) showSec(sec);
   In.mFire = In.tFire = In.mAlt = In.tAlt = In.tJump = false; In.jx = In.jy = 0; In.keys = {}; $('stick').style.display = 'none'; touches.clear();
   for (const b of document.querySelectorAll('.tb.on')) b.classList.remove('on');
@@ -1349,7 +1382,9 @@ $('sens').addEventListener('input', e => { G.sens = +e.target.value; try { local
 // (workers/duel/ in the repository), which passes positions, shots and broken blocks from one to the other and
 // keeps what decides the duel: the countdown, health, rounds and the score. A duel has a six-character code; the
 // first player gets it from the relay and the second joins with it. Messages are JSON arrays (workers/duel/README.md).
-const NET_V = 2, WIN = 5, PVP = { ROCKET: 0.5, SLAM: 0.42, RAM: 0.53, ARC: 0.45, JUGGLE: 0.45, CHAIN: 0.45, 'ZIP KICK': 0.55 };
+// NET_V is the relay's protocol and PAGE_V is what this page understands: the relay lets only a page that says 3
+// or more into a sniper duel, so a tab still running an older script is told to reload and not handed a rifle it lacks.
+const NET_V = 2, PAGE_V = 3, WINS = { duel: 5, sniper: 7 }, PVP = { ROCKET: 0.5, SLAM: 0.42, RAM: 0.53, ARC: 0.45, JUGGLE: 0.45, CHAIN: 0.45, 'ZIP KICK': 0.55, SNIPER: 1 };
 // The relay is a path of this site. A copy of the page served from this machine may name another, for the tests.
 const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const relay = () => (LOCAL && typeof window.__arenaRelay === 'string' ? window.__arenaRelay : location.origin.replace(/^http/, 'ws')) + '/duel/';
@@ -1364,8 +1399,8 @@ const SAID = {
   long: 'The duel was open for 45 minutes and was closed. Start a new one.',
   old: 'This page and the duel server have different versions. Reload the page and try again.',
 };
-const D = { ws: null, seat: 0, code: '', token: '', pending: '', said: '', lastRx: 0, retry: 0, retryT: 0, phase: 'idle', round: 0, score: [0, 0], rival: null, rivalHp: 100, buf: [], seq: 0, rseq: -1, lastSend: 0, out: [], applying: false, endT: 0, countT: 0, lastC: 0, shotN: 0, shot: [0, 0, 0], blinkN: 0, rShotN: 0, rBlinkN: 0, lab: null, over: false, lockT: 0 };
-const r2 = v => Math.round(v * 100) / 100, fin = Number.isFinite;
+const D = { ws: null, kind: 'duel', seat: 0, code: '', token: '', pending: '', said: '', lastRx: 0, retry: 0, retryT: 0, phase: 'idle', round: 0, score: [0, 0], rival: null, rivalHp: 100, buf: [], seq: 0, rseq: -1, lastSend: 0, out: [], applying: false, endT: 0, countT: 0, lastC: 0, shotN: 0, shot: [0, 0, 0], blinkN: 0, rShotN: 0, rBlinkN: 0, lab: null, over: false, lockT: 0 };
+const r2 = v => Math.round(v * 100) / 100, fin = Number.isFinite, win = () => WINS[D.kind] || WINS.duel;
 const rope2 = new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshBasicMaterial({ color: 0xbff5ee, transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false }));
 rope2.visible = false; rope2.frustumCulled = false; scene.add(rope2);
 const isOpen = () => !!D.ws && D.ws.readyState === 1;
@@ -1379,7 +1414,7 @@ function readCode(text) { const t = String(text || '').trim().toUpperCase(), m =
 function duelShut() { clearTimeout(D.retryT); const ws = D.ws; D.ws = null; if (ws) { ws.onmessage = ws.onclose = ws.onerror = null; try { ws.close(); } catch (e) { } } }
 // leave for good: tell the relay, so the rival hears at once, and forget the room
 function duelClose() {
-  netSend(['q']); duelShut(); D.code = ''; D.token = ''; D.said = ''; D.retry = 0;
+  netSend(['q']); duelShut(); D.code = ''; D.token = ''; D.said = ''; D.retry = 0; D.kind = 'duel';
   D.phase = 'idle'; D.rival = null; D.over = false; D.out.length = 0; rope2.visible = false; P.frozen = false;
 }
 function duelOpen(path) {
@@ -1393,7 +1428,7 @@ const RETRY = [500, 1500, 2500, 3000, 3000];
 function duelLost() {
   if (D.token && !D.said && D.retry < RETRY.length) {
     if (G.state === 'play') toast('CONNECTION LOST'); else duelStatus('Connection lost. Trying again...');
-    D.retryT = setTimeout(() => duelOpen('join/' + D.code + '?t=' + D.token), RETRY[D.retry++]); return;
+    D.retryT = setTimeout(() => duelOpen('join/' + D.code + '?v=' + PAGE_V + '&t=' + D.token), RETRY[D.retry++]); return;
   }
   duelDrop(D.said || (D.token ? SAID.lost : SAID.down));
 }
@@ -1401,14 +1436,14 @@ function duelDrop(why) {
   const was = G.mode === 'duel'; D.said = ''; D.token = ''; duelShut(); duelClose(); duelStep('start');
   if (was) { G.mode = 'wave'; setRun(false); setHead('Duel', 'Duel over'); leavePlay('duel', 's-duel'); } duelStatus(why);
 }
-function duelCreate() {
+function duelCreate(kind) {
   audioInit(); duelClose(); if (!window.WebSocket) return duelStatus(SAID.down);
-  duelStatus('Starting a duel...'); duelOpen('new');
+  duelStatus(kind === 'sniper' ? 'Starting a sniper duel...' : 'Starting a duel...'); duelOpen((kind === 'sniper' ? 'new/sniper' : 'new') + '?v=' + PAGE_V);
 }
 function duelJoin(text) {
   audioInit(); const code = readCode(text); if (!code) return duelStatus('A duel code is six letters and digits, like K7M2QX.');
   duelClose(); if (!window.WebSocket) return duelStatus(SAID.down);
-  D.pending = ''; duelStatus('Joining the duel...'); duelOpen('join/' + code);
+  D.pending = ''; duelStatus('Joining the duel...'); duelOpen('join/' + code + '?v=' + PAGE_V);
 }
 
 function onNet(m) {
@@ -1430,11 +1465,11 @@ function onNet(m) {
   else if (t === 'E') endRound(m[1] | 0, m[2] | 0, m[3] | 0, !!m[4]);
   else if (t === 'w') {                                     // welcome: a seat, the room's code, and the token that takes the seat back
     if (m[1] !== NET_V) { D.said = SAID.old; D.token = ''; return duelLost(); }
-    D.seat = m[2] ? 1 : 0; D.code = String(m[3]); D.token = String(m[4]); D.retry = 0;
+    D.seat = m[2] ? 1 : 0; D.code = String(m[3]); D.token = String(m[4]); D.retry = 0; D.kind = m[6] === 'sniper' ? 'sniper' : 'duel';
     if (m[5]) { if (G.state === 'play') toast('RECONNECTED'); else duelStatus(D.phase === 'idle' && D.seat === 0 ? 'Waiting for your rival.' : ''); return; }
     D.rseq = -1; D.seq = 0; try { history.replaceState(null, '', location.pathname); } catch (e) { }
-    if (D.seat === 0) { $('duel-code').textContent = D.code; $('duel-invite').value = linkFor(D.code); duelStep('wait'); duelStatus('Waiting for your rival.'); }
-    else duelStatus('Joined. The first round is starting.');
+    if (D.seat === 0) { $('duel-kind').textContent = D.kind === 'sniper' ? 'Your sniper duel\'s code' : 'Your duel\'s code'; $('duel-code').textContent = D.code; $('duel-invite').value = linkFor(D.code); duelStep('wait'); duelStatus('Waiting for your rival.'); }
+    else duelStatus(D.kind === 'sniper' ? 'Joined a sniper duel. The first round is starting.' : 'Joined. The first round is starting.');
   } else if (t === 'n') duelStatus('Your rival joined. The first round is starting.');
   else if (t === 'S') {                                     // where the duel stands, after coming back
     const round = m[1] | 0, phase = String(m[5]);
@@ -1448,7 +1483,7 @@ function onNet(m) {
   else if (t === 'e') { D.said = SAID[m[1]] || SAID.lost; D.token = ''; }
 }
 function netHitOut(e, d, ix, iy, iz) {
-  if (D.phase !== 'live') return false; d *= PVP[SRC] || 0.5;
+  if (D.phase !== 'live' || (D.kind === 'sniper' && SRC !== 'SNIPER')) return false; d *= PVP[SRC] || 0.5;   // in a sniper duel only the rifle hurts
   netSend(['h', r2(d), r2(ix), r2(iy), r2(iz)]); e.flash = 0.12; e.stag = 0.14; hitmarker(); return true;
 }
 // seat 0 is the player who started the duel; the relay says which form seat 0 has this round
@@ -1462,14 +1497,16 @@ function beginRound(n, form0, s0, s1, count) {
   D.buf.length = 0; D.out.length = 0; D.phase = 'count'; D.countT = count; D.lastC = 0; rope2.visible = false;
   if (G.state !== 'play') enterPlay();
   banner('Round ' + roman(n), 'You are ' + FNAME[mine] + ' · ' + D.score[D.seat] + ' : ' + D.score[1 - D.seat]);
+  if (D.kind === 'sniper' && n === 1) hint(touchMode ? 'One hit ends the round. SCOPE steadies the rifle and slows your walk.' : 'One hit ends the round. Q scopes: a scoped shot goes where you aim, and a shot from the hip strays.', 7);
 }
 function endRound(winner, s0, s1, over) {
+  setScope(false);
   D.phase = 'end'; D.score = [s0, s1]; D.over = !!over; D.endT = 3.2; const won = winner === D.seat;
   P.frozen = !won; banner(won ? 'Round won' : 'Round lost', D.score[D.seat] + ' : ' + D.score[1 - D.seat]); if (won) sfx.pickup(); else { P.hp = 0; sfx.die(); }
 }
 function duelEndCard() {
   const me = D.score[D.seat], them = D.score[1 - D.seat], won = me > them;
-  setHead('Duel · First to ' + roman(WIN), won ? 'Victory' : 'Defeat');
+  setHead((D.kind === 'sniper' ? 'Sniper duel' : 'Duel') + ' · First to ' + roman(win()), won ? 'Victory' : 'Defeat');
   $('de-lede').textContent = won ? 'You won ' + me + ' rounds to ' + them + '.' : 'Your rival won ' + them + ' rounds to ' + me + '. Call a rematch.';
   $('de-me').textContent = me; $('de-them').textContent = them; D.endT = 1e9; leavePlay('duelend', 's-duelend'); H.dmg.style.opacity = 0;
 }
@@ -1482,6 +1519,7 @@ function rivalUpdate(now) {
   else { const a = b[j], c = b[j + 1], k = clamp((rt - a.t) / Math.max(1, c.t - a.t), 0, 1); x = lerp(a.x, c.x, k); y = lerp(a.y, c.y, k); z = lerp(a.z, c.z, k); let dy = c.yaw - a.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); yaw = a.yaw + dy * k; }
   e.pos.set(x, y, z); e.yaw = yaw + Math.PI; e.hp = D.rivalHp; if (D.lab) D.lab.pos.set(x, y + 2.7, z);
   const mx = x, my = y + 1.3, mz = z;
+  if (last.sn !== D.rShotN && D.kind === 'sniper') { D.rShotN = last.sn; addBeam(mx, my, mz, last.sx, last.sy, last.sz, 0.16, 0.5, 1, 0.95, 0.8); burst(last.sx, last.sy, last.sz, 10, 9, 0.35, 8, 1, 0.9, 0.7, 0); sfx.snipe(0.6); }
   if (last.sn !== D.rShotN) { D.rShotN = last.sn; addBeam(mx, my, mz, last.sx, last.sy, last.sz, 0.07, 0.09, 0.3, 1, 1); burst(last.sx, last.sy, last.sz, 2, 6, 0.25, 6, 0.4, 1, 1, 0); if (Math.random() < 0.5) tone('square', rnd(1300, 1700), 380, 0.07, 0.03); }
   if (last.bn !== D.rBlinkN) { D.rBlinkN = last.bn; burst(x, y + 1, z, 16, 8, 0.4, 9, 0.2, 1, 1, 0); addShell(x, y + 1, z, 0.3, 2.5, 0.3, 0.37, 0.89, 0.82); }
   if (last.fl & 1) for (let i = 0; i < 2; i++) spawnP(x + rnd(-0.4, 0.4), y + rnd(0.2, 1.6), z + rnd(-0.4, 0.4), 0, 0, 0, 0.35, 12, 1, 0.3, 0.85, 0);
@@ -1502,7 +1540,7 @@ function updateDuel(dt) {
     netSend(['s', ++D.seq, r2(P.pos.x), r2(P.pos.y), r2(P.pos.z), r2(P.vel.x), r2(P.vel.y), r2(P.vel.z), r2(P.yaw), r2(P.pitch), fl, g ? r2(g.x) : 0, g ? r2(g.y) : 0, g ? r2(g.z) : 0, D.shotN, r2(D.shot[0]), r2(D.shot[1]), r2(D.shot[2]), D.blinkN]);
     while (D.out.length) netSend(['k'].concat(D.out.splice(0, 250)));
   }
-  setObj(D.phase === 'idle' ? '' : 'YOU ARE ' + FNAME[P.form].toUpperCase() + ' · FORMS LOCKED · FIRST TO ' + WIN);
+  setObj(D.phase === 'idle' ? '' : D.kind === 'sniper' ? 'SNIPER DUEL · ONE HIT ENDS THE ROUND · FIRST TO ' + win() : 'YOU ARE ' + FNAME[P.form].toUpperCase() + ' · FORMS LOCKED · FIRST TO ' + win());
   updateLabels();
 }
 function openDuel(code) {
@@ -1527,7 +1565,8 @@ if (!navigator.share) $('duel-share').hidden = true;
 $('duel-invite').addEventListener('focus', e => e.target.select());
 for (const id of ['duel-in', 'duel-invite']) $(id).addEventListener('keydown', e => e.stopPropagation());
 $('goduel').addEventListener('click', () => openDuel(''));
-$('duel-make').addEventListener('click', duelCreate);
+$('duel-make').addEventListener('click', () => duelCreate('duel'));
+$('duel-make-sniper').addEventListener('click', () => duelCreate('sniper'));
 $('duel-answer').addEventListener('click', () => duelJoin($('duel-in').value));
 $('duel-in').addEventListener('keydown', e => { if (e.key === 'Enter') duelJoin($('duel-in').value); });
 $('duel-accept').addEventListener('click', () => duelJoin(D.pending));
@@ -1690,7 +1729,7 @@ function frame(now) {
   const live = G.state === 'play' || (G.state === 'pause' && G.mode === 'duel');
   if (G.state !== 'pause' || live) updateWorldFx(calm && !live ? 0 : fdt);
   G.ca = Math.max(0, G.ca - dt * 0.09); G.flash = Math.max(0, G.flash - dt * 2.4);
-  renderFrame(G.state === 'play');
+  renderFrame(G.state === 'play' && !P.scope);
 }
 (() => { const c = document.createElement('canvas'); c.width = c.height = 180; const g = c.getContext('2d'), im = g.createImageData(180, 180); for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255 | 0; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); $('grain').style.backgroundImage = 'url(' + c.toDataURL() + ')'; })();
 buildLevel('arena'); applyFormUI(); P.pos.set(SPX * BS + 1, 0, SPZ * BS + 1);
@@ -1701,5 +1740,5 @@ for (const id of ['gowave', 'goduel']) $(id).disabled = false;
 }
 requestAnimationFrame(frame);
 // for the scripted browser runs in psycho-syber/test/
-window.__arena = { G, P, In, D, enemies, projs, blk, vox, LEVELS, startRun, pause, swapForm, spawnEnemy, startWave, update, fireRocket, fireArc, hurtPlayer, destroyBlock, duelCreate, duelJoin, duelClose };
+window.__arena = { G, P, In, D, enemies, projs, blk, vox, LEVELS, startRun, pause, swapForm, spawnEnemy, startWave, update, fireRocket, fireArc, hurtPlayer, destroyBlock, duelCreate, duelJoin, duelClose, fireGrapple, fireSniper, setScope, SKY, SNIPER, camera, dims: { GW, GD, GH, BS } };
 })();
