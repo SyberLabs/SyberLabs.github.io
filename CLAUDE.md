@@ -10,9 +10,10 @@ Sans headings, generous whitespace and sparse actions. Since December 2, 2026,
 by the owner's direction to be "very conscious about use of red", the header's
 `Book a consultation` is outlined in off-white and turns Electric Blue on hover,
 and no orange glows. Since December 3, 2026 the homepage carries no button and no orange: it is a threshold,
-and its way in is the word Enter ("Homepage"). Since November 25, 2026
-the homepage is one small visual, Elan, and since December 1 the name, one line,
-two links and Menu stand under it, with the founder's sentence since December 2 ("Homepage" below),
+and its way in is the word Enter ("Homepage"). Since December 3, 2026
+the homepage opens on the coda of the film "Construct Possibility", computed in the browser, which lands the period of
+"Construct possibility."; the name, Enter, the founder's sentence and Menu stand with it ("Homepage" below), and Elan,
+the homepage's visual from November 25 to December 3, is the Menu's field ("The Menu's field" below),
 and the overview page at `/overview/` carries the first screen, Factory, Studio,
 Lacuna and contact ("Overview page" below). `kit/v2/README.md` ("Current website
 direction: an AI lab") has an account of the look before that date; read it
@@ -186,36 +187,39 @@ contradicted each other. They did, and this is the reasoning, kept here so the n
 
 ## The Menu's field
 
-Since November 26, 2026 the open Menu carries a visual, by the owner's direction ("make the menu also look sick", "crazy
-attractor SyberLabs"): a cloud of points that is the name SyberLabs and then a strange attractor
-(`src/visuals/attractor.js`, woken by `src/site/nav.js`, styled under "the Menu's field" in `src/styles/chrome.css`).
-It is on every page that has the Menu, the homepage included.
+Since November 26, 2026 the open Menu carries a visual, by the owner's direction ("make the menu also look sick").
+Since December 3, 2026 that visual is Elan, by the owner's direction ("make the elan visual replace the attractor on
+the menu"): loose dots dock one by one into a branching figure in which each finished strand forks into two; the figure
+lights, lets go and builds again in the next of four forms (`src/visuals/elan.js`, placed by `src/site/field.js`, woken
+by `src/site/nav.js`, styled under "the Menu's field" in `src/styles/chrome.css`). It is on every page that has the
+Menu, the homepage included.
 
-- The Menu opens on the name, made of the points. After three quarters of a second the name lets go and the points
-  pour into an attractor, a different one each time the Menu opens: Thomas, Halvorsen, Aizawa, Lorenz. Left alone,
-  the cloud stays seven seconds in an attractor and pours into the next, round and round (`DWELL`). The owner asked
-  for the cycle on November 26. It waits while the pointer is on a group of links, which holds that group's
-  attractor, and while the name is shown.
-- Each attractor is computed in the browser from its equations by fourth-order Runge-Kutta, with the parameters the
-  caption under it prints (`FORMS`). Keep the caption true: a change to a parameter changes its `text`. The caption
-  also gives the number of points (84,000, or 42,000 on a small screen). Do not replace a computed form with a
-  stored picture or an invented curve.
-- In the band on a narrow screen the caption is two centred lines, the name and the count, 16px under the form, with
-  about 40px clear before the first heading. The owner saw it sit on the heading on his phone and asked for the
-  spacing; keep that air when the band changes. The parameters are shown on wide screens only.
-- It answers the visitor. The pointer turns the attractor. Each of the Menu's four groups has its own attractor,
-  shown when the pointer or the keyboard reaches the group. Pointing at "SyberLabs / Site map" in the Menu's head
-  gathers the name again, and a tap on it does so for two seconds. A press on empty ground shows the next attractor.
+- From November 26 to December 3 the field was a cloud of 84,000 points that made the name SyberLabs and then poured
+  through four strange attractors (Thomas, Halvorsen, Aizawa, Lorenz), computed by fourth-order Runge-Kutta
+  (`src/visuals/attractor.js`, last at commit `52dd0ec`). The name and the Aizawa attractor now play once on the
+  homepage ("Homepage"). Reverting the pull request that made this change restores the attractor field.
+- The Menu opens on a figure building from its seed, in the next form each time it opens. Left alone, Elan builds,
+  lights, holds and lets go, and builds the next form, round and round.
+- Each form is built in the browser from Elan's one rule with the numbers the caption under it prints (`words` in
+  `field.js` reads them from `FORMS` in `elan.js`): the number of strands, the angle of each fork, the ratio of each
+  generation's length to the last and the number of generations. Keep the caption true. The caption also gives the
+  number of dots in the form. Do not replace the computed figure with a stored picture.
+- In the band on a narrow screen the caption is two centred lines, the name and the count, 16px under the figure, with
+  about 40px clear before the first heading. The owner saw the caption sit on the heading on his phone and asked for
+  the spacing; keep that air when the band changes. The rule's numbers are shown on wide screens only.
+- It answers the visitor. Each of the Menu's four groups has its own form, shown when the pointer or the keyboard
+  reaches the group, and held lit while the pointer is on it. A press on "SyberLabs / Site map" in the Menu's head
+  builds the figure again from its seed. A press on empty ground shows the next form.
 - The links come first. On a screen 1100px wide or more they take the left 55% of the panel in two columns and the
-  form stands at the right. Narrower, the form has a band above the links and dims as they scroll over it. Nothing in
-  the field takes a press meant for a link (`pointer-events: none`), and the Menu's markup is unchanged: the canvas
+  figure stands at the right. Narrower, the figure has a band above the links and dims as they scroll over it. Nothing
+  in the field takes a press meant for a link (`pointer-events: none`), and the Menu's markup is unchanged: the canvas
   and the caption are added by the script and hidden from screen readers.
-- It costs nothing until asked for. The script (about 9 kB) is fetched the first time the Menu opens, it draws only
-  while the Menu is open, and the attractors are computed while the name is held and then in idle time. It is not
-  fetched for a visitor who has asked to save data. Without WebGL or without JavaScript the Menu is as it was, in
-  three columns. With reduced motion one attractor is drawn still and a change of form is immediate.
-- Its colours are the theme's: Electric Blue points, lighter where the flow passes, and about one point in fifty in
-  Cantaloupe.
+- It costs nothing until asked for. The script (about 7 kB) is fetched the first time the Menu opens and draws only
+  while the canvas is on screen, which is while the Menu is open. It is not fetched for a visitor who has asked to save
+  data. Without JavaScript the Menu is as it was, in three columns. With reduced motion the finished figure is drawn
+  still and a change of form is immediate.
+- Its colours are Elan's: vellum, Electric Blue and steel strands, with Cantaloupe at the tips of the newest forks and
+  on a dot as it docks.
 
 ## Wording
 
@@ -494,44 +498,48 @@ overview page and that game's title do not: one more button on the title pushes 
 
 ## Homepage
 
-Since November 25, 2026 the homepage is one small visual, by the owner's direction: "minimize the SyberLabs.io page to
-be a single small visual". Its markup is `src/home/page.js`, its script `src/home/main.js` and its styles
-`src/home/home.css`. Since November 26 a press on the visual opens it full screen ("Elan, full screen" below).
+Since December 3, 2026 the homepage opens on the coda of the film "Construct Possibility", computed in the browser, by
+the owner's direction: "make this the threshold to replace this screen on the site". He chose that it be computed live
+rather than a video, and that it play on each visit with a tap to skip. Its markup is `src/home/page.js`, its script
+`src/home/main.js` with `src/visuals/threshold.js`, and its styles `src/home/home.css`.
 
-Since December 1, 2026 the page also says whose it is, what SyberLabs makes and what to do next. Until then its name
-was out of sight and its one link was the word Menu at 13px: a first visitor saw a cloud of dots, and the site's one
-conversion action was behind Menu and a choice among its 18 links. An audit of the site on that day found this to be
-its most serious fault, since the homepage is the address people are given. The visual stays; three things stand
-under it.
+From November 25 to December 3, 2026 the homepage was one small visual, Elan, by the owner's direction ("minimize the
+SyberLabs.io page to be a single small visual"), with the name, the line, Enter and the founder's sentence under it
+from December 1 (last at commit `52dd0ec`). Elan is now the Menu's field ("The Menu's field").
 
-- The visual is Elan (`src/visuals/elan.js`): loose dots dock one by one into a branching figure in which each finished
-  strand forks into two; the figure lights, lets go and builds again in the next of four forms. It is drawn small,
-  in a square of at most 460px and at most 44% of the screen's height (34% on a screen 480px wide or less, 25% on a
-  screen under 480px tall), at one scale (`fill: 0.62`, `zoom: false`), so the drifting dots stay inside the canvas, nothing is cut at an edge and the
-  words under it stay on the first screen. With reduced motion the finished figure is drawn still. The canvas is a
-  link (`.home-view`) to `/elan/`, so a press opens the full view; `press: false` keeps the visual from also
-  answering it.
-- The canvas is drawn at up to three pixels for each CSS pixel and never fewer than two (`maxDpr`, `minDpr`). Elan
-  lowers that only when drawing takes over 10ms or frames come more than 40ms apart, and it draws the canvas again in
-  the same frame whenever it resizes it. Before November 26 a browser running at 30 frames a second was taken for a
-  slow device and each change left one cleared frame, which the owner saw as flicker on a phone. Keep both rules.
-- Under the visual, in this order: the name, "SyberLabs", as the page's `<h1>` in the site's title face at a smaller
-  size; the line "Construct possibility." ("Wording"), which is also the `<title>` and the line on the overview page;
-  and one link, Enter, which goes to `/overview/`.
-- Since December 3, 2026 the page is a threshold, by the owner's direction: "this screen is the teaser". Its one way
-  in is the overview page, reached by pressing the figure or the word Enter under the line ("Enter" and an arrow, no
-  shape and no colour, a 44px target; the owner chose it from three mock-ups and asked for the word under the line).
-  `Book a consultation` lives one step in, in the header of every other page and in the overview page's contact
-  part. That day's earlier versions, in order: two boxy buttons, the first solid orange, with `See what we make`;
-  then an off-white pill for `Book a consultation` over a text link (direction C). The owner found the pill generic
-  in shape, colour and words. Do not bring a button, a second link or orange back here without his direction.
+- The sequence (`TIME` in `threshold.js`, about eleven seconds): a drift of points gathers into the name SyberLabs,
+  drawn in the site's typeface; the name lets go and pours into the Aizawa attractor (a = 0.95, b = 0.7, c = 0.6,
+  d = 3.5, e = 0.25, f = 0.1), which turns; the cloud falls into one point; the line "Construct possibility." comes in
+  from the left behind the point while its tracking tightens, and the point lands as the line's period, where the
+  page's own period takes its place. Then the name, Enter and the founder's line come up. A faint halo stays round the
+  period.
+- The attractor is computed in the browser from its equations by fourth-order Runge-Kutta, and the name's points are
+  scattered over the ink of the name drawn once off screen. Do not replace either with a stored picture or a video.
+- The words are the page. They are in the markup before any script runs, and the sequence only brings them in: the
+  point lands where the line's period is in the page (its box, and the ink of "." in the line's own font), at every
+  width, on one line or two. Where the tracking would change where the line breaks, it does not tighten.
+- It plays on each visit. A press, a tap or a key anywhere ends it at once on the finished page. Without JavaScript,
+  without WebGL or with reduced motion there is no sequence and the words stand as they are. If the script has not
+  taken over after 2.4 seconds the words come up by themselves.
+- The canvas is the whole screen behind the words and never takes a press (`pointer-events: none`). Menu stays in its
+  corner and works throughout.
+- The page, top to bottom: the name, "SyberLabs", as the page's `<h1>` in the site's title face, small, in mist; the
+  line "Construct possibility." ("Wording"), set large, which is also the `<title>` and the line on the overview page;
+  and one link, Enter, which goes to `/overview/`. On a phone held upright the line takes two lines.
+- The page is a threshold, by the owner's direction on December 3, 2026: "this screen is the teaser". Its one way in
+  is the overview page, reached by the word Enter under the line ("Enter" and an arrow, no shape and no colour, a 44px
+  target; the owner chose it from three mock-ups and asked for the word under the line). `Book a consultation` lives
+  one step in, in the header of every other page and in the overview page's contact part. That day's earlier
+  versions, in order: two boxy buttons, the first solid orange, with `See what we make`; then an off-white pill for
+  `Book a consultation` over a text link (direction C). The owner found the pill generic in shape, colour and words.
+  Do not bring a button, a second link or orange back here without his direction.
 - Under it, at the foot, one sentence ("The founder" above): "Founded by Mateo Robles.", his name linking to `/mateo/`
   with a 44px target. From December 2 to 3 it also said he was open to full-time roles and carried `Interview Mateo`;
   "Where the job search is said, and why" has the reason that moved to his page.
-- Since December 3, 2026 the page has three places, each in its usual spot, by the owner's direction to arrange it
-  "according to good principles": the visual, the name, the line and Enter in the middle; Menu in the top
-  right corner; the founder's line at the foot of the screen, as a colophon. The middle stays centred in the space
-  above the foot (auto margins), so the foot never overlaps it.
+- The page has three places, each in its usual spot, by the owner's direction on December 3, 2026 to arrange it
+  "according to good principles": the name, the line and Enter in the middle; Menu in the top right corner; the
+  founder's line at the foot of the screen, as a colophon. The middle stays centred in the space above the foot (auto
+  margins), so the foot never overlaps it.
 - Menu is a 44px circle with the menu mark, fixed in the top right corner at the exact place where the open Menu's
   close button appears, so ☰ turns into ✕ in place (12px higher on screens 640px wide or less, as the panel's top
   padding is). Its word stays for screen readers. Until December 3 it was the word MENU under the founder's line.
@@ -545,8 +553,8 @@ under it.
   product list or a second visual: the overview page carries those. Do not take the name, the line, Enter or
   the founder's sentence and link away: `scripts/qa.mjs` fails the build if one is missing from the markup above
   Menu.
-- When scripts are off nothing draws the visual, so it is left out and the words stand alone.
-- Elan is on the homepage and on `/elan/` only. The overview page does not draw it, and CI fails if it returns there.
+- Elan is drawn in the Menu's field and on `/elan/`. The homepage itself and the overview page do not draw it, and CI
+  fails if it returns to either; CI requires `data-visual="threshold"` on the homepage.
 
 ### Elan, full screen
 
@@ -561,8 +569,8 @@ the figure grows (`zoom`, on unless `zoom: false`).
   homepage. The mark has a 44px target and stays clear of a phone's notch (`env(safe-area-inset-*)`).
 - It is a page, and not the browser's fullscreen mode: a page has an address, and that mode has not been offered
   for page elements by Safari on an iPhone.
-- Until December 3, 2026 it was reached from the homepage's visual; since then the visual leads to the overview page,
-  and `/elan/` is reached from `sitemap.xml` and by its address. The Menu does not list it: the Menu is the directory
+- Until December 3, 2026 it was reached from the homepage's visual; since then the homepage has no Elan, and `/elan/`
+  is reached from `sitemap.xml` and by its address. The Menu does not list it: the Menu is the directory
   of what SyberLabs makes. Linking it again is the owner's decision.
 - CI requires the canvas and the way back on the page and fails if a header, a footer or React appears there.
 
@@ -762,11 +770,12 @@ Earlier directions that changed. They are listed so they can be restored on requ
 - Each product row carried a mark, one form of Elan's branching rule (`sigil` in `src/visuals/elan.js`, removed).
 - The overview page's hero carried no paragraph (November 15).
 - The page had a part named Liminal, with two full-height visuals (Resonance and Emergence). Resonance is the ground
-  of the contact part. Emergence is Elan, now the homepage's visual.
+  of the contact part. Emergence is Elan, now the Menu's field.
 - The first piece started by itself when the row scrolled into view. A piece now waits for a press.
 - The headline was once "High fidelity systems", which the owner found good but vague.
 
-CI requires `data-visual="elan"` on the homepage and fails if a header, a footer or `class="home-hero"` appears there.
+CI requires `data-visual="threshold"` on the homepage and fails if Elan, a header, a footer or `class="home-hero"`
+appears there.
 Its quality sweep (`scripts/qa.mjs`) fails if the homepage's name, line, link to the overview page (Enter) or the
 founder's name and link is missing.
 On the overview page it requires `class="home-hero"`, `data-visual="line"`, `id="products"`, `id="partners"`,
