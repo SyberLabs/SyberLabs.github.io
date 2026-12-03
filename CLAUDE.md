@@ -71,12 +71,23 @@ francisco bay area startups". His LinkedIn profile tells readers "You can find m
 from November 5 to December 2 the site named nobody, so a hiring manager who followed that link could not tell that
 the work was his. `/mateo/` had returned 301 to the homepage in that time.
 
-- His page is `/mateo/` (`mateo/index.html`, `mateo/mateo.css`, his photograph at three sizes). It has the shared
-  header and footer (`scripts/site-chrome.mjs`), is in `sitemap.xml`, and has a link preview with his photograph
-  (`og/mateo.png`, the `mateo` entry in `scripts/og-cards.mjs`).
-- `FOUNDER` in `projects/site-data.js` holds his name, his title and the page's address. From it come the first link
-  in every footer (`Founder: Mateo Robles`), the first entry of the Menu's Company group, the link in the overview
-  page's contact part and the sentence on the homepage. The homepage's organization data names him as `founder`.
+- His page is `/mateo/` (`mateo/index.html`, `mateo/mateo.css`, `mateo/mateo.js`, his photograph at three sizes and
+  his three résumés in `mateo/resumes/`). It has the shared header and footer (`scripts/site-chrome.mjs`), is in
+  `sitemap.xml`, and has a link preview with his photograph (`og/mateo.png`, the `mateo` entry in
+  `scripts/og-cards.mjs`).
+- `FOUNDER` in `projects/site-data.js` holds his name, his title and the page's address. From it come the header's
+  `Founder` item, the line above the bar in every shared footer ("Founded by Mateo Robles. Open to full-time roles
+  in the San Francisco Bay Area. Interview Mateo", which his own page leaves out), the first entry of the Menu's
+  Company group, the link in the overview page's contact part and the sentence on the homepage. The homepage's
+  organization data names him as `founder`. The footer's line is in `/syberlabs.css`: when it changes, change the
+  staff pages' token too ("How the site is built").
+- The Roles part has one card for each group of roles (`#ai-automation`, `#qa`, `#solutions`, `#support`), so an
+  application can link to the group it is for. Each card has three facts from `truth/roles.md` ("Evidence map") and
+  the one-page résumé for that group. The résumés are copies of the ones on his own site, built in
+  SyberLabs/mateo-career on October 27, 2026; replace all three together when they are rebuilt there. They say
+  "Co-founder", as the career files do.
+- The page prints: saved as a PDF from the browser it is black on white, without the header, footer and buttons, and
+  with each link's address beside it.
 - Every sentence about him comes from the private repository SyberLabs/mateo-career (`truth/claims.md`: rows marked
   `keep`, and the plain-English text of rows marked `rewrite`; `truth/projects.md`; `truth/roles.md`) or from his own
   published site, https://syberlabs.space/mateo-site/, which is built from the same files. Do not add a claim about
@@ -90,9 +101,10 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
 - The roles he is looking for are the ones in `truth/roles.md`. The page says "Open to full-time roles in the San
   Francisco Bay Area" and nothing about why.
 - His page's action is `Interview Mateo`, a link that opens an email to the address he approved for hiring inquiries
-  (`hello.mateorobles@gmail.com`; it is also on his own site). That address, his LinkedIn and GitHub profiles and his
-  own site, where his three résumés are, appear on `/mateo/` and on no other page: CI fails if they do. No phone
-  number appears anywhere. `Book a consultation` stays the company's one conversion action on every other page.
+  (`hello.mateorobles@gmail.com`; it is also on his own site). A visitor without an email app has two more ways: a
+  link that opens a new message to him in Gmail, and `Copy address`, a button `mateo/mateo.js` shows when the
+  browser can copy (`/privacy/`, "Email", says so). That address, his LinkedIn and GitHub profiles and his own site
+  appear on `/mateo/` and on no other page: CI fails if they do. No phone number appears anywhere. `Book a consultation` stays the company's one conversion action on every other page.
 - The page is written in the third person, as SyberLabs, and follows Wording.
 - When he has taken a role, change the homepage's sentence, the Menu's note (`FOUNDER.open`), the line and the Roles
   part on his page and the link preview's line, and keep his name and the credits.
