@@ -467,6 +467,30 @@ file whole.
 - The Menu lists the game under Company, after Satisfactions, and both pages are in `sitemap.xml`. CI requires the
   game, the film page, the film, its poster, the Menu's link to the game and the game's link to the film.
 
+## Fishtanks
+
+Since December 3, 2026 the site carries SyberLabs Fishtanks at `/fishtanks/` (`fishtanks/`), by the owner's direction
+("lets get this live now a syberlabs.io/fishtanks"): a series of interactive digital tanks, each about one deep
+concept, with one gesture and a world that develops over minutes. The series is built in the owner's own repository
+outside this one; this directory is the published copy.
+
+- The page (`fishtanks/index.html`) opens on a tank playing a loop from the short film The Generative Principle
+  (`media/loop-v1.mp4`, no words in it), then the five rules every tank shares, the three tanks, and the full film with
+  sound in a second tank (`media/the-generative-principle-v1.mp4`, 720p, under Pages' 25 MiB per file; the voice is
+  synthetic, made with ElevenLabs). Nothing plays sound until the visitor presses something; the sound toggle is
+  remembered in the `localStorage` key `fishtanks.sound`, and the page's own script sends nothing.
+- The tanks are `fishtanks/elan/`, `fishtanks/turritopsis/` and `fishtanks/strata/` (Strata is in progress and the page
+  says so). Each fills the screen with no header, footer or Menu of the site, like Satisfactions. Edit them at their
+  source and replace the files whole; the only changes made here are their links: three.js r128 and its post-processing
+  files from `fishtanks/vendor/three-r128/` (as npm publishes them, with the licence), Sora from `fishtanks/sora.css`
+  and `/fonts/v1/`, and a description and canonical address in each head.
+- The page has its own look (abyssal ground, glass, brass plates, Sora), as the tanks do, and does not link
+  `/syberlabs.css`. Its top link, "Part of SyberLabs", goes to the homepage. Its copy follows Wording; the footer's line
+  is the headline "Construct possibility.".
+- A new film or loop gets a new version in its file name. The Menu lists Fishtanks under Company, after SYBER TYCOON,
+  and the four pages are in `sitemap.xml`. CI requires the page, both clips, the film's size, the tanks, the vendored
+  three.js, Sora and the Menu's link.
+
 ## Games hub
 
 Since December 2, 2026 `/games/` (`games/index.html`, `games/games.css`, `games/img/`) is the one page that lists every
