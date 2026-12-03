@@ -50,6 +50,7 @@ jobs:
         run: |
           node psycho-syber/test/arena.mjs
           node --test workers/duel/room.test.mjs
+          node --test workers/consult/consult.test.mjs
       - name: Refresh dependency panel targets
         run: |
           node scripts/githits-snapshot.mjs --targets || echo "githits: keeping committed targets.json"

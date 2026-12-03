@@ -4,8 +4,12 @@
 
 The direction is the Midnight theme: Midnight Black `#02070A` surfaces, off-white
 text, Electric Blue `#0297DE` for light, links and focus, and Cantaloupe Orange
-`#FC734D` used a little (solid action buttons, live signals), with Instrument
-Sans headings, generous whitespace and sparse actions. Since November 25, 2026
+`#FC734D` used a little (the one solid action button in a page's body, with no
+glow, and live signals), with Instrument
+Sans headings, generous whitespace and sparse actions. Since December 2, 2026,
+by the owner's direction to be "very conscious about use of red", the header's
+`Book a consultation` is outlined in off-white and turns Electric Blue on hover,
+and no orange glows. Since November 25, 2026
 the homepage is one small visual, Elan, and since December 1 the name, one line,
 two links and Menu stand under it, with the founder's sentence since December 2 ("Homepage" below),
 and the overview page at `/overview/` carries the first screen, Factory, Studio,
@@ -52,7 +56,7 @@ published at `/kit/v2/` unchanged, and the site does not load it.
 
 The site is a company site: it sells SyberLabs' four products (SyberWork, Attest,
 RISE, FLYSPACE) and its consulting and design partnerships. Keep `Book a
-consultation` as the one conversion action (header, services, the overview page's
+consultation`, which opens the consultation form ("The consultation form" below), as the one conversion action (header, services, the overview page's
 contact part, and the homepage, which has no header and carries it under its line) and
 the single company inbox in `projects/site-data.js` (`EMAIL`). The site speaks
 as SyberLabs and names one person: its founder, Mateo Robles ("The founder"
@@ -62,6 +66,34 @@ page (CI fails on each). Keep copy as real HTML. Preserve menu, privacy and acco
 on mobile and desktop. Verify the rendered result at laptop and mobile widths. Do
 not invent product proof, customers, prices, response times or availability. Use
 plain punctuation without em dashes in new public copy.
+
+## The consultation form
+
+Since December 2, 2026 `Book a consultation` opens a form at `/consult/`, by the owner's direction: "book a
+consultation shouldn't open mailto but open up a nice stylized form that they can complete in site and have it
+actually route it instantly to the support mail", "security first". Until then it opened an email with the subject
+"AI consultation". `CONSULT` in `projects/site-data.js` is `/consult/`, and the products' `Discuss a pilot` is
+`CONSULT_PILOT` (`/consult/?topic=pilot`, which chooses that topic).
+
+- The page is `consult/index.html` (`consult.css`, `consult.js`), with the shared header and footer; the confirmation
+  is `consult/sent/index.html` (`noindex`). Fields: name, email, company (optional), what it is about (five topics)
+  and what you are building. The Send button is the page's one orange. The owner's artwork stands beside the form on
+  a wide screen.
+- The page works without JavaScript: the form posts to `/consult/send`. With it, `consult.js` checks the fields in
+  the page, sends in the background and keeps everything typed when a send fails, with a link that opens the message
+  in the visitor's email app.
+- `/consult/send` is a Worker of its own, `workers/consult/` (`syberlabs-consult`), beside the Pages project like the
+  duel relay and apart from the staff sign-in. Its README lists the order of its checks: POST only, the site's origin,
+  a urlencoded body of at most 16 KiB, an empty hidden field, five messages a minute per IP address, then each field,
+  with line breaks refused in single-line fields. It sends one plain-text email to the company inbox through
+  Cloudflare's `send_email` binding, which is locked to that one address, with the visitor as `Reply-To`.
+- It stores nothing and writes no log. `/privacy/` ("Consultation form") says what is sent, to whom, and that the site
+  keeps no copy. A change to what is sent, kept or counted changes the Worker, the page and `/privacy/` together.
+- No CAPTCHA: Turnstile loads a script from another origin, which the site does not allow. Adding it is the owner's
+  decision.
+- It works only once Email Routing is on for `syberlabs.io` and the inbox is a verified destination address
+  (`workers/consult/README.md`). `.github/workflows/consult-form.yml` deploys it; CI runs
+  `node --test workers/consult/consult.test.mjs`.
 
 ## The founder
 
@@ -242,7 +274,8 @@ and Open Graph addresses on Lacuna pages are the `syberlabs.io/lacuna/` ones. Th
   claim about a living person, a dealer or an auction house beyond what a cited public record states. Scholars are named
   where their published work, or a quotation they approved, is cited.
 - Lacuna pages publish `contact@lacunainstitute.org`. Every other page keeps the one company inbox.
-- Visitors get no forms (`/privacy/`), so "Get new findings" is an email link. CI fails if a form appears in `lacuna/`.
+- Lacuna pages have no form (the site's one form is the consultation form), so "Get new findings" is an email link.
+  CI fails if a form appears in `lacuna/`.
 - This repository is public. Unpublished Lacuna material (case notes, screening results, drafts, runbooks) stays out of it.
 
 ## PSYCHO SYBER
@@ -576,8 +609,11 @@ its number). `Products` in the header, the breadcrumb on product pages and every
 `/#products` or `/#partners` point here. It has a first screen and four parts:
 
 - First screen: the Gyre clip (`src/overview/media.js`; the clips are in `media/demos/`) under the SyberLabs wordmark
-  in chromatic blue, the line "Construct possibility.", three rows naming Factory, Studio and Lacuna, and the link
-  to the games (`PSYCHO SYBER`, `Play the game`), which opens the games hub at `/games/`. It has no buttons.
+  in chromatic blue, the line "Construct possibility." and four rows, each a name, one line and a link: Factory,
+  Studio, Lacuna and Games (which opens the games hub at `/games/`). It has no buttons. Until December 2, 2026 the
+  games were a separate line under the rows, `PSYCHO SYBER` in two faces beside a `Play the game` pill; the owner
+  found the first screen did not look its best, and the line became the fourth row. On a phone each row's name
+  stands above its line, at full width.
 - Factory (`#factory`): a full-height canvas, a machine that copies a strand piece by piece
   (`src/visuals/factory.js`), then a block (`#products`) with the Line's card, SyberWork and Attest, SyberWork's
   recorded run as a table read from `run` in `projects/site-data.js`, and the GitHits design partnership
@@ -623,7 +659,7 @@ Rules for the overview page:
 - One piece runs at a time, and only after a press (or a mouse resting on a tile). Nothing on the page plays sound
   or loads a piece by itself. The pieces in `media/home/pieces/` are copies of the audio-reactive pieces with their
   own controls hidden; they are marked `noindex`.
-- The game's link stays in the first screen at every width: the owner asked that nobody miss it.
+- The games' link (the Games row) stays in the first screen at every width: the owner asked that nobody miss it.
 
 Earlier directions that changed. They are listed so they can be restored on request:
 

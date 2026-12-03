@@ -11,7 +11,10 @@
 // One company inbox is the single contact everywhere (site, structured data, product pages). Change it here only.
 export const EMAIL = 'syberlabs.support@gmail.com';
 export const CONTACT = `mailto:${EMAIL}`;
-export const CONSULT = `${CONTACT}?subject=${encodeURIComponent('AI consultation')}`;
+// Book a consultation opens the consultation form (consult/, workers/consult/). Since December 2, 2026; until then
+// it opened an email with the subject "AI consultation".
+export const CONSULT = '/consult/';
+export const CONSULT_PILOT = '/consult/?topic=pilot';
 export const GITHUB = 'https://github.com/SyberLabs';            // the company's organisation
 // The one person the site names: its founder (CLAUDE.md, "The founder"). Since December 2, 2026 the site says who
 // founded SyberLabs and how to interview him, because his LinkedIn profile sends readers here for his work and the
@@ -87,7 +90,7 @@ export const projects = [
     summary: 'Build Thread is the part that handles code changes in a Git repository. It runs the checks before accepting a change, whatever the model says about its own tests. Each action carries a unique key so it cannot run twice, and its result is checked afterwards.',
     status: { kind: 'wip', label: 'Work in progress' },
     primary: { label: 'View source', href: 'https://github.com/SyberLabs/SyberWork', external: true },
-    secondary: { label: 'Discuss a pilot', href: CONSULT },
+    secondary: { label: 'Discuss a pilot', href: CONSULT_PILOT },
     ghost: { label: 'Build Thread in ten minutes', href: 'https://github.com/SyberLabs/SyberWork/blob/main/docs/BUILD_THREAD.md' },
     why: { title: 'Why check each proposed step?',
       paragraphs: [
@@ -137,7 +140,7 @@ export const projects = [
     intro: 'Give Attest a README, a quickstart, an AI assistant’s how-to answer or a product spec. It runs every step against the running app: commands in a scratch directory, browser steps in Chrome. It returns the document with each step marked proven, stale, broken, unverifiable or skipped, and the evidence for each mark.',
     summary: 'A failed step goes to an agent. A policy file decides what the agent may change, then the browser check runs again. A case closes only when the fix passes. Each case writes a receipt file that SyberWork can read.',
     status: { kind: 'wip', label: 'Private source · early' },
-    primary: { label: 'Discuss a pilot', href: CONSULT },
+    primary: { label: 'Discuss a pilot', href: CONSULT_PILOT },
     secondary: { label: 'What the pilot covers', href: '/services/#attest-pilot' },
     why: { title: 'Why test a document?',
       paragraphs: [
@@ -260,7 +263,7 @@ export const projects = [
     summary: 'A limited public preview is live at omni.syberlabs.io: the canvas, the Shell Store and every keyless public data source run in your browser. AI answers and keyed sources are switched off there.',
     status: { kind: 'live', label: 'Live preview' },
     primary: { label: 'Open the preview', href: OMNI_PREVIEW },
-    secondary: { label: 'Discuss a pilot', href: CONSULT },
+    secondary: { label: 'Discuss a pilot', href: CONSULT_PILOT },
     ghost: { label: 'Run it locally', href: 'https://github.com/SyberLabs/Flyspace#run' },
     live: { href: OMNI_PREVIEW, label: 'omni.syberlabs.io', note: 'The preview runs at omni.syberlabs.io. Your canvas stays in your browser.' },
     video: { src: '/omni-demo/omnios-morning-20261005.mp4', poster: '/omni-demo/omnios-morning-20261005-poster.jpg', title: 'The morning: one question, cited sources, a crystal, a second persona',

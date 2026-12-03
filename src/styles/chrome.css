@@ -19,9 +19,10 @@
 .sy-nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: var(--sy-electric); box-shadow: 0 0 8px var(--sy-electric); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--sy-t-enter) var(--sy-ease); }
 .sy-nav ul a:hover::after, .sy-nav ul a[aria-current]::after { transform: scaleX(1); }
 .sy-nav ul a .sy-icon { width: 12px; height: 12px; margin-left: 4px; color: var(--sy-dim); }
-.sy-nav ul a.sy-nav__cta { white-space: nowrap; min-height: 36px; padding: 0 16px; border-radius: var(--sy-r-pill); background: var(--sy-cantaloupe); color: var(--sy-midnight); font-weight: 600; font-size: 14px; }
+/* The header's one action is outlined: the page's own solid button, lower down, is the one orange on the screen. */
+.sy-nav ul a.sy-nav__cta { white-space: nowrap; min-height: 36px; padding: 0 16px; border: 1px solid rgba(241, 246, 249, .42); border-radius: var(--sy-r-pill); background: rgba(2, 7, 10, .4); color: var(--sy-vellum); font-weight: 500; font-size: 14px; }
 .sy-nav ul a.sy-nav__cta::after { display: none; }
-.sy-nav ul a.sy-nav__cta:hover { color: var(--sy-midnight); background: var(--sy-cantaloupe-hi); }
+.sy-nav ul a.sy-nav__cta:hover { color: #fff; border-color: var(--sy-electric); background: rgba(2, 151, 222, .16); }
 
 /* ---------- Menu: <details class="sy-menu">, so it opens and closes without JavaScript ---------- */
 .sy-menu { display: block; position: relative; margin-left: 24px; }

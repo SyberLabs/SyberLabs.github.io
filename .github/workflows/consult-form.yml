@@ -1,0 +1,85 @@
+name: Consultation form
+
+# Deploys workers/consult/, the consultation form's Worker, as `syberlabs-consult` on syberlabs.io/consult/send
+# (CLAUDE.md, "The consultation form"; workers/consult/README.md). It is a workflow of its own so that a Worker that
+# cannot deploy never holds back the site: the Pages workflow does not wait for it.
+#
+# The deploy job needs a token that may edit Workers scripts and Workers routes on the syberlabs.io zone. The
+# Pages token may not have those permissions; if the job fails on authorization, see the README.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'workers/consult/**'
+      - 'deploy/package.json'
+      - 'deploy/package-lock.json'
+      - '.github/workflows/consult-form.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: consult-form
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test the form's rules
+        run: node --test workers/consult/consult.test.mjs
+      - name: Bundle the Worker
+        # No Cloudflare token in this job. The bundle made here is the one the deploy job ships (--no-bundle),
+        # by the same lockfile-pinned wrangler (RFC-0002 D12). The output path is absolute: wrangler reads a
+        # relative --outdir from the config file's directory, which put the bundle in workers/consult/consult-build/
+        # and failed the first run on main.
+        run: |
+          npm ci --prefix deploy
+          deploy/node_modules/.bin/wrangler deploy --config workers/consult/wrangler.toml --dry-run --outdir "$GITHUB_WORKSPACE/consult-build"
+          test -s consult-build/index.js
+      - uses: actions/upload-artifact@v4
+        with:
+          # The deploy job has no checkout: it gets the bundle, the Worker's config and the locked deploy tools from here.
+          name: consult-form-${{ github.sha }}
+          path: |
+            consult-build/index.js
+            workers/consult/wrangler.toml
+            deploy/package.json
+            deploy/package-lock.json
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: consult-form-${{ github.sha }}
+          path: .
+      - name: Install the pinned wrangler
+        # No Cloudflare token in this step's environment, and no install script runs in a job that will hold it.
+        run: npm ci --prefix deploy --ignore-scripts
+      - name: Publish the Worker
+        run: deploy/node_modules/.bin/wrangler deploy consult-build/index.js --config workers/consult/wrangler.toml --no-bundle
+        env:
+          CLOUDFLARE_ACCOUNT_ID: 1080d513988ebb38f832ce7cbea7ab1d
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: What to do if the Worker did not publish
+        if: failure()
+        run: |
+          echo '::error::The consultation form Worker was not published. The site itself is not affected; the form says the message did not send and offers email.'
+          echo 'If the error above is about authentication or permissions, the token lacks "Workers Scripts: Edit" (account) or "Workers Routes: Edit" (zone syberlabs.io). If it is about send_email, Email Routing is off on syberlabs.io or the destination is not verified. See workers/consult/README.md.' >> "$GITHUB_STEP_SUMMARY"

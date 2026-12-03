@@ -38,7 +38,7 @@ Build Thread is the part that handles code changes in a Git repository. It runs 
 
 Primary link: [View source](https://github.com/SyberLabs/SyberWork)
 
-Secondary link: [Discuss a pilot](mailto:syberlabs.support@gmail.com?subject=AI%20consultation)
+Secondary link: [Discuss a pilot](https://syberlabs.io/consult/?topic=pilot)
 
 Also: [Build Thread in ten minutes](https://github.com/SyberLabs/SyberWork/blob/main/docs/BUILD_THREAD.md)
 
@@ -125,7 +125,7 @@ Headline: Runs every step in your docs and marks the ones that fail.
 
 A failed step goes to an agent. A policy file decides what the agent may change, then the browser check runs again. A case closes only when the fix passes. Each case writes a receipt file that SyberWork can read.
 
-Primary link: [Discuss a pilot](mailto:syberlabs.support@gmail.com?subject=AI%20consultation)
+Primary link: [Discuss a pilot](https://syberlabs.io/consult/?topic=pilot)
 
 Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pilot)
 
@@ -277,7 +277,7 @@ A limited public preview is live at omni.syberlabs.io: the canvas, the Shell Sto
 
 Primary link: [Open the preview](https://omni.syberlabs.io/)
 
-Secondary link: [Discuss a pilot](mailto:syberlabs.support@gmail.com?subject=AI%20consultation)
+Secondary link: [Discuss a pilot](https://syberlabs.io/consult/?topic=pilot)
 
 Also: [Run it locally](https://github.com/SyberLabs/Flyspace#run)
 
@@ -359,7 +359,7 @@ Text version of the interactive map: This map needs JavaScript.
 ## Account
 
 - [Subscriber account](https://rise.syberlabs.io/plus/): Existing RISE subscribers
-- [Privacy](https://syberlabs.io/privacy/): What syberlabs.io does with visitor data: a static site with no accounts, forms or cookies for visitors, page views counted by Cloudflare Web Analytics, and an invite-only staff sign-in.
+- [Privacy](https://syberlabs.io/privacy/): What syberlabs.io does with visitor data: a static site with no accounts or cookies for visitors, one consultation form that emails the SyberLabs inbox and keeps nothing, page views counted by Cloudflare Web Analytics, and an invite-only staff sign-in.
 
 ## Design system
 
