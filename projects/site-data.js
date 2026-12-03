@@ -332,6 +332,7 @@ export const siteMap = [
     { label: 'PSYCHO SYBER', note: 'Browser game: six stages, and the last has no exit', href: '/psycho-syber/' },
     { label: 'Satisfactions', note: 'Fifteen tactile scenes with sound, in three rounds', href: '/satisfactions/' },
     { label: 'SYBER TYCOON', note: 'Isometric browser game: build and run an AI lab', href: '/tycoon/' },
+    { label: 'Fishtanks', note: 'Interactive tanks, each about one concept, and a two-minute film', href: '/fishtanks/' },
     { label: 'Email', note: EMAIL, href: CONTACT },
   ] },
   { title: 'Account', items: [

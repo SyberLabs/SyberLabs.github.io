@@ -136,6 +136,26 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://syberlabs.io/fishtanks/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://syberlabs.io/fishtanks/elan/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://syberlabs.io/fishtanks/turritopsis/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://syberlabs.io/fishtanks/strata/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://syberlabs.io/games/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.6</priority>

@@ -8,6 +8,7 @@ Every typeface the site uses is served from this directory, so no page asks anot
 - `rise.css`: Rubik Mono One and Literata, RISE's own typefaces, linked by the RISE product page.
 - Silkscreen, IM Fell English (regular and italic, Fontsource 5.3.0) and IBM Plex Mono are also declared by
   `/games/games.css`, the games hub's own stylesheet.
+- Sora (200, 300, 400; Fontsource 5.3.0) is declared by `/fishtanks/sora.css`, linked by the Fishtanks pages.
 - `v1/`: the `.woff2` files. They are the Latin (and, for Lacuna, Latin Extended) subsets published by Fontsource 5.3.0,
   copied unchanged. `_headers` lets browsers keep them for a year, so a changed file goes in a new directory (`v2/`)
   and the three stylesheets point there.
