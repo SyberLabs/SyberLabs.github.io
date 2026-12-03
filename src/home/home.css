@@ -50,8 +50,10 @@
 .home-menu summary:hover { border-color: var(--sy-ice); background: rgba(2, 151, 222, .1); }
 .home-menu summary:focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: 3px; }
 .home-menu[open] summary { background: rgba(2, 7, 10, .6); }
-/* Until the script runs, Menu itself closes the panel, so it moves to the panel's top corner while the panel is open. */
-html:not(.sy-js) .home-menu[open] > summary { z-index: 95; }
+/* Until the script runs, Menu itself closes the panel. */
+/* chrome.css sets this summary to position: relative when scripts are off (it closes the panel then); keep it fixed
+   here, so opening the Menu leaves the only close control where it was. */
+html:not(.sy-js) .home-menu[open] > summary { position: fixed; z-index: 95; }
 /* The open Menu's panel has less top padding on phones (chrome.css, 640px), and its close button moves up with it. */
 @media (max-width: 640px) {
   .home-menu summary { top: calc(12px + (var(--sy-header-h) - 44px) / 2); }
