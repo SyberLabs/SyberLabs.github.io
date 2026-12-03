@@ -438,6 +438,19 @@ overview page and that game's title do not: one more button on the title pushes 
   takes it back with the token its welcome carried.
 - A duel does not pause, because one browser cannot stop the other's game. In a duel the panel says the duel goes on,
   that the player stands still and can be hit, and that the next round closes it. Never show "Paused." over a duel.
+- Since December 3, 2026 a duel has two kinds, by the owner's direction ("add a new one shot sniper mode"): the
+  Duel, to five rounds, and the sniper duel, to seven, started with `Start a sniper duel`. In a sniper duel both
+  players carry one rifle, one hit ends the round, and nothing else hurts. The relay decides it: `WINS` and the
+  sniper rule in `hit()` are in `workers/duel/room.js`, and the game's `WINS` and `SNIPER` must agree with them and
+  with the page (`arena.mjs` checks). The scope is on the inputs that change form, which a duel does not use. The
+  relay cannot check aim, so a player who alters the game can win every round of a sniper duel; the page says so.
+  A page older than `PAGE_V` is refused from a sniper duel with `old` and told to reload. Raise `PAGE_V` in both
+  files when a new kind of duel needs a new page.
+- Syber's grapple holds the arena's edge, the unseen wall around the map, within three limits (`SKY` in `game.js`
+  and `fireGrapple`): no higher than the arena's own walls can stand (32 units), for a second and a half, and once
+  before the player next lands. The owner asked for it on December 3, after his first duels through the relay
+  ("balance a few things relating to sybers ability to grapple onto skybox"); the three numbers are a first
+  answer and his to change. The page states them; change the numbers in both places.
 - Waves sends nothing. The best score and the aim speed are `localStorage` keys that begin `psycho-syber.arena.`.
 - While a game is on, the stage covers the whole screen, the header included (`run` on `#ar-stage`). Pause and the
   two end panels have `Leave the game`, which brings the page back: keep menu, privacy and account access one tap

@@ -2,7 +2,7 @@
 //   node --test workers/duel/room.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Room, LIMITS, WIN, V, makeCode, isCode } from './room.js';
+import { Room, LIMITS, WIN, WINS, PAGE_V, V, makeCode, isCode } from './room.js';
 
 function world() {
   let t = 1e6, n = 0; const timers = [];
@@ -30,7 +30,7 @@ test('a code is six characters from 32 that leave out I, O, 0 and 1, each as lik
 test('the first player gets a seat, a code and a token; the second starts the duel', () => {
   const w = world(), a = w.conn(), b = w.conn();
   assert.equal(w.room.create(a, 'ABCDEF'), true);
-  assert.deepEqual(a.got[0].slice(0, 4), ['w', V, 0, 'ABCDEF']); assert.match(a.got[0][4], /^[0-9a-f]{24}$/);
+  assert.deepEqual(a.got[0].slice(0, 4), ['w', V, 0, 'ABCDEF']); assert.match(a.got[0][4], /^[0-9a-f]{24}$/); assert.equal(a.got[0][6], 'duel');
   assert.equal(w.room.create(w.conn(), 'ABCDEF'), false, 'a room in use is not opened again');
   w.room.join(b, '');
   assert.deepEqual(b.got[0].slice(0, 4), ['w', V, 1, 'ABCDEF']); assert.notEqual(a.got[0][4], b.got[0][4]);
@@ -84,6 +84,29 @@ test('health at zero ends the round; forms trade; the first to five wins and no 
   assert.deepEqual(a.last('R'), ['R', 1, 0, 0, 0, LIMITS.countMs], 'either player can call a rematch');
 });
 
+test('a sniper duel: one hit ends the round, it is played to seven, and an older page is sent to reload', () => {
+  const w = world(), a = w.conn(), b = w.conn(), say = (c, m) => w.room.message(c, JSON.stringify(m));
+  w.room.create(a, 'ABCDEF', 'sniper'); assert.equal(a.got[0][6], 'sniper');
+  for (const v of [undefined, 0, 2]) { const old = w.conn(); w.room.join(old, '', v); assert.deepEqual(old.got, [['e', 'old']]); assert.equal(old.closed[0], 4426); }
+  assert.equal(w.room.seats[1], null, 'the older page took no seat');
+  w.room.join(b, '', PAGE_V); assert.equal(b.got[0][6], 'sniper'); w.pass(LIMITS.readyMs + 100);
+  say(a, ['h', 100, 0, 0, 0]); assert.equal(b.count('H'), 0, 'no hit during the countdown');
+  w.pass(LIMITS.countMs);
+  for (const bad of [['h', 0, 0, 0, 0], ['h', -3, 0, 0, 0], ['h', 'x', 0, 0, 0], ['h', 5]]) say(a, bad);
+  assert.equal(b.count('H'), 0);
+  say(b, ['h', 1, 50, 0, 0]);
+  assert.deepEqual(a.last('H'), ['H', 0, 0, 100, 30, 0, 0], 'any hit is the whole of health'); assert.deepEqual(a.last('E'), ['E', 1, 0, 1, 0]);
+  say(a, ['h', 100, 0, 0, 0]); assert.equal(b.count('H'), 1, 'no hit after the round has ended'); assert.equal(b.last('H')[1], 0);
+  for (let round = 2; round <= WINS.sniper; round++) { w.pass(LIMITS.endMs + LIMITS.countMs); assert.equal(a.last('R')[1], round); say(b, ['h', 100, 0, 0, 0]); }
+  assert.deepEqual(a.last('E'), ['E', 1, 0, WINS.sniper, 1]); assert.equal(WINS.sniper, 7); assert.equal(WINS.duel, WIN);
+  w.pass(60e3); assert.equal(a.count('R'), WINS.sniper);
+  const token = b.got[0][4]; w.room.leave(b);
+  const stale = w.conn(); w.room.join(stale, token, 2); assert.deepEqual(stale.got, [['e', 'old']], 'coming back needs the newer page too');
+  const back = w.conn(); w.room.join(back, token, PAGE_V); assert.deepEqual(back.got[0], ['w', V, 1, 'ABCDEF', token, 1, 'sniper']);
+  const plain = world(), c = plain.conn(), d = plain.conn(); plain.room.create(c, 'ABCDEF', 'nonsense'); plain.room.join(d, '', undefined);
+  assert.equal(c.got[0][6], 'duel', 'an unknown kind is a duel'); assert.equal(d.got[0][6], 'duel', 'a duel takes a page that names no version');
+});
+
 test('positions, blocks, blasts and rockets are passed on only when they are well formed', () => {
   const { a, b, say } = live();
   say(a, POS); assert.deepEqual(b.last('s'), POS); assert.equal(a.count('s'), 0);
@@ -127,7 +150,7 @@ test('a dropped connection keeps its seat for a while, and the token takes it ba
   room.leave(b); assert.deepEqual(a.last('a'), ['a', 0]);
   pass(LIMITS.graceMs - 1000); assert.equal(room.open, true);
   const b2 = conn(); room.join(b2, token);
-  assert.deepEqual(b2.got[0], ['w', V, 1, 'ABCDEF', token, 1]);
+  assert.deepEqual(b2.got[0], ['w', V, 1, 'ABCDEF', token, 1, 'duel']);
   assert.deepEqual(b2.got[1], ['S', 1, 0, 0, 0, 'live', 100, 60]); assert.deepEqual(a.last('a'), ['a', 1]);
   pass(LIMITS.graceMs * 2); assert.equal(room.open, true, 'the old timer is gone');
   say(b2, ['h', 10, 0, 0, 0]); assert.equal(a.last('H')[2], 90, 'the seat plays on');

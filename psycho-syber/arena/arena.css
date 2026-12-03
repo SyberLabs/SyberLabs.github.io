@@ -66,6 +66,13 @@ html.ar-lock, html.ar-lock body { overflow: hidden; }
 .ar-stage.syber #ar-xh i:nth-child(2) { left: 7px; top: -.5px; width: 8px; height: 1px; }
 .ar-stage.syber #ar-xh i:nth-child(3) { left: -.5px; top: -15px; width: 1px; height: 8px; }
 .ar-stage.syber #ar-xh i:nth-child(4) { left: -.5px; top: 7px; width: 1px; height: 8px; }
+#ar-xh.wait { opacity: .35; }
+/* the sniper duel's scope: the view narrows to a circle with two hairlines */
+.ar-stage.scope #ar-vig { background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 37vmin, rgba(0, 0, 0, .93) 38vmin); }
+.ar-stage.scope #ar-vig::before, .ar-stage.scope #ar-vig::after { content: ""; position: absolute; background: rgba(235, 229, 214, .5); }
+.ar-stage.scope #ar-vig::before { left: 50%; top: calc(50% - 38vmin); width: 1px; height: 76vmin; }
+.ar-stage.scope #ar-vig::after { top: 50%; left: calc(50% - 38vmin); height: 1px; width: 76vmin; }
+.ar-stage.scope #ar-xh i { display: none; }
 #ar-xh.hit { transform: scale(1.35); }
 #ar-xh.hit i { background-color: var(--ink); border-color: var(--ink); }
 #ar-xh.kill { transform: scale(1.9) rotate(45deg); }
