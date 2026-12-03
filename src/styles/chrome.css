@@ -100,16 +100,16 @@ html:not(.sy-js) .sy-atlas__close, html:not(.sy-js) .sy-atlas__foot > span { dis
 .sy-footer__founder a { display: inline-block; padding: 12px 0; margin: -12px 0; color: var(--sy-vellum); text-decoration: underline; text-decoration-color: rgba(241, 246, 249, .3); text-underline-offset: 4px; }
 .sy-footer__founder a:hover { text-decoration-color: currentColor; }
 
-/* ---------- the Menu's field (src/visuals/attractor.js, woken by src/site/nav.js) ----------
-   A canvas behind the Menu's links: a cloud of points that is the name SyberLabs, then a strange attractor. These
-   rules apply only once the field is running (.sy-menu--live); without it the Menu is as it is above. On a wide
-   screen the links take the left of the panel and the form stands at the right. On a narrower one the form has a
-   band above the links (--sy-stage) and dims as they scroll over it. --sy-fx, --sy-fy and --sy-fr are the form's
-   centre and radius, which the script sets, and the caption stands under it. */
-.sy-atlas__field { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+/* ---------- the Menu's field (src/site/field.js, Elan from src/visuals/elan.js, woken by src/site/nav.js) ----------
+   A canvas beside or above the Menu's links: Elan, a branching figure that builds from loose dots. These rules apply
+   only once the field is running (.sy-menu--live); without it the Menu is as it is above. On a wide screen the links
+   take the left of the panel and the figure stands at the right. On a narrower one the figure has a band above the
+   links (--sy-stage) and dims as they scroll over it. The script places the canvas; --sy-fx, --sy-fy and --sy-fr are
+   the figure's centre and half its size, and the caption stands under it. */
+.sy-atlas__field { position: absolute; display: block; pointer-events: none; }
 .sy-menu--live .sy-atlas__backdrop { background: rgba(2, 7, 10, .95); }
 .sy-menu--live .sy-atlas__panel { background: none; }
-.sy-menu--live .sy-atlas__head .sy-eyebrow { cursor: default; padding: 12px 0; }
+.sy-menu--live .sy-atlas__head .sy-eyebrow { cursor: pointer; padding: 12px 0; }
 .sy-atlas__plate { position: absolute; left: var(--sy-fx, 50%); top: calc(var(--sy-fy, 50%) + var(--sy-fr, 0px) + 14px); display: grid; justify-items: center; gap: 3px; margin: 0; transform: translateX(-50%); color: var(--sy-dim); font: 400 12px/1.5 var(--sy-mono); white-space: nowrap; pointer-events: none; opacity: var(--sy-fade, 1); }
 .sy-atlas__plate b { color: var(--sy-mist); font-weight: 500; letter-spacing: .16em; text-transform: uppercase; margin-right: -.16em; }
 .sy-atlas__plate span { letter-spacing: .04em; }

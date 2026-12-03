@@ -4,12 +4,11 @@
    to close it, closing after a link is chosen, focus kept inside the map and returned to the button, scroll lock,
    and the "/" keyboard shortcut.
 
-   It also wakes the Menu's field (src/visuals/attractor.js) the first time the Menu opens: a cloud of points that
-   is the name SyberLabs and then a strange attractor, moving on to the next attractor every few seconds. The field
-   answers the visitor: the pointer turns it, each group of links has its own attractor and holds it while the
-   pointer is there, pointing at "SyberLabs" in the Menu's head gathers the name again, and a press on empty ground
-   shows the next attractor. Where there is no WebGL, or the visitor has asked to save data,
-   the Menu is as it was. */
+   It also wakes the Menu's field (src/site/field.js) the first time the Menu opens: Elan, a branching figure that
+   builds from loose dots, lights, lets go and builds again in the next of four forms. The field answers the visitor:
+   each group of links has its own form and holds it lit while the pointer is there, a press on "SyberLabs" in the
+   Menu's head builds the figure again from its seed, and a press on empty ground shows the next form. Where a canvas
+   cannot be drawn, or the visitor has asked to save data, the Menu is as it was. */
 export function menu() {
   const el = document.querySelector('details.sy-menu');
   if (!el) return;
@@ -22,14 +21,14 @@ export function menu() {
     if (asked || !atlas || !panel) return;
     asked = true;
     if (navigator.connection && navigator.connection.saveData) return;
-    import('../visuals/attractor.js').then(m => {
+    import('./field.js').then(m => {
       const plate = document.createElement('p');
       plate.className = 'sy-atlas__plate'; plate.setAttribute('aria-hidden', 'true');
       const made = m.mount(atlas, { onForm(form, count) {
         plate.replaceChildren();
         const name = document.createElement('b'); name.textContent = form.name;
         const what = document.createElement('span'); what.className = 'sy-atlas__params'; what.textContent = form.text;
-        const many = document.createElement('span'); many.textContent = `${count.toLocaleString('en-US')} points`;
+        const many = document.createElement('span'); many.textContent = `${count.toLocaleString('en-US')} dots`;
         plate.append(name, ...(form.text ? [what] : []), many);
       } });
       if (!made) return;
@@ -42,14 +41,8 @@ export function menu() {
         group.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) field.show(i); });
       });
       const name = el.querySelector('.sy-atlas__head .sy-eyebrow');
-      if (name) {
-        let back = 0;
-        name.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') field.word(); });
-        name.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') field.back(); });
-        name.addEventListener('click', e => { e.stopPropagation(); field.word(); clearTimeout(back); back = setTimeout(() => field.back(), 2400); });
-      }
-      panel.addEventListener('click', e => { if (!e.target.closest('a, button, summary')) field.next(); });
-      atlas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') field.aim(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
+      if (name) name.addEventListener('click', e => { e.stopPropagation(); field.again(); });
+      panel.addEventListener('click', e => { if (!e.target.closest('a, button, summary, .sy-atlas__head .sy-eyebrow')) field.next(); });
       if (el.open) field.open();
     }).catch(() => {});
   };
