@@ -133,6 +133,16 @@ jobs:
           test -s dist/mateo/index.html
           test -s dist/mateo/mateo.css
           test -s dist/mateo/mateo-robles-480.webp
+          test -s dist/mateo/mateo.js
+          # His three one-page résumés are served from his page, one for each group of roles.
+          test -s dist/mateo/resumes/mateo-robles-resume-ai-automation.pdf
+          test -s dist/mateo/resumes/mateo-robles-resume-solutions-devrel-creative.pdf
+          test -s dist/mateo/resumes/mateo-robles-resume-support-implementation-qa.pdf
+          for role in ai-automation qa solutions support; do grep -Fq "id=\"$role\"" dist/mateo/index.html; done
+          # Every page with the shared footer carries the founder's line above the bar, and his own page leaves it out.
+          grep -Fq 'class="sy-footer__founder"' dist/services/index.html
+          grep -Fq 'class="sy-footer__founder"' dist/projects/syberwork/index.html
+          if grep -Fq 'class="sy-footer__founder"' dist/mateo/index.html; then echo 'the founder’s page repeats the founder’s line'; exit 1; fi
           test -s dist/og/mateo.png
           grep -Fq 'Founded by Mateo Robles' dist/index.html
           grep -Fq 'href="/mateo/"' dist/index.html
@@ -247,6 +257,18 @@ jobs:
           test -s dist/tycoon/orientation/poster.jpg
           grep -Fq 'href="/tycoon/"' dist/index.html
           grep -Fq 'href="/tycoon/orientation/"' dist/tycoon/index.html
+          # Fishtanks (/fishtanks/): the page, its loop and film (under Pages' 25 MiB per file), the three tanks, three.js r128
+          # and Sora served from this site, and the Menu's link (CLAUDE.md, "Fishtanks").
+          test -s dist/fishtanks/index.html
+          test -s dist/fishtanks/media/loop-v1.mp4
+          test -s dist/fishtanks/media/the-generative-principle-v1.mp4
+          test "$(stat -c%s dist/fishtanks/media/the-generative-principle-v1.mp4)" -lt 26214400
+          test -s dist/fishtanks/media/poster.jpg
+          for tank in elan turritopsis strata; do test -s "dist/fishtanks/$tank/index.html"; done
+          test -s dist/fishtanks/vendor/three-r128/three.min.js
+          test -s dist/fishtanks/vendor/three-r128/UnrealBloomPass.js
+          test -s dist/fonts/v1/sora-latin-300-normal.woff2
+          grep -Fq 'href="/fishtanks/"' dist/index.html
           # Games hub (/games/): the page, its stylesheet and images, the Menu's link to it, and no /parade/ page.
           test -s dist/games/index.html
           test -s dist/games/games.css

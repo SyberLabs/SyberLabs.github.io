@@ -25,6 +25,7 @@ export const FOUNDER = {
   role: 'Founder',
   href: '/mateo/',
   open: 'Open to full-time roles in the San Francisco Bay Area',
+  action: 'Interview Mateo',
 };
 // SyberLabs repositories that public pages name and that are private: a signed-out visitor gets GitHub's 404 page
 // for any address under them. A page that links to one says so with PRIVATE_NOTE, and a product whose repository is
@@ -61,6 +62,7 @@ export const nav = [
   { id: 'research', label: 'Research', href: '/research/' },
   { id: 'factory', label: 'Factory', href: '/factory/' },
   { id: 'services', label: 'Services', href: '/services/' },
+  { id: 'founder', label: 'Founder', href: FOUNDER.href },
   { id: 'lacuna', label: 'Lacuna', href: LACUNA },
   { id: 'games', label: 'Games', href: '/games/' },
 ];
@@ -70,7 +72,6 @@ export const workWithUs = { label: 'Book a consultation', href: CONSULT };
 // The footer carries a few essentials, the contact route and the legal page. It does not repeat the site map: the
 // menu (siteMap below) is the header's Menu (the Atlas), a <details> that opens and closes without JavaScript.
 export const footerLinks = [
-  { label: `${FOUNDER.role}: ${FOUNDER.name}`, href: FOUNDER.href },
   { label: 'Contact', href: CONTACT },
   { label: 'Services', href: '/services/' },
   { label: 'GitHub', href: GITHUB, external: true },
@@ -334,6 +335,7 @@ export const siteMap = [
     { label: 'PSYCHO SYBER', note: 'Browser game: six stages, and the last has no exit', href: '/psycho-syber/' },
     { label: 'Satisfactions', note: 'Fifteen tactile scenes with sound, in three rounds', href: '/satisfactions/' },
     { label: 'SYBER TYCOON', note: 'Isometric browser game: build and run an AI lab', href: '/tycoon/' },
+    { label: 'Fishtanks', note: 'Interactive tanks, each about one concept, and a two-minute film', href: '/fishtanks/' },
     { label: 'Email', note: EMAIL, href: CONTACT },
   ] },
   { title: 'Account', items: [

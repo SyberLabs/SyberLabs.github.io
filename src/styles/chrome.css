@@ -85,6 +85,11 @@ html:not(.sy-js) .sy-atlas__close, html:not(.sy-js) .sy-atlas__foot > span { dis
 .sy-footer nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sy-mist); text-decoration: none; font-size: 13.5px; }
 .sy-footer nav a:hover, .sy-footer nav a[aria-current="page"] { color: var(--sy-vellum); text-decoration: none; }
 .sy-footer__copy { font: 500 12px/1 var(--sy-mono); letter-spacing: .12em; color: var(--sy-dim); }
+/* The founder's line, above the bar on every page but his own. */
+.sy-footer__founder { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; width: 100%; max-width: calc(var(--sy-max) - 2 * var(--sy-gutter)); margin: 0 0 20px; color: var(--sy-body); font: 400 15px/1.5 var(--sy-sans); }
+.sy-footer__founder span:first-child { color: var(--sy-vellum); font-weight: 500; }
+.sy-footer__founder a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--sy-electric-hi); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--sy-electric-hi) 45%, transparent); text-underline-offset: 4px; white-space: nowrap; }
+.sy-footer__founder a:hover { color: var(--sy-vellum); text-decoration-color: currentColor; }
 
 /* ---------- the Menu's field (src/visuals/attractor.js, woken by src/site/nav.js) ----------
    A canvas behind the Menu's links: a cloud of points that is the name SyberLabs, then a strange attractor. These
@@ -119,7 +124,7 @@ html:not(.sy-js) .sy-atlas__close, html:not(.sy-js) .sy-atlas__foot > span { dis
 
 /* ---------- narrower screens ---------- */
 @media (max-width: 1100px) { .sy-atlas__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; } }
-@media (max-width: 1050px) { .sy-nav li:not(.sy-nav__cta-item) { display: none; } }
+@media (max-width: 1140px) { .sy-nav li:not(.sy-nav__cta-item) { display: none; } }
 @media (max-width: 640px) {
   .sy-menu summary { padding: 0 12px; }
   .sy-menu summary > span { display: none; }
@@ -127,6 +132,7 @@ html:not(.sy-js) .sy-atlas__close, html:not(.sy-js) .sy-atlas__foot > span { dis
   .sy-atlas__panel { padding-top: 12px; gap: 20px; }
   .sy-atlas__group li a { min-height: 52px; }
   .sy-footer__bar { justify-content: center; text-align: center; }
+  .sy-footer__founder { justify-content: center; text-align: center; }
   .sy-footer__bar .sy-lockup { width: 100%; justify-content: center; }
   .sy-totop { width: 40px; height: 40px; background: rgb(2 7 10 / .76); }
 }
