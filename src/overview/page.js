@@ -9,8 +9,9 @@
 // named: the site speaks for the company.
 // Wording follows CLAUDE.md: every line states a fact a reader can check or act on. Factory, Studio and Lacuna are names,
 // and "Construct possibility." under the wordmark is the owner's headline, the one exception (CLAUDE.md, "Wording").
-// Since December 2, 2026 the PSYCHO SYBER link on the first screen opens the games hub (/games/), and the contact
-// section shows the artwork that stood beside it from November 15 to 18 (media/home/contact.jpg).
+// Since December 2, 2026 the first screen's index has a fourth row, Games, which opens the games hub (/games/); it
+// replaced a PSYCHO SYBER line set in three faces. The contact section shows the artwork that stood beside it from
+// November 15 to 18 (media/home/contact.jpg).
 import { CONTACT, CONSULT, EMAIL, FOUNDER, GITHUB, LACUNA, LACUNA_PARACAS, projects } from '../../projects/site-data.js';
 import { header, footer } from '../../projects/project-template.js';
 import { sites as ATLAS_SITES, first as FIRST_SITE } from '../visuals/atlas.js';
@@ -130,8 +131,8 @@ const main = () => `<main id="main">
           <li><a href="#factory"><b>Factory</b> <span>SyberWork tests AI-written code changes. Attest runs every step in your docs.</span></a></li>
           <li><a href="#studio"><b>Studio</b> <span>RISE is a reading app. FLYSPACE shows which data fed each AI answer.</span></a></li>
           <li><a href="#lacuna"><b>Lacuna</b> <span>A research institute. Its atlas covers ${ATLAS_SITES.length} places where the historical record has a gap.</span></a></li>
+          <li><a href="/games/"><b>Games</b> <span>SYBER TYCOON, PSYCHO SYBER and ARENA play in the browser now.</span></a></li>
         </ul>
-        <p class="home-play"><a href="/games/"><span class="home-play__p">PSYCHO</span> <span class="home-play__s">SYBER</span> <span class="home-play__t">Play the game</span></a></p>
       </div>
     </section>
 

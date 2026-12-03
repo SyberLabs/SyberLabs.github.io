@@ -17,7 +17,7 @@ main a:not(.sy-btn) { text-underline-offset: 4px; }
 /* contrast for the copy: darker toward the side the copy is on, and at the foot */
 .home-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(90deg, rgba(2, 7, 10, .74) 0%, rgba(2, 7, 10, .38) 36%, rgba(2, 7, 10, 0) 60%), linear-gradient(0deg, rgba(2, 7, 10, .6) 0%, rgba(2, 7, 10, 0) 34%); }
-.home-hero__copy { display: flex; flex-direction: column; justify-content: center; min-height: max(680px, 100svh); padding-top: 112px; padding-bottom: 136px; text-shadow: 0 1px 2px #000e, 0 0 16px #000c; }
+.home-hero__copy { display: flex; flex-direction: column; justify-content: center; min-height: max(680px, 100svh); padding-top: 112px; padding-bottom: 136px; text-shadow: 0 1px 2px #000c; }
 .home-hero h1 { margin: 0; line-height: 1; }
 /* SyberLabs in chromatic blue, in three stacked copies of the word: the element's own text in deep blue is the
    lower edge; ::before (pale, raised a little more) is the lit upper edge; ::after carries the chrome gradient on
@@ -35,21 +35,14 @@ main a:not(.sy-btn) { text-underline-offset: 4px; }
 
 /* The three parts, each a link to its section and one line of what is in it. They sit in the calm side of the
    picture, clear of the Gyre's bright column. */
+/* Four rows: each names a part of SyberLabs, says in one line what is in it and links to it. */
 .home-index { display: grid; gap: 0; max-width: 600px; margin: clamp(26px, 4.6vh, 46px) 0 0; padding: 0 0 0 .12em; list-style: none; }
 .home-index a { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: baseline; gap: 0 20px; padding: 13px 0 12px; border-top: 1px solid rgba(241, 246, 249, .3); color: var(--sy-vellum); text-decoration: none; transition: border-color var(--sy-t-enter); }
 .home-index li:last-child a { border-bottom: 1px solid rgba(241, 246, 249, .3); }
 .home-index b { font: 500 19px/1.2 var(--sy-sans); letter-spacing: -.015em; transition: color var(--sy-t-hover); }
-.home-index span { color: var(--sy-body); font: 400 15px/1.45 var(--sy-sans); text-wrap: pretty; }
+.home-index span { color: rgba(241, 246, 249, .82); font: 400 15px/1.45 var(--sy-sans); text-wrap: pretty; }
 .home-index a:hover b { color: var(--sy-electric-hi); }
 .home-index a:hover span { color: var(--sy-vellum); }
-
-/* The game, named in its own two faces. The colours are the game's. */
-.home-play { margin: clamp(14px, 2.4vh, 26px) 0 0; padding-left: .12em; }
-.home-play a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 44px; text-decoration: none; }
-.home-play__p { padding-right: .08em; font: italic 400 30px/1 var(--sy-serif); color: transparent; background: linear-gradient(90deg, #ff7ab3, #ffc266, #fff2a8, #7dffc0, #c9a8ff, #ff7ab3) 0 0/200% 100%; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 10px rgba(255, 95, 162, .5)); text-shadow: none; }
-.home-play__s { font: 500 23px/1 var(--sy-mono); letter-spacing: .02em; color: var(--sy-electric-hi); text-shadow: 0 0 22px rgba(2, 151, 222, .9), 0 1px 2px #000; }
-.home-play__t { padding: 8px 12px; border: 1px solid rgba(241, 246, 249, .5); border-radius: var(--sy-r-pill); background: rgba(2, 7, 10, .45); color: var(--sy-vellum); font: 500 13px/1 var(--sy-sans); text-shadow: none; transition: background var(--sy-t-hover), color var(--sy-t-hover), border-color var(--sy-t-hover); }
-.home-play a:hover .home-play__t, .home-play a:focus-visible .home-play__t { color: var(--sy-midnight); background: var(--sy-cantaloupe); border-color: var(--sy-cantaloupe); }
 
 .home-hero__motion { position: absolute; top: 88px; right: var(--sy-gutter); z-index: 4; min-height: 44px; padding: 10px 14px; border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-pill); background: rgba(2, 7, 10, .79); color: var(--sy-vellum); font: 400 13px var(--sy-sans); cursor: pointer; }
 .home-hero__motion:hover { border-color: var(--sy-electric); }
@@ -57,9 +50,8 @@ main a:not(.sy-btn) { text-underline-offset: 4px; }
 /* One entrance, once: the sheen crosses the name while the lines under it rise. */
 @media (prefers-reduced-motion: no-preference) {
   .home-wordmark::after { animation: home-sheen 2.4s cubic-bezier(.3, .6, .2, 1) .5s both; }
-  .home-hero__line, .home-index, .home-play { animation: home-rise 1s cubic-bezier(.16, .84, .24, 1) both; }
-  .home-hero__line { animation-delay: .1s; } .home-index { animation-delay: .22s; } .home-play { animation-delay: .34s; }
-  .home-play a:hover .home-play__p { animation: home-flow 3s linear infinite; }
+  .home-hero__line, .home-index { animation: home-rise 1s cubic-bezier(.16, .84, .24, 1) both; }
+  .home-hero__line { animation-delay: .1s; } .home-index { animation-delay: .22s; }
 }
 @keyframes home-sheen { from { background-position: -160% 0, 0 0; } to { background-position: 260% 0, 0 0; } }
 @keyframes home-rise { from { opacity: 0; transform: translateY(18px); } }
@@ -185,7 +177,7 @@ svg.home-rows__mark { padding: 13px; color: var(--sy-vellum); }
 /* Status: a dot and a word. A lit dot means people can use it now. */
 .home-status { display: inline-flex; align-items: center; justify-self: end; gap: 8px; color: var(--sy-mist); font: 400 13.5px/1.3 var(--sy-sans); white-space: nowrap; }
 .home-status i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--sy-dim); flex: none; }
-.home-status.is-live i { border: 0; background: var(--sy-cantaloupe); box-shadow: 0 0 10px var(--sy-cantaloupe); }
+.home-status.is-live i { border: 0; background: var(--sy-cantaloupe); }
 
 /* A note under the rows: what kind of note it is, then the note. It lines up with the names above it. */
 .home-note { display: grid; grid-template-columns: 124px minmax(0, 1fr); align-items: baseline; gap: 6px 0; margin: 0; padding: 26px 0 0; color: var(--sy-body); font-size: 15px; line-height: 1.55; }
@@ -272,13 +264,12 @@ svg.home-rows__mark { padding: 13px; color: var(--sy-vellum); }
 @media (max-width: 800px) {
   /* stacked: the copy under the header, the Gyre's light below it */
   .home-hero__copy { justify-content: flex-start; padding-top: 96px; padding-bottom: 120px; }
-  .home-hero::after { background: linear-gradient(180deg, rgba(2, 7, 10, .74) 0%, rgba(2, 7, 10, .56) 38%, rgba(2, 7, 10, .12) 60%, rgba(2, 7, 10, .8) 100%); }
+  .home-hero::after { background: linear-gradient(180deg, rgba(2, 7, 10, .8) 0%, rgba(2, 7, 10, .72) 46%, rgba(2, 7, 10, .2) 70%, rgba(2, 7, 10, .8) 100%); }
   .home-hero__media { opacity: .7; -webkit-mask-image: linear-gradient(180deg, #000 0, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 72%, transparent 100%); }
   .home-index { max-width: 520px; margin-top: 22px; }
-  .home-index a { grid-template-columns: 78px minmax(0, 1fr); gap: 0 12px; padding: 11px 0; }
+  .home-index a { grid-template-columns: minmax(0, 1fr); gap: 3px 0; padding: 12px 0 13px; }
   .home-index b { font-size: 17px; }
-  .home-index span { font-size: 14px; line-height: 1.4; }
-  .home-play__p { font-size: 26px; } .home-play__s { font-size: 20px; }
+  .home-index span { font-size: 15px; line-height: 1.42; }
   .home-hero__motion { top: auto; bottom: 42px; }
   .home-block { padding-top: 24px; padding-bottom: 72px; }
   .home-rows { --mark: 60px; --gap: 16px; }
@@ -308,4 +299,3 @@ svg.home-rows__mark { padding: 13px; color: var(--sy-vellum); }
   .home-stage__cap p { font-size: 15px; }
   .home-hero__motion { font-size: 12px; padding: 8px 10px; }
 }
-@media (max-width: 360px) { .home-index a { grid-template-columns: minmax(0, 1fr); } }

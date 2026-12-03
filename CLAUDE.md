@@ -4,8 +4,12 @@
 
 The direction is the Midnight theme: Midnight Black `#02070A` surfaces, off-white
 text, Electric Blue `#0297DE` for light, links and focus, and Cantaloupe Orange
-`#FC734D` used a little (solid action buttons, live signals), with Instrument
-Sans headings, generous whitespace and sparse actions. Since November 25, 2026
+`#FC734D` used a little (the one solid action button in a page's body, with no
+glow, and live signals), with Instrument
+Sans headings, generous whitespace and sparse actions. Since December 2, 2026,
+by the owner's direction to be "very conscious about use of red", the header's
+`Book a consultation` is outlined in off-white and turns Electric Blue on hover,
+and no orange glows. Since November 25, 2026
 the homepage is one small visual, Elan, and since December 1 the name, one line,
 two links and Menu stand under it, with the founder's sentence since December 2 ("Homepage" below),
 and the overview page at `/overview/` carries the first screen, Factory, Studio,
@@ -513,8 +517,11 @@ its number). `Products` in the header, the breadcrumb on product pages and every
 `/#products` or `/#partners` point here. It has a first screen and four parts:
 
 - First screen: the Gyre clip (`src/overview/media.js`; the clips are in `media/demos/`) under the SyberLabs wordmark
-  in chromatic blue, the line "Construct possibility.", three rows naming Factory, Studio and Lacuna, and the link
-  to the games (`PSYCHO SYBER`, `Play the game`), which opens the games hub at `/games/`. It has no buttons.
+  in chromatic blue, the line "Construct possibility." and four rows, each a name, one line and a link: Factory,
+  Studio, Lacuna and Games (which opens the games hub at `/games/`). It has no buttons. Until December 2, 2026 the
+  games were a separate line under the rows, `PSYCHO SYBER` in two faces beside a `Play the game` pill; the owner
+  found the first screen did not look its best, and the line became the fourth row. On a phone each row's name
+  stands above its line, at full width.
 - Factory (`#factory`): a full-height canvas, a machine that copies a strand piece by piece
   (`src/visuals/factory.js`), then a block (`#products`) with the Line's card, SyberWork and Attest, SyberWork's
   recorded run as a table read from `run` in `projects/site-data.js`, and the GitHits design partnership
@@ -560,7 +567,7 @@ Rules for the overview page:
 - One piece runs at a time, and only after a press (or a mouse resting on a tile). Nothing on the page plays sound
   or loads a piece by itself. The pieces in `media/home/pieces/` are copies of the audio-reactive pieces with their
   own controls hidden; they are marked `noindex`.
-- The game's link stays in the first screen at every width: the owner asked that nobody miss it.
+- The games' link (the Games row) stays in the first screen at every width: the owner asked that nobody miss it.
 
 Earlier directions that changed. They are listed so they can be restored on request:
 
