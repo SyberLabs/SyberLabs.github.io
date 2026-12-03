@@ -1,6 +1,6 @@
 # SyberLabs
 
-> SyberLabs makes software for checking AI’s work. SyberWork tests AI-written code changes before a person approves them. Attest runs every step in your docs. RISE is a reading app. FLYSPACE shows which data fed each AI answer. Also: AI consulting, custom builds and design partnerships. Lacuna Institute is its research institute.
+> SyberLabs makes software for checking AI’s work. SyberWork tests AI-written code changes before a person approves them. Attest runs every step in your docs. RISE is a reading app. FLYSPACE shows which data fed each AI answer. Also: AI consulting, custom builds and design partnerships. Lacuna Institute is its research institute. Founded by Mateo Robles.
 
 > **RISE and AI models:** since RISE #294 the RISE server calls no model. An AI reading request runs on the reader’s own connection: hosted Jev through the reader’s OpenRouter account, or a pinned Kev-4B on the reader’s machine (`/kev/` on the site). local Kev did not meet RISE’s bar in internal checks on RISE’s evaluations (RISE `docs/product/tasks/SCR-004.json`), and there is no production Kev deployment, by design. Once the reader connects, RISE’s visual direction sends sections of the reading text to that connection.
 
@@ -346,6 +346,7 @@ Text version of the interactive map: This map needs JavaScript.
 
 ## Company
 
+- [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles founded SyberLabs. B.S. Computer Science, Santa Clara University, 2026. He directs AI coding agents to build software and checks their work before it ships. PorchLight placed third at a San Francisco hackathon. Open to full-time roles in the San Francisco Bay Area.
 - [Overview](https://syberlabs.io/overview/): SyberLabs makes software for checking AI’s work. SyberWork tests AI-written code changes before a person approves them. Attest runs every step in your docs. RISE is a reading app. FLYSPACE shows which data fed each AI answer. Also: AI consulting, custom builds and design partnerships. Lacuna Institute is its research institute.
 - [Consulting and partnerships](https://syberlabs.io/services/): AI consulting, custom builds and design partnerships from SyberLabs. We build agent systems in which software runs the checks, every step is logged in a signed record and a person approves before anything ships.
 - [Games](https://syberlabs.io/games/): The SyberLabs games: three that play in the browser now (SYBER TYCOON, PSYCHO SYBER and PSYCHO SYBER: ARENA) and five still in development.

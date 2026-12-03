@@ -10,8 +10,10 @@
 // the overview page, privacy and the account route. There is still no header and no footer here.
 // The visual is itself a link: a press opens Elan full screen at /elan/ (src/elan/), where it starts close and draws
 // back as the figure grows.
+// Since December 2, 2026 one sentence under the two links says who founded SyberLabs and links to his page (/mateo/):
+// his LinkedIn profile sends readers to this address for his work, and until then the page named nobody.
 import { menu } from '../../projects/project-template.js';
-import { workWithUs } from '../../projects/site-data.js';
+import { workWithUs, FOUNDER } from '../../projects/site-data.js';
 
 // Everything inside <body>, between the email_off comments index.html already carries.
 export const renderHome = () => `<main id="main" class="home">
@@ -19,5 +21,6 @@ export const renderHome = () => `<main id="main" class="home">
     <h1 class="home-name">SyberLabs</h1>
     <p class="home-line">Software for checking AI&rsquo;s work.</p>
     <p class="home-acts"><a class="sy-btn sy-btn--solid" href="${workWithUs.href}">${workWithUs.label}</a><a class="sy-btn sy-btn--line" href="/overview/">See what we make</a></p>
+    <p class="home-founder"><span>Founded by ${FOUNDER.name}<span class="home-founder__open">, who is open to full&#8209;time roles in the Bay&nbsp;Area</span>.</span> <a href="${FOUNDER.href}">Interview Mateo</a></p>
     ${menu('/', { cls: 'home-menu', icon: false })}
   </main>`;

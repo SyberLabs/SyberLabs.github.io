@@ -13,6 +13,16 @@ export const EMAIL = 'syberlabs.support@gmail.com';
 export const CONTACT = `mailto:${EMAIL}`;
 export const CONSULT = `${CONTACT}?subject=${encodeURIComponent('AI consultation')}`;
 export const GITHUB = 'https://github.com/SyberLabs';            // the company's organisation
+// The one person the site names: its founder (CLAUDE.md, "The founder"). Since December 2, 2026 the site says who
+// founded SyberLabs and how to interview him, because his LinkedIn profile sends readers here for his work and the
+// site named nobody. His page is mateo/index.html, at /mateo/. His own address, profiles and site appear on that
+// page only; every other page carries his name and a link to it. CI fails if they appear anywhere else.
+export const FOUNDER = {
+  name: 'Mateo Robles',
+  role: 'Founder',
+  href: '/mateo/',
+  open: 'Open to full-time roles in the San Francisco Bay Area',
+};
 // SyberLabs repositories that public pages name and that are private: a signed-out visitor gets GitHub's 404 page
 // for any address under them. A page that links to one says so with PRIVATE_NOTE, and a product whose repository is
 // here does not call itself public source or offer View source (scripts/qa.mjs fails the build on both; CLAUDE.md,
@@ -57,6 +67,7 @@ export const workWithUs = { label: 'Book a consultation', href: CONSULT };
 // The footer carries a few essentials, the contact route and the legal page. It does not repeat the site map: the
 // menu (siteMap below) is the header's Menu (the Atlas), a <details> that opens and closes without JavaScript.
 export const footerLinks = [
+  { label: `${FOUNDER.role}: ${FOUNDER.name}`, href: FOUNDER.href },
   { label: 'Contact', href: CONTACT },
   { label: 'Services', href: '/services/' },
   { label: 'GitHub', href: GITHUB, external: true },
@@ -312,6 +323,7 @@ export const siteMap = [
     { label: 'Paracas bundles', note: 'Dataset: 13 mummy bundles that left Peru', href: LACUNA_PARACAS },
   ] },
   { title: 'Company', items: [
+    { label: FOUNDER.name, note: `${FOUNDER.role}. ${FOUNDER.open}`, href: FOUNDER.href },
     { label: 'Overview', note: 'The products, the studio pieces and Lacuna Institute on one page', href: '/overview/' },
     { label: 'Consulting and partnerships', note: 'Services, engagement steps and pilots', href: '/services/' },
     { label: 'The factory', note: 'How a code change is written, tested and approved', href: '/factory/' },

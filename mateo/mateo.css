@@ -1,0 +1,93 @@
+/* The founder's page (/mateo/). Tokens, the header, buttons and the footer come from /syberlabs.css (src/styles/);
+   only this page's measures live here. The page is laid out as credits: who did what, and how it was checked.
+   Cantaloupe is used a little, as on the rest of the site: the solid button, the mark beside the line that says he
+   is open to roles, and the rule beside each "What he did" row. */
+.syber-founder main { overflow-wrap: anywhere; }
+.syber-founder main :is(a, summary):focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: 4px; }
+.syber-founder main section[id], .syber-founder main article[id] { scroll-margin-top: 96px; }
+.syber-founder main p a, .syber-founder main dd a, .syber-founder main li > a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--sy-electric) 50%, transparent); text-underline-offset: 4px; }
+.syber-founder main p a:hover, .syber-founder main dd a:hover, .syber-founder main li > a:hover { text-decoration-color: currentColor; }
+
+.founder-top, .founder-section { max-width: calc(var(--content-max) + 2 * var(--gutter)); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+
+/* First screen: who he is, that he is open to roles, and the way to reach him, beside his photograph. */
+.founder-top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: var(--space-8); row-gap: var(--space-7); align-items: start; padding-top: var(--space-8); padding-bottom: var(--space-8); }
+.founder-top h1 { margin: var(--space-4) 0 0; }
+.founder-lead { max-width: 30em; margin: var(--space-5) 0 0; color: var(--sy-body); font: 400 clamp(18px, 1.5vw, 21px)/1.5 var(--sy-sans); }
+.founder-open { display: flex; align-items: baseline; gap: 12px; margin: var(--space-5) 0 0; color: var(--sy-vellum); font: 500 17px/1.45 var(--sy-sans); }
+.founder-open__dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--sy-cantaloupe); box-shadow: 0 0 0 4px rgba(252, 115, 77, .16); transform: translateY(-1px); }
+.founder-acts { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+.founder-mail { max-width: 36em; margin: var(--space-4) 0 0; color: var(--sy-mist); font-size: 14px; line-height: 22px; }
+
+.founder-photo img { display: block; width: 100%; height: auto; border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-panel); background: #0a1318; }
+
+.founder-facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); margin: 0; padding-top: var(--space-6); border-top: 1px solid var(--line); }
+.founder-facts div { min-width: 0; }
+.founder-facts dt, .credit dt { color: var(--sy-mist); font: 500 12px/1.4 var(--sy-mono); letter-spacing: .14em; text-transform: uppercase; }
+.founder-facts dd { margin: 10px 0 0; color: var(--sy-body); font-size: 15.5px; line-height: 1.55; }
+
+/* Sections under the first screen. */
+.founder-section { padding-top: var(--space-8); padding-bottom: var(--space-8); border-top: 1px solid var(--line); }
+.founder-head h2 { margin: var(--space-4) 0 0; color: var(--sy-vellum); font: 400 clamp(30px, 3.2vw, 40px)/1.1 var(--sy-sans); letter-spacing: -.02em; text-wrap: balance; }
+.founder-head > p:not(.sy-eyebrow) { max-width: var(--measure); margin: var(--space-4) 0 0; color: var(--sy-body); font-size: 17px; line-height: 1.6; }
+
+/* Work, as credits: the project and its link on the left, the rows on the right. */
+.founder-work { margin-top: var(--space-7); }
+.credit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: var(--space-8); padding: var(--space-6) 0; border-top: 1px solid var(--line); }
+.credit:last-child { border-bottom: 1px solid var(--line); }
+.credit header { min-width: 0; }
+.credit h3 { margin: 0; color: var(--sy-vellum); font: 400 30px/1.15 var(--sy-sans); letter-spacing: -.02em; }
+.credit header p { max-width: 26em; margin: 10px 0 0; color: var(--sy-mist); font-size: 15px; line-height: 1.55; }
+.credit header a { display: inline-flex; align-items: center; min-height: 44px; margin: 6px 22px 0 0; font-size: 15px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--sy-electric) 50%, transparent); text-underline-offset: 4px; }
+.credit header a::after { content: "\2192"; margin-left: 6px; }
+.credit header a[rel]::after { content: "\2197"; }
+.credit dl { min-width: 0; margin: 0; }
+.credit dl div { display: grid; grid-template-columns: 172px minmax(0, 1fr); column-gap: var(--space-5); padding: 10px 0 10px 16px; border-left: 2px solid transparent; }
+.credit dt { padding-top: 4px; }
+.credit dd { margin: 0; color: var(--sy-body); font-size: 15.5px; line-height: 1.6; }
+.credit .credit__his { border-left-color: var(--sy-cantaloupe); }
+.credit .credit__his dt, .credit .credit__his dd { color: var(--sy-vellum); }
+.founder-more { margin: var(--space-6) 0 0; color: var(--sy-mist); font-size: 15px; line-height: 1.6; }
+
+/* Method: three steps side by side. */
+.founder-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin: var(--space-7) 0 0; padding: 0; list-style: none; }
+.founder-steps li { min-width: 0; padding-top: var(--space-5); border-top: 1px solid var(--sy-rule-2); }
+.founder-steps .sy-label { color: var(--sy-electric-hi); }
+.founder-steps p { margin: 14px 0 0; color: var(--sy-body); font-size: 16px; line-height: 1.6; }
+
+/* Roles: a plain list in the title face. */
+.founder-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-8); margin: var(--space-6) 0 0; padding: 0; list-style: none; }
+.founder-roles li { padding: 18px 0; border-top: 1px solid var(--line); color: var(--sy-vellum); font: 400 clamp(19px, 1.7vw, 23px)/1.3 var(--sy-sans); letter-spacing: -.01em; }
+
+/* Contact: the button, then each route as a labelled line. */
+.founder-contact { padding-bottom: var(--space-9); }
+.founder-contact__routes { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-8); row-gap: var(--space-5); align-items: start; margin-top: var(--space-6); }
+.founder-contact__routes ul { margin: 0; padding: 0; list-style: none; }
+.founder-contact__routes li { display: grid; grid-template-columns: 172px minmax(0, 1fr); column-gap: var(--space-5); align-items: center; min-height: 48px; border-top: 1px solid var(--line); font-size: 16px; }
+.founder-contact__routes li:last-child { border-bottom: 1px solid var(--line); }
+.founder-contact__routes li a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 1000px) {
+  .founder-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .credit { grid-template-columns: 1fr; row-gap: var(--space-4); }
+}
+@media (max-width: 760px) {
+  /* On a phone the photograph is small and stands above the name, so the name, the line and the buttons stay on the first screen. */
+  .founder-top { grid-template-columns: 1fr; row-gap: var(--space-5); padding-top: var(--space-6); padding-bottom: var(--space-7); }
+  .founder-photo { order: -1; }
+  .founder-photo img { width: 96px; }
+  .founder-top h1 { margin-top: var(--space-3); }
+  .founder-acts { flex-direction: column; align-items: stretch; gap: var(--space-2); }
+  .founder-acts .sy-btn { min-height: 48px; }
+  .founder-section { padding-top: var(--space-7); padding-bottom: var(--space-7); }
+  .founder-steps { grid-template-columns: 1fr; gap: var(--space-5); }
+  .founder-roles { grid-template-columns: 1fr; }
+  .credit dl div { grid-template-columns: 1fr; row-gap: 4px; padding-left: 14px; }
+  .credit dt { padding-top: 0; }
+  .founder-contact__routes { grid-template-columns: 1fr; }
+  .founder-contact__routes .sy-btn { min-height: 48px; }
+  .founder-contact__routes li { grid-template-columns: 1fr; row-gap: 0; padding: 10px 0 4px; }
+}
+@media (max-width: 480px) {
+  .founder-facts { grid-template-columns: 1fr; gap: var(--space-5); }
+}

@@ -8,7 +8,7 @@
 // Institute) and contact. Each product is described once, by its headline in projects/site-data.js. No individual is
 // named: the site speaks for the company.
 // Wording follows CLAUDE.md: every line states a fact a reader can check or act on. Factory, Studio and Lacuna are names.
-import { CONTACT, CONSULT, EMAIL, GITHUB, LACUNA, LACUNA_PARACAS, projects } from '../../projects/site-data.js';
+import { CONTACT, CONSULT, EMAIL, FOUNDER, GITHUB, LACUNA, LACUNA_PARACAS, projects } from '../../projects/site-data.js';
 import { header, footer } from '../../projects/project-template.js';
 import { sites as ATLAS_SITES, first as FIRST_SITE } from '../visuals/atlas.js';
 import { HERO } from './media.js';
@@ -187,7 +187,7 @@ const main = () => `<main id="main">
         <h2 id="contact-title">Tell us what you are building.</h2>
         <p>Email a short outline of the problem and where AI should help. We reply with next steps.</p>
         <a class="sy-btn sy-btn--solid" href="${CONSULT}">Book a consultation</a>
-        <p class="home-contact__links"><a href="${CONTACT}">${EMAIL}</a><a href="${GITHUB}">GitHub</a></p>
+        <p class="home-contact__links"><a href="${CONTACT}">${EMAIL}</a><a href="${GITHUB}">GitHub</a><a href="${FOUNDER.href}">${FOUNDER.role}: ${FOUNDER.name}</a></p>
       </div>
     </section>
   </main>`;

@@ -7,7 +7,7 @@ text, Electric Blue `#0297DE` for light, links and focus, and Cantaloupe Orange
 `#FC734D` used a little (solid action buttons, live signals), with Instrument
 Sans headings, generous whitespace and sparse actions. Since November 25, 2026
 the homepage is one small visual, Elan, and since December 1 the name, one line,
-two links and Menu stand under it ("Homepage" below),
+two links and Menu stand under it, with the founder's sentence since December 2 ("Homepage" below),
 and the overview page at `/overview/` carries the first screen, Factory, Studio,
 Lacuna and contact ("Overview page" below). `kit/v2/README.md` ("Current website
 direction: an AI lab") has an account of the look before that date; read it
@@ -55,12 +55,47 @@ RISE, FLYSPACE) and its consulting and design partnerships. Keep `Book a
 consultation` as the one conversion action (header, services, the overview page's
 contact part, and the homepage, which has no header and carries it under its line) and
 the single company inbox in `projects/site-data.js` (`EMAIL`). The site speaks
-only as SyberLabs: do not name individuals, their employers, résumés, phone
-numbers, personal sites or hiring pitches on any public page (CI fails if hiring
-copy returns). Keep copy as real HTML. Preserve menu, privacy and account access
+as SyberLabs and names one person: its founder, Mateo Robles ("The founder"
+below). Do not name any other individual, anyone's employer or a phone number on
+any public page, and keep his own address, profiles and personal site on his
+page (CI fails on each). Keep copy as real HTML. Preserve menu, privacy and account access
 on mobile and desktop. Verify the rendered result at laptop and mobile widths. Do
 not invent product proof, customers, prices, response times or availability. Use
 plain punctuation without em dashes in new public copy.
+
+## The founder
+
+Since December 2, 2026 the site says who founded SyberLabs and how to interview him, by the owner's direction: "we need
+to add mateo robles name back to the website the primary goal is to help him land interviews with legitimate san
+francisco bay area startups". His LinkedIn profile tells readers "You can find my work at: https://syberlabs.io", and
+from November 5 to December 2 the site named nobody, so a hiring manager who followed that link could not tell that
+the work was his. `/mateo/` had returned 301 to the homepage in that time.
+
+- His page is `/mateo/` (`mateo/index.html`, `mateo/mateo.css`, his photograph at three sizes). It has the shared
+  header and footer (`scripts/site-chrome.mjs`), is in `sitemap.xml`, and has a link preview with his photograph
+  (`og/mateo.png`, the `mateo` entry in `scripts/og-cards.mjs`).
+- `FOUNDER` in `projects/site-data.js` holds his name, his title and the page's address. From it come the first link
+  in every footer (`Founder: Mateo Robles`), the first entry of the Menu's Company group, the link in the overview
+  page's contact part and the sentence on the homepage. The homepage's organization data names him as `founder`.
+- Every sentence about him comes from the private repository SyberLabs/mateo-career (`truth/claims.md`: rows marked
+  `keep`, and the plain-English text of rows marked `rewrite`; `truth/projects.md`; `truth/roles.md`) or from his own
+  published site, https://syberlabs.space/mateo-site/, which is built from the same files. Do not add a claim about
+  him from anywhere else. A row marked `cut` does not come back.
+- AI coding agents write the code in his projects, and the page says so: "AI coding agents write the code in his
+  projects." CI fails if that sentence leaves the page. Each project is laid out as credits: the problem, what he
+  did, what the agents did, how it was checked, the result. Do not write that he built, developed or coded a thing;
+  write that he directed the agents that built it, and what he decided, reviewed and tested.
+- He is "Founder", the title his LinkedIn profile carries. The page names no other person and no employer, his own
+  included: his LinkedIn profile carries his work history. It gives no date on which he can start.
+- The roles he is looking for are the ones in `truth/roles.md`. The page says "Open to full-time roles in the San
+  Francisco Bay Area" and nothing about why.
+- His page's action is `Interview Mateo`, a link that opens an email to the address he approved for hiring inquiries
+  (`hello.mateorobles@gmail.com`; it is also on his own site). That address, his LinkedIn and GitHub profiles and his
+  own site, where his three résumés are, appear on `/mateo/` and on no other page: CI fails if they do. No phone
+  number appears anywhere. `Book a consultation` stays the company's one conversion action on every other page.
+- The page is written in the third person, as SyberLabs, and follows Wording.
+- When he has taken a role, change the homepage's sentence, the Menu's note (`FOUNDER.open`), the line and the Roles
+  part on his page and the link preview's line, and keep his name and the credits.
 
 ## The Menu's field
 
@@ -184,7 +219,7 @@ its Studio part link to it.
   dealer, auction house, museum or company appears in the game: invented names only.
 - The one exception is the command ship, a hidden scene (`SHIP` in `levels.js`): three hooded figures named Martian
   Mat (founder), Seth (lead engineer) and Ezel (creative director). They appear by those names only: no surname, no
-  employer, no likeness, nothing else about them. This is also the site's one exception to "do not name individuals",
+  employer, no likeness, nothing else about them. Apart from the founder's page ("The founder"), this is the site's one exception to "do not name individuals",
   and the name guard in CI still applies. The page says a hidden scene exists and does not say how to reach it.
 - The villain is the Patron: an invented Visitor in gold who owns the Works, the sale and the machine. The machine is
   the Thousand Eyes. Neither is modelled on a real person, company or product, and neither carries the symbols of a
@@ -342,8 +377,8 @@ under it.
 
 - The visual is Elan (`src/visuals/elan.js`): loose dots dock one by one into a branching figure in which each finished
   strand forks into two; the figure lights, lets go and builds again in the next of four forms. It is drawn small,
-  in a square of at most 460px and at most 44% of the screen's height (28% on a screen under 480px tall), at one
-  scale (`fill: 0.62`, `zoom: false`), so the drifting dots stay inside the canvas, nothing is cut at an edge and the
+  in a square of at most 460px and at most 44% of the screen's height (34% on a screen 480px wide or less, 25% on a
+  screen under 480px tall), at one scale (`fill: 0.62`, `zoom: false`), so the drifting dots stay inside the canvas, nothing is cut at an edge and the
   words under it stay on the first screen. With reduced motion the finished figure is drawn still. The canvas is a
   link (`.home-view`) to `/elan/`, so a press opens the full view; `press: false` keeps the visual from also
   answering it.
@@ -355,14 +390,20 @@ under it.
   size; the line "Software for checking AI's work.", which is also the `<title>` and the line on the overview page;
   and two links, `Book a consultation` (`workWithUs` in `projects/site-data.js`, the page's one solid button) and
   `See what we make`, which goes to `/overview/`. On a phone the two links stack at one width.
+- Under the two links, since December 2, one sentence and one text link ("The founder" above): "Founded by Mateo
+  Robles, who is open to full-time roles in the Bay Area." and `Interview Mateo`, which goes to `/mateo/`. On a wide
+  screen they share a row. On a screen 480px wide or less the sentence is "Founded by Mateo Robles." and the link
+  stands under it. The link has a 44px target at every size.
 - Menu is under them: the same `<details class="sy-menu">` and site map every other page has in its header (`menu()`
   in `projects/project-template.js`), drawn here as the word alone. It opens and closes without JavaScript. It is how
   a visitor reaches each product, the research, privacy and the account route, so keep it at every width.
 - All of it fits one screen without scrolling at 1440 by 900, 1280 by 720, 390 by 664, 320 by 568 and 844 by 390.
-  Check those sizes after a change to the page, and keep the name, the line and both links on the first screen.
-- The page has no header and no footer, and it says each thing once. Do not add a second line, a third link, a
-  product list or a second visual: the overview page carries those. Do not take the name, the line or either link
-  away: `scripts/qa.mjs` fails the build if one is missing from the markup above Menu.
+  Check those sizes after a change to the page, and keep the name, the line, both links and the founder's link on
+  the first screen.
+- The page has no header and no footer, and it says each thing once. Do not add another line, another link, a
+  product list or a second visual: the overview page carries those. Do not take the name, the line, either link or
+  the founder's sentence and link away: `scripts/qa.mjs` fails the build if one is missing from the markup above
+  Menu.
 - When scripts are off nothing draws the visual, so it is left out and the words stand alone.
 - Elan is on the homepage and on `/elan/` only. The overview page does not draw it, and CI fails if it returns there.
 
@@ -519,6 +560,10 @@ Rules for the overview page:
 
 Earlier directions that changed. They are listed so they can be restored on request:
 
+- From November 5 to December 2, 2026 the site named nobody: the pull request that rebuilt it as a company site
+  removed the `/mateo/` hiring page, and CI failed on the founder's name anywhere. Before November 5 the site was
+  led by that hiring page, with a résumé, a narrated film and `Interview Mateo` in the header. "The founder" has
+  what stands now: his name, one page and the company site around it.
 - From November 25 to December 1, 2026 the homepage was Elan and the word Menu and nothing else (last at commit
   `ce74853`): no name in sight, no line and no action. Reverting the pull request that added them restores it.
 - From November 18 to November 25, 2026 the homepage read as an AI lab's (last at commit `38f5ed2`,
@@ -537,7 +582,7 @@ CI requires `data-visual="elan"` on the homepage and fails if a header, a footer
 Its quality sweep (`scripts/qa.mjs`) fails if the homepage's name, line, `Book a consultation` or link to the overview
 page is missing.
 On the overview page it requires `class="home-hero"`, `data-visual="line"`, `id="products"`, `id="partners"`,
-`id="contact"` and `id="lacuna"`, and fails if Elan appears. It fails the build on personal names, so neither page's
+`id="contact"` and `id="lacuna"`, and fails if Elan appears. It fails the build if the founder's own address, profiles or site appear outside `/mateo/`, so neither page's
 media may link to personal sites. It also fails if either page loads React, and it runs the Line's rules
 (`src/visuals/line-sim.test.mjs`).
 
