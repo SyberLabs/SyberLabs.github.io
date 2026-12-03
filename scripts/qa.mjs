@@ -25,7 +25,8 @@ import { pathToFileURL } from 'node:url';
 
 const root = resolve(process.argv[2] || 'dist');
 const ORIGIN = 'https://syberlabs.io';
-const SITEMAP_EXEMPT = new Set(['404.html', 'kit/v2/demo.html']);
+// consult/sent/ is the form's confirmation, marked noindex: a visitor reaches it only by sending the form.
+const SITEMAP_EXEMPT = new Set(['404.html', 'kit/v2/demo.html', 'consult/sent/index.html']);
 // lacuna/sites/<slug>/ pages carry a link preview and forward to that site on the Lacuna Atlas; the Atlas is the sitemap page.
 const sitemapExempt = rel => SITEMAP_EXEMPT.has(rel) || rel.startsWith('lacuna/sites/');
 

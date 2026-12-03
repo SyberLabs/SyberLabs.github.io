@@ -1,0 +1,38 @@
+/* The consultation form (/consult/) and its confirmation (/consult/sent/). Tokens, type, fields, buttons, header and
+   footer come from /syberlabs.css; this file lays the page out. The Send button is the page's one orange. */
+.consult { padding-top: var(--space-9); padding-bottom: var(--space-10); }
+.consult h1 { max-width: 13em; margin: var(--space-3) 0 0; }
+.consult__lede { max-width: 46ch; margin-top: var(--space-5); color: var(--sy-body); }
+.consult__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+.consult__form { display: grid; gap: 22px; max-width: 560px; margin-top: var(--space-7); }
+.consult__opt { color: var(--sy-dim); font-weight: 400; }
+.consult__select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer;
+  background-image: linear-gradient(45deg, #0000 50%, var(--sy-mist) 50%), linear-gradient(135deg, var(--sy-mist) 50%, #0000 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+.consult__select option { background: var(--sy-ink-2); color: var(--sy-vellum); }
+.consult__message { min-height: 168px; line-height: 1.5; }
+/* The hidden field: out of sight and out of the tab order for people; a bot that fills it is answered and dropped. */
+.consult__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.consult__send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 4px; }
+.consult__send .sy-btn { min-width: 132px; }
+.consult__send .sy-btn[disabled] { opacity: .6; cursor: progress; transform: none; }
+.consult__status { margin: 0; font-size: 15px; color: var(--sy-mist); }
+.consult__status.is-error { color: var(--sy-vellum); }
+.consult__status a { text-decoration: underline; }
+.consult__note { max-width: 560px; margin-top: var(--space-6); color: var(--sy-mist); }
+.consult__note a { text-decoration: underline; }
+/* The artwork has no frame: screen blending drops its black ground and the mask fades its edges into the page. */
+.consult__art { display: none; width: 100%; height: auto; aspect-ratio: 1; mix-blend-mode: screen; pointer-events: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%); mask-image: radial-gradient(closest-side, #000 58%, transparent 100%); }
+.consult__done h2 { margin: 0; font: 500 clamp(28px, 3vw, 40px)/1.1 var(--sy-sans); letter-spacing: -.03em; color: var(--sy-vellum); }
+.consult__done p { margin: var(--space-4) 0 0; max-width: 46ch; color: var(--sy-body); }
+.consult__next { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-7); }
+@media (min-width: 960px) {
+  .consult__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 88px); }
+  .consult__art { display: block; position: sticky; top: calc(var(--sy-header-h, 64px) + 48px); max-width: 560px; justify-self: center; margin-top: var(--space-8); }
+}
+@media (max-width: 640px) {
+  .consult { padding-top: var(--space-7); padding-bottom: var(--space-8); }
+  .consult__form { gap: 18px; margin-top: var(--space-6); }
+  .consult__send .sy-btn { width: 100%; }
+}
