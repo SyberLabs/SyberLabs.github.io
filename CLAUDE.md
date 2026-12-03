@@ -518,10 +518,11 @@ under it.
 - Under the visual, in this order: the name, "SyberLabs", as the page's `<h1>` in the site's title face at a smaller
   size; the line "Construct possibility." ("Wording"), which is also the `<title>` and the line on the overview page;
   and two links, `Book a consultation` (`workWithUs` in `projects/site-data.js`, the page's one solid button) and
-  `See what we make`, which goes to `/overview/`. On a phone the two links stack, centred.
+  `See what we make`, which goes to `/overview/`. The two links stack, centred, at every width.
 - Since December 3, 2026 the words under the line follow direction C, which the owner chose from three mock-ups (he
   liked the name and the line and found the parts under them out of harmony with them): `Book a consultation` is one
-  off-white pill at the line's size, with no orange; `See what we make` is a quiet text link with an arrow; the
+  off-white pill at the line's size, with no orange; `See what we make` is a quiet text link with an arrow under it (the two stack at every width, so the pair is
+  centred; side by side the owner found them off centre); the
   founder's line and Menu share one small, quiet style (13px, `--sy-dim`), Menu in lowercase. Until then the links
   were two boxy buttons, the first solid orange, the founder's link was Electric Blue with an arrow, and Menu was in
   spaced capitals. Keep the four in one family: do not bring back a boxy or orange button here.

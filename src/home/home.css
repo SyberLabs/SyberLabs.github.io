@@ -19,13 +19,14 @@
 /* The two links, in the weight of the name and the line (direction C, chosen by the owner on December 3, 2026, from
    three; until then two boxy buttons, the first solid orange). Book a consultation is one off-white pill, the page's
    one solid action, with no orange: the owner asked to be "very conscious about use of red". See what we make is a
-   quiet text link with an arrow. */
-.home-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 28px; margin: 34px 0 0; }
+   quiet text link with an arrow. They stack at every width, the pill above the link, so the pair is centred: side by
+   side, the pill's weight on the left and the light link on the right read as off centre (the owner, December 3). */
+.home-acts { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 34px 0 0; }
 .home-acts .sy-btn { box-shadow: none; }
 .home-acts .sy-btn--solid { min-height: 44px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--sy-vellum); color: var(--sy-midnight); font: 500 15px/1 var(--sy-sans); letter-spacing: -.005em; }
 .home-acts .sy-btn--solid:hover { background: #fff; color: var(--sy-midnight); }
 .home-acts .sy-btn--line { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--sy-mist); font: 400 15px/1 var(--sy-sans); }
-.home-acts .sy-btn--line::after { content: "\2192"; margin-left: 8px; transition: transform var(--sy-t-hover); }
+.home-acts .sy-btn--line::after { content: "\2192"; margin-left: 0; transition: transform var(--sy-t-hover); }
 .home-acts .sy-btn--line:hover { color: var(--sy-vellum); background: none; }
 .home-acts .sy-btn--line:hover::after { transform: translateX(3px); }
 
@@ -46,11 +47,6 @@
 .home-menu[open] summary { border: 0; background: none; }
 /* Until the script runs, Menu itself closes the panel, so it moves to the panel's top corner while the panel is open. */
 html:not(.sy-js) .home-menu[open] > summary { position: fixed; top: 10px; right: var(--sy-gutter); color: var(--sy-vellum); }
-
-/* On a narrow phone the two links stack, centred, so neither wraps. */
-@media (max-width: 420px) {
-  .home-acts { flex-direction: column; gap: 6px; }
-}
 
 /* On a phone held upright the visual is a little smaller, so the name, the line, both links, the founder's link and
    Menu stay on the first screen of a 320 by 568 phone. */
