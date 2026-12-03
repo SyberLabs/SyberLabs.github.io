@@ -41,7 +41,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .top>*{pointer-events:auto}
 .mark{font-size:13px;letter-spacing:.08em;color:var(--mute);text-decoration:none;padding:12px 0}
 .mark:hover{color:var(--text)}
-.snd{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);padding:12px 4px;min-height:20px}
+.snd{all:unset;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);padding:12px 4px;min-height:20px}
 .snd:hover{color:var(--text)}
 .snd i{display:flex;gap:2px;align-items:flex-end;height:12px}
 .snd i b{width:2px;background:currentColor;height:4px;transition:height .3s}
@@ -105,6 +105,7 @@ transition:box-shadow .25s,background .25s}
 .quiet{font-size:14px;color:var(--mute);text-decoration:none;padding:12px 0;border-bottom:1px solid transparent}
 .quiet:hover{color:var(--text);border-color:var(--line)}
 @media (max-width:600px){.hero .vessel{height:78svh}.intro{right:20px}}
+@media (prefers-reduced-motion:reduce){.intro{opacity:1;transform:none}.hero .vessel>video{opacity:1}}
 </style>
 <main>
 <section class="hero" aria-label="The Generative Principle, playing in a tank">
@@ -258,7 +259,8 @@ document.getElementById('tanklist').innerHTML = TANKS.map(t => `
 let AC = null, master, verb, amb, soundOn = true;
 try { soundOn = localStorage.getItem('fishtanks.sound') !== 'off'; } catch (e) {}
 const sndBtn = document.getElementById('snd');
-const paintSnd = () => { sndBtn.setAttribute('aria-pressed', soundOn); sndBtn.querySelector('span').textContent = soundOn ? 'Sound on' : 'Sound off'; };
+const paintSnd = () => { sndBtn.setAttribute('aria-pressed', soundOn); sndBtn.querySelector('span').textContent = soundOn ? 'Sound on' : 'Sound off';
+  const film = document.getElementById('fv'); if (film) film.muted = !soundOn; };
 paintSnd();
 
 function boot() {
