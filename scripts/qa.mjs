@@ -201,7 +201,8 @@ for (const [rel, { html, list }] of parsed) {
       ['the line "Construct possibility."', /Construct possibility\./],
       ['Book a consultation', />Book a consultation<\/a>/],
       ['a link to the overview page', /href="\/overview\/"/],
-      ['the founder’s name', /Founded by Mateo Robles/],
+      // His name may be the link to his page: "Founded by <a href="/mateo/">Mateo Robles</a>."
+      ['the founder’s name', /Founded by (?:<a [^>]*>)?Mateo Robles/],
       ['a link to the founder’s page', /href="\/mateo\/"/],
     ];
     for (const [what, re] of needs) if (!re.test(above)) report('index.html', `the homepage is missing ${what}`, true);

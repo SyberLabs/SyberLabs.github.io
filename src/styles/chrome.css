@@ -94,10 +94,11 @@ html:not(.sy-js) .sy-atlas__close, html:not(.sy-js) .sy-atlas__foot > span { dis
 .sy-footer nav a:hover, .sy-footer nav a[aria-current="page"] { color: var(--sy-vellum); text-decoration: none; }
 .sy-footer__copy { font: 500 12px/1 var(--sy-mono); letter-spacing: .12em; color: var(--sy-dim); }
 /* The founder's line, above the bar on every page but his own. */
-.sy-footer__founder { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; width: 100%; max-width: calc(var(--sy-max) - 2 * var(--sy-gutter)); margin: 0 0 20px; color: var(--sy-body); font: 400 15px/1.5 var(--sy-sans); }
-.sy-footer__founder span:first-child { color: var(--sy-vellum); font-weight: 500; }
-.sy-footer__founder a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--sy-electric-hi); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--sy-electric-hi) 45%, transparent); text-underline-offset: 4px; white-space: nowrap; }
-.sy-footer__founder a:hover { color: var(--sy-vellum); text-decoration-color: currentColor; }
+/* The founder's line: attribution only, his name linking to his page. The company's pages do not carry his job search
+   ("The founder" in CLAUDE.md); his page does. */
+.sy-footer__founder { width: 100%; max-width: calc(var(--sy-max) - 2 * var(--sy-gutter)); margin: 0 0 20px; color: var(--sy-mist); font: 400 14px/1.5 var(--sy-sans); }
+.sy-footer__founder a { display: inline-block; padding: 12px 0; margin: -12px 0; color: var(--sy-vellum); text-decoration: underline; text-decoration-color: rgba(241, 246, 249, .3); text-underline-offset: 4px; }
+.sy-footer__founder a:hover { text-decoration-color: currentColor; }
 
 /* ---------- the Menu's field (src/visuals/attractor.js, woken by src/site/nav.js) ----------
    A canvas behind the Menu's links: a cloud of points that is the name SyberLabs, then a strange attractor. These
