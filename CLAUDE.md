@@ -192,6 +192,30 @@ Product pages and research pages point a reader at their evidence. A link the re
   which is how these went unseen.
 - The list records which repositories are private. It does not decide which should be: that is the owner's decision.
 
+## Driftbench
+
+Since December 2, 2026 the site carries a research note on Driftbench at `/research/driftbench/`
+(`research/driftbench/index.html`, `report.css`), by the owner's direction: "start implementing it aggressively now and
+deploy on syberlabs.io prominently as we go". Driftbench turns a disagreement between a project's documentation and
+its program into a task for an AI coding agent, graded by fixed rules on top of Attest's verdict rules. The code is in
+the private repository SyberLabs/attest (`driftbench/`, pull request 81).
+
+- It is research in progress and is listed under Research: second in the Menu's Research group, first card on the
+  research index, in `sitemap.xml`, with a link preview (`og/driftbench.png`). It is not a fifth product. The homepage
+  does not mention it ("Homepage"), and the founder's page does not either: every sentence there comes from his
+  career files ("The founder").
+- Every number on the page comes from a run recorded in the Attest repository: the gate's table (`python -m driftbench
+  selfcheck counter-cli`), the count of tests and the count of planted defects. Change a number only from a new run,
+  and change the page's revision and date with it.
+- The page says no AI agent has attempted the task, and CI fails if that sentence leaves the page. Take it out on the
+  day an agent's attempt is recorded, and say which agent and what it earned.
+- The agenda's five steps carry a status each. Move a step to complete only when its own exit test has passed, and
+  give no dates for planned steps.
+- SyberLabs/attest is private (`PRIVATE_REPOS`), so the page names the pull request as text with the sentence in
+  `PRIVATE_NOTE` and links to nothing under it. When the repository is made public, link the code and the pull request.
+- The research index's first line counts its artifacts and its reports. A new report changes both counts and the
+  index's meta description.
+
 ## Lacuna Institute
 
 Since November 16, 2026 Lacuna Institute is part of SyberLabs: its research institute, beside the four products. Its
