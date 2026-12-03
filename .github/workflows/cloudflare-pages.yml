@@ -100,8 +100,8 @@ jobs:
           # The homepage is one visual and Menu (CLAUDE.md, "Homepage"): Elan's canvas, the site map, and none of the
           # parts that moved to the overview page.
           grep -Fq 'data-visual="elan"' dist/index.html
-          # The visual is a link to Elan full screen (/elan/), which is the canvas and a way back and nothing else.
-          grep -Fq 'href="/elan/"' dist/index.html
+          # Elan full screen (/elan/) is the canvas and a way back and nothing else. Since December 3, 2026 the homepage's
+          # visual leads to the overview page, so the homepage no longer links to /elan/.
           test -s dist/elan/index.html
           grep -Fq 'data-visual="elan"' dist/elan/index.html
           grep -Fq 'class="elan-close" href="/"' dist/elan/index.html
