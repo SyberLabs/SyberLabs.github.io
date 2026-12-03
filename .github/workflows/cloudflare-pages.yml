@@ -45,11 +45,12 @@ jobs:
         run: node psycho-syber/test/run.mjs
       - name: "Check PSYCHO SYBER: ARENA's page and script, and its duel relay"
         # The page holds every element the script looks up and keeps its rules (no form, no address but the site's
-        # own relay); the game and the relay agree on the protocol; and the relay's rooms keep their rules of play
-        # (rounds, health, caps, dropped connections). CLAUDE.md, "PSYCHO SYBER: ARENA".
+        # own relay); the game and the relay agree on the protocol; and the relay's rooms, a duel's and a brawl's, keep their rules
+        # of play (rounds, knockouts, health, caps, dropped connections). CLAUDE.md, "PSYCHO SYBER: ARENA".
         run: |
           node psycho-syber/test/arena.mjs
           node --test workers/duel/room.test.mjs
+          node --test workers/duel/brawl.test.mjs
       - name: Refresh dependency panel targets
         run: |
           node scripts/githits-snapshot.mjs --targets || echo "githits: keeping committed targets.json"

@@ -152,6 +152,13 @@ html.ar-lock, html.ar-lock body { overflow: hidden; }
 .ar-code-inline { font: 500 1em/1 var(--sy-mono); letter-spacing: .1em; color: var(--sy-vellum, #f1f6f9); }
 .ar-row input[type="text"]:focus-visible { outline: 2px solid var(--sy-electric, #0297de); outline-offset: 2px; }
 .ar-row input[type="range"] { width: 180px; accent-color: var(--sy-electric, #0297de); }
+/* the brawl's lobby list and its final board: one row for each player */
+.ar-roster { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 62ch; font: 400 14px/1.4 var(--sy-mono); letter-spacing: .04em; color: var(--sy-body, #c3cfd6); }
+.ar-roster li { flex: 1 1 160px; min-width: 0; padding: 8px 12px; border-left: 2px solid var(--sy-rule-2, rgba(140, 200, 235, .28)); background: rgba(2, 7, 10, .5); }
+.ar-roster li.me { color: var(--sy-vellum, #f1f6f9); border-left-color: var(--sy-electric, #0297de); }
+.ar-roster:empty { display: none; }
+.ar-board { flex-direction: column; flex-wrap: nowrap; font-variant-numeric: tabular-nums; }
+.ar-board li { flex: 0 0 auto; }
 .ar-stats { display: flex; gap: 34px; }
 .ar-stats dt { font: 500 12px/1 var(--sy-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--sy-mist, #93a4ae); }
 .ar-stats dd { font: 500 40px/1 var(--sy-mono); color: var(--sy-vellum, #f1f6f9); margin-top: 8px; font-variant-numeric: tabular-nums; }

@@ -285,17 +285,18 @@ repository carried no license file on November 18, 2026. The page does not name 
 ## ARENA
 
 PSYCHO SYBER: ARENA is a second game, published at `/psycho-syber/arena/` since November 19, 2026: a first-person
-arena in 3D with two modes, Waves and the Duel. Its rules for the site are in `CLAUDE.md` under "PSYCHO SYBER: ARENA".
+arena in 3D with three modes: Waves, the Duel and, since December 2, the Brawl. Its rules for the site are in `CLAUDE.md`
+under "PSYCHO SYBER: ARENA".
 It shares nothing with the game above but the two forms' names and this folder.
 
 | File | What it does |
 |---|---|
 | `arena/index.html`, `arena/arena.css` | The page: the stage, the HUD, the touch controls, the panels, and the copy under it. Its header and footer come from `scripts/site-chrome.mjs` |
-| `arena/game.js` | The whole game, one classic script: the block world, the two forms, enemies, waves, operators, sound, the duel's client and the loop |
+| `arena/game.js` | The whole game, one classic script: the block world, the two forms, enemies, waves, operators, sound, the duel's client, the brawl's client and the loop |
 | `arena/vendor/three.min.js`, `three.LICENSE.txt` | three.js r160, `build/three.min.js` from the npm package `three@0.160.0`, unchanged. It prints one deprecation notice to the console when it loads |
-| `../workers/duel/` | The duel's relay: a Cloudflare Worker and a Durable Object. Its own `README.md` has the messages, the limits and how to deploy |
+| `../workers/duel/` | The relay for the duel and the brawl: a Cloudflare Worker and a Durable Object. Its own `README.md` has the messages, the limits and how to deploy |
 | `test/arena.mjs` | Runs in CI, in Node: the page's ids, the page's rules, that the game and the relay agree, the library's hash |
-| `test/arena-browser.mjs` | Run by hand: a wave at a desktop and a phone width, and a duel through the relay under `wrangler dev` |
+| `test/arena-browser.mjs` | Run by hand: a wave at a desktop and a phone width, and a brawl and a duel through the relay under `wrangler dev` |
 
 `game.js` was built outside this repository and ported. The port took out a story mode and its codex, renamed the
 forms, put every element id under `ar-` and scoped the styles to `#ar-stage`.
@@ -316,23 +317,58 @@ the player who started the duel. `beginRound`, `endRound` and the handler for `H
 browser decides nothing about health, rounds or the score. Each side draws the other 100 ms in the past, between
 the two positions on either side of that moment.
 
+### The brawl
+
+The Brawl (December 2, 2026) is the owner's request for a lobby: "users can create a session and send links to their
+friends to join the same lobby and play against each other". It is a third mode, and the Duel is as it was. Two to
+six players join one code, any of them starts a match once two are in, and a player who joins during a match enters
+it. A knockout scores; the first to eight wins, or the most after six minutes.
+
+In `game.js` the brawl is the block under "brawl: two to six players, all against all". It shares the duel's
+connection (`duelOpen`, the retry with the seat's token, `netSend`) and the code that draws a rival
+(`rivalUpdate(now, R)`, where `R` is `D` in a duel and one record of `B.rv` in a brawl). `netOn()` is true in both
+modes, for everything they have in common: hits go to the relay, blocks broken are sent on, the panel does not
+pause. The welcome says which kind of room a code belongs to, so a code typed into either panel works.
+
+Decisions, and why:
+
+- Forms are locked, as in a duel, and a knocked-out player comes back in the other form. Free changes would bring the
+  pulse into play: a change of form damages everyone within reach with no aim, and it has never been tuned against
+  players. The relay hands out the forms, so every page agrees on them.
+- A player may join while a match is on. The lobby is for friends, and a friend who arrives late should not wait
+  six minutes. It is why the relay keeps the list of broken blocks: the late player's arena has to match.
+- Any player may start a match. A lobby with one player in charge would need a rule for when that player leaves.
+- Players are numbers. A name is free text from a stranger on the site's page, and the site takes none.
+- Positions go out 20 times a second, not the duel's 30. Each one is passed to every other player, and on
+  Cloudflare's free plan a room's cost is counted in messages received.
+- A knocked-out player's rocket that is still in the air counts when it lands, for hits and for blocks.
+- A rival's label shows through walls, as the duel's does.
+
+Not checked by anyone's hands: whether eight knockouts and six minutes are the right length, whether the start
+farthest from the others is fair with five rivals, and how the arena reads once most of it is rubble.
+
 ### Running the browser checks
 
     pnpm build:site
     npm ci --prefix deploy
     PW_REQUIRE_FROM=/opt/npm-tools/package.json PW_EXECUTABLE=/usr/bin/google-chrome node psycho-syber/test/arena-browser.mjs shots all
 
+Use the full Chrome named there. With the headless shell that Playwright launches by default, the second page of a
+duel was killed for memory on December 2 (a 3 GB renderer), which reads as a crash of the game and is not one.
+
 The script starts the relay itself with `wrangler dev`, allowing its own page's origin, and points the pages at it
 through `window.__arenaRelay`, which the game reads only on `localhost` and `127.0.0.1`. `ARENA_RELAY=ws://…` uses a
 relay that is already running. The game caps a frame at 34 ms and headless Chrome draws a few frames a second, so
-the script also advances both games by calling `update()`; the relay's countdown and its twelve seconds of grace
-run in real time.
+the script also advances the games by calling `update()`; the relay's countdowns, its three seconds before a
+knocked-out player comes back and its twelve seconds of grace run in real time.
 
 ### Not yet done
 
-- Two people have not played a duel through the relay on Cloudflare, on a phone, or in Firefox or Safari.
+- People have not played a duel or a brawl through the relay on Cloudflare, on a phone, or in Firefox or Safari.
+- The relay had never been published when the brawl was written: every run of the Duel relay workflow had failed on
+  the token's permissions (`workers/duel/README.md`, "Deploying").
 - The page has no social card of its own; it uses the game's.
 - The header, the Menu, the homepage and `llms.txt` do not list the page.
 - The picture's colours (rose for Psycho, teal for Syber) are the earlier build's, not the first game's.
-- A player who comes back after a dropped connection has missed the blocks broken while they were away; the two
-  arenas agree again at the next round.
+- In a duel, a player who comes back after a dropped connection has missed the blocks broken while they were away;
+  the two arenas agree again at the next round. In a brawl the relay sends the list again.
