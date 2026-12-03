@@ -1,5 +1,6 @@
 /* The founder's page (/mateo/). Tokens, the header, buttons and the footer come from /syberlabs.css (src/styles/);
-   only this page's measures live here. The page is laid out as credits: who did what, and how it was checked.
+   only this page's measures live here. It opens as a staff profile (his photograph, his name and title, then one
+   About paragraph) and goes on as credits: who did what, and how it was checked.
    Cantaloupe is used a little, as on the rest of the site: the solid button, the mark beside the line that says he
    is open to roles, and the rule beside each "What he did" row. */
 .syber-founder main { overflow-wrap: anywhere; }
@@ -10,11 +11,14 @@
 
 .founder-top, .founder-section { max-width: calc(var(--content-max) + 2 * var(--gutter)); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 
-/* First screen: who he is, that he is open to roles, and the way to reach him, beside his photograph. */
-.founder-top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: var(--space-8); row-gap: var(--space-7); align-items: start; padding-top: var(--space-8); padding-bottom: var(--space-8); }
-.founder-top h1 { margin: var(--space-4) 0 0; }
-.founder-lead { max-width: 30em; margin: var(--space-5) 0 0; color: var(--sy-body); font: 400 clamp(18px, 1.5vw, 21px)/1.5 var(--sy-sans); }
-.founder-open { display: flex; align-items: baseline; gap: 12px; margin: var(--space-5) 0 0; color: var(--sy-vellum); font: 500 17px/1.45 var(--sy-sans); }
+/* First screen, as a staff profile: his photograph at the left, then his name, his title, that he is open to roles
+   and the ways to reach him. */
+.founder-top { padding-top: var(--space-8); padding-bottom: var(--space-8); }
+.founder-id { display: grid; grid-template-columns: 280px minmax(0, 1fr); column-gap: var(--space-8); align-items: center; }
+.founder-id__copy { min-width: 0; }
+.founder-top h1 { margin: 0; }
+.founder-role { margin: var(--space-4) 0 0; color: var(--sy-vellum); font: 500 clamp(19px, 1.6vw, 23px)/1.35 var(--sy-sans); letter-spacing: -.01em; }
+.founder-open { display: flex; align-items: baseline; gap: 12px; margin: var(--space-4) 0 0; color: var(--sy-body); font: 500 17px/1.45 var(--sy-sans); }
 .founder-open__dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--sy-cantaloupe); box-shadow: 0 0 0 4px rgba(252, 115, 77, .16); transform: translateY(-1px); }
 .founder-acts { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
 .founder-mail { max-width: 40em; margin: var(--space-4) 0 0; color: var(--sy-mist); font-size: 14px; line-height: 22px; }
@@ -22,9 +26,16 @@
 .founder-copy:hover { border-color: var(--sy-electric); }
 .founder-copy:focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: 3px; }
 
-.founder-photo img { display: block; width: 100%; height: auto; border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-panel); background: #0a1318; }
+/* The photograph is shown without its colour, so it sits in the page's black and off-white. */
+.founder-photo img { display: block; width: 100%; height: auto; border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-panel); background: #0a1318; filter: grayscale(1) contrast(1.06); }
 
-.founder-facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); margin: 0; padding-top: var(--space-6); border-top: 1px solid var(--line); }
+/* About: one paragraph, set large, with each thing it names linked to its credit further down the page. */
+.founder-about { margin-top: var(--space-7); padding-top: var(--space-6); border-top: 1px solid var(--line); }
+.founder-about__title { display: flex; align-items: center; gap: 10px; color: var(--sy-vellum); }
+.founder-about__title::before { content: ""; flex: none; width: 9px; height: 9px; background: var(--sy-electric); }
+.founder-about p { max-width: 46em; margin: var(--space-4) 0 0; color: var(--sy-vellum); font: 400 clamp(19px, 1.7vw, 24px)/1.5 var(--sy-sans); letter-spacing: -.012em; text-wrap: pretty; }
+
+.founder-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); margin: var(--space-7) 0 0; padding-top: var(--space-6); border-top: 1px solid var(--line); }
 .founder-facts div { min-width: 0; }
 .founder-facts dt, .credit dt { color: var(--sy-mist); font: 500 12px/1.4 var(--sy-mono); letter-spacing: .14em; text-transform: uppercase; }
 .founder-facts dd { margin: 10px 0 0; color: var(--sy-body); font-size: 15.5px; line-height: 1.55; }
@@ -83,13 +94,17 @@
   .credit { grid-template-columns: 1fr; row-gap: var(--space-4); }
 }
 @media (max-width: 760px) {
-  /* On a phone the photograph is small and stands above the name, so the name, the line and the buttons stay on the first screen. */
-  .founder-top { grid-template-columns: 1fr; row-gap: var(--space-5); padding-top: var(--space-6); padding-bottom: var(--space-7); }
-  .founder-photo { order: -1; }
+  /* On a phone the photograph is small and stands above the name, so the name, his title and the buttons stay on the
+     first screen. Interview Mateo and the link to the résumés take a row each; the two profiles share one. */
+  .founder-top { padding-top: var(--space-6); padding-bottom: var(--space-7); }
+  .founder-id { grid-template-columns: 1fr; row-gap: var(--space-4); }
   .founder-photo img { width: 96px; }
-  .founder-top h1 { margin-top: var(--space-3); }
-  .founder-acts { flex-direction: column; align-items: stretch; gap: var(--space-2); }
+  .founder-role { margin-top: var(--space-2); }
+  .founder-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-5); }
   .founder-acts .sy-btn { min-height: 48px; }
+  .founder-acts .sy-btn--solid, .founder-acts .sy-btn[href^="#"] { grid-column: 1 / -1; }
+  .founder-about { margin-top: var(--space-6); padding-top: var(--space-5); }
+  .founder-facts { margin-top: var(--space-6); }
   .founder-section { padding-top: var(--space-7); padding-bottom: var(--space-7); }
   .founder-steps { grid-template-columns: 1fr; gap: var(--space-5); }
   .founder-roles { grid-template-columns: 1fr; gap: var(--space-4); }
@@ -113,14 +128,17 @@
   .syber-founder main * { color: #111 !important; background: none !important; box-shadow: none !important; border-color: #c4c4c4 !important; }
   .syber-founder main { font-size: 9.5pt; }
   .founder-top, .founder-section { max-width: none; padding: 0 0 9pt; }
-  .founder-top { grid-template-columns: 1fr 84px; row-gap: 9pt; padding-top: 0; }
-  .founder-photo { order: 0; }
+  .founder-top { padding-top: 0; }
+  .founder-id { grid-template-columns: 84px minmax(0, 1fr); column-gap: 14pt; row-gap: 0; }
   .founder-photo img { width: 84px; }
-  main h1 { margin-top: 4pt !important; font-size: 26pt; }
-  .founder-lead { margin-top: 6pt; font-size: 11pt; }
-  .founder-open { margin-top: 6pt; font-size: 10pt; }
+  main h1 { margin-top: 0 !important; font-size: 26pt; }
+  .founder-role { margin-top: 3pt; font-size: 12pt; }
+  .founder-open { margin-top: 3pt; font-size: 10pt; }
   .founder-open__dot { border: 1px solid #111; }
-  .founder-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10pt; padding-top: 8pt; }
+  .founder-about { margin-top: 9pt; padding-top: 7pt; }
+  .founder-about__title::before { background: #111 !important; }
+  .founder-about p { max-width: none; margin-top: 3pt; font-size: 10.5pt; line-height: 1.4; }
+  .founder-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10pt; margin-top: 9pt; padding-top: 8pt; }
   .founder-facts dt, .credit dt, .sy-eyebrow, .sy-label { font-size: 6.5pt !important; }
   .founder-facts dd, .credit dd, .credit header p, .role ul, .founder-steps p, .founder-contact__routes li { margin-top: 2pt; font-size: 9pt; line-height: 1.4; }
   .founder-section { border-top: 1px solid #c4c4c4; padding-top: 8pt; }
@@ -129,7 +147,7 @@
   .founder-work, .founder-steps, .founder-roles { margin-top: 6pt; }
   .credit { grid-template-columns: 150px minmax(0, 1fr); column-gap: 12pt; padding: 6pt 0; break-inside: avoid; }
   .credit h3 { font-size: 12pt; }
-  .credit header a { min-height: 0; margin: 2pt 0 0; font-size: 8pt; }
+  .credit header a { display: block; min-height: 0; margin: 2pt 0 0; font-size: 8pt; }
   .credit dl div { grid-template-columns: 92px minmax(0, 1fr); column-gap: 8pt; padding: 1.5pt 0 1.5pt 6pt; }
   .founder-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10pt; }
   .founder-steps li { padding-top: 5pt; break-inside: avoid; }
@@ -144,6 +162,6 @@
   .founder-contact__routes li a { min-height: 0; }
   .founder-contact__routes li:has(a[href^="https://mail.google.com"]), .founder-contact__routes li:has(a[href="#roles"]) { display: none; }
   .syber-founder main a { text-decoration: none !important; }
-  .credit header a::after, .role__pdf::after { content: " (" attr(href) ")"; margin: 0; word-break: break-all; }
+  .credit header a::after, .credit header a[rel]::after, .role__pdf::after { content: " (" attr(href) ")"; margin: 0; word-break: break-all; }
   .credit header a[href^="/"]::after, .role__pdf::after { content: " (syberlabs.io" attr(href) ")"; }
 }
