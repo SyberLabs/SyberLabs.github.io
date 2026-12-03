@@ -3,7 +3,7 @@
 // page's header and footer), src/home/page.js (the homepage's Menu) and scripts/site-chrome.mjs (which writes the same header and footer into the static pages),
 // and by the staff pages (server/views/). projects/experience-v7.js loads it in the browser only when a product
 // page arrives without its prerendered markup, which happens in `pnpm dev`.
-import { projects, nav, footerLinks, siteMap, EMAIL, workWithUs } from './site-data.js';
+import { projects, nav, footerLinks, siteMap, EMAIL, workWithUs, FOUNDER } from './site-data.js';
 import { params as sigilParams } from '../kit/v2/syber-sigil.js';
 export { projects };
 
@@ -68,8 +68,11 @@ export const header = (current = '', { sticky = true, script = true, here = '' }
 // The footer: one hairline bar of essential contact, account and legal links. Every contact
 // route is defined by projects/site-data.js footerLinks. The site map is not repeated here: it is the header's
 // Menu, which works without JavaScript.
+// Above the bar, since December 2, 2026: one line that says who founded SyberLabs, that he is open to roles, and the
+// way to his page (CLAUDE.md, "The founder"). His own page leaves it out: it says all three already.
 export const footer = (current = '') => `<footer class="sy-footer">
-<div class="sy-footer__in">
+<div class="sy-footer__in">${current === FOUNDER.href ? '' : `
+  <p class="sy-footer__founder"><span>Founded by ${FOUNDER.name}.</span> <span>${FOUNDER.open}.</span> <a href="${FOUNDER.href}">${FOUNDER.action}${icon('arrow', 16)}</a></p>`}
   <div class="sy-footer__bar">
     <a class="sy-lockup" href="/"><img src="/syber-logo-96.png" alt="" width="18" height="20">SyberLabs</a>
     <nav aria-label="Footer">${footerLinks.map(link => `<a href="${link.href}"${link.href === current ? ' aria-current="page"' : ''}>${link.label}${link.external ? ' ' + icon('external', 14) : ''}</a>`).join('')}</nav>
