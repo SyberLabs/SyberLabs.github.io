@@ -40,7 +40,7 @@ const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // One entry per page. `seed` names the sigil (projects use their slug, so the card carries the same
 // mark as the page); `line` is the single sentence under the headline.
 const pages = [
-  { slug: 'home', path: '/', eyebrow: 'SyberLabs', headline: 'Software for checking AI’s work.',
+  { slug: 'home', path: '/', eyebrow: 'SyberLabs', headline: 'Construct possibility.',
     line: 'SyberWork, Attest, RISE and FLYSPACE, plus AI consulting, custom builds and design\u00a0partnerships.', seed: 'syberlabs', accent: ICE },
   // The founder's card carries his photograph in the plate in place of a sigil (`photo`, with its caption in `name`).
   { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Founder', headline: 'Mateo Robles',

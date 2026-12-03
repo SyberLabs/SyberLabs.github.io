@@ -236,7 +236,16 @@ svg.home-rows__mark { padding: 13px; color: var(--sy-vellum); }
 .home-contact__field { position: relative; height: clamp(300px, 58svh, 560px); background: radial-gradient(50% 60% at 50% 50%, rgba(2, 151, 222, .08), #0000 72%); }
 .home-contact__field canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y;
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 62%, transparent 100%); }
-.home-contact__copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; margin-top: clamp(-96px, -9svh, -40px); }
+.home-contact__row { position: relative; display: flex; flex-direction: column; align-items: flex-start; margin-top: clamp(-96px, -9svh, -40px); }
+.home-contact__copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+/* The artwork has no frame: screen blending drops its black ground and the mask fades its edges into the page. */
+.home-contact__art { display: block; width: min(100%, 440px); height: auto; aspect-ratio: 1; margin: 48px auto 0; mix-blend-mode: screen; pointer-events: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%); mask-image: radial-gradient(closest-side, #000 58%, transparent 100%); }
+/* Wide screens: the copy on the left, the artwork beside it on the right. Nothing is drawn over the artwork. */
+@media (min-width: 900px) {
+  .home-contact__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: clamp(28px, 4vw, 72px); }
+  .home-contact__art { grid-column: 2; grid-row: 1; width: min(100%, 560px, 64svh); margin: 0; justify-self: center; }
+}
 .home-contact h2 { max-width: 12em; font-size: clamp(38px, 5vw, 72px); line-height: 1.02; text-wrap: balance; text-shadow: 0 0 14px var(--sy-ink), 0 0 6px var(--sy-ink); }
 .home-contact__copy > p { margin: 18px 0 30px; max-width: 44ch; color: var(--sy-body); font-size: 17px; line-height: 1.5; text-wrap: pretty; }
 .home-contact__copy > p.home-contact__links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 22px 0 0; font-size: 14.5px; }

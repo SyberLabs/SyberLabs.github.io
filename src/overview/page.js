@@ -7,7 +7,10 @@
 // checks AI's work, with the Line in a card), Studio (creative software, the pieces and the game), Lacuna (Lacuna
 // Institute) and contact. Each product is described once, by its headline in projects/site-data.js. No individual is
 // named: the site speaks for the company.
-// Wording follows CLAUDE.md: every line states a fact a reader can check or act on. Factory, Studio and Lacuna are names.
+// Wording follows CLAUDE.md: every line states a fact a reader can check or act on. Factory, Studio and Lacuna are names,
+// and "Construct possibility." under the wordmark is the owner's headline, the one exception (CLAUDE.md, "Wording").
+// Since December 2, 2026 the PSYCHO SYBER link on the first screen opens the games hub (/games/), and the contact
+// section shows the artwork that stood beside it from November 15 to 18 (media/home/contact.jpg).
 import { CONTACT, CONSULT, EMAIL, FOUNDER, GITHUB, LACUNA, LACUNA_PARACAS, projects } from '../../projects/site-data.js';
 import { header, footer } from '../../projects/project-template.js';
 import { sites as ATLAS_SITES, first as FIRST_SITE } from '../visuals/atlas.js';
@@ -122,13 +125,13 @@ const main = () => `<main id="main">
       <div class="home-hero__media"><picture><source media="(max-width: 600px)" srcset="${HERO.portraitPoster}" width="720" height="1280"><img src="${HERO.poster}" width="1280" height="720" alt="" fetchpriority="high"></picture></div>
       <div class="home-hero__copy sy-wrap">
         <h1 id="hero-title" tabindex="-1"><span class="home-wordmark" data-text="SyberLabs">SyberLabs</span></h1>
-        <p class="home-hero__line">Software for checking AI&rsquo;s work.</p>
+        <p class="home-hero__line">Construct possibility.</p>
         <ul class="home-index" aria-label="Parts of SyberLabs">
           <li><a href="#factory"><b>Factory</b> <span>SyberWork tests AI-written code changes. Attest runs every step in your docs.</span></a></li>
           <li><a href="#studio"><b>Studio</b> <span>RISE is a reading app. FLYSPACE shows which data fed each AI answer.</span></a></li>
           <li><a href="#lacuna"><b>Lacuna</b> <span>A research institute. Its atlas covers ${ATLAS_SITES.length} places where the historical record has a gap.</span></a></li>
         </ul>
-        <p class="home-play"><a href="/psycho-syber/"><span class="home-play__p">PSYCHO</span> <span class="home-play__s">SYBER</span> <span class="home-play__t">Play the game</span></a></p>
+        <p class="home-play"><a href="/games/"><span class="home-play__p">PSYCHO</span> <span class="home-play__s">SYBER</span> <span class="home-play__t">Play the game</span></a></p>
       </div>
     </section>
 
@@ -183,11 +186,14 @@ const main = () => `<main id="main">
 
     <section id="contact" class="home-contact" aria-labelledby="contact-title">
       <div class="home-contact__field"><canvas data-visual="field" role="img" aria-label="A field of coupled oscillators falls into step. The letters of SyberLabs appear as the strokes that stay a quarter turn out of phase."></canvas></div>
-      <div class="home-contact__copy sy-wrap">
-        <h2 id="contact-title">Tell us what you are building.</h2>
-        <p>Email a short outline of the problem and where AI should help. We reply with next steps.</p>
-        <a class="sy-btn sy-btn--solid" href="${CONSULT}">Book a consultation</a>
-        <p class="home-contact__links"><a href="${CONTACT}">${EMAIL}</a><a href="${GITHUB}">GitHub</a><a href="${FOUNDER.href}">${FOUNDER.role}: ${FOUNDER.name}</a></p>
+      <div class="home-contact__row sy-wrap">
+        <div class="home-contact__copy">
+          <h2 id="contact-title">Tell us what you are building.</h2>
+          <p>Email a short outline of the problem and where AI should help. We reply with next steps.</p>
+          <a class="sy-btn sy-btn--solid" href="${CONSULT}">Book a consultation</a>
+          <p class="home-contact__links"><a href="${CONTACT}">${EMAIL}</a><a href="${GITHUB}">GitHub</a><a href="${FOUNDER.href}">${FOUNDER.role}: ${FOUNDER.name}</a></p>
+        </div>
+        <img class="home-contact__art" src="/media/home/contact.jpg" width="1024" height="1024" alt="" loading="lazy" decoding="async">
       </div>
     </section>
   </main>`;
