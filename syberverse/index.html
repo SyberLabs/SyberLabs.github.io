@@ -6364,7 +6364,16 @@ function drawOrb(cx, cy, size, frac, hue, label, val, t) {
   ctx.font = `${Math.max(9, size * .2) | 0}px ${UIF}`; ctx.textAlign = 'center'; ctx.fillStyle = '#000'; ctx.fillText(val, cx + 1, cy + 1); ctx.fillStyle = '#fff'; ctx.fillText(val, cx, cy);
   ctx.font = `${Math.max(8, size * .13) | 0}px ${UIF}`; ctx.fillStyle = 'rgba(220,210,255,.7)'; ctx.fillText(label, cx, cy + size / 2 + 8);
 }
-function hudDrop() { return VW < 640 ? 46 : 0; }
+// where the BAG / FORMS / SOUND row really ends, read from the page (it wraps, and the city adds LEAVE)
+const TOPBAR = { at: -1, left: 1e9, bottom: 0 };
+function topBar() {
+  const now = performance.now();
+  if (now - TOPBAR.at > 250) { TOPBAR.at = now; const el = $('#top'), r = el && el.getBoundingClientRect(); if (r && r.width) { TOPBAR.left = r.left; TOPBAR.bottom = r.bottom; } else { TOPBAR.left = 1e9; TOPBAR.bottom = 0; } }
+  return TOPBAR;
+}
+function hudDrop() { if (VW >= 640) return 0; const b = topBar(); return Math.max(46, b.bottom - (SAFE.t + 10) + 6); }
+// on a phone the button row can reach over the life and chronon orbs; this is how far they move down to clear it
+function orbDrop(sz) { if (!TOUCH) return 0; const b = topBar(); if (b.left > SAFE.l + 140) return 0; return Math.max(0, b.bottom + 6 - (SAFE.t + 40 - sz / 2)); }
 function hudTarget() {
   if (G.sum && G.enemies.includes(G.sum)) return G.sum;
   if (G.hover && G.enemies.includes(G.hover)) return G.hover;
@@ -6403,7 +6412,7 @@ function drawHUD(t) {
   if (!TOUCH && G.scene === 'city') ctx.fillText('CITY OF THE EAGLES', SAFE.l + 14, top0 + 6);
   else if (!TOUCH) { ctx.fillText(`${SHL().key === 'core' ? 'THE CORE' : 'SHELL ' + SHL().n} · ${SHL().name}`, SAFE.l + 14, top0 + 6); ctx.fillText(`LOOP ${G.loop}`, SAFE.l + 14, top0 + 20); }
   // jouissance
-  { const w = TOUCH ? 102 : clamp(180 * Z, 150, 220), x = TOUCH ? SAFE.l + 11 : VW / 2 - w / 2, y = TOUCH ? top0 + 70 : VH - SAFE.b - 70, f = G.jouT > 0 ? G.jouT / 6 : G.jou, full = G.jou >= 1 || G.jouT > 0;
+  { const w = TOUCH ? 102 : clamp(180 * Z, 150, 220), x = TOUCH ? SAFE.l + 11 : VW / 2 - w / 2, y = TOUCH ? top0 + 70 + orbDrop(46) : VH - SAFE.b - 70, f = G.jouT > 0 ? G.jouT / 6 : G.jou, full = G.jou >= 1 || G.jouT > 0;
     ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(x, y, w, 5); ctx.fillStyle = full ? `hsl(325,100%,${62 + 12 * Math.sin(t * 8)}%)` : 'rgba(255,90,180,.75)'; ctx.fillRect(x, y, w * clamp(f, 0, 1), 5);
     ctx.textAlign = TOUCH ? 'left' : 'center'; ctx.font = `${Math.max(7, 7.5 * Z) | 0}px ${UIF}`; ctx.fillStyle = full ? '#ffc6ea' : 'rgba(255,170,220,.55)';
     ctx.fillText(G.jouT > 0 ? 'OVERFLOW' : full ? (TOUCH ? 'OVERFLOW: TAP' : 'OVERFLOW: PRESS F') : 'OVERFLOW', TOUCH ? x : VW / 2, y + 12); ctx.textAlign = 'left';
@@ -6412,7 +6421,7 @@ function drawHUD(t) {
   // orbs
   if (TOUCH) {
     const db = $('#bDash'), dcd = P.dashCD > 0; if (db && db.classList.contains('cd') !== dcd) db.classList.toggle('cd', dcd);
-    const sz = 46, y = top0 + 30;
+    const sz = 46, y = top0 + 30 + orbDrop(sz);
     drawOrb(SAFE.l + 34, y, sz, P.hp / P.st.hpMax, 352, 'LIFE', Math.ceil(P.hp), t);
     drawOrb(SAFE.l + 90, y, sz, P.ch / 100, 222, 'CHRONON', P.ch | 0, t);
   } else {
