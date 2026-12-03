@@ -12,17 +12,19 @@
 // back as the figure grows.
 // Since December 2, 2026 the line under the name is "Construct possibility.", by the owner's direction (CLAUDE.md,
 // "Wording"). It is also the <title> and the line on the overview page.
-// Since December 2, 2026 one sentence under the two links says who founded SyberLabs and links to his page (/mateo/):
+// Since December 3, 2026 the page is a threshold: the figure and one word, Enter, lead to the overview page, and Book a
+// consultation lives one step in (CLAUDE.md, "Homepage").
+// Since December 2, 2026 one sentence under the links says who founded SyberLabs and links to his page (/mateo/):
 // his LinkedIn profile sends readers to this address for his work, and until then the page named nobody.
 import { menu } from '../../projects/project-template.js';
-import { workWithUs, FOUNDER } from '../../projects/site-data.js';
+import { FOUNDER } from '../../projects/site-data.js';
 
 // Everything inside <body>, between the email_off comments index.html already carries.
 export const renderHome = () => `<main id="main" class="home">
-    <a class="home-view" href="/elan/" aria-label="Open Elan full screen"><canvas class="home-elan" data-visual="elan" role="img" aria-label="Loose dots drift, then dock one by one into a branching figure in which each finished strand forks into two. The figure lights, lets go and builds again in another form."></canvas></a>
+    <a class="home-view" href="/overview/" aria-label="Enter SyberLabs: see what we make"><canvas class="home-elan" data-visual="elan" role="img" aria-label="Loose dots drift, then dock one by one into a branching figure in which each finished strand forks into two. The figure lights, lets go and builds again in another form."></canvas></a>
     <h1 class="home-name">SyberLabs</h1>
     <p class="home-line">Construct possibility.</p>
-    <p class="home-acts"><a class="sy-btn sy-btn--solid" href="${workWithUs.href}">${workWithUs.label}</a><a class="sy-btn sy-btn--line" href="/overview/">See what we make</a></p>
+    <p class="home-enter"><a href="/overview/">Enter</a></p>
     <p class="home-founder">Founded by <a href="${FOUNDER.href}">${FOUNDER.name}</a>.</p>
     ${menu('/', { cls: 'home-menu' })}
   </main>`;

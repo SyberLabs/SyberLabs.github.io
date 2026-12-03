@@ -9,5 +9,6 @@ import './home.css';
 boot();
 
 const canvas = document.querySelector('canvas[data-visual="elan"]');
-// A press is the link's: it opens the full view (/elan/), where a press lets the figure go.
+// A press is the link's: it opens the overview page (/overview/). Since December 3, 2026 the figure is the way in;
+// until then it opened the full view (/elan/), which is still published.
 if (canvas) mount(canvas, { pad: 0, fill: 0.62, zoom: false, maxDpr: 3, minDpr: 2, press: false });

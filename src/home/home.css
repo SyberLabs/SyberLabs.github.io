@@ -1,5 +1,5 @@
-/* The homepage: one small visual (Elan, src/visuals/elan.js) on the Midnight ground, then the name, one line and two
-   links, with Menu in the top right corner and the founder's name at the foot. Markup: src/home/page.js. Tokens, the buttons and the Menu's panel come from /syberlabs.css
+/* The homepage: one small visual (Elan, src/visuals/elan.js) on the Midnight ground, then the name, one line and the
+   word Enter, with Menu in the top right corner and the founder's name at the foot. Markup: src/home/page.js. Tokens, the buttons and the Menu's panel come from /syberlabs.css
    (src/styles/). The whole page fits one screen at laptop and phone sizes, so nothing a first visitor needs is below
    the fold. */
 
@@ -22,19 +22,16 @@
 .home-name { margin: 4px 0 0; font-size: clamp(36px, 4.6vw, 60px); }
 .home-line { margin: 10px 0 0; color: var(--sy-body); font: 400 clamp(17px, 1.5vw, 20px)/1.35 var(--sy-sans); letter-spacing: -.01em; text-wrap: balance; }
 
-/* The two links, in the weight of the name and the line (direction C, chosen by the owner on December 3, 2026, from
-   three; until then two boxy buttons, the first solid orange). Book a consultation is one off-white pill, the page's
-   one solid action, with no orange: the owner asked to be "very conscious about use of red". See what we make is a
-   quiet text link with an arrow. They stack at every width, the pill above the link, so the pair is centred: side by
-   side, the pill's weight on the left and the light link on the right read as off centre (the owner, December 3). */
-.home-acts { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 34px 0 0; }
-.home-acts .sy-btn { box-shadow: none; }
-.home-acts .sy-btn--solid { min-height: 44px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--sy-vellum); color: var(--sy-midnight); font: 500 15px/1 var(--sy-sans); letter-spacing: -.005em; }
-.home-acts .sy-btn--solid:hover { background: #fff; color: var(--sy-midnight); }
-.home-acts .sy-btn--line { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--sy-mist); font: 400 15px/1 var(--sy-sans); }
-.home-acts .sy-btn--line::after { content: "\2192"; margin-left: 0; transition: transform var(--sy-t-hover); }
-.home-acts .sy-btn--line:hover { color: var(--sy-vellum); background: none; }
-.home-acts .sy-btn--line:hover::after { transform: translateX(3px); }
+/* The way in (December 3, 2026, the owner's choice from three mock-ups): the figure is a link to the overview page, and
+   one word under the line says so. "Enter" and an arrow, no shape and no colour; the arrow moves on hover. It replaced
+   Book a consultation and See what we make, which the owner found generic; the consultation is one step in. */
+.home-enter { margin: 30px 0 0; }
+.home-enter a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; color: var(--sy-body); font: 400 15px/1 var(--sy-sans); letter-spacing: .02em; text-decoration: none; transition: color var(--sy-t-hover); }
+.home-enter a::after { content: "\2192"; transition: transform var(--sy-t-hover); }
+.home-enter a:hover { color: var(--sy-vellum); }
+.home-enter a:hover::after { transform: translateX(4px); }
+.home-enter a:focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: 2px; }
+.home-view:hover + .home-name + .home-line + .home-enter a { color: var(--sy-vellum); }
 
 /* Who founded SyberLabs: his name, linking to his page (/mateo/). Attribution only; his job search is said on his page
    and not on the company's (CLAUDE.md, "The founder"). It stands at the foot of the screen, small and quiet. */
@@ -64,14 +61,14 @@ html:not(.sy-js) .home-menu[open] > summary { z-index: 95; }
    stay on the first screen of a 320 by 568 phone. Menu follows the panel's smaller top padding on phones. */
 @media (max-width: 480px) {
   .home-elan { width: min(62vmin, 34vh); width: min(62vmin, 34svh); }
-  .home-acts { margin-top: 24px; }
+  .home-enter { margin-top: 22px; }
 }
 
 /* On a short screen (a phone held sideways) the visual gives way, so the words, both links and Menu still fit. */
 @media (max-height: 480px) {
   .home { padding-top: 12px; padding-bottom: 12px; }
   .home-line { margin-top: 6px; }
-  .home-acts { margin-top: 14px; }
+  .home-enter { margin-top: 10px; }
   .home-elan { width: min(72vmin, 460px, 25vh); width: min(72vmin, 460px, 25svh); }
   .home-founder { padding-top: 12px; }
 }

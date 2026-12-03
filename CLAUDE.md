@@ -9,8 +9,8 @@ glow, and live signals), with Instrument
 Sans headings, generous whitespace and sparse actions. Since December 2, 2026,
 by the owner's direction to be "very conscious about use of red", the header's
 `Book a consultation` is outlined in off-white and turns Electric Blue on hover,
-and no orange glows. Since December 3, 2026 the homepage's `Book a consultation` is an off-white pill, so the
-homepage carries no orange at all ("Homepage"). Since November 25, 2026
+and no orange glows. Since December 3, 2026 the homepage carries no button and no orange: it is a threshold,
+and its way in is the word Enter ("Homepage"). Since November 25, 2026
 the homepage is one small visual, Elan, and since December 1 the name, one line,
 two links and Menu stand under it, with the founder's sentence since December 2 ("Homepage" below),
 and the overview page at `/overview/` carries the first screen, Factory, Studio,
@@ -57,8 +57,8 @@ published at `/kit/v2/` unchanged, and the site does not load it.
 
 The site is a company site: it sells SyberLabs' four products (SyberWork, Attest,
 RISE, FLYSPACE) and its consulting and design partnerships. Keep `Book a
-consultation`, which opens the consultation form ("The consultation form" below), as the one conversion action (header, services, the overview page's
-contact part, and the homepage, which has no header and carries it under its line) and
+consultation`, which opens the consultation form ("The consultation form" below), as the one conversion action (header, services and the overview page's
+contact part; the homepage is a threshold and carries Enter instead, "Homepage") and
 the single company inbox in `projects/site-data.js` (`EMAIL`). The site speaks
 as SyberLabs and names one person: its founder, Mateo Robles ("The founder"
 below). Do not name any other individual, anyone's employer or a phone number on
@@ -517,20 +517,19 @@ under it.
   slow device and each change left one cleared frame, which the owner saw as flicker on a phone. Keep both rules.
 - Under the visual, in this order: the name, "SyberLabs", as the page's `<h1>` in the site's title face at a smaller
   size; the line "Construct possibility." ("Wording"), which is also the `<title>` and the line on the overview page;
-  and two links, `Book a consultation` (`workWithUs` in `projects/site-data.js`, the page's one solid button) and
-  `See what we make`, which goes to `/overview/`. The two links stack, centred, at every width.
-- Since December 3, 2026 the words under the line follow direction C, which the owner chose from three mock-ups (he
-  liked the name and the line and found the parts under them out of harmony with them): `Book a consultation` is one
-  off-white pill at the line's size, with no orange; `See what we make` is a quiet text link with an arrow under it (the two stack at every width, so the pair is
-  centred; side by side the owner found them off centre); the
-  founder's line and Menu share one small, quiet style (13px, `--sy-dim`), Menu in lowercase. Until then the links
-  were two boxy buttons, the first solid orange, the founder's link was Electric Blue with an arrow, and Menu was in
-  spaced capitals. Keep the four in one family: do not bring back a boxy or orange button here.
-- Under the two links, one sentence ("The founder" above): "Founded by Mateo Robles.", his name linking to `/mateo/`
+  and one link, Enter, which goes to `/overview/`.
+- Since December 3, 2026 the page is a threshold, by the owner's direction: "this screen is the teaser". Its one way
+  in is the overview page, reached by pressing the figure or the word Enter under the line ("Enter" and an arrow, no
+  shape and no colour, a 44px target; the owner chose it from three mock-ups and asked for the word under the line).
+  `Book a consultation` lives one step in, in the header of every other page and in the overview page's contact
+  part. That day's earlier versions, in order: two boxy buttons, the first solid orange, with `See what we make`;
+  then an off-white pill for `Book a consultation` over a text link (direction C). The owner found the pill generic
+  in shape, colour and words. Do not bring a button, a second link or orange back here without his direction.
+- Under it, at the foot, one sentence ("The founder" above): "Founded by Mateo Robles.", his name linking to `/mateo/`
   with a 44px target. From December 2 to 3 it also said he was open to full-time roles and carried `Interview Mateo`;
   "Where the job search is said, and why" has the reason that moved to his page.
 - Since December 3, 2026 the page has three places, each in its usual spot, by the owner's direction to arrange it
-  "according to good principles": the visual, the name, the line and the two links in the middle; Menu in the top
+  "according to good principles": the visual, the name, the line and Enter in the middle; Menu in the top
   right corner; the founder's line at the foot of the screen, as a colophon. The middle stays centred in the space
   above the foot (auto margins), so the foot never overlaps it.
 - Menu is a 44px circle with the menu mark, fixed in the top right corner at the exact place where the open Menu's
@@ -540,10 +539,10 @@ under it.
   in `projects/project-template.js`). It opens and closes without JavaScript. It is how
   a visitor reaches each product, the research, privacy and the account route, so keep it at every width.
 - All of it fits one screen without scrolling at 1440 by 900, 1280 by 720, 390 by 664, 320 by 568 and 844 by 390.
-  Check those sizes after a change to the page, and keep the name, the line, both links and the founder's link on
-  the first screen.
+  Check those sizes after a change to the page, and keep the name, the line, Enter and the founder's link on the
+  first screen.
 - The page has no header and no footer, and it says each thing once. Do not add another line, another link, a
-  product list or a second visual: the overview page carries those. Do not take the name, the line, either link or
+  product list or a second visual: the overview page carries those. Do not take the name, the line, Enter or
   the founder's sentence and link away: `scripts/qa.mjs` fails the build if one is missing from the markup above
   Menu.
 - When scripts are off nothing draws the visual, so it is left out and the words stand alone.
@@ -562,8 +561,9 @@ the figure grows (`zoom`, on unless `zoom: false`).
   homepage. The mark has a 44px target and stays clear of a phone's notch (`env(safe-area-inset-*)`).
 - It is a page, and not the browser's fullscreen mode: a page has an address, and that mode has not been offered
   for page elements by Safari on an iPhone.
-- It is reached from the homepage's visual. The Menu does not list it: the Menu is the directory of what SyberLabs
-  makes. It is in `sitemap.xml`.
+- Until December 3, 2026 it was reached from the homepage's visual; since then the visual leads to the overview page,
+  and `/elan/` is reached from `sitemap.xml` and by its address. The Menu does not list it: the Menu is the directory
+  of what SyberLabs makes. Linking it again is the owner's decision.
 - CI requires the canvas and the way back on the page and fails if a header, a footer or React appears there.
 
 ## Satisfactions
@@ -767,8 +767,8 @@ Earlier directions that changed. They are listed so they can be restored on requ
 - The headline was once "High fidelity systems", which the owner found good but vague.
 
 CI requires `data-visual="elan"` on the homepage and fails if a header, a footer or `class="home-hero"` appears there.
-Its quality sweep (`scripts/qa.mjs`) fails if the homepage's name, line, `Book a consultation` or link to the overview
-page is missing.
+Its quality sweep (`scripts/qa.mjs`) fails if the homepage's name, line, link to the overview page (Enter) or the
+founder's name and link is missing.
 On the overview page it requires `class="home-hero"`, `data-visual="line"`, `id="products"`, `id="partners"`,
 `id="contact"` and `id="lacuna"`, and fails if Elan appears. It fails the build if the founder's own address, profiles or site appear outside `/mateo/`, so neither page's
 media may link to personal sites. It also fails if either page loads React, and it runs the Line's rules

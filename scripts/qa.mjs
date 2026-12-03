@@ -12,7 +12,7 @@
 //   - sitemap.xml URLs with no page, and pages (except 404.html, the kit demo and Lacuna's share pages) missing from the sitemap
 //   - files the CI workflow tests for (`test -s dist/...`) that are missing
 //   - the word "host" in public copy (banned: CLAUDE.md)
-//   - a homepage without its name, its line, Book a consultation, its link to the overview page, the founder's name or
+//   - a homepage without its name, its line, its link to the overview page (Enter), the founder's name or
 //     the link to his page (/mateo/)
 //   - a link into a private SyberLabs repository on a page that does not say the repository is private, and a
 //     product page that calls a private repository public source or offers View source
@@ -199,7 +199,6 @@ for (const [rel, { html, list }] of parsed) {
     const needs = [
       ['its name as a heading', /<h1[^>]*>\s*SyberLabs\s*<\/h1>/],
       ['the line "Construct possibility."', /Construct possibility\./],
-      ['Book a consultation', />Book a consultation<\/a>/],
       ['a link to the overview page', /href="\/overview\/"/],
       // His name may be the link to his page: "Founded by <a href="/mateo/">Mateo Robles</a>."
       ['the founder’s name', /Founded by (?:<a [^>]*>)?Mateo Robles/],
