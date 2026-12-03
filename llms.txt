@@ -75,7 +75,7 @@ This file is generated from the site’s own data (projects/site-data.js in gith
 ## Account
 
 - [Subscriber account](https://rise.syberlabs.io/plus/): Existing RISE subscribers
-- [Privacy](https://syberlabs.io/privacy/): What syberlabs.io does with visitor data: a static site with no accounts, forms or cookies for visitors, page views counted by Cloudflare Web Analytics, and an invite-only staff sign-in.
+- [Privacy](https://syberlabs.io/privacy/): What syberlabs.io does with visitor data: a static site with no accounts or cookies for visitors, one consultation form that emails the SyberLabs inbox and keeps nothing, page views counted by Cloudflare Web Analytics, and an invite-only staff sign-in.
 
 ## Design system
 
