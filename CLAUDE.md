@@ -526,6 +526,22 @@ file whole.
 - The Menu lists the game under Company, after Satisfactions, and both pages are in `sitemap.xml`. CI requires the
   game, the film page, the film, its poster, the Menu's link to the game and the game's link to the film.
 
+## SYBERVERSE
+
+Since December 3, 2026 the site carries SYBERVERSE at `/syberverse/` (`syberverse/index.html`), by the owner's direction
+("Let's get SYBERVERSE live on SyberLabs.io/syberverse"): an ASCII and pixel action RPG in which a time traveler leaves a
+1961 research station and goes down through seven shells of a Matrioshka Brain, fighting or witnessing alien forms grown
+from generative ASCII. Like SYBER TYCOON it is one standalone file that fills the screen with no header, footer or Menu
+of the site, and it makes no outside requests: its two typefaces, JetBrains Mono and Silkscreen, come from `/fonts/v1/`.
+Progress is saved in `localStorage` on the device; the game sends nothing.
+
+- The game is built outside this repository. Its build writes the site copy with this page's description, canonical
+  address and font links (`tools/site.py` beside the game's sources); edit the game there and replace the file whole.
+- Its in-game Sources page names the historical authors and thinkers its lore draws on, each with the work it borrows
+  from. Characters in the story are invented, and the player is the traveler.
+- The games hub lists it under At large with a link. The Menu does not list it yet: add it only by the owner's
+  direction. It is in `sitemap.xml`. CI requires the page, its two font links and the hub's link to it.
+
 ## Fishtanks
 
 Since December 3, 2026 the site carries SyberLabs Fishtanks at `/fishtanks/` (`fishtanks/`), by the owner's direction
@@ -568,7 +584,7 @@ Parade. The header's `Games` item and the Menu (under Company, before PSYCHO SYB
   "Part of SyberLabs", goes to the homepage, and its footer links the homepage, the overview page and `/privacy/`.
 - Its voice is playful, by the owner's direction ("a somewhat independent more humorous offshoot of syberlabs"), so,
   as at Lacuna, the "no slogans" rule stops at `games/`. Every count, status, genre and platform it states is still a
-  fact: three games play on the site now and five are in development. When a game goes live, move its card from In
+  fact: four games play on the site now and four are in development. When a game goes live, move its card from In
   quarantine to At large with a link, and change the counts in the header line, the squares under it and both section
   headings. The banned word, the name guard, the ban on third-party requests, no forms and no em dashes apply here.
 - At large lists the games published on this site, each with a link. In quarantine lists games in development, with

@@ -261,6 +261,12 @@ jobs:
           test -s dist/tycoon/orientation/poster.jpg
           grep -Fq 'href="/tycoon/"' dist/index.html
           grep -Fq 'href="/tycoon/orientation/"' dist/tycoon/index.html
+          # SYBERVERSE (/syberverse/): one standalone file built in SyberLabs' game sources, its fonts from /fonts/v1/, and
+          # the games hub's link to it.
+          test -s dist/syberverse/index.html
+          grep -Fq '/fonts/v1/silkscreen-latin-400-normal.woff2' dist/syberverse/index.html
+          grep -Fq '/fonts/v1/jetbrains-mono-latin-wght-normal.woff2' dist/syberverse/index.html
+          grep -Fq 'href="/syberverse/"' dist/games/index.html
           # Fishtanks (/fishtanks/): the page, its loop and film (under Pages' 25 MiB per file), the three tanks, three.js r128
           # and Sora served from this site, and the Menu's link (CLAUDE.md, "Fishtanks").
           test -s dist/fishtanks/index.html
