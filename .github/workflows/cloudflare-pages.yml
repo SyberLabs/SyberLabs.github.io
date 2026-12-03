@@ -127,10 +127,23 @@ jobs:
           grep -Fq 'id="products"' dist/overview/index.html
           grep -Fq 'id="partners"' dist/overview/index.html
           grep -Fq 'Book a consultation' dist/overview/index.html
-          # The site speaks for the company: no hiring pitch, résumé or personal contact may return to any public page.
-          if grep -rqiE 'mateo|robles|sykosyber|sdcarlson|automateon|mateo-site|hello\.mateorobles|925[-. ]?949[-. ]?3105|Interview Mateo|View résumé|Open to software engineering|job seekers' dist --include='*.html' --include='*.js' --include='*.json' --include='*.txt' --include='*.xml'; then echo 'Personal or hiring copy returned'; exit 1; fi
-          test ! -e dist/mateo
-          grep -Fxq '/mateo/* / 301' dist/_redirects
+          # The site names one person: its founder, Mateo Robles, whose page is /mateo/ (CLAUDE.md, "The founder"). His page,
+          # his name on the homepage and the link to his page that every footer carries are required.
+          test -s dist/mateo/index.html
+          test -s dist/mateo/mateo.css
+          test -s dist/mateo/mateo-robles-480.webp
+          test -s dist/og/mateo.png
+          grep -Fq 'Founded by Mateo Robles' dist/index.html
+          grep -Fq 'href="/mateo/"' dist/index.html
+          grep -Fq 'href="/mateo/"' dist/overview/index.html
+          grep -Fq 'href="/mateo/"' dist/services/index.html
+          # His page says who writes the code in his projects: agents do. That sentence stays while the page stands.
+          grep -Fq 'AI coding agents write the code in his projects' dist/mateo/index.html
+          # His own address, profiles and site are on his page and nowhere else.
+          if grep -rqiE 'sykosyber|automateon|mateo-site|hello\.mateorobles' dist --exclude-dir=mateo --include='*.html' --include='*.js' --include='*.json' --include='*.txt' --include='*.xml'; then echo 'The founder’s address or profiles are on a page other than /mateo/'; exit 1; fi
+          # No phone number, no other person’s handle and none of the retired hiring pages’ copy may return to any public page.
+          if grep -rqiE 'sdcarlson|925[-. ]?949[-. ]?3105|View résumé|Open to software engineering|job seekers' dist --include='*.html' --include='*.js' --include='*.json' --include='*.txt' --include='*.xml'; then echo 'A phone number, another person’s handle or retired hiring copy returned'; exit 1; fi
+          grep -Fxq '/mateo_robles_resume.pdf /mateo/ 301' dist/_redirects
           grep -Fq 'id="contact"' dist/overview/index.html
           for page in dist/index.html dist/overview/index.html; do
             if grep -Fq 'Try a one-minute reading' "$page"; then echo "Retired homepage funnel returned: $page"; exit 1; fi

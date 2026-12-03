@@ -21,10 +21,11 @@
 /review/* / 301
 /kit/v2 /kit/v2/demo.html 301
 /kit/v2/ /kit/v2/demo.html 301
-/mateo / 301
-/mateo/ / 301
-/mateo/* / 301
-/mateo_robles_resume.pdf / 301
+/mateo /mateo/ 301
+/mateo/proof/* /mateo/ 301
+/mateo/demos/* /mateo/ 301
+/mateo/media/* /mateo/ 301
+/mateo_robles_resume.pdf /mateo/ 301
 /projects/relay / 301
 /projects/relay/* / 301
 /projects/osahr / 301

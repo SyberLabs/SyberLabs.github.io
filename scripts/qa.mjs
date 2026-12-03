@@ -12,7 +12,8 @@
 //   - sitemap.xml URLs with no page, and pages (except 404.html, the kit demo and Lacuna's share pages) missing from the sitemap
 //   - files the CI workflow tests for (`test -s dist/...`) that are missing
 //   - the word "host" in public copy (banned: CLAUDE.md)
-//   - a homepage without its name, its line, Book a consultation or its link to the overview page
+//   - a homepage without its name, its line, Book a consultation, its link to the overview page, the founder's name or
+//     the link to his page (/mateo/)
 //   - a link into a private SyberLabs repository on a page that does not say the repository is private, and a
 //     product page that calls a private repository public source or offers View source
 // Exits non-zero on broken internal links, missing files, the banned word, an incomplete homepage or a source that a
@@ -188,8 +189,8 @@ for (const [rel, { html, list }] of parsed) {
   }
 }
 
-// The homepage says whose page it is, what SyberLabs makes and what to do next (CLAUDE.md, "Homepage"). Checked in
-// the markup above Menu, so the Menu's own list of links does not satisfy it.
+// The homepage says whose page it is, what SyberLabs makes, what to do next and who founded it (CLAUDE.md, "Homepage"
+// and "The founder"). Checked in the markup above Menu, so the Menu's own list of links does not satisfy it.
 {
   const home = parsed.get('index.html');
   if (home) {
@@ -199,6 +200,8 @@ for (const [rel, { html, list }] of parsed) {
       ['the line "Software for checking AI’s work."', /Software for checking AI(?:&rsquo;|’)s work\./],
       ['Book a consultation', />Book a consultation<\/a>/],
       ['a link to the overview page', /href="\/overview\/"/],
+      ['the founder’s name', /Founded by Mateo Robles/],
+      ['a link to the founder’s page', /href="\/mateo\/"/],
     ];
     for (const [what, re] of needs) if (!re.test(above)) report('index.html', `the homepage is missing ${what}`, true);
   }

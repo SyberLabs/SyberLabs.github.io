@@ -17,9 +17,18 @@
 .home-line { margin: 12px 0 0; color: var(--sy-body); font: 400 clamp(17px, 1.5vw, 20px)/1.35 var(--sy-sans); letter-spacing: -.01em; text-wrap: balance; }
 .home-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 28px 0 0; }
 
+/* Who founded SyberLabs, and the way to his page (/mateo/). One sentence in a quiet colour and one link, which is
+   the page's one text link and takes the link colour. On a wide screen they share a row; on a phone the link stands
+   under the sentence, and the sentence keeps only his name. The link has a 44px target at every size. */
+.home-founder { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 10px; margin: 18px 0 0; color: var(--sy-mist); font: 400 14.5px/1.5 var(--sy-sans); }
+.home-founder a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sy-electric-hi); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--sy-electric-hi) 45%, transparent); text-underline-offset: 4px; white-space: nowrap; }
+.home-founder a::after { content: "\2192"; margin-left: 6px; }
+.home-founder a:hover { color: var(--sy-vellum); text-decoration-color: currentColor; }
+.home-founder a:focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: 2px; }
+
 /* Menu, as one quiet link under the rest. chrome.css draws it as a bordered button in the header and hides its
    word on phones; here it is the word alone, at every width, with a 44px target. */
-.home-menu { margin: 20px 0 0; }
+.home-menu { margin: 4px 0 0; }
 .home-menu summary { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--sy-mist); font: 400 13px/1 var(--sy-sans); letter-spacing: .14em; text-transform: uppercase; transition: color var(--sy-t-hover); }
 .home-menu summary > span { display: inline; }
 .home-menu summary:hover { color: var(--sy-vellum); }
@@ -33,13 +42,24 @@ html:not(.sy-js) .home-menu[open] > summary { position: fixed; top: 10px; right:
   .home-acts { flex-direction: column; align-items: stretch; width: min(100%, 300px); }
 }
 
+/* On a phone held upright the visual is a little smaller and the founder's sentence is his name alone, so the name,
+   the line, both links, the founder's link and Menu stay on the first screen of a 320 by 568 phone. */
+@media (max-width: 480px) {
+  .home-elan { width: min(62vmin, 34vh); width: min(62vmin, 34svh); }
+  .home-acts { margin-top: 20px; }
+  .home-founder { margin-top: 12px; }
+  .home-founder__open { display: none; }
+  .home-menu { margin-top: 0; }
+}
+
 /* On a short screen (a phone held sideways) the visual gives way, so the words, both links and Menu still fit. */
 @media (max-height: 480px) {
   .home { padding-top: 12px; padding-bottom: 12px; }
-  .home-elan { width: min(72vmin, 460px, 28vh); width: min(72vmin, 460px, 28svh); }
   .home-line { margin-top: 8px; }
   .home-acts { margin-top: 16px; }
-  .home-menu { margin-top: 4px; }
+  .home-elan { width: min(72vmin, 460px, 25vh); width: min(72vmin, 460px, 25svh); }
+  .home-founder { margin-top: 4px; }
+  .home-menu { margin-top: 0; }
 }
 
 /* Without JavaScript nothing draws the visual, so the page is its words. */

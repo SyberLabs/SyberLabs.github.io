@@ -42,6 +42,10 @@ const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const pages = [
   { slug: 'home', path: '/', eyebrow: 'SyberLabs', headline: 'Software for checking AI’s work.',
     line: 'SyberWork, Attest, RISE and FLYSPACE, plus AI consulting, custom builds and design\u00a0partnerships.', seed: 'syberlabs', accent: ICE },
+  // The founder's card carries his photograph in the plate in place of a sigil (`photo`, with its caption in `name`).
+  { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Founder', headline: 'Mateo Robles',
+    line: 'He directs AI coding agents to build software and checks their work before it ships. Open to full-time roles in the San\u00a0Francisco Bay\u00a0Area.', seed: 'mateo', accent: ICE,
+    photo: 'mateo/mateo-robles-640.webp', name: 'Founder of SyberLabs' },
   { slug: 'factory', path: '/factory/', eyebrow: 'SyberLabs · The factory', headline: 'How SyberWork handles a code change.',
     line: 'An AI agent proposes a commit. SyberWork runs every check on it, twenty-one rules and a person approve it, and each step is logged in a signed\u00a0record.', seed: 'syberwork', accent: ICE },
   ...projects.map(p => ({
@@ -112,6 +116,10 @@ body { position: relative; color: var(--vellum); font: 400 17px/1.6 var(--sans);
 .ring::after { content: ""; position: absolute; inset: 20px; border-radius: 50%; border: 1px dashed var(--rule); }
 canvas { position: absolute; inset: 0; width: 440px; height: 440px; display: block; }
 .plate-cap { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+/* a photograph in the plate: it fills the frame, and its caption stands on a shade so it reads over the picture */
+.plate--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.plate--photo::before { z-index: 1; background: linear-gradient(to top, rgba(2,7,10,.86), #0000 30%); }
+.plate--photo .plate-cap { z-index: 2; color: var(--vellum); }
 </style></head><body>
 <div class="stars"></div>
 <div class="frame">
@@ -122,19 +130,22 @@ canvas { position: absolute; inset: 0; width: 440px; height: 440px; display: blo
     <p class="line">${esc(p.line)}</p>
     <div class="foot">${p.badge ? `<span class="badge" style="--d:${DOT[p.badge.kind] || 'var(--mist)'}">${esc(p.badge.label)}</span>` : ''}<span class="url">syberlabs.io${esc(p.path === '/' ? '' : p.path)}</span></div>
   </div>
-  <div class="plate"><div class="ring"></div><canvas id="sigil"></canvas><div class="plate-cap">${esc(p.name ? `${p.name} · de Jong map` : `${p.seed} · de Jong map`)}</div></div>
+  ${p.photoData
+    ? `<div class="plate plate--photo"><img src="${p.photoData}" alt=""><div class="plate-cap">${esc(p.name)}</div></div>`
+    : `<div class="plate"><div class="ring"></div><canvas id="sigil"></canvas><div class="plate-cap">${esc(p.name ? `${p.name} · de Jong map` : `${p.seed} · de Jong map`)}</div></div>`}
 </div>
-<script type="module">${sigil}</script>
+${p.photoData ? '' : `<script type="module">${sigil}</script>`}
 </body></html>`;
 }
 
-async function optimise(file) {
-  if ((await stat(file)).size <= LIMIT) return;
+// A card with a photograph keeps its full colour up to 500 KB: a 256-colour palette speckles a face.
+async function optimise(file, limit = LIMIT) {
+  if ((await stat(file)).size <= limit) return;
   const tmp = `${file}.q.png`;
   for (const colors of [256, 192, 128, 96, 64]) {
     await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', file, '-vf',
       `split[a][b];[a]palettegen=max_colors=${colors}:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a`, tmp]);
-    if ((await stat(tmp)).size <= LIMIT) break;
+    if ((await stat(tmp)).size <= limit) break;
   }
   await writeFile(file, await readFile(tmp));
   await rm(tmp);
@@ -150,7 +161,12 @@ const browser = await chromium.launch({ executablePath: CHROME, args: ['--use-an
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   for (const p of want) {
+    if (p.photo) p.photoData = `data:image/webp;base64,${(await readFile(resolve(root, p.photo))).toString('base64')}`;
     await page.setContent(card(p), { waitUntil: 'load' });
+    if (p.photo) {
+      // a card with a photograph has no sigil to draw: wait for the picture itself
+      await page.waitForFunction(() => { const i = document.querySelector('.plate--photo img'); return i && i.complete && i.naturalWidth > 0; });
+    } else {
     await page.waitForFunction(() => !!window.__sigil);
     await page.evaluate(({ seed, color }) => window.__sigil.draw(document.getElementById('sigil'), seed, { color, animate: false }), { seed: p.seed, color: p.accent });
     // draw() iterates the orbit in a Web Worker and paints on a later frame, so a screenshot taken as it returns can
@@ -161,9 +177,10 @@ try {
       for (let i = 3; i < d.length; i += 4) if (d[i]) return true;
       return false;
     });
+    }
     const file = resolve(root, 'og', `${p.slug}.png`);
     await page.screenshot({ path: file, type: 'png', clip: { x: 0, y: 0, width: 1200, height: 630 } });
-    await optimise(file);
+    await optimise(file, p.photo ? 500 * 1024 : LIMIT);
     console.log(`og/${p.slug}.png  ${Math.round((await stat(file)).size / 1024)} KB`);
   }
 } finally {
