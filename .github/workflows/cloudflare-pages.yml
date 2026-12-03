@@ -200,10 +200,10 @@ jobs:
           test -s dist/research/sybershoke/index.html
           test -s dist/research/sybershoke/report.css
           test -s dist/research/decision-arena/index.html
-          # Driftbench's research note (CLAUDE.md, "Driftbench"): the page, and its statement that no agent has attempted the task.
+          # Driftbench's research note (CLAUDE.md, "Driftbench"): the page, and its statement that no agent has attempted a task.
           test -s dist/research/driftbench/index.html
           test -s dist/research/driftbench/report.css
-          grep -Fq 'No AI agent has attempted the task.' dist/research/driftbench/index.html
+          grep -Fq 'No AI agent has attempted a task.' dist/research/driftbench/index.html
           test -s dist/research/decision-arena/arena.js
           test -s dist/research/decision-arena/data/report.json
           test -s dist/research/decision-arena/data/replay.json

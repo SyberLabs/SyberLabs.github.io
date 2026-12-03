@@ -53,8 +53,8 @@ const pages = [
     // the whole intro when it fits four lines, otherwise its first sentence
     line: p.intro.length > 200 ? p.intro.replace(/\.\s[\s\S]*$/, '.') : p.intro, seed: p.slug, accent: p.accent, badge: p.status, name: p.name,
   })),
-  { slug: 'driftbench', path: '/research/driftbench/', eyebrow: 'Research · Research note · December 2026', headline: 'One task, one grader, six cheats that earned nothing.',
-    line: 'Driftbench: documentation drift as tasks for AI coding agents, graded by fixed rules. Phase 0, on scripted inputs.', seed: 'driftbench', accent: RESEARCH },
+  { slug: 'driftbench', path: '/research/driftbench/', eyebrow: 'Research · Research note · Revision 2', headline: 'Twenty-five tasks, one grader, no reward for a scripted cheat.',
+    line: 'Driftbench: documentation drift as tasks for AI coding agents, graded by fixed rules. 24 tasks written by a task factory.', seed: 'driftbench', accent: RESEARCH },
   { slug: 'jev-execution', path: '/research/jev-execution/', eyebrow: 'Research · Technical report · September 2026', headline: 'What runs after an AI model chooses.',
     line: 'GrokCell Execution: a Python and SQLite prototype that enforces permissions and budgets after a model’s choice, with crash-recovery tests.', seed: 'jev-execution', accent: RESEARCH },
   { slug: 'sybershoke', path: '/research/sybershoke/', eyebrow: 'Research · Research note · Revision 2', headline: 'Fault-injection tests for multi-agent systems.',
