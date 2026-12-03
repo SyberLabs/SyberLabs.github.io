@@ -1,15 +1,18 @@
-// The duel relay for PSYCHO SYBER: ARENA: a Worker on syberlabs.io/duel/* and one Durable Object per duel.
+// The relay for PSYCHO SYBER: ARENA: a Worker on syberlabs.io/duel/* and one Durable Object per room. A room is a
+// duel, for two players (room.js), or a brawl, for two to six (brawl.js).
 // The game's page opens a WebSocket here; the Worker checks where the request came from, counts it against the
-// caller's address for a minute, and hands it to the room named by the duel's code. The room's rules are room.js.
-// Nothing is stored: a room lives in memory while a player is connected, and the Worker writes no log.
+// caller's address for a minute, and hands it to the room named by the code. Nothing is stored: a room lives in
+// memory while a player is connected, and the Worker writes no log.
 //
-//   GET /duel/new            (WebSocket)  open a room and take its first seat; the welcome carries the code
-//   GET /duel/join/CODE      (WebSocket)  take the second seat
+//   GET /duel/new            (WebSocket)  open a duel and take its first seat; the welcome carries the code
+//   GET /duel/brawl          (WebSocket)  open a brawl and take its first seat; the welcome carries the code
+//   GET /duel/join/CODE      (WebSocket)  take a free seat in the room with that code, duel or brawl
 //   GET /duel/join/CODE?t=…  (WebSocket)  come back to a seat after a dropped connection
 //
 // A browser cannot read the status of a refused WebSocket, so every refusal after the origin check is sent as a
 // message, ["e", why], on a socket that is then closed.
 import { Room, makeCode } from './room.js';
+import { Brawl } from './brawl.js';
 
 const plain = (body, status) => new Response(body, { status, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
 
@@ -21,7 +24,7 @@ function refuse(why, code) {
 
 export default {
   async fetch(request, env) {
-    const url = new URL(request.url), m = /^\/duel\/(?:(new)|join\/([A-HJ-NP-Z2-9]{6}))$/.exec(url.pathname);
+    const url = new URL(request.url), m = /^\/duel\/(?:(new|brawl)|join\/([A-HJ-NP-Z2-9]{6}))$/.exec(url.pathname);
     if (!m) return plain('Not found', 404);
     if (request.method !== 'GET' || (request.headers.get('Upgrade') || '').toLowerCase() !== 'websocket') return plain('This address takes WebSocket connections from the game page.', 426);
     const allowed = String(env.ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -35,7 +38,7 @@ export default {
     if (m[1]) {
       for (let i = 0; i < 5; i++) {
         const code = makeCode(crypto.getRandomValues(new Uint8Array(6)));
-        const res = await env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(new Request('https://room/new/' + code, request));
+        const res = await env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(new Request('https://room/' + m[1] + '/' + code, request));
         if (res.status !== 409) return res;
       }
       return refuse('busy', 4429);
@@ -49,23 +52,28 @@ export default {
 export class DuelRoom {
   constructor() {
     this.ticker = null;
-    this.room = new Room({
+    const io = {
       now: () => Date.now(),
       later: (ms, fn) => { const t = setTimeout(fn, ms); return () => clearTimeout(t); },
       token: () => [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join(''),
-    });
+    };
+    // one object serves one code, and a code is a duel or a brawl, never both at once
+    this.duel = new Room(io); this.brawl = new Brawl(io);
   }
+  get room() { return this.brawl.open ? this.brawl : this.duel; }
   async fetch(request) {
     const url = new URL(request.url), [, kind, code] = url.pathname.split('/');
-    if (kind === 'new' && this.room.open) return new Response('in use', { status: 409 });
+    const fresh = kind === 'new' || kind === 'brawl';
+    if (fresh && this.room.open) return new Response('in use', { status: 409 });
+    const room = kind === 'brawl' ? this.brawl : kind === 'new' ? this.duel : this.room;
     const pair = new WebSocketPair(), client = pair[0], server = pair[1];
     server.accept();
     const conn = { send: s => { try { server.send(s); } catch (e) { } }, close: (c, why) => { try { server.close(c, why); } catch (e) { } } };
-    server.addEventListener('message', ev => { if (typeof ev.data === 'string') this.room.message(conn, ev.data); else conn.close(4400, 'text only'); });
-    const gone = () => this.room.leave(conn);
+    server.addEventListener('message', ev => { if (typeof ev.data === 'string') room.message(conn, ev.data); else conn.close(4400, 'text only'); });
+    const gone = () => room.leave(conn);
     server.addEventListener('close', gone); server.addEventListener('error', gone);
-    if (kind === 'new') this.room.create(conn, code); else this.room.join(conn, url.searchParams.get('t') || '');
-    if (!this.ticker) this.ticker = setInterval(() => { this.room.tick(); if (!this.room.open) { clearInterval(this.ticker); this.ticker = null; } }, 5000);
+    if (fresh) room.create(conn, code); else room.join(conn, url.searchParams.get('t') || '');
+    if (!this.ticker) this.ticker = setInterval(() => { this.duel.tick(); this.brawl.tick(); if (!this.duel.open && !this.brawl.open) { clearInterval(this.ticker); this.ticker = null; } }, 5000);
     return new Response(null, { status: 101, webSocket: client });
   }
 }

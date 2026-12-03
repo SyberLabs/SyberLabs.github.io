@@ -342,9 +342,10 @@ its Studio part link to it.
 ## PSYCHO SYBER: ARENA
 
 Since November 19, 2026 the site carries a second game at `/psycho-syber/arena/` (`psycho-syber/arena/`): a
-first-person arena in 3D with the same two forms, Psycho and Syber, changed with Q. It has two modes: Waves, for one
-player, and the Duel, for two players in two browsers. The owner chose its name, its place under `/psycho-syber/`
-and its two modes on that day. "The game" on the game's page links to it. The header, the Menu, the homepage, the
+first-person arena in 3D with the same two forms, Psycho and Syber, changed with Q. It has three modes: Waves, for one
+player, the Duel, for two players in two browsers, and the Brawl, for two to six. The owner chose its name, its place
+under `/psycho-syber/` and its first two modes on that day, and asked for the third on December 2, 2026 ("users can
+create a session and send links to their friends to join the same lobby and play against each other"). "The game" on the game's page links to it. The header, the Menu, the homepage, the
 overview page and that game's title do not: one more button on the title pushes its words off a phone's screen.
 
 - It is a separate game. PSYCHO SYBER's rules about stages, scripted runs, the Atlas marks, music and the narrator do
@@ -359,8 +360,8 @@ overview page and that game's title do not: one more button on the title pushes 
   three.js r160 as npm publishes it, with its licence beside it. The test checks the library's hash: replace the
   file whole or not at all. Write the page's links without a `?v=` token: `scripts/stamp.mjs` stamps
   all of them, where on the first game's page it stamps only the links to the site's shared files.
-- The Duel goes through a relay of ours, `workers/duel/`: a Cloudflare Worker named `syberlabs-duel` on the route
-  `syberlabs.io/duel/*`, with one Durable Object per duel. Each browser opens one WebSocket to it; the two browsers
+- The Duel and the Brawl go through a relay of ours, `workers/duel/`: a Cloudflare Worker named `syberlabs-duel` on the
+  route `syberlabs.io/duel/*`, with one Durable Object per room (a duel or a brawl). Each browser opens one WebSocket to it; the two browsers
   never connect to each other. This is the second design. The first (November 19) was a direct WebRTC link with no
   server, opened by an invite link and a reply link; on November 20 the owner found that his network refused it and
   asked for a design that plays on any network. Do not bring back a direct link, a STUN or TURN server, or a
@@ -368,34 +369,55 @@ overview page and that game's title do not: one more button on the title pushes 
 - The game talks to syberlabs.io only. The script builds the relay's address from the page's own origin and names no
   other; `window.__arenaRelay` is read only on a page served from `localhost` or `127.0.0.1`, for the browser test.
   The relay is not part of the Pages project: `dist/` holds none of it, and a preview copy of the site has no duel.
-- The game contacts nothing until the visitor presses `Start a duel` or `Join`, and the page says it in those words
-  (Cloudflare's script, above, reports the page view like on any page). Opening a duel's link (`#j=CODE`) only shows
-  its code. Keep it so.
+- The game contacts nothing until the visitor presses `Start a duel`, `Open a lobby` or `Join`, and the page says it
+  in those words (Cloudflare's script, above, reports the page view like on any page). Opening a duel's link
+  (`#j=CODE`) or a brawl's (`#b=CODE`) only shows its code. Keep it so.
 - The relay keeps what decides a duel: the countdown, both players' health, the rounds and the score. Each browser
   still reports its own hits; the relay counts them only in a live round and caps one hit and one second of hits
   (`LIMITS` in `workers/duel/room.js`). It does not check aim, and the page says so. Do not move a decision about
   health, a round or the score back into the browser.
+- The Brawl is a room with six seats and a lobby (`workers/duel/brawl.js`; the game's block "brawl: two to six
+  players"). Every player joins with one code or link, any of them starts a match once two are in, and a player who
+  joins while a match is on enters it. The relay keeps the clock, each player's health, form and knockouts, who is in
+  play, and the list of blocks broken in the match, which it sends to a player who joins late. A knockout scores for
+  the player whose hit took the other's health to zero; the first to eight wins, or the most after six minutes, and
+  a shared first place is a tie. The page states each of these numbers and `arena.mjs` fails if the page, the game
+  and the relay disagree on them.
+- In a brawl forms are locked, as in a duel: the relay gives each seat a form, and a knocked-out player comes back
+  three seconds later in the other. Do not let a player change form in a brawl without the owner's direction: a
+  change of form damages everyone within reach with no aim, and it has not been tuned against players
+  (`psycho-syber/README.md`, "The brawl", has this and the other decisions).
+- A brawl has no names and no chat: players are Player 1 to Player 6, in the order they joined, and the page says so.
+  Do not add a name field, a chat or any other text one visitor types for another to read.
 - The relay stores nothing and writes no log: no `console`, no storage, no database, no observability in its
   config. It takes requests only with the site's origin (`ORIGINS` in its `wrangler.toml`), and counts new duels
-  and joins per network address for a minute with Cloudflare's rate limiter. "What is sent" on the page and "Game
-  duels" on `/privacy/` say all of this. A change to what is sent, kept or counted changes the relay, the page and
+  and joins per network address for a minute with Cloudflare's rate limiter. "What is sent" and "What is sent in a brawl" on the page and "Game
+  duels and brawls" on `/privacy/` say all of this. A change to what is sent, kept or counted changes the relay, the page and
   `/privacy/` in the same commit; `arena.mjs` fails if the three disagree on the points it can read.
-- A duel's code is six characters from 32 that leave out I, O, 0 and 1. A room waits ten minutes for its
-  second player and lives 45 minutes at most. A dropped connection keeps its seat for twelve seconds, and the page
-  takes it back with the token its welcome carried.
+- A room's code is six characters from 32 that leave out I, O, 0 and 1. A duel waits ten minutes for its second
+  player, a brawl's lobby is closed after ten minutes with no match on, and any room lives 45 minutes at most. A
+  dropped connection keeps its seat for twelve seconds, and the page takes it back with the token its welcome
+  carried. After that a duel ends, and a brawl frees the seat and goes on; with one player left its match stops and
+  the lobby stays open.
 - A duel does not pause, because one browser cannot stop the other's game. In a duel the panel says the duel goes on,
   that the player stands still and can be hit, and that the next round closes it. Never show "Paused." over a duel.
+  A brawl is the same, in its own words.
 - Waves sends nothing. The best score and the aim speed are `localStorage` keys that begin `psycho-syber.arena.`.
 - While a game is on, the stage covers the whole screen, the header included (`run` on `#ar-stage`). Pause and the
-  two end panels have `Leave the game`, which brings the page back: keep menu, privacy and account access one tap
+  end panels have `Leave the game`, which brings the page back: keep menu, privacy and account access one tap
   from Pause.
-- The page says what has not been tested. Keep those lines true: when two people have played a duel through the
-  relay on Cloudflare, on a phone or in another browser, change the line that says they have not.
+- The page says what has not been tested. Keep those lines true: when people have played a duel or a brawl through
+  the relay on Cloudflare, on a phone or in another browser, change the line that says they have not.
+- On December 2, 2026 the relay had never been published: every run of the Duel relay workflow had failed, the last
+  two because the Cloudflare token could not edit Workers scripts, and `syberlabs.io/duel/new` returned the site's
+  404 page. Neither the Duel nor the Brawl starts on the live site until a run of that workflow succeeds
+  (`workers/duel/README.md`, "Deploying"). Remove this bullet when one has.
 - CI runs `node psycho-syber/test/arena.mjs` (the page holds every element the script looks up; the rules above;
-  the game and the relay agree on version, codes and refusals) and `node --test workers/duel/room.test.mjs` (the
-  room's rules, with a clock the test moves), and bundles the relay. `psycho-syber/test/arena-browser.mjs` plays a
-  wave at a desktop and a phone width and a duel through the real Worker under `wrangler dev`; CI has no browser, so
-  run it by hand after a change to `game.js` or `workers/duel/` and put what it printed in the pull request.
+  the game and the relay agree on version, codes, refusals and the brawl's numbers), `node --test
+  workers/duel/room.test.mjs` and `node --test workers/duel/brawl.test.mjs` (the rules of a duel and of a brawl, with
+  a clock the test moves), and bundles the relay. `psycho-syber/test/arena-browser.mjs` plays a wave at a desktop and
+  a phone width, and a brawl and a duel through the real Worker under `wrangler dev`; CI has no browser, so run it
+  by hand after a change to `game.js` or `workers/duel/` and put what it printed in the pull request.
 - The relay is deployed by `.github/workflows/duel-relay.yml`, not by the Pages workflow, so a relay that cannot
   deploy never holds back the site. `workers/duel/README.md` has the messages, the limits and how to deploy.
 - The page's first section names the four products and Lacuna Institute. With reduced motion the picture behind the

@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#02070a">
-  <meta name="description" content="A first-person browser game from SyberLabs in 3D, with two forms, Psycho and Syber. Waves for one player, and a Duel for two browsers that connect directly.">
+  <meta name="description" content="A first-person browser game from SyberLabs in 3D, with two forms, Psycho and Syber. Waves for one player, a Duel for two players and a Brawl for up to six, each in their own browser.">
   <link rel="canonical" href="https://syberlabs.io/psycho-syber/arena/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PSYCHO SYBER: ARENA | SyberLabs">
-  <meta property="og:description" content="A first-person browser game from SyberLabs in 3D, with two forms, Psycho and Syber. Waves for one player, and a Duel for two browsers that connect directly.">
+  <meta property="og:description" content="A first-person browser game from SyberLabs in 3D, with two forms, Psycho and Syber. Waves for one player, a Duel for two players and a Brawl for up to six, each in their own browser.">
   <meta property="og:url" content="https://syberlabs.io/psycho-syber/arena/">
   <meta property="og:image" content="https://syberlabs.io/og/psycho-syber.png?v=20261118a">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PSYCHO SYBER: ARENA | SyberLabs">
-  <meta name="twitter:description" content="A first-person browser game from SyberLabs in 3D, with two forms, Psycho and Syber. Waves for one player, and a Duel for two browsers that connect directly.">
+  <meta name="twitter:description" content="A first-person browser game from SyberLabs in 3D, with two forms, Psycho and Syber. Waves for one player, a Duel for two players and a Brawl for up to six, each in their own browser.">
   <meta name="twitter:image" content="https://syberlabs.io/og/psycho-syber.png?v=20261118a">
   <link rel="icon" href="/favicon-32x32.png?v=prism" type="image/png" sizes="32x32">
   <link rel="preload" href="/fonts/v1/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -89,7 +89,7 @@
 
           <div class="ar-sec on" id="ar-s-start">
             <p class="ar-lede">You fight as two forms, Psycho and Syber, and change between them at any moment. The walls and floors break.</p>
-            <p class="ar-actions"><button class="sy-btn sy-btn--solid" id="ar-gowave" type="button" disabled>Waves</button><button class="sy-btn sy-btn--line" id="ar-goduel" type="button" disabled>Duel</button><a class="sy-btn sy-btn--ghost" href="/psycho-syber/">The first game</a></p>
+            <p class="ar-actions"><button class="sy-btn sy-btn--solid" id="ar-gowave" type="button" disabled>Waves</button><button class="sy-btn sy-btn--line" id="ar-goduel" type="button" disabled>Duel</button><button class="sy-btn sy-btn--line" id="ar-gobrawl" type="button" disabled>Brawl</button><a class="sy-btn sy-btn--ghost" href="/psycho-syber/">The first game</a></p>
             <p class="ar-keys ar-for-keys">W A S D move · mouse aims and fires · right click is the ability · Space jumps · Shift dashes · Q changes form</p>
             <p class="ar-keys ar-for-touch">Left thumb moves. Right thumb aims. A game takes the whole screen.</p>
             <p class="ar-keys" id="ar-nogl" hidden>This browser did not start WebGL, so the game cannot run here.</p>
@@ -140,6 +140,36 @@
             <dl class="ar-stats"><div><dt>You</dt><dd id="ar-de-me">0</dd></div><div><dt>Rival</dt><dd id="ar-de-them">0</dd></div></dl>
             <p class="ar-actions"><button class="sy-btn sy-btn--solid" id="ar-de-again" type="button">Rematch</button><button class="sy-btn sy-btn--line" id="ar-de-title" type="button">Leave the game</button></p>
           </div>
+
+          <div class="ar-sec" id="ar-s-brawl">
+            <p class="ar-lede">Two to six players, each in their own browser, all against all. The first to make eight knockouts wins, or the player with the most after six minutes.</p>
+            <div class="ar-step" id="ar-brawl-start">
+              <p class="ar-actions"><button class="sy-btn sy-btn--solid" id="ar-brawl-make" type="button">Open a lobby</button></p>
+              <p class="ar-row"><label for="ar-brawl-in">Or join one with its code</label><input class="ar-code-in" id="ar-brawl-in" type="text" inputmode="text" maxlength="80" placeholder="K7M2QX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="sy-btn sy-btn--line" id="ar-brawl-answer" type="button">Join</button></p>
+            </div>
+            <div class="ar-step" id="ar-brawl-got" hidden>
+              <p class="ar-note">You opened a link to a brawl. Its code is <b class="ar-code-inline" id="ar-brawl-got-code"></b>.</p>
+              <p class="ar-actions"><button class="sy-btn sy-btn--solid" id="ar-brawl-accept" type="button">Join the brawl</button></p>
+            </div>
+            <div class="ar-step" id="ar-brawl-lobby" hidden>
+              <p class="ar-note">The lobby's code</p>
+              <p class="ar-code" id="ar-brawl-code" aria-live="polite"></p>
+              <p class="ar-row"><label for="ar-brawl-invite">Send the others the code, or this link</label><input id="ar-brawl-invite" type="text" readonly><button class="sy-btn sy-btn--line" id="ar-brawl-copy" type="button">Copy</button><button class="sy-btn sy-btn--line" id="ar-brawl-share" type="button">Share</button></p>
+              <p class="ar-note" id="ar-brawl-count" aria-live="polite"></p>
+              <ul class="ar-roster" id="ar-brawl-roster"></ul>
+              <p class="ar-actions"><button class="sy-btn sy-btn--solid" id="ar-brawl-go" type="button" disabled>Start the match</button></p>
+              <p class="ar-note">Any player in the lobby can start the match. A player who joins after that enters it. Keep this tab open.</p>
+            </div>
+            <p class="ar-status" id="ar-brawl-status" role="status"></p>
+            <p class="ar-actions"><button class="sy-btn sy-btn--ghost" id="ar-brawl-back" type="button">Back</button><a class="sy-btn sy-btn--ghost" href="#sent-brawl">What is sent</a></p>
+          </div>
+
+          <div class="ar-sec" id="ar-s-brawlend">
+            <p class="ar-lede" id="ar-be-lede"></p>
+            <ol class="ar-roster ar-board" id="ar-be-board"></ol>
+            <p class="ar-actions"><button class="sy-btn sy-btn--solid" id="ar-be-again" type="button">Play again</button><button class="sy-btn sy-btn--line" id="ar-be-title" type="button">Leave the game</button></p>
+            <p class="ar-note" id="ar-be-status" role="status"></p>
+          </div>
         </div>
       </div>
     </section>
@@ -148,7 +178,7 @@
       <section aria-labelledby="game-title">
         <p class="sy-eyebrow">SyberLabs / Game</p>
         <h2 id="game-title">The game</h2>
-        <p>PSYCHO SYBER: ARENA is a first-person game in 3D that runs in this page. It has two modes. Waves is for one player. The Duel is for two players in two browsers. It is a second game beside <a href="/psycho-syber/">PSYCHO SYBER</a>, the side-scrolling stealth game, and it uses the same two forms.</p>
+        <p>PSYCHO SYBER: ARENA is a first-person game in 3D that runs in this page. It has three modes. Waves is for one player. The Duel is for two players in two browsers. The Brawl is for two to six players, each in their own browser. It is a second game beside <a href="/psycho-syber/">PSYCHO SYBER</a>, the side-scrolling stealth game, and it uses the same two forms.</p>
         <p>The arena, its enemies and the Kernel are invented. SyberLabs makes software for checking AI's work: <a href="/projects/syberwork/">SyberWork</a>, <a href="/projects/attest/">Attest</a>, <a href="/projects/rise/">RISE</a> and <a href="/projects/flyspace/">FLYSPACE</a>. <a href="/lacuna/">Lacuna Institute</a> is its research institute.</p>
       </section>
 
@@ -193,7 +223,7 @@
           <li>Your browser sends the relay your position and aim 30 times a second, your shots, the hits you report and the blocks you break. The relay passes them to your rival's browser.</li>
           <li>The relay keeps the countdown, both players' health, the rounds and the score while the duel lasts.</li>
           <li>The relay writes no log and stores nothing. When both players have left, the duel is gone.</li>
-          <li>To limit abuse, the relay counts for one minute at a time how many duels are started and joined from one network address, and refuses more than 6 new duels or 30 joins.</li>
+          <li>To limit abuse, the relay counts for one minute at a time how many duels and lobbies are opened and joined from one network address, and refuses more than 6 new ones or 30 joins.</li>
           <li>The code is all that lets someone into your duel. Anyone who has it can take the second place, so send it only to the person you are playing.</li>
         </ul>
         <h3 class="ps-sub">Limits of the Duel</h3>
@@ -201,6 +231,34 @@
           <li>Each browser reports its own hits. The relay counts hits only while a round is live and caps the damage of one hit and of one second of hits. It does not check aim, so a player who alters the game can still cheat within those caps.</li>
           <li>What you see of your rival is a tenth of a second old, plus the delay of both players' connections to the relay.</li>
           <li>A script has played the Duel between two copies of headless Chrome, through a copy of the relay on the same machine: a duel to five rounds, a rematch, a connection that dropped and came back, and a player who left. Two people have not yet played it through the relay on Cloudflare, and it has not been tried on a phone or in Firefox or Safari.</li>
+        </ul>
+      </section>
+
+      <section id="brawl" aria-labelledby="brawl-title">
+        <h2 id="brawl-title">The Brawl</h2>
+        <p>Two to six players, each in their own browser, fight all against all in the arena that Waves uses. Taking a player's health to zero is a knockout. The first player to make eight knockouts wins. If nobody has after six minutes, the player with the most wins, and a shared first place is a tie.</p>
+        <p>You cannot change form in a brawl. Each player starts as Psycho or Syber. A player who is knocked out comes back three seconds later in the other form, at the start farthest from the other players, and cannot be hit for a second and a half. Blocks stay broken until the next match.</p>
+        <p>A brawl does not pause. P or Esc opens the panel: while it is open you stand still and the others can still hit you.</p>
+        <h3 class="ps-sub">Starting one</h3>
+        <ol>
+          <li>One player presses Brawl, then Open a lobby. The page shows a code of six letters and digits, and a link that carries it.</li>
+          <li>They send the code or the link to the others, by any message app or aloud.</li>
+          <li>Each of the others opens the link and presses Join the brawl, or presses Brawl on this page and types the code. The lobby lists the players as Player 1 to Player 6, in the order they joined. The game asks for no name.</li>
+          <li>Any player in the lobby presses Start the match once two are in. A player who joins after that enters the match that is on.</li>
+        </ol>
+        <p>After a match any player can start the next one. A lobby with no match on for ten minutes is closed, and any lobby is closed 45 minutes after it was opened. If your connection drops, the page tries for twelve seconds to take your place back; after that your place is free and the others play on. When one player is left, the match stops and the lobby stays open.</p>
+        <h3 class="ps-sub" id="sent-brawl">What is sent in a brawl</h3>
+        <p>A brawl goes through the relay the Duel uses. <a href="#sent">What is sent</a> in a duel is sent in a brawl, with three differences.</p>
+        <ul>
+          <li>Your browser sends your position and aim 20 times a second, and the relay passes them to every other player in the lobby.</li>
+          <li>The relay keeps the clock, each player's health, form and knockouts, and the list of blocks broken in the match, which it sends to a player who joins late. It keeps them in memory while the lobby is open. When the last player has left, the lobby is gone.</li>
+          <li>Anyone who has the code can take a free place in the lobby, so send it only to the people you are playing.</li>
+        </ul>
+        <h3 class="ps-sub">Limits of the Brawl</h3>
+        <ul>
+          <li>Each browser reports its own hits, and the relay caps them as it does in a duel. A player who alters the game can still cheat within those caps.</li>
+          <li>The game has no names and no chat. Players are numbers.</li>
+          <li>A script has played the Brawl among copies of headless Chrome, through a copy of the relay on the same machine: a lobby of three, a match to eight knockouts, a fourth player who joined while the match was on, a connection that dropped and came back, players who left, a second match, and a player on a phone-sized screen. People have not yet played it through the relay on Cloudflare, and it has not been tried on a phone or in Firefox or Safari.</li>
         </ul>
       </section>
 
@@ -216,7 +274,7 @@
             <tr><th scope="row">Space</th><td>Jump, and kick off a wall</td><td>Jump, and once more in the air</td></tr>
             <tr><th scope="row">Shift</th><td>Blink</td><td>Ram</td></tr>
             <tr><th scope="row">Q, E, Tab, the wheel or a middle click</th><td colspan="2">Change form</td></tr>
-            <tr><th scope="row">P or Esc</th><td colspan="2">Pause in Waves, or open the panel in a duel. Enter goes back.</td></tr>
+            <tr><th scope="row">P or Esc</th><td colspan="2">Pause in Waves, or open the panel in a duel or a brawl. Enter goes back.</td></tr>
           </tbody>
         </table>
         <h3 class="ps-sub">On a phone or tablet</h3>
@@ -231,7 +289,7 @@
           <li>When frames slow down the game turns off its glow, and then lowers its resolution. Pause has a button for the glow.</li>
           <li>With reduced motion set on your device, the picture behind the title holds still. A game in play moves as usual.</li>
           <li>Sound is synthesised in the browser and starts when a game starts. Pause has a button to turn it off.</li>
-          <li>Two <a href="https://github.com/SyberLabs/SyberLabs.github.io/tree/main/workers/duel" rel="noopener">scripted checks</a> run on every change to the site. One plays the relay's rules: rounds, health, the caps and dropped connections. The other checks that this page and the game's script agree. The checks that play a wave and a duel in a browser are run by hand.</li>
+          <li>Three <a href="https://github.com/SyberLabs/SyberLabs.github.io/tree/main/workers/duel" rel="noopener">scripted checks</a> run on every change to the site. Two play the relay's rules, for a duel and for a brawl: rounds, knockouts, health, the caps and dropped connections. The third checks that this page and the game's script agree. The checks that play a wave, a duel and a brawl in a browser are run by hand.</li>
         </ul>
       </section>
     </div>
