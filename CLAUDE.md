@@ -438,9 +438,11 @@ Parade. The header's `Games` item and the Menu (under Company, before PSYCHO SYB
 - The top of the page plays Stampede, the SyberZoo Parade's opening, by the owner's direction on December 2 ("i dont
   want a still as banner i wanted the full sequence"). It is one 29.5-second loop recorded from the Parade frame by
   frame under a stepped clock (`tools/parade/record.py` in SyberLabs/games): `games/media/stampede-v1.mp4` (1600 by
-  640) and, for screens 640px wide and narrower, `stampede-square-v1.mp4` (960 by 960), for which the Parade lays the
-  scene out again. Each is H.264 at CRF 30, about 3 MB; the posters are `games/img/stampede.webp` and
-  `stampede-square.webp`. `games/games.js` adds the clip over the poster only when motion is allowed and the visitor
+  640) and, for screens 640px wide and narrower, `stampede-square-v2.mp4` (1080 by 1080), for which the Parade lays the
+  scene out again. The square cut is recorded on a 640px stage and scaled down: the Parade draws its cast at a fixed
+  size, and the first cut, on a 480px stage, piled the herd onto the title on a phone (the owner, December 2: "the
+  density of the dinosaurs is a bit too high"). Both cuts have the same 24 dinosaurs. Each is H.264 at CRF 30, about
+  3 MB; the posters are `games/img/stampede.webp` and `stampede-square-v2.webp`. `games/games.js` adds the clip over the poster only when motion is allowed and the visitor
   has not asked to save data, plays it only while it is on screen, and has a pause button. Without it, with reduced
   motion and before the clip plays, the poster shows the finished title. When the Parade's opening changes, record it
   again and give the files a new version in their names.
