@@ -9,9 +9,9 @@ import { pathToFileURL } from 'node:url';
 import { header, footer } from '../projects/project-template.js';
 import { nav } from '../projects/site-data.js';
 
-const pages = ['404.html', 'mateo/index.html', 'approach/index.html', 'factory/index.html', 'stack/index.html', 'jev/index.html', 'kev/index.html', 'privacy/index.html',
-  'rise-demo/index.html', 'services/index.html', 'plus/index.html', 'research/index.html', 'research/jev-execution/index.html', 'research/sybershoke/index.html',
-  'research/decision-arena/index.html', 'research/driftbench/index.html',
+const pages = ['404.html', 'mateo/index.html', 'factory/index.html', 'stack/index.html', 'privacy/index.html',
+  'rise-demo/index.html', 'services/index.html', 'research/index.html', 'research/jev-execution/index.html', 'research/sybershoke/index.html',
+  'research/driftbench/index.html',
   'projects/rise/index.html', 'psycho-syber/index.html', 'psycho-syber/arena/index.html', 'tycoon/orientation/index.html',
   'consult/index.html', 'consult/sent/index.html'];
 

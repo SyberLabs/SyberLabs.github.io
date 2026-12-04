@@ -450,7 +450,7 @@ export const STAGES = [
     bg: 'works', persona: 'syber', ...works(),
   },
   {
-    id: 'record', name: 'THE RECORD', project: 'Lacuna Institute', href: '/lacuna/',
+    id: 'record', name: 'THE RECORD', project: 'Lacuna Institute', href: '',
     line: 'An atlas of places where the historical record goes quiet.',
     intro: ['The Patron sells | what the Visitors took.', 'The viewing is open.', 'Each lot | carries a record.', 'Find every gap | before the sale closes.'],
     bg: 'vault', persona: 'syber', timer: 240, needs: 'evidence', ...record(),

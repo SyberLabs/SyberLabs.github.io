@@ -1,8 +1,8 @@
 # SyberLabs
 
-> SyberLabs makes software for checking AI’s work. SyberWork tests AI-written code changes before a person approves them. Attest runs every step in your docs. RISE is a reading app. FLYSPACE shows which data fed each AI answer. Also: AI consulting, custom builds and design partnerships. Lacuna Institute is its research institute. Founded by Mateo Robles.
+> SyberLabs makes software for checking AI’s work. SyberWork tests AI-written code changes before a person approves them. Attest runs every step in your docs. RISE is a reading app. FLYSPACE shows which data fed each AI answer. Also: AI consulting, custom builds and design partnerships. Founded by Mateo Robles.
 
-> **RISE and AI models:** since RISE #294 the RISE server calls no model. An AI reading request runs on the reader’s own connection: hosted Jev through the reader’s OpenRouter account, or a pinned Kev-4B on the reader’s machine (`/kev/` on the site). local Kev did not meet RISE’s bar in internal checks on RISE’s evaluations (RISE `docs/product/tasks/SCR-004.json`), and there is no production Kev deployment, by design. Once the reader connects, RISE’s visual direction sends sections of the reading text to that connection.
+> **RISE and AI models:** since RISE #294 the RISE server calls no model. An AI reading request runs on the reader’s own connection: hosted Jev through the reader’s OpenRouter account, or a pinned Kev-4B on the reader’s machine. local Kev did not meet RISE’s bar in internal checks on RISE’s evaluations (RISE `docs/product/tasks/SCR-004.json`), and there is no production Kev deployment, by design. Once the reader connects, RISE’s visual direction sends sections of the reading text to that connection.
 
 This file is generated from the site’s own data (projects/site-data.js in github.com/SyberLabs/SyberLabs.github.io) by scripts/llms.mjs. Each project line carries a "Reflects" stamp: the repository commit and date its claims were checked against. Every project claim is taken from its repository at the commit named in `reflects` or its public page. Evidence states: implemented (the behaviour exists in code), tested (a named test exercises it), measured (numbers exist under stated conditions), deployed (it runs somewhere people can reach). Nothing is promoted from one state to the next by wording.
 
@@ -57,26 +57,18 @@ This file is generated from the site’s own data (projects/site-data.js in gith
 
 ## Research
 
-- [Research index](https://syberlabs.io/research/): Every SyberLabs research artifact on one page: four reports and notes on this site, two RISE status pages, five working papers in SyberLabs/papers and two Lacuna Institute pages. Each card states the claim, the evidence state it has reached, what it does not establish, the date and the source.
+- [Research index](https://syberlabs.io/research/): Every SyberLabs research artifact on one page: three reports and notes on this site and two working papers in SyberLabs/papers. Each card states the claim, the evidence state it has reached, what it does not establish, the date and the source.
 - [Driftbench](https://syberlabs.io/research/driftbench/): Research note on Driftbench: a disagreement between a project’s documentation and its program becomes a task for an AI coding agent, graded by fixed rules. Revision 2: 25 tasks, 24 of them written by a task factory, and a grader that gave reward 1 to each reference fix and 0 to every scripted cheat. No agent has attempted a task yet.
-- [VERTICAL](https://syberlabs.io/vertical/): VERTICAL: an interactive 20-slide briefing on the intelligence explosion by SyberLabs, combining November 2026 empirical measurements, twelve live browser simulations, generative audio and cited sources.
-- [Lacuna Institute](https://syberlabs.io/lacuna/): Lacuna Institute, part of SyberLabs: an atlas of places where the historical record goes quiet.
-- [Paracas bundles](https://syberlabs.io/lacuna/research/paracas-bundles/): A census of the Paracas Necropolis (Wari Kayan) mummy bundles that published sources show leaving Peru, with destinations, current holders and graded sources. Version 1.0.
 
 ## Company
 
 - [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, founder of SyberLabs, runs teams of AI coding agents: he decides what they build and tests what comes back before it merges. He directed three agents to build PorchLight in an afternoon, and RISE’s Composer, the feature he owned, is live in beta. B.S. Computer Science, Santa Clara University. Open to full-time roles in the San Francisco Bay Area.
-- [Overview](https://syberlabs.io/overview/): SyberLabs makes software for checking AI’s work. SyberWork tests AI-written code changes before a person approves them. Attest runs every step in your docs. RISE is a reading app. FLYSPACE shows which data fed each AI answer. Also: AI consulting, custom builds and design partnerships. Lacuna Institute is its research institute.
+- [Overview](https://syberlabs.io/overview/): SyberLabs makes software for checking AI’s work. SyberWork tests AI-written code changes before a person approves them. Attest runs every step in your docs. RISE is a reading app. FLYSPACE shows which data fed each AI answer. Also: AI consulting, custom builds and design partnerships.
 - [Consulting and partnerships](https://syberlabs.io/services/): AI consulting, custom builds and design partnerships from SyberLabs. We build agent systems in which software runs the checks, every step is logged in a signed record and a person approves before anything ships.
 - [Games](https://syberlabs.io/games/): The SyberLabs games: four that play in the browser now (SYBER TYCOON, PSYCHO SYBER, PSYCHO SYBER: ARENA and SYBERVERSE) and four still in development.
-- [PSYCHO SYBER](https://syberlabs.io/psycho-syber/): A SyberLabs browser stealth game: a stage each for Attest, RISE, FLYSPACE, SyberWork and Lacuna Institute, and a sixth with no exit. Keyboard, mouse or touch.
-- [Satisfactions](https://syberlabs.io/satisfactions/): Satisfactions: a playlist of small, tactile, finishable things. Fifteen in three rounds. Comb sand and set stones, wash stone, pop a sheet, shave soap, set an inlay; peel a film, pour a tray full, topple a line of tiles, coil a rope, pull three zips shut; then ring a plate until its sand draws a figure, gather ferrofluid with a magnet, let ink bloom on water, still a pool, smooth silk. Do them by hand or watch them done perfectly.
-- [SYBER TYCOON](https://syberlabs.io/tycoon/): SYBER TYCOON: an isometric browser game about running an AI lab with machine elves, an agent swarm and a cat. Runs in the browser and saves progress on this device only.
-- [Fishtanks](https://syberlabs.io/fishtanks/): SyberLabs Fishtanks: interactive digital tanks, each about one deep concept, with one gesture and a world that develops over minutes. Elan, Turritopsis and Strata, and the short film The Generative Principle.
 
 ## Account
 
-- [Subscriber account](https://rise.syberlabs.io/plus/): Existing RISE subscribers
 - [Privacy](https://syberlabs.io/privacy/): What syberlabs.io does with visitor data: a static site with no accounts or cookies for visitors, one consultation form that emails the SyberLabs inbox and keeps nothing, page views counted by Cloudflare Web Analytics, and an invite-only staff sign-in.
 
 ## Design system
@@ -87,7 +79,6 @@ This file is generated from the site’s own data (projects/site-data.js in gith
 ## How we build
 
 - [The factory](https://syberlabs.io/factory/): How SyberWork handles one code change: an AI agent proposes it as a Git commit, SyberWork runs every check on that exact commit, rules and a person approve it, and each step is logged in a signed record.
-- [/approach/](https://syberlabs.io/approach/): How SyberLabs builds AI software: establish what a system knows, design what a person can do with it, and verify that they can review and change the result.
 - [/stack/](https://syberlabs.io/stack/): How SyberLabs’ coding agents read open-source dependencies at the exact version a project uses, through GitHits, and what that sends off our machines.
 
 ## Full text

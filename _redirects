@@ -10,8 +10,6 @@
 /projects/omnios/* /projects/flyspace/:splat 301
 /sketch https://sketch.syberlabs.io/ 301
 /sketch/* https://sketch.syberlabs.io/:splat 301
-/jev /jev/ 301
-/kev /kev/ 301
 /commons / 301
 /commons/* / 301
 /projects/commons / 301
@@ -41,3 +39,32 @@
 /psychosyber /psycho-syber/ 301
 /psycho-cyber /psycho-syber/ 301
 /psycho-cyber/ /psycho-syber/ 301
+# December 4, 2026: pages cut from the site (CLAUDE.md, "December 4 cuts"). Old links land on the nearest page that stays.
+/jev /projects/rise/ 301
+/jev/* /projects/rise/ 301
+/kev /projects/rise/ 301
+/kev/* /projects/rise/ 301
+/plus /projects/rise/ 301
+/plus/* /projects/rise/ 301
+/vertical /research/ 301
+/vertical/* /research/ 301
+/approach /overview/ 301
+/approach/* /overview/ 301
+/satisfactions /games/ 301
+/satisfactions/* /games/ 301
+/fishtanks /games/ 301
+/fishtanks/* /games/ 301
+/research/decision-arena /research/ 301
+/research/decision-arena/* /research/ 301
+# Old RISE demo cuts that no page linked; the current film is on /rise-demo/.
+/rise-demo/rise-demo-20260926.mp4 /rise-demo/ 301
+/rise-demo/rise-demo-20260927.mp4 /rise-demo/ 301
+/rise-demo/rise-demo-20260927-v2.mp4 /rise-demo/ 301
+/rise-demo/rise-tokyo-drift-jev-20260929-v1.mp4 /rise-demo/ 301
+/rise-demo/rise-tokyo-drift-jev-20260929-v2.mp4 /rise-demo/ 301
+/rise-demo/rise-visual-sequence-20260927.mp4 /rise-demo/ 301
+/rise-demo/rise-visual-sequence-20260927-v2.mp4 /rise-demo/ 301
+# Lacuna Institute's pages, cut on December 4, 2026 (CLAUDE.md, "December 4 cuts"). lacunainstitute.org and
+# lacunainstitute.com forward to /lacuna/ path for path, so their visitors land on the homepage.
+/lacuna / 301
+/lacuna/* / 301

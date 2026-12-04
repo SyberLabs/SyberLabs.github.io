@@ -17,22 +17,15 @@ cp -r staff dist/
 # every typeface the site uses is served from /fonts/ (fonts/README.md); no page asks another company for a font
 mkdir -p dist/fonts
 cp -r fonts/v1 fonts/licenses dist/fonts/
-cp fonts/site.css fonts/lacuna.css fonts/rise.css dist/fonts/
+cp fonts/site.css fonts/rise.css dist/fonts/
 # kit/v2 is the canonical public home of the design kit: https://syberlabs.io/kit/v2/
 mkdir -p dist/kit
 cp -r kit/v2 dist/kit/
 # social preview cards, one per page (regenerate with `node scripts/og-cards.mjs`)
 cp -r og dist/
-for dir in rise-demo omni-demo media projects approach factory jev kev research services privacy stack plus psycho-syber vertical satisfactions tycoon syberverse fishtanks games mateo consult; do
+for dir in rise-demo omni-demo media projects factory research services privacy stack psycho-syber tycoon syberverse games mateo consult; do
   cp -r "$dir" dist/
 done
-# Lacuna Institute: lacuna/ is published as it is at /lacuna/. Its first page (the Atlas) is generated from
-# src/lacuna/atlas/; this fails the build if that page is stale (regenerate with `python3 src/lacuna/atlas/build.py`)
-python3 src/lacuna/atlas/build.py --check
-cp -r lacuna dist/
-# The overview page's Lacuna visual draws the Atlas's own site list; this fails the build if its data file is stale
-# (regenerate with `node scripts/lacuna-home.mjs`)
-node scripts/lacuna-home.mjs --check
 # "What changed" is staff-only (MasterMind RFC 0002): its source projects/latest.js is deleted, and nothing here removes
 # a re-added copy, so the workflow's `test ! -e dist/projects/latest.js` guard fails the build instead.
 # GitHits dependency snapshots (regenerate with `node scripts/githits-snapshot.mjs`)

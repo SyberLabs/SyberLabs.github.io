@@ -1,6 +1,5 @@
 // The overview page's script. The page is complete HTML before this runs (src/overview/page.js); this file adds
-// motion: the hero's clip, the canvas visuals (each loaded when it scrolls near), the Line in its card and the four
-// pieces.
+// motion: the hero's clip, the canvas visuals (each loaded when it scrolls near) and the Line in its card.
 import { boot } from '../site/site.js';
 import { HERO } from './media.js';
 import './overview.css';
@@ -66,47 +65,5 @@ near(visual('factory'), () => import('../visuals/factory.js').then(m => m.mount(
 // The Line, in its card in Factory: the model proposes, and nothing is published until the visitor presses Approve.
 near($('[data-line]'), () => import('./line.js').then(m => m.line($('[data-line]'))));
 
-// The globe names each site in turn; the caption and both links follow it, so a press opens the site named. It can
-// be turned by dragging it or with the arrow keys (src/overview/globe.js).
-near(visual('atlas'), () => import('./globe.js').then(m => m.globe(visual('atlas'), { site: $('[data-atlas-site]'), coords: $('[data-atlas-coords]'), link: $('[data-atlas-globe]') })));
-
 // The field behind the contact section. Without WebGL the section keeps its plain ground.
 near(visual('field'), () => import('../visuals/phase.js').then(m => { if (!m.mount(visual('field'))) visual('field').hidden = true; }));
-
-// ---------- the four pieces: one runs at a time, and only when asked ----------
-// Pressing a tile (or resting a mouse on it) loads that piece into the tile (media/home/pieces/*.html); the others
-// keep their stills. Pointing never interrupts a piece whose sound is on. Leaving the row stops the piece and its sound.
-(function pieces(row) {
-  if (!row) return;
-  const tiles = [...row.querySelectorAll('.home-tile[data-piece]')];
-  let frame = null, live = null, pending = 0, sounding = false;
-  const stop = () => {
-    clearTimeout(pending);
-    if (frame) frame.remove();
-    if (live) live.classList.remove('is-live', 'is-waking');
-    frame = live = null; sounding = false;
-  };
-  const run = tile => {
-    if (live === tile) return;
-    stop();
-    live = tile; tile.classList.add('is-waking');
-    frame = document.createElement('iframe');
-    frame.title = `${tile.dataset.name}, running`;
-    frame.setAttribute('allow', 'autoplay');
-    frame.src = `/media/home/pieces/${tile.dataset.piece}.html`;
-    tile.insertBefore(frame, tile.querySelector('.home-tile__shield'));
-  };
-  // A piece reports once it is drawing; until then (or if it never loads) its still image stays in place.
-  addEventListener('message', event => {
-    if (event.origin !== location.origin || !event.data || !frame || frame.contentWindow !== event.source) return;
-    if (event.data.syb === 'ready') { frame.classList.add('is-ready'); live.classList.replace('is-waking', 'is-live'); }
-    if (event.data.syb === 'sound') sounding = !!event.data.on;
-  });
-  for (const tile of tiles) {
-    tile.addEventListener('click', () => run(tile));
-    // Only a mouse points without pressing; a finger's pointerenter is followed by its click.
-    tile.addEventListener('pointerenter', event => { if (event.pointerType !== 'mouse' || sounding || reduced.matches) return; clearTimeout(pending); pending = setTimeout(() => run(tile), 220); });
-    tile.addEventListener('pointerleave', () => clearTimeout(pending));
-  }
-  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) stop(); }).observe(row);
-})($('.home-pieces'));

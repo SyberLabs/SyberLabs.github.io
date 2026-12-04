@@ -61,7 +61,7 @@ main a:not(.sy-btn) { text-underline-offset: 4px; }
 .home-part h2, .home-contact h2 { margin: 0; color: var(--sy-vellum); font: 500 clamp(36px, 4.6vw, 64px)/1 var(--sy-sans); letter-spacing: -.045em; }
 .home-part h2 a { color: inherit; text-decoration: none; }
 .home-part h2 a:hover { color: var(--sy-electric-hi); }
-#factory, #studio, #lacuna, #products, #partners, #contact { scroll-margin-top: 16px; }
+#factory, #studio, #products, #partners, #contact { scroll-margin-top: 16px; }
 
 /* A stage: one tall canvas, and the part's name. On wide screens the name sits over the foot of the canvas, in the
    empty side of the drawing; on narrow ones it follows the canvas, so no words lie on the drawing. The header is a
@@ -82,13 +82,6 @@ main a:not(.sy-btn) { text-underline-offset: 4px; }
 .home-stage__cap a { pointer-events: auto; color: var(--sy-vellum); text-decoration: underline; text-decoration-color: var(--sy-rule-2); }
 .home-stage__cap a:hover { text-decoration-color: currentColor; }
 .home-stage__cap h2 a { text-decoration: none; }
-.home-coords { margin-left: 6px; color: var(--sy-mist); font: 400 13px/1 var(--sy-mono); white-space: nowrap; }
-/* Lacuna: the globe is one link, to the Atlas opened at the site the globe is naming. The link is the globe's own
-   disc: the canvas draws it 46% down, and 84% of the width or 66% of the height across. */
-.home-stage--globe .home-stage__view { background: radial-gradient(46% 42% at 50% 46%, rgba(2, 151, 222, .1), #0000 74%); }
-.home-globe { position: absolute; z-index: 1; left: 50%; top: 46%; width: min(84%, calc(var(--view) * .66)); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
-.home-globe.is-held { cursor: grabbing; }
-.home-globe:focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: 6px; }
 
 .home-block { position: relative; padding-top: 36px; padding-bottom: 104px; }
 .home-part--studio .home-block { padding-top: 24px; }
@@ -202,26 +195,6 @@ svg.home-rows__mark { padding: 13px; color: var(--sy-vellum); }
 .home-run__outcome.is-accepted i { border: 0; background: var(--sy-success); box-shadow: 0 0 10px rgba(111, 245, 168, .6); }
 .home-run__outcome.is-rejected i { border-color: var(--sy-cantaloupe); }
 
-/* ---------- four pieces that move to sound; a press runs one, and one runs at a time ---------- */
-.home-pieces__label { margin-top: 56px; color: var(--sy-mist); font-size: 14px; }
-.home-pieces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 14px 0 18px; padding: 0; list-style: none; }
-.home-tile { position: relative; aspect-ratio: 4 / 5; margin: 0; overflow: hidden; border: 1px solid var(--sy-rule); border-radius: 2px; background: #010406; transition: border-color .4s ease; }
-.home-tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: .74; transition: opacity .5s ease, transform 1.4s cubic-bezier(.16, .84, .24, 1); }
-.home-tile:hover > img, .home-tile.is-waking > img, .home-tile.is-live > img { opacity: 1; }
-.home-tile.is-waking > img { transform: scale(1.03); }
-.home-tile.is-live { border-color: var(--sy-electric); }
-.home-tile iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .9s ease; background: transparent; }
-.home-tile iframe.is-ready { opacity: 1; }
-/* The shield lets the page scroll over a running piece. The corner it leaves open is the piece's own Sound button. */
-.home-tile__shield { position: absolute; z-index: 2; left: 0; cursor: pointer; }
-.home-tile__shield--a { top: 0; right: 0; bottom: 60px; }
-.home-tile__shield--b { bottom: 0; height: 60px; right: 112px; }
-.home-tile figcaption { position: absolute; z-index: 3; left: 14px; top: 13px; right: 14px; display: grid; gap: 4px; pointer-events: none; text-shadow: 0 0 10px #000, 0 1px 2px #000; }
-.home-tile figcaption b { color: var(--sy-vellum); font: 500 18px/1.1 var(--sy-sans); letter-spacing: -.02em; }
-.home-tile figcaption span { color: var(--sy-body); font: 400 13px/1.35 var(--sy-sans); }
-.home-tile__run { position: absolute; z-index: 4; right: 10px; bottom: 10px; min-height: 44px; padding: 0 16px; border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-pill); background: rgba(2, 7, 10, .6); color: var(--sy-vellum); font: 500 13px/1 var(--sy-sans); cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.home-tile__run:hover { border-color: var(--sy-electric-hi); }
-.home-tile.is-live .home-tile__run { display: none; }
 
 /* ---------- contact: the field in which the name appears, then one sentence and the one action ---------- */
 .home-contact { position: relative; padding-bottom: 112px; background: var(--sy-ink); }
@@ -248,7 +221,6 @@ svg.home-rows__mark { padding: 13px; color: var(--sy-vellum); }
 @media (max-width: 1280px) {
   /* the part's name follows the drawing instead of lying on it */
   .home-stage { --view: calc(86svh - var(--sy-header-h)); }
-  .home-stage--globe { --view: min(calc(86svh - var(--sy-header-h)), 118vw); }
   .home-stage__cap { position: relative; margin-top: -14px; padding-bottom: 8px; }
   .home-stage__cap p { max-width: 44ch; }
 }
@@ -259,7 +231,6 @@ svg.home-rows__mark { padding: 13px; color: var(--sy-vellum); }
   svg.home-rows__mark { padding: 10px; }
   .home-note { grid-template-columns: 96px minmax(0, 1fr); }
   .home-run { padding-left: 96px; }
-  .home-pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
 @media (max-width: 800px) {
   /* stacked: the copy under the header, the Gyre's light below it */
@@ -287,10 +258,6 @@ svg.home-rows__mark { padding: 13px; color: var(--sy-vellum); }
   .home-run th, .home-run td, .home-run tbody tr:last-child > * { padding: 2px 0; border: 0; }
   .home-run td { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 0 12px; }
   .home-run td::before { content: attr(data-label); color: var(--sy-dim); font-size: 13px; line-height: 1.6; }
-  .home-pieces__label { margin-top: 40px; }
-  .home-tile figcaption { left: 11px; top: 10px; right: 11px; }
-  .home-tile figcaption b { font-size: 16px; }
-  .home-tile figcaption span { font-size: 12px; }
   .home-contact { padding-bottom: 80px; }
 }
 @media (max-width: 600px) {
