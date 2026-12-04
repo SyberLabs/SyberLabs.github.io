@@ -740,7 +740,7 @@ Rules for the overview page:
   `node --test src/visuals/line-sim.test.mjs` checks it. Do not add an automatic approval, and do not present the
   Line's counts as figures about SyberWork.
 - Keep the network computed. Do not replace the forward pass with a drawn animation.
-- With reduced motion the Line is drawn still and their controls still work, and the hero keeps its
+- With reduced motion the Line is drawn still and its controls still work, and the hero keeps its
   poster. Without JavaScript the five steps read as a numbered list (`@media (scripting: none)` in `overview.css`).
 - Each product is described once, by its `headline` in `projects/site-data.js`. The workflow keeps RISE Plus off this
   page and off the homepage.
@@ -775,7 +775,7 @@ CI requires `data-visual="elan"` on the homepage and fails if a header, a footer
 Its quality sweep (`scripts/qa.mjs`) fails if the homepage's name, line, link to the overview page (Enter) or the
 founder's name and link is missing.
 On the overview page it requires `class="home-hero"`, `data-visual="line"`, `id="products"`, `id="partners"`,
-`id="contact"` and `id="lacuna"`, and fails if Elan appears. It fails the build if the founder's own address, profiles or site appear outside `/mateo/`, so neither page's
+and `id="contact"`, and fails if Elan appears or if the page links `/lacuna/`. It fails the build if the founder's own address, profiles or site appear outside `/mateo/`, so neither page's
 media may link to personal sites. It also fails if either page loads React, and it runs the Line's rules
 (`src/visuals/line-sim.test.mjs`).
 
