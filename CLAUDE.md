@@ -114,7 +114,8 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   ("not useful or informative or interesting" lines out). It opens as a staff profile: his photograph, his name,
   "Founder of SyberLabs", one sentence on what he does (`.founder-lede`), the line that says he is open to roles and
   the ways to reach him. Then three facts at a glance (`.founder-proof`), each linking to the part that shows it,
-  then four facts (education, coursework, tools, his role at SyberLabs). The page's `<meta name="description">`,
+  then four facts (education, coursework, tools, his role at SyberLabs). The hackathon placing stays out of the first
+  screen, by the owner's direction ("not as a huge card right next to my name"): it is one line in PorchLight's entry. The page's `<meta name="description">`,
   its link preview and the `description` in its structured data say the same in short: change them together.
 - The Work part ("Projects") has six entries, strongest proof first: PorchLight, RISE Composer, SyberWork, Attest,
   GitHits and Engines. Each is a tag, the name, what it is, its links, then his part as three or four bullets and,
