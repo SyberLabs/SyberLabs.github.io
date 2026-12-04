@@ -190,7 +190,7 @@ jobs:
           if grep -rqF 'Each line links to its evidence' dist --include='*.html' --include='*.js'; then echo 'What changed leaked: section copy in dist/'; exit 1; fi
           if grep -rqF 'Capability engine security close' dist; then echo 'What changed leaked: canary entry'; exit 1; fi
           # Pages cut on December 4, 2026 (CLAUDE.md, "December 4 cuts"). Their old addresses 301 in _redirects.
-          for cut in approach jev kev plus vertical satisfactions fishtanks research/decision-arena; do test ! -e "dist/$cut"; done
+          for cut in approach jev kev plus vertical satisfactions fishtanks research/decision-arena lacuna; do test ! -e "dist/$cut"; done
           test -s dist/research/index.html
           test -s dist/research/research.css
           test -s dist/research/jev-execution/index.html
@@ -203,24 +203,6 @@ jobs:
           grep -Fq 'No AI agent has attempted a task.' dist/research/driftbench/index.html
           test -s dist/services/index.html
           test -s dist/services/services.css
-          # Lacuna Institute (/lacuna/): the Atlas and its two libraries, a share page and card, the dataset page and its CSV.
-          test -s dist/lacuna/index.html
-          test -s dist/lacuna/vendor/d3-7.9.0.min.js
-          test -s dist/lacuna/vendor/topojson-client-3.1.0.min.js
-          test -s dist/lacuna/sites/paracas/index.html
-          test -s dist/lacuna/share/paracas.jpg
-          test -s dist/lacuna/research/paracas-bundles/index.html
-          test -s dist/lacuna/research/research.css
-          test -s dist/lacuna/data/paracas-exported-bundles-v1.0.csv
-          grep -Fq 'Part of SyberLabs' dist/lacuna/index.html
-          grep -Fq 'Part of SyberLabs' dist/lacuna/research/paracas-bundles/index.html
-          # Lacuna's address stays as written: Cloudflare rewrites email addresses outside these comments.
-          grep -Fq '<!--email_off-->' dist/lacuna/index.html
-          grep -Fq '<!--email_off-->' dist/lacuna/research/paracas-bundles/index.html
-          # Since December 4, 2026 no company page links Lacuna (CLAUDE.md, "December 4 cuts"); its pages stay at /lacuna/.
-          if grep -Fq 'href="/lacuna/"' dist/overview/index.html dist/services/index.html; then echo 'a company page links Lacuna'; exit 1; fi
-          # /privacy/ tells visitors the site has no forms: Lacuna's "Get new findings" is an email link.
-          if grep -rqi '<form' dist/lacuna --include='*.html'; then echo 'form on a Lacuna page'; exit 1; fi
           # Atlas sources (src/lacuna/) are not published.
           test ! -e dist/src
           # PSYCHO SYBER (/psycho-syber/): the page, the game, its card, and the games hub's link to it. Its tests are not
@@ -231,7 +213,7 @@ jobs:
           test -s dist/og/psycho-syber.png
           test ! -e dist/psycho-syber/test
           grep -Fq 'href="/psycho-syber/"' dist/games/index.html
-          grep -Fq 'href="/lacuna/#paracas"' dist/psycho-syber/index.html
+          if grep -rFq 'href="/lacuna/' dist --include='*.html'; then echo 'a page links the cut Lacuna pages'; exit 1; fi
           if grep -rqi '<form' dist/psycho-syber --include='*.html'; then echo 'form on the game page'; exit 1; fi
           # PSYCHO SYBER: ARENA (/psycho-syber/arena/): the page, its scripts, the three.js it serves itself, and the links
           # to it from the game page and to its "What is sent" from /privacy/. Its links carry the hashes stamp.mjs adds.

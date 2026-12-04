@@ -56,11 +56,6 @@ export const RISE_PLUS = {
 // The header row: products, research, services, the founder and one direct contact action. Since December 4, 2026
 // Factory, Lacuna and Games are not in it (CLAUDE.md, "December 4 cuts"): the factory page is in the Menu and the
 // overview page, and the games hub is in the Menu.
-// Lacuna Institute's pages are the lacuna/ directory, published at /lacuna/ (sources in src/lacuna/), and
-// lacunainstitute.org and lacunainstitute.com redirect there, path for path. Since December 4, 2026 no company page
-// links to it: its own pages and the game's marks do.
-export const LACUNA = '/lacuna/';
-export const LACUNA_PARACAS = '/lacuna/research/paracas-bundles/';
 
 export const nav = [
   { id: 'products', label: 'Products', href: '/overview/#products' },

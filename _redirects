@@ -64,3 +64,7 @@
 /rise-demo/rise-tokyo-drift-jev-20260929-v2.mp4 /rise-demo/ 301
 /rise-demo/rise-visual-sequence-20260927.mp4 /rise-demo/ 301
 /rise-demo/rise-visual-sequence-20260927-v2.mp4 /rise-demo/ 301
+# Lacuna Institute's pages, cut on December 4, 2026 (CLAUDE.md, "December 4 cuts"). lacunainstitute.org and
+# lacunainstitute.com forward to /lacuna/ path for path, so their visitors land on the homepage.
+/lacuna / 301
+/lacuna/* / 301

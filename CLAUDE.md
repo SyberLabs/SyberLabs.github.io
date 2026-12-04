@@ -14,7 +14,7 @@ and its way in is the word Enter ("Homepage"). Since November 25, 2026
 the homepage is one small visual, Elan, and since December 1 the name, one line,
 two links and Menu stand under it, with the founder's sentence since December 2 ("Homepage" below),
 and the overview page at `/overview/` carries the first screen, Factory, Studio
-and contact ("Overview page" below). Since December 4, 2026 seven pages and the overview page's Lacuna part are gone
+and contact ("Overview page" below). Since December 4, 2026 eight pages, Lacuna Institute's pages and the overview page's Lacuna part are gone
 ("December 4 cuts" below). `kit/v2/README.md` ("Current website
 direction: an AI lab") has an account of the look before that date; read it
 before changing the look.
@@ -49,7 +49,7 @@ published at `/kit/v2/` unchanged, and the site does not load it.
   pages are not reported.
 - Write links to local stylesheets and scripts without a `?v=` token. `scripts/stamp.mjs` adds each file's content
   hash to its links in `dist/` at the end of the build. It leaves the game's own files (they share a token set by
-  hand, see PSYCHO SYBER) and the Lacuna pages as they are. Two links are outside its reach: the staff pages' links to
+  hand, see PSYCHO SYBER) as they are. Two links are outside its reach: the staff pages' links to
   `/syberlabs.css` and `/staff.css` in `server/views/layout.js`. Change their token by hand (and the test that names
   it) when either file changes.
 - One title style: `main h1` in `src/styles/type.css`. A page sets its title's measure and margins, never its font.
@@ -233,10 +233,18 @@ of it, so any cut can be restored.
   Subscriber account (the footer dropped it too).
 - The overview page lost its Lacuna part, its Lacuna and Games rows, the four pieces that move to sound and the notes
   on PSYCHO SYBER and VERTICAL.
-- The research index lost its RISE status pages, its Lacuna section and two paper cards. It counts what is left.
+- The research index lost its RISE status pages, its Lacuna section and four paper cards. It counts what is left.
+- `/research/decision-arena/` goes to `/research/`: a draft report whose only results were baselines with no model in
+  them. Its export script and CI check went with it.
+- `/lacuna/` and everything under it go to the homepage: the Lacuna Atlas, its share pages and the Paracas bundles
+  dataset, with the fonts only they used. Seth stopped the Lacuna work on December 3, and an atlas of mysteries does
+  not sell an AI lab. `lacunainstitute.org` and `lacunainstitute.com` still forward to `/lacuna/`, so they land on the
+  homepage. The Atlas's sources stay in `src/lacuna/`, unpublished, because PSYCHO SYBER's marks are checked against
+  them. The game keeps THE RECORD stage and its marks, as plain names with no links.
+- Twelve RISE demo files that no page linked (old cuts of the film, about 80 MB) were deleted; their addresses go to
+  `/rise-demo/`.
 - Kept: the homepage as it stands, the four products, `/factory/`, `/stack/`, `/services/`, `/consult/`, `/mateo/`,
-  `/privacy/`, the research reports, the games hub and the four games, `/elan/` and `/lacuna/` (unlinked from company
-  pages).
+  `/privacy/`, the research reports, the games hub and the four games, and `/elan/`.
 
 CI fails if a cut page is in `dist/` again. Restoring one is the owner's decision.
 
@@ -318,32 +326,15 @@ task factory and its 24 tasks, by the owner's direction to keep going.
 
 ## Lacuna Institute
 
-Since November 16, 2026 Lacuna Institute is part of SyberLabs: its research institute, beside the four products. Its
-pages are the `lacuna/` directory, published as it is at `/lacuna/`: the Lacuna Atlas (`lacuna/index.html`), one share
-page per Atlas site (`lacuna/sites/<slug>/`) and the Paracas bundles dataset (`lacuna/research/paracas-bundles/`).
-`lacunainstitute.org` and `lacunainstitute.com` are short addresses for the section: one redirect rule in each
-Cloudflare zone sends them to `https://syberlabs.io/lacuna/`, path for path (`src/lacuna/README.md` has the rule), and
-`lacunainstitute.org` stays the institute's email domain. Canonical
-and Open Graph addresses on Lacuna pages are the `syberlabs.io/lacuna/` ones. The share cards and the dataset's
-"How to cite" line keep `lacunainstitute.org`.
+From November 16 to December 4, 2026 Lacuna Institute was SyberLabs' research institute and its pages were published at
+`/lacuna/`: the Lacuna Atlas, one share page per Atlas site and the Paracas bundles dataset. They were cut on December
+4 ("December 4 cuts"); `/lacuna/` and `/lacuna/*` redirect to the homepage, and git history keeps the pages. The
+Cloudflare rules that send `lacunainstitute.org` and `lacunainstitute.com` to `/lacuna/` are unchanged
+(`src/lacuna/README.md`).
 
-- Since December 4, 2026 no company page links Lacuna: the header, the Menu, the research index and the overview page
-  dropped it ("December 4 cuts"). Its pages stay published at `/lacuna/`, in `sitemap.xml`, and reached by
-  `lacunainstitute.org`, the homepage's structured data and PSYCHO SYBER's marks. CI fails if the overview page or
-  `/services/` links `/lacuna/`. Linking it again is the owner's decision.
-- The Atlas page and the share pages are generated. Edit `src/lacuna/atlas/sites.js` or `page.tpl.html`, then run
-  `python3 src/lacuna/atlas/build.py` and `python3 src/lacuna/atlas/share.py --pages` (`src/lacuna/atlas/README.md`).
-  The build fails if `lacuna/index.html` is stale. The dataset page is plain HTML, edited by hand.
-- Lacuna pages keep their own look (near-black ground, bone text, ember accent; Cormorant Garamond, Marcellus and IBM
-  Plex Mono, served from `/fonts/lacuna.css`) and their own voice. The Midnight theme, the shared header and footer and the "no slogans" rule stop at
-  `lacuna/`. The banned word in Wording, the ban on third-party scripts and the personal-name guard apply there too.
-  Each Lacuna page links to the homepage with "Part of SyberLabs".
-- Lacuna copy states only what a source shows. Quote sources as written, label speculation as speculation, and make no
-  claim about a living person, a dealer or an auction house beyond what a cited public record states. Scholars are named
-  where their published work, or a quotation they approved, is cited.
-- Lacuna pages publish `contact@lacunainstitute.org`. Every other page keeps the one company inbox.
-- Lacuna pages have no form (the site's one form is the consultation form), so "Get new findings" is an email link.
-  CI fails if a form appears in `lacuna/`.
+- `src/lacuna/` (the Atlas's template, site list and build scripts) stays in the repository, unpublished, because
+  `node psycho-syber/test/run.mjs` checks the game's 21 marks against `src/lacuna/atlas/sites.js`.
+- CI fails if `dist/lacuna` exists or any page links `/lacuna/`. Publishing Lacuna again is the owner's decision.
 - This repository is public. Unpublished Lacuna material (case notes, screening results, drafts, runbooks) stays out of it.
 
 ## PSYCHO SYBER
@@ -355,7 +346,8 @@ outside the six that is started from its own button on the title. The games hub 
 Menu links the hub ("December 4 cuts").
 
 - The story is fiction and the page says so under "What is real". It is set in an invented ancient Paracas. State
-  nothing about the Paracas culture or about any Atlas site beyond a quotation from the Lacuna pages. No real person,
+  nothing about the Paracas culture or about any place a mark is named after: the page says "Paracas is real. What the
+  game shows of it is invented." No real person,
   dealer, auction house, museum or company appears in the game: invented names only.
 - The one exception is the command ship, a hidden scene (`SHIP` in `levels.js`): three hooded figures named Martian
   Mat (founder), Seth (lead engineer) and Ezel (creative director). They appear by those names only: no surname, no
@@ -375,8 +367,8 @@ Menu links the hub ("December 4 cuts").
   do not cite a museum, a dealer or an auction house. Stage 2 is MACHU PICCHU; the page says it is far later than Paracas.
 - The fifth stage, THE RECORD, stands for Lacuna Institute. The player reads the record of each lot, finds the gaps
   and delivers that evidence before a timer runs out. Nothing is taken and no one is fought in that stage.
-- The 21 marks spread over the first five stages are the 21 Atlas sites, each once, and each links to
-  `/lacuna/#<id>`. `ATLAS` in `psycho-syber/game/levels.js` must match `src/lacuna/atlas/sites.js`;
+- The 21 marks spread over the first five stages carry the names of the 21 Atlas sites, each once, as plain text
+  with no link (since December 4, 2026). `ATLAS` in `psycho-syber/game/levels.js` must match `src/lacuna/atlas/sites.js`;
   `node psycho-syber/test/run.mjs` fails if not. In the last stage each mark found is a dark lens and delays the
   verdict by one second.
 - THE ANOMALOUS SYSTEM (`ANOMALY` in `levels.js`) is a scene outside the six, like the command ship, and it is
@@ -513,7 +505,7 @@ overview page and that game's title do not: one more button on the title pushes 
   run it by hand after a change to `game.js` or `workers/duel/` and put what it printed in the pull request.
 - The relay is deployed by `.github/workflows/duel-relay.yml`, not by the Pages workflow, so a relay that cannot
   deploy never holds back the site. `workers/duel/README.md` has the messages, the limits and how to deploy.
-- The page's first section names the four products and Lacuna Institute. With reduced motion the picture behind the
+- The page's first section names the four products. With reduced motion the picture behind the
   title holds still.
 
 ## Homepage

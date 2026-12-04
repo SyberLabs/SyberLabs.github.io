@@ -5,13 +5,13 @@
 // Run last (scripts/assemble-dist.sh does). Files under /assets/ already carry a hash in their name. The game's own
 // files keep the token its modules share (psycho-syber/README.md), so on the game's page only the links to the
 // site's shared files are stamped. ARENA (psycho-syber/arena/) is stamped like any other page: its scripts are
-// classic ones that import nothing. The Lacuna pages, the pieces and the kit are published as they are.
+// classic ones that import nothing. The media files and the kit are published as they are.
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname, relative } from 'node:path';
 
 const root = resolve(process.argv[2] || 'dist');
-const SKIP = ['lacuna/', 'media/', 'kit/', 'rise-demo/assets/'];   // pages left as they are
+const SKIP = ['media/', 'kit/', 'rise-demo/assets/'];   // pages left as they are
 // files whose links carry a token set by hand: the game's, but not ARENA's
 const own = rel => rel.startsWith('psycho-syber/') && !rel.startsWith('psycho-syber/arena/');
 const walk = dir => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith('.html') ? [join(dir, e.name)] : []);
