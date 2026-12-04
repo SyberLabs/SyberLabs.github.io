@@ -1,15 +1,11 @@
-/* SyberLabs: Elan, the Menu's field (src/site/field.js, since December 3, 2026; until then the homepage's one visual)
-   and, full screen, the page at /elan/ (src/elan/). One rule: every finished duplex forks into two. Dot-matrix
+/* SyberLabs: Elan, the homepage's one visual (src/home/) and, full screen, the page at /elan/ (src/elan/). One rule: every finished duplex forks into two. Dot-matrix
    material. mount(canvas, opts): `pad` is the room kept free at the foot of the canvas (110px unless given), `fill`
    scales the finished figure inside the canvas (1 unless given; less leaves room for the drifting dots), and
    `zoom: false` keeps one scale throughout, where the default starts close and draws back as the figure grows.
    `maxDpr` and `minDpr` bound the pixels drawn for each CSS pixel (2 and 1 unless given): a small canvas can afford
    a phone's full density, and on a plain screen drawing it at twice its size keeps the smallest dots from twinkling.
    `press: false` leaves a press on the canvas to the page (the homepage's canvas is a link to the full view).
-   The canvas is never left cleared: whenever its size or density changes it is drawn again in the same frame.
-   `onForm(spec, count)` is told each form as it starts, with its number of dots. mount returns { show(i), next(),
-   hold(on), restart(i) }: build form i next, or the next form in turn; keep the finished figure lit instead of letting
-   it go; start form i (the present one unless given) again from its seed. */
+   The canvas is never left cleared: whenever its size or density changes it is drawn again in the same frame. */
 const root = typeof window !== 'undefined' ? window : globalThis;
 var TAU = 6.283185307, V = 0.3, W0 = 0.062, DOCK = 0.6, START = -1.0, LAG = 0.16;
 // lineage colours: vellum, electric-hi, electric, cantaloupe-hi, steel; 5 = the dim centre row
@@ -128,7 +124,7 @@ function mount(canvas, opts) {
   var floor = opts.minDpr || 1, W = 0, H = 0, dpr, maxDpr = Math.max(floor, Math.min(root.devicePixelRatio || 1, opts.maxDpr || 2)), F, fi = 0;
   var clockNow = root.performance && root.performance.now ? function () { return root.performance.now(); } : function () { return 0; };
   var PULSE = 1.4, HOLD = 0.4, RELEASE = 2.2;
-  function load() { F = fit(FORMS[fi], W, H, opts.pad); if (opts.fill) F.scale *= opts.fill; if (opts.onForm) opts.onForm(F.spec, F.count); }
+  function load() { F = fit(FORMS[fi], W, H, opts.pad); if (opts.fill) F.scale *= opts.fill; if (opts.onForm) opts.onForm(F.spec); }
   function size() {
     var r = canvas.getBoundingClientRect();
     var nw = Math.max(2, Math.round(r.width)), nh = Math.max(2, Math.round(r.height));
@@ -143,9 +139,8 @@ function mount(canvas, opts) {
     if (opts.onState) opts.onState('alive', F.spec.d);
   }
   var tau = START, t = 0, mode = 0, clock = 0, from = 0, last = 0, tick = 0, lastLabel = '', lastGen = -1;
-  var visible = false, slow = 0, fast = 0, drew = false, lastFront = -2, want = -1, held = false;
+  var visible = false, slow = 0, fast = 0, drew = false, lastFront = -2;
   function release() { if (mode !== 3) { mode = 3; from = Math.min(tau, F.tEnd + 0.2); clock = 0; } }
-  function turnTo(i) { fi = ((i % FORMS.length) + FORMS.length) % FORMS.length; want = -1; load(); tau = START; mode = 0; }
   if (opts.press !== false) canvas.addEventListener('click', function () {
     if (still) { fi = (fi + 1) % FORMS.length; load(); paintStill(); } else release();
   });
@@ -161,13 +156,13 @@ function mount(canvas, opts) {
     var front = -2;
     if (mode === 0) { tau += dt; if (tau >= F.tEnd + 0.15) { mode = 1; clock = 0; } }
     else if (mode === 1) { tau += dt; clock += dt; front = clock / PULSE * (F.sMax + 0.11); if (clock >= PULSE) { mode = 2; clock = 0; } }
-    else if (mode === 2) { tau += dt; clock += dt; if (clock >= HOLD && !held) release(); }
+    else if (mode === 2) { tau += dt; clock += dt; if (clock >= HOLD) release(); }
     else {
       var len = 0.8 + (RELEASE - 0.8) * Math.min(1, Math.max(0, from) / F.tEnd);
       clock += dt / len;
       var k = Math.min(1, clock), ek = k * k * (3 - 2 * k);
       tau = from * (1 - ek) + START * ek;
-      if (k >= 1) turnTo(want >= 0 ? want : fi + 1);
+      if (k >= 1) { fi = (fi + 1) % FORMS.length; load(); tau = START; mode = 0; }
     }
     var began = clockNow();
     paint(front);
@@ -187,19 +182,6 @@ function mount(canvas, opts) {
   }
   size();
   if (!still) root.requestAnimationFrame(frame);
-  return {
-    // Build form i next: the present figure lets go first, so no dot jumps.
-    show: function (i) {
-      i = ((i % FORMS.length) + FORMS.length) % FORMS.length;
-      if (!F) return;
-      if (still) { fi = i; load(); paintStill(); return; }
-      if (i === fi && mode !== 3) return;
-      want = i; release();
-    },
-    next: function () { this.show((want >= 0 ? want : fi) + 1); },
-    hold: function (on) { held = !!on; },
-    restart: function (i) { if (!F) return; if (i == null) i = fi; if (still) { fi = ((i % FORMS.length) + FORMS.length) % FORMS.length; load(); paintStill(); return; } turnTo(i); last = 0; }
-  };
 }
 
 export { mount };
