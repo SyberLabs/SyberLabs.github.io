@@ -9,19 +9,18 @@ Company site for [syberlabs.io](https://syberlabs.io/).
 Static pages on Cloudflare Pages, built with Vite. `pnpm install` and `pnpm build:site` write the whole site to `dist/`;
 `pnpm dev` serves it for work on the homepage and the shared styles.
 
-- **Homepage.** A threshold: the name, the line "Construct possibility." set large, the word Enter, the founder's line
-  and Menu, the site's one directory. `src/home/page.js` renders the page to HTML at build time (Vite writes it into
-  `index.html`). On each visit `src/home/main.js` plays the coda of the film "Construct Possibility", computed in the
-  browser (`src/visuals/threshold.js`, WebGL): points gather into the name, pour into the Aizawa attractor, fall into
-  one point and land as the line's period. A press or a key ends it. `src/home/home.css` styles the page. It has no
-  header and no footer. `/elan/` (`elan/index.html`, `src/elan/`) is Elan over the whole screen.
+- **Homepage.** One small visual, the name, one line and two links. `src/home/page.js` renders the page to HTML at
+  build time (Vite writes it into `index.html`): Elan's canvas, "SyberLabs", "Construct possibility.",
+  `Book a consultation`, a link to the overview page and Menu, the site's one directory. `src/home/main.js` mounts Elan
+  (`src/visuals/elan.js`) and `src/home/home.css` styles the page. It has no header and no footer. A press on the
+  visual opens `/elan/` (`elan/index.html`, `src/elan/`), the same visual over the whole screen.
 - **Overview page.** `/overview/`, rendered the same way by `src/overview/page.js` into `overview/index.html`: a first
   screen, Factory, Studio, Lacuna and contact. `src/overview/main.js` starts the hero clip and fetches the rest when it
   scrolls near: the Factory machine, the Line in its card (`src/visuals/line.js`; its rules are
   `src/visuals/line-sim.js`, tested by `node --test src/visuals/line-sim.test.mjs`), the Lacuna globe, the four
   pieces and the field behind the contact part. `src/overview/overview.css` styles it. Neither page ships a framework.
-- **The Menu's field.** The open Menu shows Elan, a branching figure that builds from loose dots (`src/site/field.js`
-  with `src/visuals/elan.js`, canvas 2D). `src/site/nav.js` fetches it the first time the Menu opens; without it the
+- **The Menu's field.** The open Menu shows a cloud of points that is the name SyberLabs and then a strange attractor
+  (`src/visuals/attractor.js`, WebGL). `src/site/nav.js` fetches it the first time the Menu opens; without WebGL the
   Menu is plain. `CLAUDE.md` ("The Menu's field") has the rules.
 - **Shared stylesheet.** `/syberlabs.css` is `fonts/site.css` followed by `src/styles/` (`tokens`, `base`, `type`,
   `chrome`, `components`). The Midnight theme is defined once, in `tokens.css`. Each static page links it and, where it

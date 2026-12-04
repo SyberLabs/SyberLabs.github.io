@@ -97,11 +97,9 @@ jobs:
           pnpm build:site
           test -s dist/index.html
           test -s dist/overview/index.html
-          # The homepage is a threshold (CLAUDE.md, "Homepage"): the sequence that lands the period of "Construct
-          # possibility.", the site map, and none of the parts that moved to the overview page. Since December 3, 2026
-          # Elan is the Menu's field and is not drawn on the homepage itself.
-          grep -Fq 'data-visual="threshold"' dist/index.html
-          if grep -Fq 'data-visual="elan"' dist/index.html; then echo 'Elan returned to the homepage'; exit 1; fi
+          # The homepage is one visual and Menu (CLAUDE.md, "Homepage"): Elan's canvas, the site map, and none of the
+          # parts that moved to the overview page.
+          grep -Fq 'data-visual="elan"' dist/index.html
           # Elan full screen (/elan/) is the canvas and a way back and nothing else. Since December 3, 2026 the homepage's
           # visual leads to the overview page, so the homepage no longer links to /elan/.
           test -s dist/elan/index.html
@@ -119,10 +117,9 @@ jobs:
           test ! -e dist/.private-githits
           test -s dist/syberlabs.css
           test -s dist/syberlabs.js
-          # The Menu's field (Elan, src/site/field.js) is a chunk of its own, fetched when the Menu first opens, and no
-          # page loads it up front.
-          ls dist/assets/field-*.js > /dev/null
-          if grep -rqE '<script[^>]+assets/field-' dist --include='*.html'; then echo 'a page loads the Menu field up front'; exit 1; fi
+          # The Menu's field is a chunk of its own, fetched when the Menu first opens, and no page loads it up front.
+          ls dist/assets/attractor-*.js > /dev/null
+          if grep -rqE '<script[^>]+assets/attractor-' dist --include='*.html'; then echo 'a page loads the Menu field up front'; exit 1; fi
           test -s dist/system-map.js
           for pair in rise:rise flyspace:omnios; do grep -Fq "data-system-map=\"${pair##*:}\"" "dist/projects/${pair%%:*}/index.html"; done
           grep -Fq 'pj-run__out' dist/projects/syberwork/index.html
