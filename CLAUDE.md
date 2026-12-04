@@ -13,8 +13,9 @@ and no orange glows. Since December 3, 2026 the homepage carries no button and n
 and its way in is the word Enter ("Homepage"). Since November 25, 2026
 the homepage is one small visual, Elan, and since December 1 the name, one line,
 two links and Menu stand under it, with the founder's sentence since December 2 ("Homepage" below),
-and the overview page at `/overview/` carries the first screen, Factory, Studio,
-Lacuna and contact ("Overview page" below). `kit/v2/README.md` ("Current website
+and the overview page at `/overview/` carries the first screen, Factory, Studio
+and contact ("Overview page" below). Since December 4, 2026 seven pages and the overview page's Lacuna part are gone
+("December 4 cuts" below). `kit/v2/README.md` ("Current website
 direction: an AI lab") has an account of the look before that date; read it
 before changing the look.
 The theme is defined once, in `src/styles/tokens.css`; pages do not carry their
@@ -214,6 +215,31 @@ It is on every page that has the Menu, the homepage included.
 - Its colours are the theme's: Electric Blue points, lighter where the flow passes, and about one point in fifty in
   Cantaloupe.
 
+## December 4 cuts
+
+On December 4, 2026 the site was cut to what sells SyberLabs, by Seth's direction: "AGGRESSIVELY DELETE SHIT FROM
+SYBERLABS.IO FOLLOWING ELON PRINCIPLES GOAL IS TO GROW SYBERLABS.IO AS MUCH AS POSSIBLE AND LOOK LIKE A LEGIT
+BUSINESSS". The test for each page or part: does a prospective client, partner or hiring manager need it to decide?
+What failed it was deleted, and its address redirects (`_redirects`, "December 4, 2026" block). Git history keeps all
+of it, so any cut can be restored.
+
+- `/vertical/` (a 20-slide briefing on the intelligence explosion, outside the four products) goes to `/research/`.
+- `/approach/` goes to `/overview/`: it restated `/factory/` and the services page.
+- `/kev/`, `/jev/` and `/plus/` go to `/projects/rise/`: three status pages for one product's AI options and an
+  unlaunched paid tier. The RISE page keeps its own evidence rows.
+- `/satisfactions/` and `/fishtanks/` go to `/games/`: two toys with no product behind them (Fishtanks was 29 MB).
+- The header is Products, Research, Services, Founder. Factory, Lacuna and Games left it. The Menu lists the games hub
+  once in place of five game and toy entries, lists Driftbench and the research index under Research, and dropped
+  Subscriber account (the footer dropped it too).
+- The overview page lost its Lacuna part, its Lacuna and Games rows, the four pieces that move to sound and the notes
+  on PSYCHO SYBER and VERTICAL.
+- The research index lost its RISE status pages, its Lacuna section and two paper cards. It counts what is left.
+- Kept: the homepage as it stands, the four products, `/factory/`, `/stack/`, `/services/`, `/consult/`, `/mateo/`,
+  `/privacy/`, the research reports, the games hub and the four games, `/elan/` and `/lacuna/` (unlinked from company
+  pages).
+
+CI fails if a cut page is in `dist/` again. Restoring one is the owner's decision.
+
 ## Wording
 
 Every line of public copy states a fact a reader can check or act on. Before
@@ -301,8 +327,10 @@ Cloudflare zone sends them to `https://syberlabs.io/lacuna/`, path for path (`sr
 and Open Graph addresses on Lacuna pages are the `syberlabs.io/lacuna/` ones. The share cards and the dataset's
 "How to cite" line keep `lacunainstitute.org`.
 
-- Anything that lists what SyberLabs does (the Menu in `projects/site-data.js`, `llms.txt`, the research index, a demo
-  or a game) includes Lacuna Institute next to the products.
+- Since December 4, 2026 no company page links Lacuna: the header, the Menu, the research index and the overview page
+  dropped it ("December 4 cuts"). Its pages stay published at `/lacuna/`, in `sitemap.xml`, and reached by
+  `lacunainstitute.org`, the homepage's structured data and PSYCHO SYBER's marks. CI fails if the overview page or
+  `/services/` links `/lacuna/`. Linking it again is the owner's decision.
 - The Atlas page and the share pages are generated. Edit `src/lacuna/atlas/sites.js` or `page.tpl.html`, then run
   `python3 src/lacuna/atlas/build.py` and `python3 src/lacuna/atlas/share.py --pages` (`src/lacuna/atlas/README.md`).
   The build fails if `lacuna/index.html` is stale. The dataset page is plain HTML, edited by hand.
@@ -323,9 +351,8 @@ and Open Graph addresses on Lacuna pages are the `syberlabs.io/lacuna/` ones. Th
 Since November 16, 2026 the site carries a game at `/psycho-syber/` (`psycho-syber/`): a side-scrolling stealth game
 with two forms, changed with Shift. Since November 17 it has six stages: one for each product, one for Lacuna
 Institute, and THE REAL BATTLE, which has no exit. Since November 18 it also has THE ANOMALOUS SYSTEM, a scene
-outside the six that is started from its own button on the title. The Menu, the games hub (`/games/`, which the
-header's `Games` item has linked since December 2), the game's link in the overview page's first screen and one note in
-its Studio part link to it.
+outside the six that is started from its own button on the title. The games hub (`/games/`) links to it, and the
+Menu links the hub ("December 4 cuts").
 
 - The story is fiction and the page says so under "What is real". It is set in an invented ancient Paracas. State
   nothing about the Paracas culture or about any Atlas site beyond a quotation from the Lacuna pages. No real person,
@@ -570,18 +597,14 @@ the figure grows (`zoom`, on unless `zoom: false`).
 
 ## Satisfactions
 
-Since December 1, 2026 the site carries Satisfactions at `/satisfactions/` (`satisfactions/index.html`), by the owner's
-direction: fifteen tactile scenes with synthesised sound, in three rounds, with a tray index and Watch mode. It is one
-standalone file with no external assets and no requests, published byte for byte as it was handed over
-(`scripts/assemble-dist.sh` copies it; `stamp.mjs` finds no local link in it to change). It fills the screen and
-carries no header, footer or Menu of the site. Edit the piece at its source and replace the file whole. The Menu lists
-it under Company, after PSYCHO SYBER, and it is in `sitemap.xml`. CI requires the page and the Menu's link to it.
+From December 1 to 4, 2026 the site carried Satisfactions at `/satisfactions/`: fifteen tactile scenes with
+synthesised sound, one standalone file. It was cut on December 4 ("December 4 cuts"); `/satisfactions/` redirects to
+`/games/`, and git history keeps the file.
 
 ## SYBER TYCOON
 
 Since December 1, 2026 the site carries SYBER TYCOON at `/tycoon/` (`tycoon/index.html`), by the owner's direction: an
-isometric tycoon game about running an AI lab, with machine elves, an agent swarm and a cat named Boi. Like
-Satisfactions it is one standalone file with no outside requests, published as it is (`scripts/assemble-dist.sh` copies
+isometric tycoon game about running an AI lab, with machine elves, an agent swarm and a cat named Boi. It is one standalone file with no outside requests, published as it is (`scripts/assemble-dist.sh` copies
 `tycoon/`), and it fills the screen with no header, footer or Menu of the site. Its two typefaces, Silkscreen and
 Chakra Petch (SIL Open Font License 1.1), are embedded in the file as data URLs, so it asks no other site for a font.
 Progress is saved in `localStorage` on the device; the game sends nothing. Edit the game at its source and replace the
@@ -594,8 +617,8 @@ file whole.
   when the film is remade.
 - The game's start screen links to the film only when it is served from syberlabs.io or localhost, so a copy elsewhere
   shows no dead link.
-- The Menu lists the game under Company, after Satisfactions, and both pages are in `sitemap.xml`. CI requires the
-  game, the film page, the film, its poster, the Menu's link to the game and the game's link to the film.
+- The games hub links the game, and both pages are in `sitemap.xml`. CI requires the game, the film page, the film,
+  its poster, the hub's link to the game and the game's link to the film.
 
 ## SYBERVERSE
 
@@ -615,27 +638,10 @@ Progress is saved in `localStorage` on the device; the game sends nothing.
 
 ## Fishtanks
 
-Since December 3, 2026 the site carries SyberLabs Fishtanks at `/fishtanks/` (`fishtanks/`), by the owner's direction
-("lets get this live now a syberlabs.io/fishtanks"): a series of interactive digital tanks, each about one deep
-concept, with one gesture and a world that develops over minutes. The series is built in the owner's own repository
-outside this one; this directory is the published copy.
-
-- The page (`fishtanks/index.html`) opens on a tank playing a loop from the short film The Generative Principle
-  (`media/loop-v1.mp4`, no words in it), then the five rules every tank shares, the three tanks, and the full film with
-  sound in a second tank (`media/the-generative-principle-v1.mp4`, 720p, under Pages' 25 MiB per file; the voice is
-  synthetic, made with ElevenLabs). Nothing plays sound until the visitor presses something; the sound toggle is
-  remembered in the `localStorage` key `fishtanks.sound`, and the page's own script sends nothing.
-- The tanks are `fishtanks/elan/`, `fishtanks/turritopsis/` and `fishtanks/strata/` (Strata is in progress and the page
-  says so). Each fills the screen with no header, footer or Menu of the site, like Satisfactions. Edit them at their
-  source and replace the files whole; the only changes made here are their links: three.js r128 and its post-processing
-  files from `fishtanks/vendor/three-r128/` (as npm publishes them, with the licence), Sora from `fishtanks/sora.css`
-  and `/fonts/v1/`, and a description and canonical address in each head.
-- The page has its own look (abyssal ground, glass, brass plates, Sora), as the tanks do, and does not link
-  `/syberlabs.css`. Its top link, "Part of SyberLabs", goes to the homepage. Its copy follows Wording; the footer's line
-  is the headline "Construct possibility.".
-- A new film or loop gets a new version in its file name. The Menu lists Fishtanks under Company, after SYBER TYCOON,
-  and the four pages are in `sitemap.xml`. CI requires the page, both clips, the film's size, the tanks, the vendored
-  three.js, Sora and the Menu's link.
+From December 3 to 4, 2026 the site carried SyberLabs Fishtanks at `/fishtanks/`: a page with a loop and a film from
+The Generative Principle and three interactive tanks, 29 MB in all, with three.js r128 and Sora served from this site.
+It was cut on December 4 ("December 4 cuts"); `/fishtanks/` redirects to `/games/`. The series is built in the owner's
+own repository, and git history keeps the published copy.
 
 ## Games hub
 
@@ -643,7 +649,8 @@ Since December 2, 2026 `/games/` (`games/index.html`, `games/games.css`, `games/
 SyberLabs game, by the owner's direction ("introduce this syberlabs.io/games as the canon hub"). It is called Escaped
 Specimens: the games are experiments that got out of the lab, catalogued like specimens. The owner chose that direction
 from four on December 2, asked for the games' plain titles on its cards, and asked that it take the look of the SyberZoo
-Parade. The header's `Games` item and the Menu (under Company, before PSYCHO SYBER) link here, and `/game` redirects here.
+Parade. The Menu (under Company, as `Games`) links here, and `/game` redirects here. Until December 4 the header had a `Games`
+item and the Menu listed each game.
 
 - Its look is its own and lives in `games/games.css`: the SyberZoo night (`#0b1220` ground, `#111a2b` and `#172238`
   panels, `#24324d` lines), drum-major brass `#f1b75b` for actions and counts, signal blue `#84d6ff` for labels, IBM
@@ -693,23 +700,17 @@ direction; CI fails if `dist/parade` exists.
 at commit `ff2ae68` (November 18, 2026, before the AI-lab redesign), restored on November 25 by the owner's direction
 with two changes: the Line stands in a card in Factory, and Elan's product marks are gone (a product row is marked by
 its number). `Products` in the header, the breadcrumb on product pages and every link that used to point at
-`/#products` or `/#partners` point here. It has a first screen and four parts:
+`/#products` or `/#partners` point here. It has a first screen and three parts:
 
 - First screen: the Gyre clip (`src/overview/media.js`; the clips are in `media/demos/`) under the SyberLabs wordmark
-  in chromatic blue, the line "Construct possibility." and four rows, each a name, one line and a link: Factory,
-  Studio, Lacuna and Games (which opens the games hub at `/games/`). It has no buttons. Until December 2, 2026 the
-  games were a separate line under the rows, `PSYCHO SYBER` in two faces beside a `Play the game` pill; the owner
-  found the first screen did not look its best, and the line became the fourth row. On a phone each row's name
-  stands above its line, at full width.
+  in chromatic blue, the line "Construct possibility." and two rows, each a name, one line and a link: Factory and
+  Studio. It has no buttons. On a phone each row's name stands above its line, at full width. The Lacuna and Games
+  rows left on December 4 ("December 4 cuts").
 - Factory (`#factory`): a full-height canvas, a machine that copies a strand piece by piece
   (`src/visuals/factory.js`), then a block (`#products`) with the Line's card, SyberWork and Attest, SyberWork's
   recorded run as a table read from `run` in `projects/site-data.js`, and the GitHits design partnership
   (`#partners`).
-- Studio (`#studio`): RISE and FLYSPACE, the four pieces that move to sound, and the game.
-- Lacuna (`#lacuna`): a full-height globe (`src/visuals/atlas.js`) that marks the Atlas's sites, names each in turn
-  and can be turned by dragging it or with the arrow keys (`src/overview/globe.js`), then Lacuna Institute's two
-  works. Its data (`src/visuals/atlas-data.js`) is generated from the Atlas's site list by
-  `node scripts/lacuna-home.mjs`; the build fails when it is stale.
+- Studio (`#studio`): RISE and FLYSPACE.
 - Contact (`#contact`): the field in which the letters of SyberLabs appear (`src/visuals/phase.js`), one sentence and
   `Book a consultation`, and beside them the owner's artwork (`media/home/contact.jpg`, restored December 2, 2026).
   From 900px wide the copy sits on the left and the artwork on the right; narrower, the artwork follows the links.
@@ -739,16 +740,18 @@ Rules for the overview page:
   `node --test src/visuals/line-sim.test.mjs` checks it. Do not add an automatic approval, and do not present the
   Line's counts as figures about SyberWork.
 - Keep the network computed. Do not replace the forward pass with a drawn animation.
-- With reduced motion the Line and the globe are drawn still and their controls still work, and the hero keeps its
+- With reduced motion the Line is drawn still and their controls still work, and the hero keeps its
   poster. Without JavaScript the five steps read as a numbered list (`@media (scripting: none)` in `overview.css`).
 - Each product is described once, by its `headline` in `projects/site-data.js`. The workflow keeps RISE Plus off this
   page and off the homepage.
-- One piece runs at a time, and only after a press (or a mouse resting on a tile). Nothing on the page plays sound
-  or loads a piece by itself. The pieces in `media/home/pieces/` are copies of the audio-reactive pieces with their
-  own controls hidden; they are marked `noindex`.
-- The games' link (the Games row) stays in the first screen at every width: the owner asked that nobody miss it.
+- Nothing on the page plays sound.
 
 Earlier directions that changed. They are listed so they can be restored on request:
+
+- Until December 4, 2026 the page had a Lacuna part (a globe of the Atlas's sites, `src/visuals/atlas.js`,
+  `src/overview/globe.js`, its data from `scripts/lacuna-home.mjs`), Lacuna and Games rows in the first screen (the
+  owner had asked that nobody miss the Games row), four pieces that move to sound in Studio (`media/home/pieces/`) and
+  notes on PSYCHO SYBER and VERTICAL. All left on December 4 ("December 4 cuts"); git history keeps them.
 
 - From November 5 to December 2, 2026 the site named nobody: the pull request that rebuilt it as a company site
   removed the `/mateo/` hiring page, and CI failed on the founder's name anywhere. Before November 5 the site was

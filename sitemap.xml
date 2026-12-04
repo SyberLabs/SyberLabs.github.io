@@ -41,16 +41,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://syberlabs.io/kev/</loc>
-    <lastmod>2026-09-27</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://syberlabs.io/jev/</loc>
-    <lastmod>2026-09-27</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://syberlabs.io/research/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
@@ -96,22 +86,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://syberlabs.io/approach/</loc>
-    <lastmod>2026-11-05</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://syberlabs.io/stack/</loc>
     <lastmod>2026-11-05</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://syberlabs.io/services/</loc>
-    <lastmod>2026-11-05</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://syberlabs.io/plus/</loc>
     <lastmod>2026-11-05</lastmod>
     <priority>0.6</priority>
   </url>
@@ -131,11 +111,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://syberlabs.io/satisfactions/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://syberlabs.io/tycoon/</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.6</priority>
@@ -151,26 +126,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://syberlabs.io/fishtanks/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://syberlabs.io/fishtanks/elan/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://syberlabs.io/fishtanks/turritopsis/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://syberlabs.io/fishtanks/strata/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://syberlabs.io/games/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.6</priority>
@@ -179,10 +134,5 @@
     <loc>https://syberlabs.io/psycho-syber/arena/</loc>
     <lastmod>2026-11-19</lastmod>
     <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://syberlabs.io/vertical/</loc>
-    <lastmod>2026-11-26</lastmod>
-    <priority>0.7</priority>
   </url>
 </urlset>

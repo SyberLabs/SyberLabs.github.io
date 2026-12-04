@@ -10,8 +10,6 @@
 /projects/omnios/* /projects/flyspace/:splat 301
 /sketch https://sketch.syberlabs.io/ 301
 /sketch/* https://sketch.syberlabs.io/:splat 301
-/jev /jev/ 301
-/kev /kev/ 301
 /commons / 301
 /commons/* / 301
 /projects/commons / 301
@@ -41,3 +39,18 @@
 /psychosyber /psycho-syber/ 301
 /psycho-cyber /psycho-syber/ 301
 /psycho-cyber/ /psycho-syber/ 301
+# December 4, 2026: pages cut from the site (CLAUDE.md, "December 4 cuts"). Old links land on the nearest page that stays.
+/jev /projects/rise/ 301
+/jev/* /projects/rise/ 301
+/kev /projects/rise/ 301
+/kev/* /projects/rise/ 301
+/plus /projects/rise/ 301
+/plus/* /projects/rise/ 301
+/vertical /research/ 301
+/vertical/* /research/ 301
+/approach /overview/ 301
+/approach/* /overview/ 301
+/satisfactions /games/ 301
+/satisfactions/* /games/ 301
+/fishtanks /games/ 301
+/fishtanks/* /games/ 301

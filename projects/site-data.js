@@ -53,20 +53,20 @@ export const RISE_PLUS = {
   href: 'https://rise.syberlabs.io/plus/',
   source: 'https://github.com/SyberLabs/RISE/pull/542',
 };
-// The header row: products, the factory, services and one direct contact action.
-// Lacuna Institute is SyberLabs' research institute. Its pages are the lacuna/ directory, published at /lacuna/
-// (sources in src/lacuna/). lacunainstitute.org and lacunainstitute.com redirect there, path for path.
+// The header row: products, research, services, the founder and one direct contact action. Since December 4, 2026
+// Factory, Lacuna and Games are not in it (CLAUDE.md, "December 4 cuts"): the factory page is in the Menu and the
+// overview page, and the games hub is in the Menu.
+// Lacuna Institute's pages are the lacuna/ directory, published at /lacuna/ (sources in src/lacuna/), and
+// lacunainstitute.org and lacunainstitute.com redirect there, path for path. Since December 4, 2026 no company page
+// links to it: its own pages and the game's marks do.
 export const LACUNA = '/lacuna/';
 export const LACUNA_PARACAS = '/lacuna/research/paracas-bundles/';
 
 export const nav = [
   { id: 'products', label: 'Products', href: '/overview/#products' },
   { id: 'research', label: 'Research', href: '/research/' },
-  { id: 'factory', label: 'Factory', href: '/factory/' },
   { id: 'services', label: 'Services', href: '/services/' },
   { id: 'founder', label: 'Founder', href: FOUNDER.href },
-  { id: 'lacuna', label: 'Lacuna', href: LACUNA },
-  { id: 'games', label: 'Games', href: '/games/' },
 ];
 
 export const workWithUs = { label: 'Book a consultation', href: CONSULT };
@@ -78,7 +78,6 @@ export const footerLinks = [
   { label: 'Services', href: '/services/' },
   { label: 'GitHub', href: GITHUB, external: true },
   { label: 'Privacy', href: '/privacy/' },
-  { label: 'Subscriber account', href: RISE_PLUS.href, external: true },
   { label: 'Staff sign in', href: '/admin/' },
 ];
 
@@ -250,9 +249,6 @@ export const projects = [
       ['Privacy', 'Texts you bring and compositions you make stay in your browser. Once you connect your own AI, visual direction sends sections of the reading text to that connection (a text you bring, only with your consent). See the app’s posted Privacy and Terms.'],
       ['License', 'Apache 2.0 for application code; texts and visual works carry their own terms'],
       ['Composer in Claude', 'Live as a custom connector: add one named RISE with the URL https://rise.syberlabs.io/api/mcp. Submission to Claude’s connector directory is planned.'],
-      ['Earlier evidence', { label: 'Jev integration in RISE', href: '/jev/' }],
-      ['Your own model', { label: 'Reader-owned AI: Jev and Kev', href: '/kev/' }],
-      ['RISE Plus', { label: RISE_PLUS.state === 'live' ? 'Optional voice, your own reading read aloud: live in RISE' : 'Optional voice, your own reading read aloud: paid launch pending verification', href: '/plus/' }],
       ['Source', `github.com/SyberLabs/RISE. ${PRIVATE_NOTE}`],
     ],
   },
@@ -325,24 +321,16 @@ export const siteMap = [
   { title: 'Research', items: [
     { label: 'Research index', note: 'Reports, notes and working papers', href: '/research/' },
     { label: 'Driftbench', note: 'Documentation drift as tasks for coding agents: 25 tasks, one grader', href: '/research/driftbench/' },
-    { label: 'VERTICAL', note: 'Interactive 20-slide briefing on the intelligence explosion', href: '/vertical/' },
-    { label: 'Lacuna Institute', note: 'Atlas of 21 research sites, with sources', href: LACUNA },
-    { label: 'Paracas bundles', note: 'Dataset: 13 mummy bundles that left Peru', href: LACUNA_PARACAS },
   ] },
   { title: 'Company', items: [
     { label: FOUNDER.name, note: `${FOUNDER.role}. Credits for his projects`, href: FOUNDER.href },
-    { label: 'Overview', note: 'The products, the studio pieces and Lacuna Institute on one page', href: '/overview/' },
+    { label: 'Overview', note: 'The four products on one page', href: '/overview/' },
     { label: 'Consulting and partnerships', note: 'Services, engagement steps and pilots', href: '/services/' },
     { label: 'The factory', note: 'How a code change is written, tested and approved', href: '/factory/' },
-    { label: 'Games', note: 'Every SyberLabs game: three to play now, five in development', href: '/games/' },
-    { label: 'PSYCHO SYBER', note: 'Browser game: six stages, and the last has no exit', href: '/psycho-syber/' },
-    { label: 'Satisfactions', note: 'Fifteen tactile scenes with sound, in three rounds', href: '/satisfactions/' },
-    { label: 'SYBER TYCOON', note: 'Isometric browser game: build and run an AI lab', href: '/tycoon/' },
-    { label: 'Fishtanks', note: 'Interactive tanks, each about one concept, and a two-minute film', href: '/fishtanks/' },
+    { label: 'Games', note: 'Four browser games to play now', href: '/games/' },
     { label: 'Email', note: EMAIL, href: CONTACT },
   ] },
   { title: 'Account', items: [
-    { label: 'Subscriber account', note: 'Existing RISE subscribers', href: RISE_PLUS.href, external: true },
     { label: 'Privacy', note: 'Data and contact policy', href: '/privacy/' },
   ] },
 ];
