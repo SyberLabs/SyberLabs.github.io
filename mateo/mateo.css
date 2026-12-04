@@ -1,8 +1,8 @@
 /* The founder's page (/mateo/). Tokens, the header, buttons and the footer come from /syberlabs.css (src/styles/);
-   only this page's measures live here. It opens as a staff profile (his photograph, his name and title, then one
-   About paragraph) and goes on as credits: who did what, and how it was checked.
+   only this page's measures live here. It opens as a staff profile (his photograph, his name, title and one sentence
+   on what he does), then three facts at a glance, then the projects: what each is, his part and how it was checked.
    Cantaloupe is used a little, as on the rest of the site: the solid button, the mark beside the line that says he
-   is open to roles, and the rule beside each "What he did" row. */
+   is open to roles, and the bullets of his part in each project. */
 .syber-founder main { overflow-wrap: anywhere; }
 .syber-founder main :is(a, summary):focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: 4px; }
 .syber-founder main section[id], .syber-founder main article[id] { scroll-margin-top: 96px; }
@@ -21,7 +21,7 @@
 .founder-open { display: flex; align-items: baseline; gap: 12px; margin: var(--space-4) 0 0; color: var(--sy-body); font: 500 17px/1.45 var(--sy-sans); }
 .founder-open__dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--sy-cantaloupe); box-shadow: 0 0 0 4px rgba(252, 115, 77, .16); transform: translateY(-1px); }
 .founder-acts { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
-.founder-mail { max-width: 40em; margin: var(--space-4) 0 0; color: var(--sy-mist); font-size: 14px; line-height: 22px; }
+.founder-mail { max-width: 40em; margin: var(--space-3) 0 0; color: var(--sy-mist); font-size: 14px; line-height: 22px; }
 .founder-copy { min-height: 32px; margin-left: 4px; padding: 0 12px; border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-pill); background: none; color: var(--sy-vellum); font: 500 13px/1 var(--sy-sans); cursor: pointer; }
 .founder-copy:hover { border-color: var(--sy-electric); }
 .founder-copy:focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: 3px; }
@@ -29,15 +29,21 @@
 /* The photograph is shown without its colour, so it sits in the page's black and off-white. */
 .founder-photo img { display: block; width: 100%; height: auto; border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-panel); background: #0a1318; filter: grayscale(1) contrast(1.06); }
 
-/* About: one paragraph, set large, with each thing it names linked to its credit further down the page. */
-.founder-about { margin-top: var(--space-7); padding-top: var(--space-6); border-top: 1px solid var(--line); }
-.founder-about__title { display: flex; align-items: center; gap: 10px; color: var(--sy-vellum); }
-.founder-about__title::before { content: ""; flex: none; width: 9px; height: 9px; background: var(--sy-electric); }
-.founder-about p { max-width: 46em; margin: var(--space-4) 0 0; color: var(--sy-vellum); font: 400 clamp(19px, 1.7vw, 24px)/1.5 var(--sy-sans); letter-spacing: -.012em; text-wrap: pretty; }
+/* The lede: what he does, in one sentence, under his title. */
+.founder-lede { max-width: 34em; margin: var(--space-4) 0 0; color: var(--sy-vellum); font: 400 clamp(18px, 1.5vw, 21px)/1.5 var(--sy-sans); letter-spacing: -.01em; text-wrap: pretty; }
+
+/* At a glance: three facts a reader can check, each a link to the part of the page that shows it. */
+.founder-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin: var(--space-7) 0 0; padding: 0; list-style: none; }
+.founder-proof li { min-width: 0; }
+.founder-proof a { display: block; height: 100%; padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--sy-r-panel); background: rgba(12, 27, 37, .35); color: inherit; text-decoration: none; transition: border-color var(--sy-t-hover); }
+.founder-proof a:hover { border-color: var(--sy-electric); }
+.syber-founder main .founder-proof a { text-decoration: none; }
+.founder-proof__n { display: block; color: var(--sy-vellum); font: 400 clamp(26px, 2.6vw, 34px)/1.1 var(--sy-sans); letter-spacing: -.02em; }
+.founder-proof__t { display: block; margin-top: 10px; color: var(--sy-body); font-size: 15px; line-height: 1.5; }
 
 .founder-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); margin: var(--space-7) 0 0; padding-top: var(--space-6); border-top: 1px solid var(--line); }
 .founder-facts div { min-width: 0; }
-.founder-facts dt, .credit dt { color: var(--sy-mist); font: 500 12px/1.4 var(--sy-mono); letter-spacing: .14em; text-transform: uppercase; }
+.founder-facts dt { color: var(--sy-mist); font: 500 12px/1.4 var(--sy-mono); letter-spacing: .14em; text-transform: uppercase; }
 .founder-facts dd { margin: 10px 0 0; color: var(--sy-body); font-size: 15.5px; line-height: 1.55; }
 
 /* Sections under the first screen. */
@@ -45,39 +51,48 @@
 .founder-head h2 { margin: var(--space-4) 0 0; color: var(--sy-vellum); font: 400 clamp(30px, 3.2vw, 40px)/1.1 var(--sy-sans); letter-spacing: -.02em; text-wrap: balance; }
 .founder-head > p:not(.sy-eyebrow) { max-width: var(--measure); margin: var(--space-4) 0 0; color: var(--sy-body); font-size: 17px; line-height: 1.6; }
 
-/* Work, as credits: the project and its link on the left, the rows on the right. */
-.founder-work { margin-top: var(--space-7); }
-.credit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: var(--space-8); padding: var(--space-6) 0; border-top: 1px solid var(--line); }
-.credit:last-child { border-bottom: 1px solid var(--line); }
-.credit header { min-width: 0; }
-.credit h3 { margin: 0; color: var(--sy-vellum); font: 400 30px/1.15 var(--sy-sans); letter-spacing: -.02em; }
-.credit header p { max-width: 26em; margin: 10px 0 0; color: var(--sy-mist); font-size: 15px; line-height: 1.55; }
-.credit header a { display: inline-flex; align-items: center; min-height: 44px; margin: 6px 22px 0 0; font-size: 15px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--sy-electric) 50%, transparent); text-underline-offset: 4px; }
-.credit header a::after { content: "\2192"; margin-left: 6px; }
-.credit header a[rel]::after { content: "\2197"; }
-.credit dl { min-width: 0; margin: 0; }
-.credit dl div { display: grid; grid-template-columns: 172px minmax(0, 1fr); column-gap: var(--space-5); padding: 10px 0 10px 16px; border-left: 2px solid transparent; }
-.credit dt { padding-top: 4px; }
-.credit dd { margin: 0; color: var(--sy-body); font-size: 15.5px; line-height: 1.6; }
-.credit .credit__his { border-left-color: var(--sy-cantaloupe); }
-.credit .credit__his dt, .credit .credit__his dd { color: var(--sy-vellum); }
+/* Projects: the name, what it is and its links on the left; his part, as a short list, on the right. */
+.proj { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); column-gap: var(--space-8); padding: var(--space-7) 0; border-top: 1px solid var(--line); }
+.founder-head + .proj { margin-top: var(--space-7); }
+.proj:last-of-type { border-bottom: 1px solid var(--line); }
+.proj__head { min-width: 0; }
+.proj__tag { margin: 0; color: var(--sy-electric-hi); font: 500 12px/1.4 var(--sy-mono); letter-spacing: .14em; text-transform: uppercase; }
+.proj h3 { margin: 10px 0 0; color: var(--sy-vellum); font: 400 clamp(26px, 2.4vw, 32px)/1.15 var(--sy-sans); letter-spacing: -.02em; }
+.proj__what { max-width: 28em; margin: 12px 0 0; color: var(--sy-body); font-size: 16px; line-height: 1.6; }
+.proj__links { display: flex; flex-wrap: wrap; column-gap: 22px; margin: 8px 0 0; }
+.proj__links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--sy-electric) 50%, transparent); text-underline-offset: 4px; }
+.proj__links a::after { content: "\2192"; margin-left: 6px; }
+.proj__links a[rel]::after { content: "\2197"; }
+.proj__body { min-width: 0; }
+.proj__body > ul:not(.proj__plates) { margin: 0; padding-left: 1.1em; color: var(--sy-body); font-size: 16px; line-height: 1.6; }
+.proj__body > ul:not(.proj__plates) li { margin-bottom: 10px; padding-left: 4px; }
+.proj__body > ul:not(.proj__plates) li::marker { color: var(--sy-cantaloupe); }
+.proj__check { margin: var(--space-4) 0 0; padding-top: var(--space-4); border-top: 1px dashed var(--line); color: var(--sy-mist); font-size: 14.5px; line-height: 1.55; }
+.proj__check span { display: block; margin-bottom: 4px; color: var(--sy-dim); font: 500 12px/1.6 var(--sy-mono); letter-spacing: .14em; text-transform: uppercase; }
+.proj__shot { margin: 0 0 var(--space-5); }
+.proj__shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--sy-r-panel); background: #0a1318; }
+.proj__shot figcaption, .proj__note { margin: 8px 0 0; color: var(--sy-mist); font-size: 14px; line-height: 1.5; }
+.proj__note { margin-top: var(--space-4); font-size: 15px; }
+.proj__plates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.proj__plates li { min-width: 0; }
+.proj__plates img { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 1px solid var(--line); border-radius: var(--sy-r-panel); background: #05090c; }
+.proj__plates span { display: block; margin-top: 6px; color: var(--sy-mist); font: 500 12px/1.4 var(--sy-mono); letter-spacing: .08em; }
 .founder-more { margin: var(--space-6) 0 0; color: var(--sy-mist); font-size: 15px; line-height: 1.6; }
 
-/* Method: three steps side by side. */
+/* Method: three practices side by side, each with the project that shows it. */
 .founder-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin: var(--space-7) 0 0; padding: 0; list-style: none; }
 .founder-steps li { min-width: 0; padding-top: var(--space-5); border-top: 1px solid var(--sy-rule-2); }
 .founder-steps .sy-label { color: var(--sy-electric-hi); }
-.founder-steps p { margin: 14px 0 0; color: var(--sy-body); font-size: 16px; line-height: 1.6; }
+.founder-steps h3 { margin: 12px 0 0; color: var(--sy-vellum); font: 400 21px/1.3 var(--sy-sans); letter-spacing: -.01em; }
+.founder-steps p { margin: 10px 0 0; color: var(--sy-body); font-size: 16px; line-height: 1.6; }
 
-/* Roles: one card for each group, with the evidence for it and its one-page résumé. Each has an address of its own
+/* Roles: one row for each group, with its best evidence and its one-page résumé. Each has an address of its own
    (/mateo/#qa and so on), so an application can link to the group it is for. */
-.founder-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-7); }
+.founder-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-7) 0 0; padding: 0; list-style: none; }
 .role { display: flex; flex-direction: column; min-width: 0; padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--sy-r-panel); background: rgba(12, 27, 37, .35); }
 .role:target { border-color: var(--sy-electric); }
-.role h3 { margin: 0; color: var(--sy-vellum); font: 400 clamp(20px, 1.8vw, 24px)/1.25 var(--sy-sans); letter-spacing: -.01em; }
-.role ul { margin: var(--space-4) 0 var(--space-4); padding-left: 1.1em; color: var(--sy-body); font-size: 15.5px; line-height: 1.6; }
-.role li { margin-bottom: 8px; padding-left: 2px; }
-.role li::marker { color: var(--sy-dim); }
+.role h3 { margin: 0; color: var(--sy-vellum); font: 400 clamp(19px, 1.7vw, 22px)/1.3 var(--sy-sans); letter-spacing: -.01em; }
+.role p { margin: 10px 0 var(--space-3); color: var(--sy-body); font-size: 15.5px; line-height: 1.55; }
 .role__pdf { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; font-size: 15px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--sy-electric) 50%, transparent); text-underline-offset: 4px; }
 .role__pdf::after { content: "\2193"; margin-left: 6px; }
 
@@ -91,7 +106,7 @@
 
 @media (max-width: 1000px) {
   .founder-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .credit { grid-template-columns: 1fr; row-gap: var(--space-4); }
+  .proj { grid-template-columns: 1fr; row-gap: var(--space-5); }
 }
 @media (max-width: 760px) {
   /* On a phone the photograph is small and stands above the name, so the name, his title and the buttons stay on the
@@ -103,14 +118,16 @@
   .founder-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-5); }
   .founder-acts .sy-btn { min-height: 48px; }
   .founder-acts .sy-btn--solid, .founder-acts .sy-btn[href^="#"] { grid-column: 1 / -1; }
-  .founder-about { margin-top: var(--space-6); padding-top: var(--space-5); }
+  .founder-lede { margin-top: var(--space-3); }
+  .founder-proof { grid-template-columns: 1fr; gap: var(--space-3); margin-top: var(--space-6); }
+  .founder-proof a { padding: var(--space-4); }
+  .proj { padding: var(--space-6) 0; }
+  .proj__plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .founder-facts { margin-top: var(--space-6); }
   .founder-section { padding-top: var(--space-7); padding-bottom: var(--space-7); }
   .founder-steps { grid-template-columns: 1fr; gap: var(--space-5); }
   .founder-roles { grid-template-columns: 1fr; gap: var(--space-4); }
   .role { padding: var(--space-4); }
-  .credit dl div { grid-template-columns: 1fr; row-gap: 4px; padding-left: 14px; }
-  .credit dt { padding-top: 0; }
   .founder-contact__routes { grid-template-columns: 1fr; }
   .founder-contact__routes .sy-btn { min-height: 48px; }
   .founder-contact__routes li { grid-template-columns: 1fr; row-gap: 0; padding: 10px 0 4px; }
@@ -135,33 +152,39 @@
   .founder-role { margin-top: 3pt; font-size: 12pt; }
   .founder-open { margin-top: 3pt; font-size: 10pt; }
   .founder-open__dot { border: 1px solid #111; }
-  .founder-about { margin-top: 9pt; padding-top: 7pt; }
-  .founder-about__title::before { background: #111 !important; }
-  .founder-about p { max-width: none; margin-top: 3pt; font-size: 10.5pt; line-height: 1.4; }
-  .founder-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10pt; margin-top: 9pt; padding-top: 8pt; }
-  .founder-facts dt, .credit dt, .sy-eyebrow, .sy-label { font-size: 6.5pt !important; }
-  .founder-facts dd, .credit dd, .credit header p, .role ul, .founder-steps p, .founder-contact__routes li { margin-top: 2pt; font-size: 9pt; line-height: 1.4; }
+  .founder-lede { margin-top: 3pt; font-size: 10.5pt; line-height: 1.4; }
+  .founder-proof { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8pt; margin-top: 8pt; }
+  .founder-proof a { padding: 5pt 7pt; }
+  .founder-proof__n { font-size: 13pt; }
+  .founder-proof__t { margin-top: 2pt; font-size: 8.5pt; line-height: 1.35; }
+  .founder-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10pt; margin-top: 8pt; padding-top: 7pt; }
+  .founder-facts dt, .proj__tag, .proj__check span, .proj__plates span, .sy-eyebrow, .sy-label { font-size: 6.5pt !important; }
+  .founder-facts dd, .proj__what, .proj__body > ul:not(.proj__plates), .proj__check, .proj__note, .proj__shot figcaption, .role p, .founder-steps p, .founder-contact__routes li { margin-top: 2pt; font-size: 9pt; line-height: 1.4; }
   .founder-section { border-top: 1px solid #c4c4c4; padding-top: 8pt; }
   .founder-head h2 { margin-top: 2pt; font-size: 13pt; }
   .founder-head > p:not(.sy-eyebrow) { margin-top: 3pt; font-size: 9pt; }
-  .founder-work, .founder-steps, .founder-roles { margin-top: 6pt; }
-  .credit { grid-template-columns: 150px minmax(0, 1fr); column-gap: 12pt; padding: 6pt 0; break-inside: avoid; }
-  .credit h3 { font-size: 12pt; }
-  .credit header a { display: block; min-height: 0; margin: 2pt 0 0; font-size: 8pt; }
-  .credit dl div { grid-template-columns: 92px minmax(0, 1fr); column-gap: 8pt; padding: 1.5pt 0 1.5pt 6pt; }
+  .founder-steps, .founder-roles { margin-top: 6pt; }
+  .proj { grid-template-columns: 170px minmax(0, 1fr); column-gap: 12pt; padding: 6pt 0; break-inside: avoid; }
+  .founder-head + .proj { margin-top: 6pt; }
+  .proj h3 { margin-top: 2pt; font-size: 12pt; }
+  .proj__links { display: block; margin-top: 2pt; }
+  .proj__links a { display: block; min-height: 0; font-size: 8pt; }
+  .proj__body > ul:not(.proj__plates) li { margin-bottom: 1pt; }
+  .proj__check { margin-top: 3pt; padding-top: 3pt; }
+  .proj__shot { display: none; }
+  .proj__plates { grid-template-columns: repeat(4, 60px); gap: 6pt; }
+  .founder-steps h3 { margin-top: 3pt; font-size: 10pt; }
   .founder-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10pt; }
   .founder-steps li { padding-top: 5pt; break-inside: avoid; }
   .founder-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8pt; }
   .role { padding: 7pt; break-inside: avoid; }
   .role h3 { font-size: 10.5pt; }
-  .role ul { margin: 4pt 0; }
-  .role li { margin-bottom: 2pt; }
   .role__pdf { min-height: 0; font-size: 8pt; }
   .founder-contact__routes { grid-template-columns: 1fr; margin-top: 4pt; }
   .founder-contact__routes li { grid-template-columns: 92px minmax(0, 1fr); min-height: 0; padding: 2pt 0; }
   .founder-contact__routes li a { min-height: 0; }
   .founder-contact__routes li:has(a[href^="https://mail.google.com"]), .founder-contact__routes li:has(a[href="#roles"]) { display: none; }
   .syber-founder main a { text-decoration: none !important; }
-  .credit header a::after, .credit header a[rel]::after, .role__pdf::after { content: " (" attr(href) ")"; margin: 0; word-break: break-all; }
-  .credit header a[href^="/"]::after, .role__pdf::after { content: " (syberlabs.io" attr(href) ")"; }
+  .proj__links a::after, .proj__links a[rel]::after, .role__pdf::after { content: " (" attr(href) ")"; margin: 0; word-break: break-all; }
+  .proj__links a[href^="/"]::after, .role__pdf::after { content: " (syberlabs.io" attr(href) ")"; }
 }
