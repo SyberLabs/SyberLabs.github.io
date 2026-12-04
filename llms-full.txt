@@ -336,7 +336,7 @@ Text version of the interactive map: This map needs JavaScript.
 
 ## Research
 
-- [Research index](https://syberlabs.io/research/): Every SyberLabs research artifact on one page: four reports and notes on this site and three working papers in SyberLabs/papers. Each card states the claim, the evidence state it has reached, what it does not establish, the date and the source.
+- [Research index](https://syberlabs.io/research/): Every SyberLabs research artifact on one page: three reports and notes on this site and two working papers in SyberLabs/papers. Each card states the claim, the evidence state it has reached, what it does not establish, the date and the source.
 - [Driftbench](https://syberlabs.io/research/driftbench/): Research note on Driftbench: a disagreement between a project’s documentation and its program becomes a task for an AI coding agent, graded by fixed rules. Revision 2: 25 tasks, 24 of them written by a task factory, and a grader that gave reward 1 to each reference fix and 0 to every scripted cheat. No agent has attempted a task yet.
 
 ## Company

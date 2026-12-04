@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#02070a">
   <title>Research Index | SyberLabs Research</title>
-  <meta name="description" content="Every SyberLabs research artifact on one page: four reports and notes on this site and three working papers in SyberLabs/papers. Each card states the claim, the evidence state it has reached, what it does not establish, the date and the source.">
+  <meta name="description" content="Every SyberLabs research artifact on one page: three reports and notes on this site and two working papers in SyberLabs/papers. Each card states the claim, the evidence state it has reached, what it does not establish, the date and the source.">
   <link rel="canonical" href="https://syberlabs.io/research/">
   <link rel="icon" href="/favicon-32x32.png?v=prism" type="image/png" sizes="32x32">
   <link rel="preload" href="/fonts/v1/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
     <p class="kicker">SYBERLABS RESEARCH</p>
     <h1>Research and<br><em>experiments.</em></h1>
     <p class="dek">Reports, working papers and recorded experiments, with sources, dates and known limits.</p>
-    <div class="hero-bottom"><p>7 artifacts<br><span>4 reports on this site · 3 working papers</span></p><a href="#on-this-site">Read the cards <svg class="sy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></a></div>
+    <div class="hero-bottom"><p>5 artifacts<br><span>3 reports on this site · 2 working papers</span></p><a href="#on-this-site">Read the cards <svg class="sy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></a></div>
   </section>
 
   <div class="status" role="note" aria-label="How evidence states are read">
@@ -120,29 +120,11 @@
             <div><dt>Source</dt><dd><a href="/research/sybershoke/">Read the note</a> · <a href="https://github.com/SyberLabs/sybershoke" rel="noopener">SyberLabs/sybershoke</a> at 45956fe (REPORT.md, docs/REDTEAM.md, docs/ADAPTER-RISE.md)</dd></div>
           </dl>
         </article>
-
-        <article class="card" id="decision-arena">
-          <div class="card__head">
-            <p class="kind">Research report · DA–01 · draft</p>
-            <h3><a href="/research/decision-arena/">Decision Arena: same request, different deciders</a></h3>
-            <p class="claim">The same RISE reading requests given to every decider: what each chose and how often it agreed with author-written expectations. The first run covers only the two baselines that call no model; OpenAI, Jev and Kev are pending. Every score carries its interval.</p>
-          </div>
-          <dl class="facts">
-            <div><dt>Status</dt><dd><ul class="states">
-              <li class="is-implemented"><i aria-hidden="true"></i><span><b>Implemented</b> the report page, rendered from RISE’s own deterministic report of one frozen run and its replay file, whose hashes are checked in CI.</span></li>
-              <li class="is-not-yet"><i aria-hidden="true"></i><span><b>Not yet</b> any model: the first real run (8 October 2026, RISE ee72038) ran only the two no-model baselines. OpenAI and Jev were not run (no key) and Kev was not run (hardware and setup).</span></li>
-            </ul></dd></div>
-            <div><dt>Establishes</dt><dd>Only how two no-model baselines, matching words in the request and always taking the first option, fare against expectations RISE’s authors wrote. Nothing about any model.</dd></div>
-            <div><dt>Does not establish</dt><dd>Any ordering of deciders: no difference is claimed inside the noise. Real-world taste: the calibration controls test stated odds. Generality: the cases and menus were written by RISE’s authors and tuned on Jev.</dd></div>
-            <div><dt>Date</dt><dd>8 October 2026 · draft</dd></div>
-            <div><dt>Source</dt><dd><a href="/research/decision-arena/">Read the report</a> · harness in SyberLabs/RISE under scripts/arena/</dd></div>
-          </dl>
-        </article>
       </section>
 
       <section id="papers" aria-labelledby="papers-title">
         <p class="section-label">02 / WORKING PAPERS · SYBERLABS/PAPERS</p>
-        <h2 id="papers-title">Three studies at different stages.</h2>
+        <h2 id="papers-title">Two studies at different stages.</h2>
         <p class="section-note">The papers repository is an index of research artifacts, not of finished papers. Each folder defines its evidence, claim limits and reproduction steps; the sentences below are taken from those folders.</p>
 
         <article class="card" id="grokking">
@@ -180,25 +162,6 @@
             <div><dt>Does not establish</dt><dd>That TOK discovers real-world causal truth, proves a candidate mechanism, or autonomously updates evidence or production systems. It does not support broad invalidation of LTC/LNN model classes, and the private benchmark material cannot be re-verified from this package.</dd></div>
             <div><dt>Date</dt><dd>Freezes through June 2026 · published to SyberLabs/papers 26 September 2026</dd></div>
             <div><dt>Source</dt><dd><a href="https://github.com/SyberLabs/papers/tree/main/tok" rel="noopener">papers/tok</a> · <a href="https://github.com/SyberLabs/papers/blob/main/tok/docs/PUBLIC_SCOPE.md" rel="noopener">docs/PUBLIC_SCOPE.md</a></dd></div>
-          </dl>
-        </article>
-
-        <article class="card" id="vital-language">
-          <div class="card__head">
-            <p class="kind">Exploratory research system · interim findings</p>
-            <h3><a href="https://github.com/SyberLabs/papers/tree/main/vital-language" rel="noopener">Vital Language: coherence, agency and literary vitality</a></h3>
-            <p class="claim">Can controlled generation dynamics make language-model prose feel more alive without collapsing coherence? The founding bet, that deterministic chaotic logit modulation raises multifractal structure and perceived vitality, inverted: at 0.5B to 1.5B scale, token-level chaos does not beat plain sampling on meaningful vitality proxies, and a prompt-level persistent-speaker scaffold is the reliable lever, buying non-collapse rather than vitality.</p>
-          </div>
-          <dl class="facts">
-            <div><dt>Status</dt><dd><ul class="states">
-              <li class="is-measured"><i aria-hidden="true"></i><span><b>Measured</b> paired epsilon sweeps on Qwen2.5-0.5B and 1.5B on CPU (6 prompts × 3 seeds, legibility-gated, bootstrap intervals): white noise drives self-perplexity from 7.8 to 176 while chaos at the same magnitude stays near 10; the agency scaffold leaves 0 of 18 passages degenerate against 3 of 18 for plain sampling.</span></li>
-              <li class="is-implemented"><i aria-hidden="true"></i><span><b>Implemented</b> one generation harness with chaotic, matched-noise and white-noise controls, MFDFA, coherence and trajectory metrics, and a blind rating scaffold.</span></li>
-              <li class="is-not-yet"><i aria-hidden="true"></i><span><b>Not yet</b> independent human raters.</span></li>
-            </ul></dd></div>
-            <div><dt>Establishes</dt><dd>The coherence and degeneracy results, which are rater-independent counts, and that the MFDFA instrument works on real literature (a shuffle surrogate collapses Joyce’s width and barely moves Austen’s).</dd></div>
-            <div><dt>Does not establish</dt><dd>Any claim about felt vitality. All human-judgment data is n = 1 and the rater is the assistant model itself, so every vitality claim is a hypothesis about sign until independent raters are collected.</dd></div>
-            <div><dt>Date</dt><dd>Interim · published to SyberLabs/papers 26 September 2026</dd></div>
-            <div><dt>Source</dt><dd><a href="https://github.com/SyberLabs/papers/tree/main/vital-language" rel="noopener">papers/vital-language</a> · <a href="https://github.com/SyberLabs/papers/blob/main/vital-language/docs/FINDINGS.md" rel="noopener">docs/FINDINGS.md</a></dd></div>
           </dl>
         </article>
       </section>

@@ -54,3 +54,13 @@
 /satisfactions/* /games/ 301
 /fishtanks /games/ 301
 /fishtanks/* /games/ 301
+/research/decision-arena /research/ 301
+/research/decision-arena/* /research/ 301
+# Old RISE demo cuts that no page linked; the current film is on /rise-demo/.
+/rise-demo/rise-demo-20260926.mp4 /rise-demo/ 301
+/rise-demo/rise-demo-20260927.mp4 /rise-demo/ 301
+/rise-demo/rise-demo-20260927-v2.mp4 /rise-demo/ 301
+/rise-demo/rise-tokyo-drift-jev-20260929-v1.mp4 /rise-demo/ 301
+/rise-demo/rise-tokyo-drift-jev-20260929-v2.mp4 /rise-demo/ 301
+/rise-demo/rise-visual-sequence-20260927.mp4 /rise-demo/ 301
+/rise-demo/rise-visual-sequence-20260927-v2.mp4 /rise-demo/ 301
