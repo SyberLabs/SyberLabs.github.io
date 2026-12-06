@@ -9,10 +9,11 @@ Static pages on Cloudflare Pages, built with Vite. `pnpm install` and `pnpm buil
 `pnpm dev` serves it for work on the homepage and the shared styles.
 
 - **Homepage.** `src/home/page.js` renders it to HTML at build time (Vite writes it into `index.html`): what SyberLabs
-  makes, the Line (how SyberWork handles a change), the products, SyberWork's recorded run as two flows, Attest's
-  findings, the GitHits partnership, the research and contact, inside the shared header and footer.
-  `src/home/home.css` styles it; `src/home/main.js` starts the Line (`src/visuals/line.js`, rules in
-  `src/visuals/line-sim.js`, tested by `node --test src/visuals/line-sim.test.mjs`) when it scrolls near. No framework.
+  makes, the products, the Line (how SyberWork handles a change), SyberWork's recorded run as two flows, Attest's
+  findings, the GitHits partnership, the agent projects and contact, inside the shared header and footer.
+  `src/home/home.css` styles it; `src/home/main.js` starts Elan, the Line (`src/visuals/line.js`, rules in
+  `src/visuals/line-sim.js`, tested by `node --test src/visuals/line-sim.test.mjs`) and the phase field as each
+  scrolls near. No framework.
 - **Shared stylesheet.** `/syberlabs.css` is `fonts/site.css` followed by `src/styles/` (`tokens`, `base`, `type`,
   `chrome`, `components`). The Midnight theme is defined once, in `tokens.css`. Each static page links it and, where it
   needs one, its own small stylesheet.
@@ -23,8 +24,8 @@ Static pages on Cloudflare Pages, built with Vite. `pnpm install` and `pnpm buil
   the static pages; CI runs it with `--check`, so a page whose chrome has drifted fails the build. Navigation and
   product data live in `projects/site-data.js`.
 - **Product pages.** `/projects/syberwork/` and `/projects/attest/` are rendered from `projects/site-data.js` through
-  `projects/project-template.js` by `scripts/prerender.mjs`: the hero, a recorded run where there is one, then Why, Use,
-  Design, Evidence and Facts. Every evidence row carries the state it has reached (implemented, tested, measured,
+  `projects/project-template.js` by `scripts/prerender.mjs`: the hero, a recorded run where there is one, then Use
+  where there is one, Evidence and Facts. Every evidence row carries the state it has reached (implemented, tested, measured,
   deployed, not yet) and the page names the commit it reflects.
 - **Fonts.** Every typeface is a file in `fonts/` (`fonts/README.md`). No page loads anything from another origin.
 - **Cache.** `scripts/stamp.mjs` adds each local stylesheet's and script's content hash to its links in `dist/`, and
@@ -54,18 +55,5 @@ Git history keeps every cut page; `_redirects` sends each old address to the nea
 
 ## Research
 
-The research index at `research/` (published at `/research/`) carries one card per report on this site, with its
-claim, evidence state, limits, date and source; the `Reflects` line at its foot names the commits it was checked
-against, so update it when they move.
-
-The Sybershoke research note lives at `research/sybershoke/`. Revision 2 reports the Week 0 harness against its
-reference simulator (that repository is still unpublished), the public
-[SyberLabs/sybershoke](https://github.com/SyberLabs/sybershoke) workspace, and its first real system, the RISE Worker
-source run against recorded Jev answers; every number on it comes from that project's committed reports (`REPORT.md`,
-`docs/REDTEAM.md`, `docs/ADAPTER-RISE.md`), so update the note when they change. Jev's results must not be attributed
-to Kev.
-
-The GrokCell Execution report lives at `research/jev-execution/`. It summarizes the durable offline prototype and its
-evidence limits; preserve the distinction between observed results and planned live integration.
-
-Driftbench's research note lives at `research/driftbench/` (CLAUDE.md, "Driftbench").
+Driftbench's research note at `research/driftbench/` is the site's one research page (CLAUDE.md, "Driftbench").
+`/research/` and the cut reports (Sybershoke, GrokCell Execution) redirect to it.

@@ -322,6 +322,13 @@ reports, Sybershoke and GrokCell Execution, were cut (`/research/`, `/research/s
 section; and the founder's page lost its Method part and kept two bullets of credit per project, every remaining word
 his approved wording.
 
+A seventh pass ("MORE"), after Seth's own pass that evening (pull request 297, which introduced the agent projects
+and cut Driftbench's agenda): SyberWork's Use section (the Build Thread guide its third button links to says the same)
+and its timing measurements; the Status row in both product pages' Facts (the hero's badge says it); the boilerplate
+after each page's `Reflects` line; the note over Attest's Use steps (the Technology fact says it); the homepage's
+Research list (the header's Research link goes to Driftbench) and the two counts under the recorded run (the product
+page prints the full output); and Driftbench's contents sidebar, series label and related-work line.
+
 ## Wording
 
 Every line of public copy states a fact a reader can check or act on. Before
@@ -383,7 +390,7 @@ task factory and its 24 tasks, by the owner's direction to keep going.
 
 - It is research in progress and, since December 5, 2026, the site's one research page: the header's Research link,
   the Menu's Research group and `/research/` (a redirect) lead to it, it is in `sitemap.xml` with a link preview
-  (`og/driftbench.png`), and the homepage lists it under Research. It is not a product. The founder's page does not
+  (`og/driftbench.png`). It is not a product. The founder's page does not
   mention it: every sentence there comes from his
   career files ("The founder").
 - Every number on the page comes from a run recorded in the Attest repository: the gate's table (`python -m driftbench
@@ -392,8 +399,6 @@ task factory and its 24 tasks, by the owner's direction to keep going.
   and change the page's revision and date with it.
 - The page says "No AI agent has attempted a task.", and CI fails if that sentence leaves the page. Take it out on the
   day an agent's attempt is recorded, and say which agent and what it earned.
-- The agenda's five steps carry a status each. Move a step to complete only when its own exit test has passed, and
-  give no dates for planned steps.
 - SyberLabs/attest is private (`PRIVATE_REPOS`), so the page names the pull request as text with the sentence in
   `PRIVATE_NOTE` and links to nothing under it. When the repository is made public, link the code and the pull request.
 - Since December 5, 2026 the page has no gate table and no factory table, and no section on the planted defects: it
@@ -419,15 +424,16 @@ footer and, in this order:
   and `Book a consultation` (the page’s one solid button). Beside them on a wide screen (above them on a narrow one) Elan, Mateo's piece (`src/visuals/elan.js`):
   loose dots dock one by one into a branching figure, which lights, lets go and builds again; a press starts the next
   form.
-- How SyberWork handles a change (`#how`): the Line in its card (below).
 - Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
   (`projectRow` in `projects/project-template.js`, `intro: false`): name, category, headline and status.
-- What the products found (`#proof`): SyberWork's recorded run drawn as two flows, one per proposed change (what the
+- How SyberWork handles a change (`#how`): the Line in its card (below).
+- Test results (`#proof`): SyberWork's recorded run drawn as two flows, one per proposed change (what the
   model claimed, what SyberWork's checks found, accepted or rejected), read from `run` in `projects/site-data.js` so
   the picture and the product page cannot disagree; then Attest's outdated text from Kane CLI Hack Day (what the docs
   said, what the product shows) and its five marks, every word from Attest's intro and evidence rows; then the GitHits
   design partnership (`#partners`) with its limit.
-- Research (`#research`): Driftbench, its name and one line.
+- Agent projects (`#agent-projects`): Syber, Bus and Botforce, each a name and one line from `agentProjects` in
+  `projects/site-data.js`. Their repositories are private (`PRIVATE_REPOS`), so the list links none of them.
 - Contact (`#contact`): over the phase field (`src/visuals/phase.js`, WebGL), in which coupled oscillators fall
   into step and the letters of SyberLabs appear as the strokes that stay a quarter turn out of phase; then one
   heading, `Book a consultation` as a line button and the company inbox. Without WebGL the field is hidden.

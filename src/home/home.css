@@ -116,8 +116,6 @@
 .run-flow.is-rejected .is-outcome small { color: var(--sy-cantaloupe); }
 .run-flow.is-accepted .is-outcome { border-color: var(--sy-success); }
 .run-flow.is-accepted .is-outcome small { color: var(--sy-success); }
-.run-facts { display: flex; flex-wrap: wrap; gap: 8px 32px; list-style: none; margin: 16px 0 0; padding: 0; color: var(--sy-mist); font-size: 14px; }
-.run-facts b { color: var(--sy-vellum); font: 500 14px/1 var(--sy-mono); margin-right: 4px; }
 
 .home-attest { margin: 0; }
 .home-attest h3 { margin: 0; font: 500 20px/1.35 var(--sy-sans); color: var(--sy-vellum); }

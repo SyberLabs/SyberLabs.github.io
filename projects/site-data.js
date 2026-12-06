@@ -75,12 +75,6 @@ export const projects = [
     primary: { label: 'View source', href: 'https://github.com/SyberLabs/SyberWork', external: true },
     secondary: { label: 'Discuss a pilot', href: CONSULT_PILOT },
     ghost: { label: 'Build Thread in ten minutes', href: 'https://github.com/SyberLabs/SyberWork/blob/main/docs/BUILD_THREAD.md' },
-    use: { title: 'Build Thread: review one code change', note: 'Python 3.11+ and git. No account, no model and no network required.',
-      steps: [
-        ['01 / init', 'Name your checks', 'syberlabs init detects your test command. If detection fails, you must supply a check before a change can pass.'],
-        ['02 / propose', 'Keep proposed edits separate', 'Save the proposed edit as a Git commit. Your working files stay untouched.'],
-        ['03 / accept and publish', 'Accept the change, then choose what to publish', 'Acceptance moves one branch if its starting commit still matches. Pushing, opening a pull request and publishing each need separate permission.'],
-      ] },
     run: { title: 'SyberWork rejected a patch that claimed to pass.',
       note: 'Build Thread example, 5 October 2026. Python 3.11 and Git, offline, without a model.',
       command: 'PYTHONPATH=. python examples/build_thread.py',
@@ -88,7 +82,6 @@ export const projects = [
       caption: 'SyberWork rejected c1 and accepted c2. Adding a required lint check on replay disqualified both.' },
     evidence: [
       ['tested', 'Twenty-three golden conformance traces, a clean-install release gate and CI green on CPython 3.11 to 3.13.'],
-      ['measured', 'On one development machine with the default SQLite sync: explain.allowed median 3.8 µs, complete_case median 37.4 ms, chain verification of 501 events median 10.2 ms.'],
       ['not yet', 'Runs on one machine. No outside project used the SDK at the recorded revision. The three-fixture pilot was too small to compare models and patches.'],
     ],
     facts: [
@@ -107,7 +100,7 @@ export const projects = [
     status: { kind: 'wip', label: 'Private source · early' },
     primary: { label: 'Discuss a pilot', href: CONSULT_PILOT },
     secondary: { label: 'What the pilot covers', href: '/services/#attest-pilot' },
-    use: { title: 'Four ways to use it', note: 'Python 3.11 or newer. Browser steps use Kane CLI, TestMu’s browser agent.',
+    use: { title: 'Four ways to use it',
       steps: [
         ['01 / Prove', 'Test a doc', 'Run attest prove on Markdown. Commands run in a scratch directory and browser steps run in Chrome.'],
         ['02 / Repair', 'Fix an outdated doc', 'An agent patches the document in a temporary checkout. Attest reruns the browser check before applying the patch.'],
