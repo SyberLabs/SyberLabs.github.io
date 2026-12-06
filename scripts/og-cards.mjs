@@ -40,8 +40,8 @@ const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // One entry per page. `seed` names the sigil (projects use their slug, so the card carries the same
 // mark as the page); `line` is the single sentence under the headline.
 const pages = [
-  { slug: 'home', path: '/', eyebrow: 'SyberLabs', headline: 'Give everyone the power to build what they imagine.',
-    line: 'SyberWork tests code. Attest checks your docs.', seed: 'syberlabs', accent: ICE },
+  { slug: 'home', path: '/', eyebrow: 'SyberLabs', headline: 'Construct possibility.',
+    line: 'A studio for AI software and generative worlds.', seed: 'syberlabs', accent: ICE },
   // The founder's card carries his photograph in the plate in place of a sigil (`photo`, with its caption in `name`).
   { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Founder', headline: 'Mateo Robles',
     line: 'Projects, credits and résumés for full-time roles in the San Francisco Bay Area.', seed: 'mateo', accent: ICE,
@@ -53,6 +53,8 @@ const pages = [
     // the whole intro when it fits four lines, otherwise its first sentence
     line: p.intro.length > 200 ? p.intro.replace(/\.\s[\s\S]*$/, '.') : p.intro, seed: p.slug, accent: p.accent, badge: p.status, name: p.name,
   })),
+  { slug: 'studio', path: '/studio/', eyebrow: 'SyberLabs · Studio', headline: 'Studio',
+    line: 'Games, generative tanks and tactile pieces. They run in your browser.', seed: 'studio', accent: ICE },
   { slug: 'driftbench', path: '/research/driftbench/', eyebrow: 'Research · Revision 2', headline: 'Driftbench',
     line: '25 documentation repair tasks. Every reference fix passed and every scripted cheat failed.', seed: 'driftbench', accent: RESEARCH },
   { slug: 'services', path: '/services/', eyebrow: 'SyberLabs · Consulting and partnerships', headline: 'Work with SyberLabs',

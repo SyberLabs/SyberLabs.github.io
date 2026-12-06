@@ -195,7 +195,7 @@ for (const [rel, { html, list }] of parsed) {
   if (home) {
     const page = home.html.replace(/<details class="sy-menu[\s\S]*?<\/details>/, '');
     const needs = [
-      ['the mission heading', /<h1[^>]*>Give everyone the power to build what they imagine\.<\/h1>/],
+      ['the headline', /<h1[^>]*>Construct possibility\.<\/h1>/],
       ['a link to SyberWork', /href="\/projects\/syberwork\/"/],
       ['a link to Attest', /href="\/projects\/attest\/"/],
       ['Book a consultation', /href="\/consult\/"[^>]*>Book a consultation</],
