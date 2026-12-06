@@ -22,15 +22,10 @@
 
 .sy-link { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 2px; color: var(--sy-vellum); font-weight: 500; text-decoration: none; background: linear-gradient(var(--sy-accent), var(--sy-accent)) 0 100%/100% 1px no-repeat; }
 .sy-link:hover { color: var(--sy-electric-hi); text-decoration: none; }
-.sy-link--sm { gap: 4px; font-size: 14px; line-height: 20px; }
 
 /* ---------- status badge: always a dot and a word, never colour alone ---------- */
 .sy-badge { --d: var(--sy-mist); display: inline-flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 11px; border-radius: var(--sy-r-pill); border: 1px solid var(--sy-rule-2); background: transparent; font: 500 12px/1 var(--sy-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--sy-vellum); white-space: nowrap; }
 .sy-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--d); flex: none; }
-.sy-badge--live { --d: var(--sy-live); }
-.sy-badge--early { --d: var(--sy-ice); }
-.sy-badge--research { --d: var(--sy-research); }
-.sy-badge--private::before { background: none; box-shadow: none; border: 1.5px solid var(--sy-dim); width: 7px; height: 7px; }
 /* work in progress: a dot with a ring */
 .sy-badge--wip { --d: var(--sy-amber); }
 .sy-badge--wip::before { background: var(--d); box-shadow: 0 0 0 2px rgba(2, 7, 10, .9), 0 0 0 3px color-mix(in srgb, var(--d) 70%, transparent); }

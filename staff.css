@@ -6,7 +6,6 @@
 .staff :is(p, td, .sy-alert li) > a:not(.sy-btn):not(.sy-eyebrow) { text-decoration: underline; }
 .staff code { font: 400 13px/1.4 var(--sy-mono); color: var(--sy-mist); }
 .staff .sy-heading, .staff .sy-h3 { font: 600 20px/28px var(--sy-sans); margin: 0 0 var(--space-4); color: var(--sy-vellum); }
-.staff .sy-btn--primary { color: var(--sy-midnight, #02070a); background: var(--sy-cantaloupe, #fc734d); box-shadow: inset 0 1px 0 rgba(255,255,255,.38), 0 12px 34px -14px rgba(252,115,77,.8); }
 
 .staff-field .sy-field__hint { margin: 0; }
 .staff-field .sy-field__error { margin: 0; }
@@ -120,7 +119,6 @@
 .staff-signin .sy-eyebrow { margin: 0; color: var(--sy-ice); font-size: 11px; letter-spacing: .14em; }
 .staff .staff-signin .sy-display { margin-top: 12px; font: 600 clamp(30px, 4vw, 36px)/1.15 var(--sy-sans); letter-spacing: -.035em; }
 .staff-signin .staff-alert { margin-top: 24px; }
-.staff-signin__intro { margin: 12px 0 28px; color: var(--sy-mist); font-size: 15px; line-height: 1.6; }
 .staff-signin__providers { display: grid; gap: 16px; }
 .staff-signin__providers form { margin: 0; }
 .staff-signin .staff-provider { min-height: 52px; border-radius: 10px; background: var(--sy-vellum); box-shadow: none; transition: background 120ms; touch-action: manipulation; }
@@ -191,7 +189,6 @@
 /* Forms */
 .staff-form { display: grid; gap: var(--space-4); max-width: 720px; }
 .staff-form__row { display: grid; gap: var(--space-4); }
-.staff-filter { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); }
 .staff-keys { display: grid; gap: var(--space-4); }
 .staff-fieldset { display: grid; gap: var(--space-1); margin: 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--sy-rule); border-radius: var(--sy-r-panel); min-width: 0; }
 .staff-fieldset legend { padding: 0 var(--space-2); }
