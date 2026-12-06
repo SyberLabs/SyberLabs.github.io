@@ -1,5 +1,6 @@
 // The homepage, as HTML. The build writes this into index.html (vite.config.js), so the page a browser receives is
-// complete without JavaScript. src/home/main.js starts the Line when it scrolls near.
+// complete without JavaScript. src/home/main.js starts the three visuals: Elan beside the heading, the Line, and the
+// phase field behind contact, each fetched when it nears the screen.
 //
 // Since December 5, 2026 the homepage is the front page of a company site, by Seth's direction: "ultra aggressive de
 // sloppification of all public syberlabs.io pages and the look too" (CLAUDE.md, "December 5 cuts"). It took in the
@@ -9,8 +10,10 @@
 // Until that day it was a threshold: Elan, the name, "Construct possibility." and the word Enter (git history).
 // Since later that day, by Mateo's note that the page looked "way too plain" and Seth's choice of visuals that show
 // the product: the Line (how SyberWork handles a change, interactive), SyberWork's recorded run drawn as two flows,
-// and Attest's marks with the stale text it found (CLAUDE.md, "Homepage"). Every picture shows the product; none is
-// decoration.
+// and Attest's marks with the stale text it found (CLAUDE.md, "Homepage"). Then, by Mateo's wish to keep his
+// "psychedelic ephemeral vibe", two of his computed pieces came back: Elan beside the heading and the phase field,
+// where the letters of SyberLabs form, behind contact. With the Menu's attractor field they are the site's three
+// pieces of art; each is computed in the browser and holds still with reduced motion.
 import { header, footer, projectRow } from '../../projects/project-template.js';
 import { CONSULT, CONTACT, EMAIL, projects } from '../../projects/site-data.js';
 
@@ -114,14 +117,17 @@ const RESEARCH = [
 export const renderHome = () => `${header('', { here: '/' })}
 <main id="main" class="home">
   <section class="home-intro sy-wrap" aria-labelledby="home-title">
-    <h1 id="home-title">SyberLabs makes software that checks AI&rsquo;s work.</h1>
-    <p class="home-lede">SyberWork runs the tests on every code change an AI agent proposes, and a person approves it before it is accepted. Attest runs every step in your documentation against the running app. We also build agent systems for clients on the same rules.</p>
-    <p class="home-actions"><a class="sy-btn sy-btn--solid" href="${CONSULT}">Book a consultation</a><a class="home-more" href="/factory/">How SyberWork handles a code change</a></p>
+    <div class="home-intro__copy">
+      <h1 id="home-title">SyberLabs makes software that checks AI&rsquo;s work.</h1>
+      <p class="home-lede">SyberWork tests every code change an AI agent proposes, and a person approves it. Attest runs every step in your docs against the running app. We also build agent systems for clients.</p>
+      <p class="home-actions"><a class="sy-btn sy-btn--solid" href="${CONSULT}">Book a consultation</a><a class="home-more" href="/factory/">How SyberWork handles a code change</a></p>
+    </div>
+    <canvas class="home-elan" data-visual="elan" role="img" aria-label="Elan: loose dots dock one by one into a branching figure in which each finished strand forks into two. Press it for the next form."></canvas>
   </section>
 
   <section id="how" class="home-part sy-wrap" aria-labelledby="how-title">
     <h2 id="how-title">How SyberWork handles a change</h2>
-    <p>A model proposes a change. SyberWork runs the checks, a separate reviewer looks at it, and nothing is published until a person approves. Press Approve to publish a change that passed. <a href="/factory/">The six steps in detail</a></p>${lineCard()}
+    <p>Press Approve to publish a change that passed its checks. <a href="/factory/">The six steps in detail</a></p>${lineCard()}
   </section>
 
   <section id="products" class="home-part sy-wrap" aria-labelledby="products-title">
@@ -143,10 +149,12 @@ export const renderHome = () => `${header('', { here: '/' })}
     </ul>
   </section>
 
-  <section id="contact" class="home-part sy-wrap" aria-labelledby="contact-title">
-    <h2 id="contact-title">Tell us what you are building.</h2>
-    <p>Send a short outline of the problem and where AI should help. The form goes to the SyberLabs inbox.</p>
-    <p class="home-actions"><a class="sy-btn sy-btn--line" href="${CONSULT}">Book a consultation</a><a class="home-more" href="${CONTACT}">${EMAIL}</a></p>
+  <section id="contact" class="home-contact" aria-labelledby="contact-title">
+    <div class="home-contact__field"><canvas data-visual="field" role="img" aria-label="A field of coupled oscillators falls into step. The letters of SyberLabs appear as the strokes that stay a quarter turn out of phase."></canvas></div>
+    <div class="home-contact__copy sy-wrap">
+      <h2 id="contact-title">Tell us what you are building.</h2>
+      <p class="home-actions"><a class="sy-btn sy-btn--line" href="${CONSULT}">Book a consultation</a><a class="home-more" href="${CONTACT}">${EMAIL}</a></p>
+    </div>
   </section>
 </main>
 ${footer('/')}`;

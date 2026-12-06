@@ -32,8 +32,6 @@ Page title: SyberWork: Tests Every AI-Written Code Change
 
 Headline: Tests every AI-written code change before a person approves it.
 
-Build Thread is the part that handles code changes in a Git repository. It runs the checks before accepting a change, whatever the model says about its own tests. Each action carries a unique key so it cannot run twice, and its result is checked afterwards.
-
 Primary link: [View source](https://github.com/SyberLabs/SyberWork)
 
 Secondary link: [Discuss a pilot](https://syberlabs.io/consult/?topic=pilot)
@@ -41,8 +39,6 @@ Secondary link: [Discuss a pilot](https://syberlabs.io/consult/?topic=pilot)
 Also: [Build Thread in ten minutes](https://github.com/SyberLabs/SyberWork/blob/main/docs/BUILD_THREAD.md)
 
 ### Why check each proposed step?
-
-When an AI proposes an action, people need to know who approved it, what evidence supported it and whether it succeeded. SyberWork checks each proposal against rules controlled by the system running it.
 
 The rules define what may happen and who can approve it. If a proposal breaks a rule, SyberWork refuses it and records the reason and the rule used. The same checks can apply to a purchase order or a code change.
 
@@ -88,10 +84,8 @@ The provider claimed c1 passed its tests with 0.97 confidence, but checks run on
 
 ### How it is built
 
-- Separate the core from the app: The reusable syberlabs package defines the rules, proposal interface and in-memory Session. It uses a fixed JSON format and a hash-linked event history. The syberwork app adds storage, a web API, command-line tools, a console and connectors. The core never imports the app.
 - A verifiable event chain: Every case event is hashed into a chain with a canonical-JSON digest and rule id beside it, an HMAC witness, an Ed25519 signature of the chain head, and an append-only transparency log kept in a separate file by a witness process that holds the key.
 - A fixed format for exchanging work records: Fifteen JSON schemas define work rules, observations, proposals, approval decisions, actions, outcome checks and rule changes. The protocol is sdk.syberlabs.space/v0alpha1, with a format checker and reference event sequences.
-- Plan checks and review rule changes: The compiler turns the work rules into ordered steps, approval checks, completion checks and form fields. Replay shows how changed rules would apply to recorded history without calling a model, changing a destination or fetching live data.
 - Separate proposals from execution: A planner receives the objective, allowed actions, work rules, history and completion criteria, then proposes one action. It cannot execute the action. It can run through an HTTPS service or a local loopback address.
 - Prevent duplicate writes: Executors send writes with unique request keys and conditions that prevent duplicates or outdated changes, then record the receipt. If the outcome is uncertain, it stays marked uncertain rather than being retried blindly.
 
@@ -121,8 +115,6 @@ Page title: Attest: Runs Every Step in Your Docs
 
 Headline: Runs every step in your docs and marks the ones that fail.
 
-A failed step goes to an agent. A policy file decides what the agent may change, then the browser check runs again. A case closes only when the fix passes. Each case writes a receipt file that SyberWork can read.
-
 Primary link: [Discuss a pilot](https://syberlabs.io/consult/?topic=pilot)
 
 Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pilot)
@@ -130,8 +122,6 @@ Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pi
 ### Why test a document?
 
 Docs, quickstarts and specs tell the reader to run a command, click a button or expect a label. The product changes, the document does not, and a customer is usually the first to find out.
-
-Attest checks each step against the running product. A step is marked proven only when its command passed or the browser saw the expected label. The verdict comes from a fixed rule. No model judges it.
 
 ### Four ways to use it
 

@@ -9,8 +9,12 @@ body, a live or rejected mark), with Instrument Sans headings, generous whitespa
 site carries no decoration: no video, no generated or Midjourney art, no animated backdrop, no glow, no gradient text
 and no button lift ("December 5 cuts" below). Later that day Mateo found the result "way too plain", and Seth chose
 visuals that show the product: a picture on this site shows what a product does or what it found, drawn from the
-site's own data, and says so where it is an illustration ("Homepage"). The one canvas is the Line on the homepage.
-CI fails if a public page carries a `<video>`, or a `<canvas>` other than the Line.
+site's own data, and says so where it is an illustration ("Homepage"). Then Mateo asked to keep some of his
+"psychedelic ephemeral vibe", and three of his computed pieces came back as the site's art: Elan beside the homepage's
+heading, the phase field behind the homepage's contact part, and the strange attractors in the open Menu ("The Menu's
+field"). Each is computed in the browser, fetched only when it nears the screen or the Menu opens, and holds still
+with reduced motion. Nothing else is decoration. CI fails if a public page carries a `<video>`, or a `<canvas>` other
+than the homepage's three (Elan, the Line and the phase field).
 Since December 2, 2026, by the owner's direction to be "very conscious about use of red", the header's
 `Book a consultation` is outlined in off-white and turns Electric Blue on hover. `kit/v2/README.md` ("Current website
 direction: an AI lab") has an account of the look before November 2026.
@@ -26,7 +30,8 @@ published at `/kit/v2/` unchanged, and the site does not load it.
 - The homepage is plain HTML written at build time (`RENDERED` in `vite.config.js`) by `src/home/page.js`, styled by
   `src/home/home.css`. No page ships a framework, and the site has no React.
 - `/syberlabs.js` (`src/site/`) is the Menu's keyboard and focus behaviour and a back-to-top button. Every page reads
-  and works without it. There are no scroll-in animations: text is on the page when it loads.
+  and works without it. There are no scroll-in animations: text is on the page when it loads. The first time the
+  Menu opens it fetches the Menu's field ("The Menu's field").
 - Every typeface is served from `/fonts/` (`fonts/README.md`). No page may load a font, stylesheet or script from
   another origin; CI fails if one does, and `/privacy/` tells visitors so.
 - One script is outside this repository: Cloudflare adds its Web Analytics script
@@ -174,6 +179,17 @@ contradicted each other. They did, and this is the reasoning, kept here so the n
   direction. `FOUNDER.open` and `FOUNDER.action` stay in `projects/site-data.js` for his page and are used nowhere
   else.
 
+## The Menu's field
+
+The open Menu carries strange attractors (`src/visuals/attractor.js`, woken by `src/site/nav.js`, styled under "the
+Menu's field" in `src/styles/chrome.css`): a cloud of points that is the name SyberLabs, then pours into Thomas,
+Halvorsen, Aizawa and Lorenz in turn, each computed from its equations by fourth-order Runge-Kutta with the parameters
+its caption prints. It was added on November 26, 2026 ("make the menu also look sick"), cut on December 5 and restored
+the same evening at Mateo's wish. Keep the caption true to the parameters, keep the links first (on a wide screen they
+take the left of the panel), and keep it costless until the Menu opens. Without WebGL, with save-data or without
+JavaScript the Menu is plain; with reduced motion one attractor is drawn still. Git history (before commit `6c127ce`)
+has the longer account of its rules.
+
 ## December 4 cuts
 
 On December 4, 2026 the site was cut to what sells SyberLabs, by Seth's direction: "AGGRESSIVELY DELETE SHIT FROM
@@ -253,7 +269,8 @@ old address on.
 - **`/elan/`** and **`/stack/`** are deleted. The GitHits partnership is said on the homepage and the services page.
 - **The research index** lost its two working-paper cards (Grokking Scaling Theory, TOK): it lists the three reports on
   this site.
-- **Decoration** left every page: Elan, the overview's hero clip and its factory, Line and contact canvases, the Menu's
+- **Decoration** left every page (Elan, the Line, the phase field and the Menu's field came back that evening; see
+  "Homepage" and "The Menu's field"): Elan, the overview's hero clip and its factory, Line and contact canvases, the Menu's
   attractor field, the product sigils (in product rows, the Menu and the product pages), the 404 page's animated plate,
   the factory page's emblem and Midjourney illustration, the artwork beside the consultation form, the chromatic
   wordmark, gradient text on the research pages, and the glow and lift on buttons and badges. The system maps and React
@@ -266,8 +283,15 @@ old address on.
   research index and its three reports, the 404 page, `/kit/v2/` and the staff pages.
 
 CI fails if a cut page is in `dist/` again, if a page links one, or if a public page carries a video, React or a canvas
-other than the homepage's Line. Restoring any of it is the owner's decision. The Line came back the same evening
-("Homepage").
+other than the homepage's three. Restoring any of it is the owner's decision.
+
+Later that evening Seth asked for another pass ("aggressively remove and target more of the slop text for aggressive
+deletion on all pages"). It cut: the product pages' second paragraph under the intro (`summary`), one of the two
+"Why" paragraphs on each, two of SyberWork's six "How it is built" items (the core and app split, the rule compiler);
+the factory page's note on evolutionary search, its "Metrics for each work item" entry and a repeated GitHits line;
+the services page's repeated privacy sentences and an eyebrow over its own heading; the research index's kicker,
+counter, contents sidebar, section label and provenance section; and the homepage's restatement of the hero above the
+Line.
 
 ## Wording
 
@@ -362,7 +386,9 @@ footer and, in this order:
 
 - A heading that says what SyberLabs makes ("SyberLabs makes software that checks AI's work."), one paragraph that
   names the two products and the consulting, `Book a consultation` (the page's one solid button) and a link to the
-  factory page.
+  factory page; beside them on a wide screen (above them on a narrow one) Elan, Mateo's piece (`src/visuals/elan.js`):
+  loose dots dock one by one into a branching figure, which lights, lets go and builds again; a press starts the next
+  form.
 - How SyberWork handles a change (`#how`): the Line in its card (below).
 - Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
   (`projectRow` in `projects/project-template.js`): name, category, headline, intro, technology and status.
@@ -372,7 +398,9 @@ footer and, in this order:
   said, what the product shows) and its five marks, every word from Attest's intro and evidence rows; then the GitHits
   design partnership (`#partners`) with its limit.
 - Research (`#research`): the three reports on this site, a name and one line each.
-- Contact (`#contact`): one sentence, `Book a consultation` as a line button and the company inbox.
+- Contact (`#contact`): over the phase field (`src/visuals/phase.js`, WebGL), in which coupled oscillators fall
+  into step and the letters of SyberLabs appear as the strokes that stay a quarter turn out of phase; then one
+  heading, `Book a consultation` as a line button and the company inbox. Without WebGL the field is hidden.
 
 The Line (`src/visuals/line.js` draws it, `src/visuals/line-sim.js` holds its rules, `src/home/line.js` joins it to the
 words and the button; `src/home/main.js` fetches it when the card scrolls near). A model, drawn as a small network,
@@ -386,7 +414,8 @@ Rules:
 
 - Each product is described by its own data; do not restate a product in the page's own words beyond the opening
   paragraph. Add a product to the page by adding it to `projects` in `projects/site-data.js`.
-- Every picture shows the product or what it found. Do not add a hero image, a decorative canvas, a clip or a motto.
+- Every picture shows the product or what it found, apart from Mateo's two pieces here (Elan and the phase field) and
+  the Menu's field. Do not add another hero image, decorative canvas, clip or motto.
 - The Line is an illustration, and its card says so. Its changes are invented; the first two follow the recorded run.
   No timer publishes a change: only the visitor's `Approve` does, and `node --test src/visuals/line-sim.test.mjs` (in
   CI) checks it. Three colours, and the key says them: blue is the model and its checks, green what passed, was
@@ -395,7 +424,7 @@ Rules:
   read as a numbered list.
 - `scripts/qa.mjs` fails the build if the heading, the links to both products, `Book a consultation`, the founder's
   name or the link to his page is missing outside the Menu. CI also requires the header, the Line, the run's flows,
-  Attest's figure, `#products`, `#partners` and `#contact`.
+  Attest's figure, Elan, the phase field, `#products`, `#partners` and `#contact`.
 
 The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
 each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.
