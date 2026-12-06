@@ -1,10 +1,9 @@
-// Writes static HTML for the product pages and the /stack/ dependency totals into dist/, so their text is present
-// without JavaScript (crawlers and link previews). The homepage and the overview page are written by the Vite build itself (vite.config.js).
+// Writes static HTML for the product pages into dist/, so their text is present without JavaScript (crawlers and
+// link previews). The homepage and the overview page are written by the Vite build itself (vite.config.js).
 // Run after `pnpm build` and scripts/assemble-dist.sh.
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { renderGitHits } from './githits-panel.mjs';
 
 const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -14,16 +13,8 @@ async function inject(file, markerRe, replacement) {
   await writeFile(file, replacement(html));
 }
 
-// /stack/ carries the GitHits dependency totals, built from the same snapshots as the product pages' panels.
-await inject(resolve('dist/stack/index.html'), /<!-- stack:githits -->/, html => html.replace('<!-- stack:githits -->', renderGitHits()));
-
-const { projects, renderProject, renderSections, others } = await import(pathToFileURL(resolve('projects/project-template.js')).href);
+const { projects, renderProject } = await import(pathToFileURL(resolve('projects/project-template.js')).href);
 for (const p of projects) {
-  if (p.slug === 'rise') {
-    // The RISE landing page is authored as static HTML; its sections below the hero come from the same data.
-    await inject(resolve('dist/projects/rise/index.html'), /<!-- rise:sections -->/, html => html.replace('<!-- rise:sections -->', renderSections(p) + others(p)));
-    continue;
-  }
   const page = renderProject(p);
   // The social preview tags carry the same title and description as the page, and the card from scripts/og-cards.mjs.
   const image = `https://syberlabs.io/og/${p.slug}.png?v=20261201`;
@@ -39,4 +30,4 @@ for (const p of projects) {
     .replace('<html lang="en">', `<html lang="en" style="--accent:${p.accent};--sy-accent:${p.accent}">`)
     .replace('<div id="app"></div>', `<div id="app">${page.body}</div>`));
 }
-console.log(`prerender: ${projects.length - 1} product pages, the RISE sections and the /stack/ dependency totals`);
+console.log(`prerender: ${projects.length} product pages`);

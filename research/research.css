@@ -26,7 +26,7 @@
 .legend b { font-weight: 500; color: var(--text); }
 
 /* Evidence-state dots: the same vocabulary and colours as the project pages' evidence rows. */
-.legend li i, .states li i { flex: none; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--d, var(--text-2)); box-shadow: 0 0 10px var(--d, transparent); }
+.legend li i, .states li i { flex: none; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--d, var(--text-2)); }
 .is-deployed { --d: var(--sy-live); }
 .is-measured { --d: var(--sy-ice); }
 .is-tested { --d: var(--sy-research); }
@@ -49,7 +49,7 @@ aside a:hover { color: var(--text); text-decoration: none; }
 .section-note { max-width: 68ch; margin: calc(-1 * var(--space-2)) 0 var(--space-5); font-size: 16px; line-height: 26px; color: var(--text-2); }
 
 /* Cards */
-.card { padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(160deg, rgba(12,27,37,.45), rgba(2,7,10,.5)); scroll-margin-top: calc(var(--header-height) + var(--space-4)); }
+.card { padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius); background: var(--sy-ink-2); scroll-margin-top: calc(var(--header-height) + var(--space-4)); }
 .card + .card { margin-top: var(--space-5); }
 .kind { margin: 0 0 var(--space-3); }
 .card h3 { margin: 0 0 var(--space-3); font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 32px; letter-spacing: 0; color: var(--text); }

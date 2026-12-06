@@ -12,8 +12,8 @@
 //   - sitemap.xml URLs with no page, and pages (except 404.html and the kit demo) missing from the sitemap
 //   - files the CI workflow tests for (`test -s dist/...`) that are missing
 //   - the word "host" in public copy (banned: CLAUDE.md)
-//   - a homepage without its name, its line, its link to the overview page (Enter), the founder's name or
-//     the link to his page (/mateo/)
+//   - a homepage without what SyberLabs makes, its product links, Book a consultation, the founder's name or the
+//     link to his page (/mateo/)
 //   - a link into a private SyberLabs repository on a page that does not say the repository is private, and a
 //     product page that calls a private repository public source or offers View source
 // Exits non-zero on broken internal links, missing files, the banned word, an incomplete homepage or a source that a
@@ -187,21 +187,23 @@ for (const [rel, { html, list }] of parsed) {
   }
 }
 
-// The homepage says whose page it is, what SyberLabs makes, what to do next and who founded it (CLAUDE.md, "Homepage"
-// and "The founder"). Checked in the markup above Menu, so the Menu's own list of links does not satisfy it.
+// The homepage says what SyberLabs makes, links each product, offers the one conversion action and says who founded
+// it (CLAUDE.md, "Homepage" and "The founder"). Checked in the page's own markup, outside the Menu, so the Menu's list
+// of links does not satisfy it.
 {
   const home = parsed.get('index.html');
   if (home) {
-    const above = (/<main[\s\S]*?<\/main>/.exec(home.html)?.[0] || '').split('<details')[0];
+    const page = home.html.replace(/<details class="sy-menu[\s\S]*?<\/details>/, '');
     const needs = [
-      ['its name as a heading', /<h1[^>]*>\s*SyberLabs\s*<\/h1>/],
-      ['the line "Construct possibility."', /Construct possibility\./],
-      ['a link to the overview page', /href="\/overview\/"/],
+      ['a heading that says what SyberLabs makes', /<h1[^>]*>\s*SyberLabs makes software/],
+      ['a link to SyberWork', /href="\/projects\/syberwork\/"/],
+      ['a link to Attest', /href="\/projects\/attest\/"/],
+      ['Book a consultation', /href="\/consult\/"[^>]*>Book a consultation</],
       // His name may be the link to his page: "Founded by <a href="/mateo/">Mateo Robles</a>."
       ['the founder’s name', /Founded by (?:<a [^>]*>)?Mateo Robles/],
       ['a link to the founder’s page', /href="\/mateo\/"/],
     ];
-    for (const [what, re] of needs) if (!re.test(above)) report('index.html', `the homepage is missing ${what}`, true);
+    for (const [what, re] of needs) if (!re.test(page)) report('index.html', `the homepage is missing ${what}`, true);
   }
 }
 

@@ -34,14 +34,14 @@ const LIMIT = 200 * 1024;
 const { projects } = await import(pathToFileURL(resolve(root, 'projects/site-data.js')).href);
 
 // The site's Midnight theme (src/styles/): Electric Blue for every sigil, Cantaloupe for live signals.
-const ICE = '#0297de', RESEARCH = '#4cc0f5', RISE = '#0297de';
+const ICE = '#0297de', RESEARCH = '#4cc0f5';
 const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // One entry per page. `seed` names the sigil (projects use their slug, so the card carries the same
 // mark as the page); `line` is the single sentence under the headline.
 const pages = [
-  { slug: 'home', path: '/', eyebrow: 'SyberLabs', headline: 'Construct possibility.',
-    line: 'SyberWork, Attest and RISE, plus AI consulting, custom builds and design\u00a0partnerships.', seed: 'syberlabs', accent: ICE },
+  { slug: 'home', path: '/', eyebrow: 'SyberLabs', headline: 'Software that checks AI’s work.',
+    line: 'SyberWork and Attest, plus AI consulting, custom builds and design\u00a0partnerships.', seed: 'syberlabs', accent: ICE },
   // The founder's card carries his photograph in the plate in place of a sigil (`photo`, with its caption in `name`).
   { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Founder', headline: 'Mateo Robles',
     line: 'He directs the AI coding agents behind SyberLabs’ software factory, documentation testing and MCP\u00a0tooling. Open to full-time roles in the San\u00a0Francisco Bay\u00a0Area.', seed: 'mateo', accent: ICE,
@@ -59,13 +59,9 @@ const pages = [
     line: 'GrokCell Execution: a Python and SQLite prototype that enforces permissions and budgets after a model’s choice, with crash-recovery tests.', seed: 'jev-execution', accent: RESEARCH },
   { slug: 'sybershoke', path: '/research/sybershoke/', eyebrow: 'Research · Research note · Revision 2', headline: 'Fault-injection tests for multi-agent systems.',
     line: 'Sybershoke: deterministic shock tests for multi-agent systems, with predictions written first and limits stated.', seed: 'sybershoke', accent: RESEARCH },
-  { slug: 'stack', path: '/stack/', eyebrow: 'SyberLabs · How we build', headline: 'How our coding agents look up dependencies.',
-    line: 'Our coding agents read open-source dependencies at the exact version a project uses, through GitHits.', seed: 'stack', accent: ICE },
   { slug: 'services', path: '/services/', eyebrow: 'SyberLabs · Consulting and partnerships', headline: 'Consulting, custom builds and design partnerships.',
     line: 'We work out what AI agents should automate, then build it with SyberWork: checks on every change, a signed record and human\u00a0approval.', seed: 'services', accent: ICE },
-  { slug: 'rise-demo', path: '/rise-demo/', eyebrow: 'Product demo · Audiovisual reader', headline: 'RISE demo film and interactive sample.',
-    line: 'A 62-second film edited from RISE screen recordings, and a sample you can run in the browser.', seed: 'rise', accent: RISE },
-  { slug: 'research', path: '/research/', eyebrow: 'SyberLabs · Research', headline: 'Reports, notes and working papers.',
+  { slug: 'research', path: '/research/', eyebrow: 'SyberLabs · Research', headline: 'Three reports on testing and running AI agents.',
     line: 'Each card states the claim, the evidence state it has reached, what it does not establish, and its\u00a0source.', seed: 'research', accent: RESEARCH },
   { slug: 'privacy', path: '/privacy/', eyebrow: 'SyberLabs · Privacy', headline: 'What this site does with your data.',
     line: 'A static site with no accounts, forms or cookies. Page views are counted by Cloudflare.', seed: 'privacy', accent: ICE },

@@ -38,8 +38,8 @@ const discipline = header.slice(header.indexOf('Every project claim')).trim();
 const homeDescription = await describe('/');
 const source = p => p.facts.find(([k]) => k === 'Source')?.[1]?.href;
 
-// Pages that explain how SyberLabs builds. /stack/ is listed once its page exists.
-const HOW = ['/factory/', '/stack/'];
+// Pages that explain how SyberLabs builds.
+const HOW = ['/factory/'];
 const SKIP = new Set(['/', '/#about', '/kit/v2/', ...HOW, ...projects.map(p => `/projects/${p.slug}/`)]);
 
 async function linkList(items) {
@@ -57,7 +57,6 @@ function projectSummary(p) {
     `  - Status: ${p.status.label}`,
     `  - Reflects: ${p.reflects}`];
   if (source(p)) lines.push(`  - Source: ${source(p)}`);
-  if (p.live) lines.push(`  - Live: ${p.live.href} (${p.live.note})`);
   for (const [state, text] of p.evidence) lines.push(`  - Evidence, ${state}: ${text}`);
   return lines.join('\n');
 }
@@ -73,14 +72,9 @@ const RENDER = {
   primary: v => `Primary link: [${v.label}](${abs(v.href)})`,
   secondary: v => `Secondary link: [${v.label}](${abs(v.href)})`,
   ghost: v => `Also: [${v.label}](${abs(v.href)})`,
-  live: v => `Live at [${v.label}](${v.href}): ${v.note}`,
-  video: v => `### ${v.title}\n\nVideo: ${abs(v.src)}\n\n${v.caption}`,
   why: v => `### ${v.title}\n\n${v.paragraphs.join('\n\n')}`,
   use: v => `### ${v.title}\n\n${v.note}\n\n${v.steps.map(([n, t, d]) => `- ${n}, ${t}: ${d}`).join('\n')}`,
   run: v => `### ${v.title}\n\n${v.note}\n\n\`\`\`\n$ ${v.command}\n${v.output}\n\`\`\`\n\n${v.caption}`,
-  gallery: v => [`### ${v.eyebrow}: ${v.title}`, v.note, v.link && `Recording: [${v.link.label}](${abs(v.link.href)})`,
-    v.items.map(i => `- ${i.label ? `${i.label}: ` : ''}${i.caption} (${abs(i.src)})`).join('\n')].filter(Boolean).join('\n\n'),
-  map: v => `### ${v.title}\n\n${v.note}\n\nText version of the interactive map: ${v.fallback}`,
   design: v => `### ${v.title}\n\n${v.items.map(([t, d]) => `- ${t}: ${d}`).join('\n')}`,
   evidence: v => `### Evidence\n\n${v.map(([s, t]) => `- ${s}: ${t}`).join('\n')}`,
   facts: v => `### Facts\n\n${v.map(([k, x]) => `- ${k}: ${fact(x)}`).join('\n')}`,

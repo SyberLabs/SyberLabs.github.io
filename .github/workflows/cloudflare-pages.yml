@@ -35,22 +35,10 @@ jobs:
       - name: Staff sign-in tests
         # Quoted glob: `node --test server/` does not find them. The PR pastes the reported pass count.
         run: node --test 'server/test/**/*.test.js'
-      - name: Rules of the overview page's Line
-        # In the Line's card nothing is published without a press on Approve (CLAUDE.md, "Overview page").
-        run: node --test src/visuals/line-sim.test.mjs
       - name: Check shared header and footer
         run: node scripts/site-chrome.mjs --check
-      - name: Play every PSYCHO SYBER stage to its exit
-        # A scripted run per stage (psycho-syber/test/scripts.mjs) and a check that the 21 Atlas marks match src/lacuna/atlas/sites.js.
-        run: node psycho-syber/test/run.mjs
-      - name: "Check PSYCHO SYBER: ARENA's page and script, and its duel relay"
-        # The page holds every element the script looks up and keeps its rules (no form, no address but the site's
-        # own relay); the game and the relay agree on the protocol; and the relay's rooms keep their rules of play
-        # (rounds, health, caps, dropped connections). CLAUDE.md, "PSYCHO SYBER: ARENA".
-        run: |
-          node psycho-syber/test/arena.mjs
-          node --test workers/duel/room.test.mjs
-          node --test workers/consult/consult.test.mjs
+      - name: Consultation form Worker tests
+        run: node --test workers/consult/consult.test.mjs
       - name: Refresh dependency panel targets
         run: |
           node scripts/githits-snapshot.mjs --targets || echo "githits: keeping committed targets.json"
@@ -94,40 +82,24 @@ jobs:
         run: |
           pnpm build:site
           test -s dist/index.html
-          test -s dist/overview/index.html
-          # The homepage is one visual and Menu (CLAUDE.md, "Homepage"): Elan's canvas, the site map, and none of the
-          # parts that moved to the overview page.
-          grep -Fq 'data-visual="elan"' dist/index.html
-          # Elan full screen (/elan/) is the canvas and a way back and nothing else. Since December 3, 2026 the homepage's
-          # visual leads to the overview page, so the homepage no longer links to /elan/.
-          test -s dist/elan/index.html
-          grep -Fq 'data-visual="elan"' dist/elan/index.html
-          grep -Fq 'class="elan-close" href="/"' dist/elan/index.html
-          if grep -Eq 'class="(home-hero|sy-header|sy-footer)' dist/elan/index.html; then echo 'the Elan page is more than the visual and a way back'; exit 1; fi
-          if grep -Eq 'class="(home-hero|sy-header|sy-footer)' dist/index.html; then echo 'the homepage is more than one visual and Menu'; exit 1; fi
-          # The overview page is complete HTML, with the Line's card in Factory and no Elan.
-          grep -Fq 'class="home-hero"' dist/overview/index.html
-          grep -Fq 'data-visual="line"' dist/overview/index.html
-          if grep -Fq 'data-visual="elan"' dist/overview/index.html; then echo 'Elan returned to the overview page'; exit 1; fi
-          # Neither page loads a framework: React is fetched only by the system maps.
-          for page in dist/index.html dist/overview/index.html dist/elan/index.html; do if grep -Eq 'assets/react-[^"]+\.js' "$page"; then echo "$page loads React"; exit 1; fi; done
-          grep -Fq '@font-face' dist/syberlabs.css
-          test ! -e dist/.private-githits
           test -s dist/syberlabs.css
           test -s dist/syberlabs.js
-          # The Menu's field is a chunk of its own, fetched when the Menu first opens, and no page loads it up front.
-          ls dist/assets/attractor-*.js > /dev/null
-          if grep -rqE '<script[^>]+assets/attractor-' dist --include='*.html'; then echo 'a page loads the Menu field up front'; exit 1; fi
-          test -s dist/system-map.js
-          grep -Fq 'data-system-map="rise"' dist/projects/rise/index.html
-          grep -Fq 'pj-run__out' dist/projects/syberwork/index.html
-          grep -Fq 'sy-atlas' dist/index.html
-          grep -Fq 'href="/overview/"' dist/index.html
-          grep -Fq 'id="products"' dist/overview/index.html
-          grep -Fq 'id="partners"' dist/overview/index.html
-          grep -Fq 'Book a consultation' dist/overview/index.html
+          grep -Fq '@font-face' dist/syberlabs.css
+          test ! -e dist/.private-githits
+          # The homepage (CLAUDE.md, "Homepage"): the shared header and footer, what SyberLabs makes, the products, the
+          # recorded run, the GitHits partnership, the research and contact. No canvas, no video and no framework.
+          grep -Fq 'class="sy-header' dist/index.html
+          grep -Fq 'id="products"' dist/index.html
+          grep -Fq 'id="partners"' dist/index.html
+          grep -Fq 'id="contact"' dist/index.html
+          grep -Fq 'Book a consultation' dist/index.html
+          grep -Fq 'href="/projects/syberwork/"' dist/index.html
+          grep -Fq 'href="/projects/attest/"' dist/index.html
+          grep -Fq '<table>' dist/index.html
+          # No decoration (December 5 cuts): no canvas, video, framework or Midjourney art on any public page.
+          if grep -rqiE '<canvas|<video|data-visual=|assets/react-|midjourney' dist --include='*.html' --exclude-dir=kit; then echo 'a decorative canvas, video or framework returned'; exit 1; fi
           # The site names one person: its founder, Mateo Robles, whose page is /mateo/ (CLAUDE.md, "The founder"). His page,
-          # his name on the homepage and the link to his page that every footer carries are required.
+          # his name and the link to his page that every footer carries are required.
           test -s dist/mateo/index.html
           test -s dist/mateo/mateo.css
           test -s dist/mateo/mateo-robles-480.webp
@@ -138,14 +110,12 @@ jobs:
           test -s dist/mateo/resumes/mateo-robles-resume-support-implementation-qa.pdf
           for role in ai-automation qa solutions support; do grep -Fq "id=\"$role\"" dist/mateo/index.html; done
           # Every page with the shared footer carries the founder's line above the bar, and his own page leaves it out.
+          grep -Fq 'class="sy-footer__founder"' dist/index.html
           grep -Fq 'class="sy-footer__founder"' dist/services/index.html
           grep -Fq 'class="sy-footer__founder"' dist/projects/syberwork/index.html
           if grep -Fq 'class="sy-footer__founder"' dist/mateo/index.html; then echo 'the founder’s page repeats the founder’s line'; exit 1; fi
           test -s dist/og/mateo.png
-          grep -Fq 'Founded by Mateo Robles' dist/index.html
-          grep -Fq 'href="/mateo/"' dist/index.html
-          grep -Fq 'href="/mateo/"' dist/overview/index.html
-          grep -Fq 'href="/mateo/"' dist/services/index.html
+          grep -Fq 'Founded by <a href="/mateo/">Mateo Robles</a>' dist/index.html
           # His page says who writes the code in his projects: agents do. That sentence stays while the page stands.
           grep -Fq 'AI coding agents write the code in his projects' dist/mateo/index.html
           # His own address, profiles and site are on his page and nowhere else.
@@ -153,122 +123,42 @@ jobs:
           # No phone number, no other person’s handle and none of the retired hiring pages’ copy may return to any public page.
           if grep -rqiE 'sdcarlson|925[-. ]?949[-. ]?3105|View résumé|Open to software engineering|job seekers' dist --include='*.html' --include='*.js' --include='*.json' --include='*.txt' --include='*.xml'; then echo 'A phone number, another person’s handle or retired hiring copy returned'; exit 1; fi
           grep -Fxq '/mateo_robles_resume.pdf /mateo/ 301' dist/_redirects
-          grep -Fq 'id="contact"' dist/overview/index.html
-          for page in dist/index.html dist/overview/index.html; do
-            if grep -Fq 'Try a one-minute reading' "$page"; then echo "Retired homepage funnel returned: $page"; exit 1; fi
-            if grep -Fq 'RISE Plus' "$page"; then echo "Unlaunched promotion returned: $page"; exit 1; fi
-          done
-          grep -Fq 'id="dependencies"' dist/stack/index.html
-          grep -Fq 'rise.syberlabs.io<wbr>/api/mcp' dist/projects/rise/index.html
+          # Products: SyberWork and Attest, prerendered, with their cards. SyberWork's page prints its recorded run.
+          for project in syberwork attest; do test -s "dist/projects/$project/index.html"; test -s "dist/og/$project.png"; grep -Fq 'og:image' "dist/projects/$project/index.html"; done
+          grep -Fq 'pj-run__out' dist/projects/syberwork/index.html
+          test -s dist/factory/index.html
+          test -s dist/services/index.html
+          test -s dist/services/services.css
           grep -Fq 'syberlabs.js' dist/services/index.html
           test -s dist/404.html
-          test -s dist/rise-demo/index.html
-          test -s dist/rise-demo/rise-marketing-20260929-v3.mp4
-          test -s dist/rise-demo/rise-marketing-20260929-v3-poster.jpg
-          test "$(stat -c%s dist/rise-demo/rise-marketing-20260929-v3.mp4)" -lt 26214400
-          grep -Fq '/rise-demo/rise-marketing-20260929-v3.mp4' dist/rise-demo/index.html
-          test ! -e dist/commons
-          test ! -e dist/projects/commons
-          grep -Fq 'https://rise.syberlabs.io/' dist/projects/rise/index.html
-          grep -Fq '/rise-demo/rise-marketing-20260929-v3.mp4' dist/projects/rise/index.html
-          grep -Fq 'pj-evidence' dist/projects/rise/index.html
-          grep -Fq 'pj-gallery' dist/projects/rise/index.html
-          test -s dist/rise-demo/rooms/rise-home-20261005.webp
-          grep -Fq '/rise-demo/rooms/rise-home-20261005.webp' dist/projects/rise/index.html
-          test -s dist/rise-demo/rooms/rise-rooms-begin-20261005.mp4
-          test "$(stat -c%s dist/rise-demo/rooms/rise-rooms-begin-20261005.mp4)" -lt 8388608
-          # Absence guards use `if ...; then exit 1; fi`: bash -e ignores a failing `!`-negated command, so `! grep` never fails a step.
-          if grep -Fq 'rise:sections' dist/projects/rise/index.html; then echo 'rise:sections leaked into dist/projects/rise/index.html'; exit 1; fi
+          grep -Fq 'class="sy-header' dist/404.html
+          test -s dist/privacy/index.html
           # "What changed" is staff-only (MasterMind RFC 0002): no raw data file, no rows or heading note in any page or script.
           test ! -e dist/projects/latest.js
+          # Absence guards use `if ...; then exit 1; fi`: bash -e ignores a failing `!`-negated command, so `! grep` never fails a step.
           if grep -rqF 'home-latest__row' dist --include='*.html' --include='*.js'; then echo 'What changed leaked: row markup in dist/'; exit 1; fi
           if grep -rqF 'Each line links to its evidence' dist --include='*.html' --include='*.js'; then echo 'What changed leaked: section copy in dist/'; exit 1; fi
           if grep -rqF 'Capability engine security close' dist; then echo 'What changed leaked: canary entry'; exit 1; fi
-          # Pages cut on December 4, 2026 (CLAUDE.md, "December 4 cuts"). Their old addresses 301 in _redirects.
-          for cut in approach jev kev plus vertical satisfactions fishtanks research/decision-arena lacuna; do test ! -e "dist/$cut"; done
+          # Research: the index and its three reports. Driftbench's note keeps its statement that no agent has attempted a task.
           test -s dist/research/index.html
           test -s dist/research/research.css
-          test -s dist/research/jev-execution/index.html
-          test -s dist/research/jev-execution/report.css
-          test -s dist/research/sybershoke/index.html
-          test -s dist/research/sybershoke/report.css
-          # Driftbench's research note (CLAUDE.md, "Driftbench"): the page, and its statement that no agent has attempted a task.
-          test -s dist/research/driftbench/index.html
-          test -s dist/research/driftbench/report.css
+          for r in jev-execution sybershoke driftbench; do test -s "dist/research/$r/index.html"; test -s "dist/research/$r/report.css"; done
           grep -Fq 'No AI agent has attempted a task.' dist/research/driftbench/index.html
-          test -s dist/services/index.html
-          test -s dist/services/services.css
-          # Atlas sources (src/lacuna/) are not published.
-          test ! -e dist/src
-          # PSYCHO SYBER (/psycho-syber/): the page, the game, its card, and the games hub's link to it. Its tests are not
-          # published.
-          test -s dist/psycho-syber/index.html
-          test -s dist/psycho-syber/game/main.js
-          test -s dist/psycho-syber/game/levels.js
-          test -s dist/og/psycho-syber.png
-          test ! -e dist/psycho-syber/test
-          grep -Fq 'href="/psycho-syber/"' dist/games/index.html
-          if grep -rFq 'href="/lacuna/' dist --include='*.html'; then echo 'a page links the cut Lacuna pages'; exit 1; fi
-          if grep -rqi '<form' dist/psycho-syber --include='*.html'; then echo 'form on the game page'; exit 1; fi
-          # PSYCHO SYBER: ARENA (/psycho-syber/arena/): the page, its scripts, the three.js it serves itself, and the links
-          # to it from the game page and to its "What is sent" from /privacy/. Its links carry the hashes stamp.mjs adds.
-          test -s dist/psycho-syber/arena/index.html
-          test -s dist/psycho-syber/arena/game.js
-          test -s dist/psycho-syber/arena/vendor/three.min.js
-          test -s dist/psycho-syber/arena/vendor/three.LICENSE.txt
-          grep -Fq 'href="/psycho-syber/arena/"' dist/psycho-syber/index.html
-          grep -Fq 'href="/psycho-syber/arena/#sent"' dist/privacy/index.html
-          grep -Eq 'src="/psycho-syber/arena/game\.js\?v=[0-9a-f]{8}"' dist/psycho-syber/arena/index.html
-          # SYBER TYCOON (/tycoon/): one standalone file, published as it is, its orientation film page, and the hub's link.
-          test -s dist/tycoon/index.html
-          test -s dist/tycoon/orientation/index.html
-          test -s dist/tycoon/orientation/syber-tycoon-orientation.mp4
-          test -s dist/tycoon/orientation/poster.jpg
-          grep -Fq 'href="/tycoon/"' dist/games/index.html
-          grep -Fq 'href="/tycoon/orientation/"' dist/tycoon/index.html
-          # SYBERVERSE (/syberverse/): one standalone file built in SyberLabs' game sources, its fonts from /fonts/v1/, and
-          # the games hub's link to it.
-          test -s dist/syberverse/index.html
-          grep -Fq '/fonts/v1/silkscreen-latin-400-normal.woff2' dist/syberverse/index.html
-          grep -Fq '/fonts/v1/jetbrains-mono-latin-wght-normal.woff2' dist/syberverse/index.html
-          grep -Fq 'href="/syberverse/"' dist/games/index.html
-          # Games hub (/games/): the page, its stylesheet and images, the Menu's link to it, and no /parade/ page.
-          test -s dist/games/index.html
-          test -s dist/games/games.css
-          test -s dist/games/img/stampede.webp
-          test -s dist/games/media/stampede-v1.mp4
-          test -s dist/games/media/stampede-square-v2.mp4
-          test -s dist/games/games.js
-          test -s dist/fonts/v1/silkscreen-latin-400-normal.woff2
-          test -s dist/fonts/v1/im-fell-english-latin-400-normal.woff2
-          grep -Fq 'href="/games/"' dist/index.html
-          test ! -e dist/parade
-          test -s dist/privacy/index.html
-          # /review/ is unpublished (internal operations records); old links 301 to the homepage via _redirects.
-          test ! -e dist/review
-          test ! -e dist/impact
-          for project in syberwork attest rise; do test -s "dist/projects/$project/index.html"; done
-          # FLYSPACE was taken off the site on December 5, 2026 (CLAUDE.md, "FLYSPACE sunset"): no page, media, card,
-          # dependency snapshot or link to it, and its old addresses land on the overview page.
-          test ! -e dist/projects/flyspace
-          test ! -e dist/omni-demo
+          # Pages cut on December 4 and 5, 2026 (CLAUDE.md, "December 4 cuts", "FLYSPACE sunset", "December 5 cuts"). Their
+          # old addresses 301 in _redirects. FLYSPACE, the games and RISE's product page do not return.
+          for cut in approach jev kev plus vertical satisfactions fishtanks research/decision-arena lacuna parade review impact \
+            projects/flyspace projects/omnios omni-demo projects/rise rise-demo games psycho-syber tycoon syberverse elan stack overview \
+            projects/relay projects/osahr commons projects/commons media duel workers src; do test ! -e "dist/$cut"; done
           test ! -e dist/og/flyspace.png
           test ! -e dist/githits/flyspace.json
           if grep -rqiE 'flyspace|omni\.syberlabs\.io|omnios' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js; then echo 'FLYSPACE returned to a public page'; exit 1; fi
-          grep -Fxq '/projects/flyspace/* /overview/ 301' dist/_redirects
-          grep -Fxq '/flyspace /overview/ 301' dist/_redirects
-          test ! -e dist/projects/relay
-          test ! -e dist/projects/osahr
-          test -s dist/og/attest.png
-          test -s dist/media/demos/gyre-full-v1.mp4
-          test ! -e dist/projects/omnios
-          grep -Fxq '/projects/omnios/* /overview/ 301' dist/_redirects
+          if grep -rqE 'href="/(games|psycho-syber|tycoon|syberverse|elan|stack|overview|lacuna|projects/rise|rise-demo)/' dist --include='*.html'; then echo 'a page links a cut page'; exit 1; fi
+          grep -Fxq '/projects/flyspace/* / 301' dist/_redirects
+          grep -Fxq '/projects/rise/* https://rise.syberlabs.io/ 301' dist/_redirects
+          grep -Fxq '/overview/ / 301' dist/_redirects
+          grep -Fxq '/games/* / 301' dist/_redirects
           grep -Fxq '/rise https://rise.syberlabs.io/ 301' dist/_redirects
-          grep -Fxq '/rise/* https://rise.syberlabs.io/:splat 301' dist/_redirects
-          grep -Fxq '/projects/commons/* / 301' dist/_redirects
-          grep -Fxq '/omni /overview/ 301' dist/_redirects
           grep -Fxq '/review/* / 301' dist/_redirects
-          grep -Fq 'class="sy-header' dist/404.html
           test ! -e dist/admin
           test ! -e dist/auth
           test ! -e dist/api
@@ -296,13 +186,6 @@ jobs:
           if grep -rqE 'fonts\.(googleapis|gstatic)\.com' dist --include='*.html' --include='*.css' --include='*.js'; then echo 'a page asks Google for a font'; exit 1; fi
           test -s dist/fonts/v1/instrument-sans-latin-wght-normal.woff2
           test -s dist/_headers
-      - name: Bundle the duel relay
-        # The relay (workers/duel/) is deployed by its own workflow, duel-relay.yml. Here it is only bundled, by the
-        # wrangler the step above installed, so a pull request that breaks its config or its imports fails. No token.
-        run: |
-          deploy/node_modules/.bin/wrangler deploy --config workers/duel/wrangler.toml --dry-run --outdir "$RUNNER_TEMP/relay-build"
-          test -s "$RUNNER_TEMP/relay-build/index.js"
-          if [ -e dist/duel ] || [ -e dist/workers ]; then echo 'the relay or a /duel/ page is in the published site'; exit 1; fi
       - name: Quality sweep of the built site
         run: node scripts/qa.mjs
       - uses: actions/upload-artifact@v4

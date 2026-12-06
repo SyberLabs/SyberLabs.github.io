@@ -1,8 +1,6 @@
 # SyberLabs
 
-> SyberLabs makes software for checking AI’s work. SyberWork tests AI-written code changes before a person approves them. Attest runs every step in your docs. RISE is a reading app. Also: AI consulting, custom builds and design partnerships. Founded by Mateo Robles.
-
-> **RISE and AI models:** since RISE #294 the RISE server calls no model. An AI reading request runs on the reader’s own connection: hosted Jev through the reader’s OpenRouter account, or a pinned Kev-4B on the reader’s machine. local Kev did not meet RISE’s bar in internal checks on RISE’s evaluations (RISE `docs/product/tasks/SCR-004.json`), and there is no production Kev deployment, by design. Once the reader connects, RISE’s visual direction sends sections of the reading text to that connection.
+> SyberLabs makes software for checking AI’s work. SyberWork tests AI-written code changes before a person approves them. Attest runs every step in your docs. Also: AI consulting, custom builds and design partnerships. Founded by Mateo Robles.
 
 This file is generated from the site’s own data (projects/site-data.js in github.com/SyberLabs/SyberLabs.github.io) by scripts/llms.mjs. Each project line carries a "Reflects" stamp: the repository commit and date its claims were checked against. Every project claim is taken from its repository at the commit named in `reflects` or its public page. Evidence states: implemented (the behaviour exists in code), tested (a named test exercises it), measured (numbers exist under stated conditions), deployed (it runs somewhere people can reach). Nothing is promoted from one state to the next by wording.
 
@@ -167,110 +165,15 @@ Python 3.11 or newer. Browser steps use Kane CLI, TestMu’s browser agent.
 - License: MIT, declared in pyproject.toml
 - Source: github.com/SyberLabs/attest. Private repository; authorized access required.
 
-## RISE: Reading app
-
-Page: https://syberlabs.io/projects/rise/
-Status: Live · open beta
-Reflects: SyberLabs/RISE@998d725 · verified 2026-10-05
-
-A reading app that runs in your browser. Words appear over time at a pace you set, with sound and moving visuals, or you can switch to a page view.
-
-Page title: RISE: Reading App with Timed Text, Sound and Visuals
-
-Headline: Shows text at a pace you set, with sound and moving visuals.
-
-Open beta at rise.syberlabs.io. Reading runs entirely in the browser, and the files and compositions you bring stay in browser storage. An optional AI reading request runs on the reader’s own model connection; once connected, visual direction also sends sections of the reading text there. The RISE server holds no model credential.
-
-Primary link: [Open RISE](https://rise.syberlabs.io/)
-
-Secondary link: [Try the interactive sample](https://rise.syberlabs.io/jev-scene-demo)
-
-Also: [Watch the demo film](https://syberlabs.io/rise-demo/)
-
-Live at [rise.syberlabs.io](https://rise.syberlabs.io/): No account, no key and no install. Pick a reading and press Begin.
-
-### RISE demo film
-
-Video: https://syberlabs.io/rise-demo/rise-marketing-20260929-v3.mp4
-
-Edited from real RISE screen recordings, with an AI-generated narrator and portrait. RISE creates its own abstract visuals and synthesized sound; the film uses an original music bed.
-
-### Why combine reading with sound and visuals?
-
-RISE presents a text over time instead of all at once. The reader sets the pace and adds visuals and sound, or switches back to a page view.
-
-The open question is whether this changes how people experience a text. No reader study has been run, so we make no claim that readers prefer it.
-
-### What you can do today
-
-Five main areas, with related tools grouped inside each one.
-
-- 01 / Home, Begin today’s reading: Home offers one reading with moving visuals behind it. Press Begin, or choose another reading.
-- 02 / Read, Stream or Page: Words arrive over time at a pace you set, or sit on a page you can navigate. Switch at any point; your place is kept.
-- 03 / Library, Curated public-domain texts: Browse literature, philosophy, poetry and scripture, with records of each edition, its structure and its rights. The Chapel includes the Douay-Rheims Bible and liturgy with timed pacing.
-- 04 / Make, Compose your own: Create readings with text, sound and visuals using Workshop, Scriptorium and Visual Lab. Save them in your browser with the Vault.
-- 05 / Ask, A reading from your own model: Describe what you want to read. The model chooses a book and presentation only from the supplied catalog. Connect through OpenRouter, or run Kev-4B locally; model requests use your connection and are not billed to SyberLabs.
-
-### Rooms: RISE’s five main screens, which it calls rooms
-
-Screenshots of a local build of SyberLabs/RISE@998d725 taken on 2026-10-05 in headless Chromium at 1440×900, nothing mocked. The text in every shot is Rural Architecture, from Lyrical Ballads by Wordsworth and Coleridge, a public-domain work served from RISE’s own Library; the fields behind it are RISE’s procedural engines. A silent 25-second screen recording of the same build, Home → Begin → words arriving in Stream (with the few seconds of Preparing session the software renderer needs), is also available.
-
-Recording: [Watch the screen recording (MP4, 25 s, no sound)](https://syberlabs.io/rise-demo/rooms/rise-rooms-begin-20261005.mp4)
-
-- 01 / Home: Home as it opens: today’s poem, already streaming over its own visual field. (https://syberlabs.io/rise-demo/rooms/rise-home-20261005.webp)
-- Menu: The Menu, open on Home: the five rooms, Home, Read, Library, Make and Settings, with Ask for a reading, Guide and Wormhole under More. (https://syberlabs.io/rise-demo/rooms/rise-menu-20261005.webp)
-- 02 / Read · Stream: Read, in Stream, ten seconds into a 31-second reading, with the control bar shown: pause, Page view, fullscreen, Visuals, Settings, end. (https://syberlabs.io/rise-demo/rooms/rise-read-stream-20261005.webp)
-- 02 / Read · Page: Read, switched to Page view mid-reading: the same poem set as a page under its edition title, the visual field continuing below. (https://syberlabs.io/rise-demo/rooms/rise-read-page-20261005.webp)
-- 03 / Library: Library: curated public-domain works in named editions (the Epic shelf opens with Standard Ebooks translations of The Iliad and Metamorphoses), with Chapel, Rosary, Stations, Journeys, Keystones and Provenance as panes. (https://syberlabs.io/rise-demo/rooms/rise-library-20261005.webp)
-- 04 / Make: Make, opened from the Menu onto its Workshop pane with Vault, Scriptorium, Visual Lab and Visual Catalog alongside: a new, empty composition; the asset list is the build’s own procedural engines and sourced collections. (https://syberlabs.io/rise-demo/rooms/rise-make-20261005.webp)
-
-### How RISE checks a model’s suggestion
-
-How RISE checks an AI reading suggestion, using the rules at 998d725: the model makes one request through your connection and can choose only from the supplied options. Two examples show a suggestion being refused without opening a reading.
-
-Text version of the interactive map: This map needs JavaScript.
-
-### How it is built
-
-- One reading, two views: RISE divides text into timed units, sets the pacing and prepares one reading session. That same session drives both Stream and Page, so switching views keeps your place.
-- Book files checked when opened: Book text loads separately from the app, removing 15.4 MB from its JavaScript bundle. Files use SHA-256 content hashes as names, and RISE checks the hash each time it reads a file.
-- A limit on initial download size: The initial download is about 59 KB across three requests with Brotli compression. Automated build checks enforce a 64 KB limit.
-- No model runs on the RISE server: The Cloudflare Worker serves the app and its catalog of reading choices. It runs no model and holds no model credential. Six retired model-request routes return HTTP 410 (Gone).
-- Composer, in ChatGPT: In ChatGPT, RISE lets the model prepare a reading with text, sound and visuals in one tool call. RISE checks the result before making it playable, and the reader presses Begin to start. Rejected readings cannot play.
-- Automated checks before release: Around 2,800 Vitest unit and integration tests, plus Playwright browser tests, check the app. Releases also check a generated architecture diagram and the built files, with a way to restore an earlier release.
-
-### Evidence
-
-- deployed: The reader, Library, Chapel, Make rooms and the interactive sample run at rise.syberlabs.io.
-- tested: Unit, integration and browser suites run in CI; the first-load budget and the design diagram are checked on every release.
-- measured: Composer in ChatGPT: a controlled developer-mode session on 2026-10-04 produced an admitted Current and narration the reader confirmed hearing. That is partial acceptance on one release, not a public listing.
-- tested: RISE Plus voice, an optional ElevenLabs voice ($8.99 a month): implementation merged; paid launch pending verification. It runs in production on Stripe test mode: on 2026-10-08 a test purchase unlocked it and the voice was heard reading the buyer's own file.
-- not yet: No reader study has been run; release evidence still records zero real-device and stranger-testing records. The RISE repository is private, so running RISE locally needs access to it.
-
-### Facts
-
-- Runs in: Any modern browser at rise.syberlabs.io
-- Technology: JavaScript (ES modules), Vite, Web Audio API, Canvas 2D, IndexedDB, Cloudflare Workers, Vitest, Playwright, GitHub Actions
-- AI integration: Optional and reader-owned: Connect OpenRouter (TypeSafe AI’s hosted Jev), or run RISE locally with a pinned Kev-4B; there is no production Kev deployment, by design.
-- Privacy: Texts you bring and compositions you make stay in your browser. Once you connect your own AI, visual direction sends sections of the reading text to that connection (a text you bring, only with your consent). See the app’s posted Privacy and Terms.
-- License: Apache 2.0 for application code; texts and visual works carry their own terms
-- Composer in Claude: Live as a custom connector: add one named RISE with the URL https://rise.syberlabs.io/api/mcp. Submission to Claude’s connector directory is planned.
-- Source: github.com/SyberLabs/RISE. Private repository; authorized access required.
-
 ## Research
 
-- [Research index](https://syberlabs.io/research/): Every SyberLabs research artifact on one page: three reports and notes on this site and two working papers in SyberLabs/papers. Each card states the claim, the evidence state it has reached, what it does not establish, the date and the source.
+- [Research index](https://syberlabs.io/research/): SyberLabs research on one page: three reports and notes on testing and running AI agents. Each card states the claim, the evidence state it has reached, what it does not establish, the date and the source.
 - [Driftbench](https://syberlabs.io/research/driftbench/): Research note on Driftbench: a disagreement between a project’s documentation and its program becomes a task for an AI coding agent, graded by fixed rules. Revision 2: 25 tasks, 24 of them written by a task factory, and a grader that gave reward 1 to each reference fix and 0 to every scripted cheat. No agent has attempted a task yet.
 
 ## Company
 
-- [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, founder of SyberLabs, runs teams of AI coding agents: he decides what they build and tests what comes back before it merges. He directed three agents to build PorchLight in an afternoon, and RISE’s Composer, the feature he owned, is live in beta. B.S. Computer Science, Santa Clara University. Open to full-time roles in the San Francisco Bay Area.
-- [Overview](https://syberlabs.io/overview/): SyberLabs makes software for checking AI’s work. SyberWork tests AI-written code changes before a person approves them. Attest runs every step in your docs. RISE is a reading app. Also: AI consulting, custom builds and design partnerships.
 - [Consulting and partnerships](https://syberlabs.io/services/): AI consulting, custom builds and design partnerships from SyberLabs. We build agent systems in which software runs the checks, every step is logged in a signed record and a person approves before anything ships.
-- [Games](https://syberlabs.io/games/): The SyberLabs games: four that play in the browser now (SYBER TYCOON, PSYCHO SYBER, PSYCHO SYBER: ARENA and SYBERVERSE) and four still in development.
-
-## Account
-
+- [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, founder of SyberLabs, runs teams of AI coding agents: he decides what they build and tests what comes back before it merges. He directed three agents to build PorchLight in an afternoon, and RISE’s Composer, the feature he owned, is live in beta. B.S. Computer Science, Santa Clara University. Open to full-time roles in the San Francisco Bay Area.
 - [Privacy](https://syberlabs.io/privacy/): What syberlabs.io does with visitor data: a static site with no accounts or cookies for visitors, one consultation form that emails the SyberLabs inbox and keeps nothing, page views counted by Cloudflare Web Analytics, and an invite-only staff sign-in.
 
 ## Design system
@@ -281,7 +184,6 @@ Text version of the interactive map: This map needs JavaScript.
 ## How we build
 
 - [The factory](https://syberlabs.io/factory/): How SyberWork handles one code change: an AI agent proposes it as a Git commit, SyberWork runs every check on that exact commit, rules and a person approve it, and each step is logged in a signed record.
-- [/stack/](https://syberlabs.io/stack/): How SyberLabs’ coding agents read open-source dependencies at the exact version a project uses, through GitHits, and what that sends off our machines.
 
 ## Full text
 

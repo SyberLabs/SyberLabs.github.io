@@ -1,5 +1,5 @@
 // Single source of site navigation and project data.
-// Read at build time by the homepage (src/home/page.js), the overview page (src/overview/page.js), the product pages (scripts/prerender.mjs through
+// Read at build time by the homepage (src/home/page.js), the product pages (scripts/prerender.mjs through
 // projects/project-template.js) and the shared header and footer (scripts/site-chrome.mjs). No page loads it in
 // the browser, except a product page opened in `pnpm dev` (projects/experience-v7.js).
 // Every project claim is taken from its repository at the commit named in `reflects` or its public
@@ -36,28 +36,11 @@ export const FOUNDER = {
 export const PRIVATE_REPOS = ['RISE', 'attest', 'grokcell-execution'];
 export const PRIVATE_NOTE = 'Private repository; authorized access required.';
 
-// Public tools and previews. Linked from the hero, the Atlas, the footer and each project page.
-export const RISE_APP = 'https://rise.syberlabs.io/';
-export const RISE_SAMPLE = 'https://rise.syberlabs.io/jev-scene-demo';
-// Legacy public sample retained for existing deep links; not the site’s first-click journey.
-export const RISE_TRY = 'https://rise.syberlabs.io/try/';
-export const SKETCH_APP = 'https://sketch.syberlabs.io/';
-
-// Customer entry point stays stable before and after sales open. The app owns checkout readiness.
-// Keep the marketing offer aligned with RISE's server-enforced plan; never infer paid availability from a merge.
-export const RISE_PLUS = {
-  state: 'coming', // 'coming' | 'live'; change only after paid launch verification
-  price: '$8.99',
-  characters: 60000,
-  href: 'https://rise.syberlabs.io/plus/',
-  source: 'https://github.com/SyberLabs/RISE/pull/542',
-};
-// The header row: products, research, services, the founder and one direct contact action. Since December 4, 2026
-// Factory, Lacuna and Games are not in it (CLAUDE.md, "December 4 cuts"): the factory page is in the Menu and the
-// overview page, and the games hub is in the Menu.
+// The header row: products, research, services, the founder and one direct contact action. Products is the
+// homepage's product list (CLAUDE.md, "Homepage"); the factory page is in the Menu.
 
 export const nav = [
-  { id: 'products', label: 'Products', href: '/overview/#products' },
+  { id: 'products', label: 'Products', href: '/#products' },
   { id: 'research', label: 'Research', href: '/research/' },
   { id: 'services', label: 'Services', href: '/services/' },
   { id: 'founder', label: 'Founder', href: FOUNDER.href },
@@ -171,81 +154,6 @@ export const projects = [
       ['Source', `github.com/SyberLabs/attest. ${PRIVATE_NOTE}`],
     ],
   },
-  {
-    slug: 'rise', number: '03', name: 'RISE', category: 'Reading app', accent: '#0297de',
-    reflects: 'SyberLabs/RISE@998d725 · verified 2026-10-05',
-    pageTitle: 'RISE: Reading App with Timed Text, Sound and Visuals',
-    headline: 'Shows text at a pace you set, with sound and moving visuals.',
-    intro: 'A reading app that runs in your browser. Words appear over time at a pace you set, with sound and moving visuals, or you can switch to a page view.',
-    summary: 'Open beta at rise.syberlabs.io. Reading runs entirely in the browser, and the files and compositions you bring stay in browser storage. An optional AI reading request runs on the reader’s own model connection; once connected, visual direction also sends sections of the reading text there. The RISE server holds no model credential.',
-    status: { kind: 'live', label: 'Live · open beta' },
-    primary: { label: 'Open RISE', href: RISE_APP },
-    secondary: { label: 'Try the interactive sample', href: RISE_SAMPLE },
-    ghost: { label: 'Watch the demo film', href: '/rise-demo/', icon: 'play' },
-    live: { href: RISE_APP, label: 'rise.syberlabs.io', note: 'No account, no key and no install. Pick a reading and press Begin.' },
-    video: { src: '/rise-demo/rise-marketing-20260929-v3.mp4', poster: '/rise-demo/rise-marketing-20260929-v3-poster.jpg', title: 'RISE demo film',
-      caption: 'Edited from real RISE screen recordings, with an AI-generated narrator and portrait. RISE creates its own abstract visuals and synthesized sound; the film uses an original music bed.' },
-    why: { title: 'Why combine reading with sound and visuals?',
-      paragraphs: [
-        'RISE presents a text over time instead of all at once. The reader sets the pace and adds visuals and sound, or switches back to a page view.',
-        'The open question is whether this changes how people experience a text. No reader study has been run, so we make no claim that readers prefer it.',
-      ] },
-    use: { title: 'What you can do today', note: 'Five main areas, with related tools grouped inside each one.',
-      steps: [
-        ['01 / Home', 'Begin today’s reading', 'Home offers one reading with moving visuals behind it. Press Begin, or choose another reading.'],
-        ['02 / Read', 'Stream or Page', 'Words arrive over time at a pace you set, or sit on a page you can navigate. Switch at any point; your place is kept.'],
-        ['03 / Library', 'Curated public-domain texts', 'Browse literature, philosophy, poetry and scripture, with records of each edition, its structure and its rights. The Chapel includes the Douay-Rheims Bible and liturgy with timed pacing.'],
-        ['04 / Make', 'Compose your own', 'Create readings with text, sound and visuals using Workshop, Scriptorium and Visual Lab. Save them in your browser with the Vault.'],
-        ['05 / Ask', 'A reading from your own model', 'Describe what you want to read. The model chooses a book and presentation only from the supplied catalog. Connect through OpenRouter, or run Kev-4B locally; model requests use your connection and are not billed to SyberLabs.'],
-      ] },
-    gallery: { eyebrow: 'Rooms', title: 'RISE’s five main screens, which it calls rooms',
-      note: 'Screenshots of a local build of SyberLabs/RISE@998d725 taken on 2026-10-05 in headless Chromium at 1440×900, nothing mocked. The text in every shot is Rural Architecture, from Lyrical Ballads by Wordsworth and Coleridge, a public-domain work served from RISE’s own Library; the fields behind it are RISE’s procedural engines. A silent 25-second screen recording of the same build, Home → Begin → words arriving in Stream (with the few seconds of Preparing session the software renderer needs), is also available.',
-      link: { href: '/rise-demo/rooms/rise-rooms-begin-20261005.mp4', label: 'Watch the screen recording (MP4, 25 s, no sound)' },
-      items: [
-        { src: '/rise-demo/rooms/rise-home-20261005.webp', label: '01 / Home', alt: 'RISE Home: a line of a poem over a magenta visual field, with the buttons Read it with sound, Another reading and Library.',
-          caption: 'Home as it opens: today’s poem, already streaming over its own visual field.' },
-        { src: '/rise-demo/rooms/rise-menu-20261005.webp', label: 'Menu', alt: 'The RISE Menu open over Home, listing Home, Read, Library, Make and Settings, then Ask for a reading, Guide and Wormhole.',
-          caption: 'The Menu, open on Home: the five rooms, Home, Read, Library, Make and Settings, with Ask for a reading, Guide and Wormhole under More.' },
-        { src: '/rise-demo/rooms/rise-read-stream-20261005.webp', label: '02 / Read · Stream', alt: 'RISE Read in Stream: one phrase of the poem large on a dark panel over the visual field, with a control bar showing 0:10 of 0:31.',
-          caption: 'Read, in Stream, ten seconds into a 31-second reading, with the control bar shown: pause, Page view, fullscreen, Visuals, Settings, end.' },
-        { src: '/rise-demo/rooms/rise-read-page-20261005.webp', label: '02 / Read · Page', alt: 'RISE Read in Page view: the poem set as a page under the title Lyrical Ballads, Volume II, Rural Architecture, with the visual field below.',
-          caption: 'Read, switched to Page view mid-reading: the same poem set as a page under its edition title, the visual field continuing below.' },
-        { src: '/rise-demo/rooms/rise-library-20261005.webp', label: '03 / Library', alt: 'RISE Library: the Works shelf with Chapel, Rosary, Stations, Journeys, Keystones and Provenance panes, and The Iliad and Metamorphoses listed under Epic.',
-          caption: 'Library: curated public-domain works in named editions (the Epic shelf opens with Standard Ebooks translations of The Iliad and Metamorphoses), with Chapel, Rosary, Stations, Journeys, Keystones and Provenance as panes.' },
-        { src: '/rise-demo/rooms/rise-make-20261005.webp', label: '04 / Make', alt: 'RISE Make on its Workshop pane: Sources and Assets on the left, an empty Visual Score in the centre, the Project inspector on the right.',
-          caption: 'Make, opened from the Menu onto its Workshop pane with Vault, Scriptorium, Visual Lab and Visual Catalog alongside: a new, empty composition; the asset list is the build’s own procedural engines and sourced collections.' },
-      ] },
-    map: { id: 'rise', title: 'How RISE checks a model’s suggestion',
-      note: 'How RISE checks an AI reading suggestion, using the rules at 998d725: the model makes one request through your connection and can choose only from the supplied options. Two examples show a suggestion being refused without opening a reading.',
-      fallback: 'This map needs JavaScript.' },
-    design: { title: 'How it is built',
-      items: [
-        ['One reading, two views', 'RISE divides text into timed units, sets the pacing and prepares one reading session. That same session drives both Stream and Page, so switching views keeps your place.'],
-        ['Book files checked when opened', 'Book text loads separately from the app, removing 15.4 MB from its JavaScript bundle. Files use SHA-256 content hashes as names, and RISE checks the hash each time it reads a file.'],
-        ['A limit on initial download size', 'The initial download is about 59 KB across three requests with Brotli compression. Automated build checks enforce a 64 KB limit.'],
-        ['No model runs on the RISE server', 'The Cloudflare Worker serves the app and its catalog of reading choices. It runs no model and holds no model credential. Six retired model-request routes return HTTP 410 (Gone).'],
-        ['Composer, in ChatGPT', 'In ChatGPT, RISE lets the model prepare a reading with text, sound and visuals in one tool call. RISE checks the result before making it playable, and the reader presses Begin to start. Rejected readings cannot play.'],
-        ['Automated checks before release', 'Around 2,800 Vitest unit and integration tests, plus Playwright browser tests, check the app. Releases also check a generated architecture diagram and the built files, with a way to restore an earlier release.'],
-      ] },
-    evidence: [
-      ['deployed', 'The reader, Library, Chapel, Make rooms and the interactive sample run at rise.syberlabs.io.'],
-      ['tested', 'Unit, integration and browser suites run in CI; the first-load budget and the design diagram are checked on every release.'],
-      ['measured', 'Composer in ChatGPT: a controlled developer-mode session on 2026-10-04 produced an admitted Current and narration the reader confirmed hearing. That is partial acceptance on one release, not a public listing.'],
-      RISE_PLUS.state === 'live'
-        ? ['deployed', `RISE Plus voice (optional) runs at rise.syberlabs.io: an ElevenLabs voice for a reading of your own, ${RISE_PLUS.price} a month through Stripe, with no account.`]
-        : ['tested', `RISE Plus voice, an optional ElevenLabs voice (${RISE_PLUS.price} a month): implementation merged; paid launch pending verification. It runs in production on Stripe test mode: on 2026-10-08 a test purchase unlocked it and the voice was heard reading the buyer's own file.`],
-      ['not yet', 'No reader study has been run; release evidence still records zero real-device and stranger-testing records. The RISE repository is private, so running RISE locally needs access to it.'],
-    ],
-    facts: [
-      ['Runs in', 'Any modern browser at rise.syberlabs.io'],
-      ['Technology', 'JavaScript (ES modules), Vite, Web Audio API, Canvas 2D, IndexedDB, Cloudflare Workers, Vitest, Playwright, GitHub Actions'],
-      ['AI integration', 'Optional and reader-owned: Connect OpenRouter (TypeSafe AI’s hosted Jev), or run RISE locally with a pinned Kev-4B; there is no production Kev deployment, by design.'],
-      ['Privacy', 'Texts you bring and compositions you make stay in your browser. Once you connect your own AI, visual direction sends sections of the reading text to that connection (a text you bring, only with your consent). See the app’s posted Privacy and Terms.'],
-      ['License', 'Apache 2.0 for application code; texts and visual works carry their own terms'],
-      ['Composer in Claude', 'Live as a custom connector: add one named RISE with the URL https://rise.syberlabs.io/api/mcp. Submission to Claude’s connector directory is planned.'],
-      ['Source', `github.com/SyberLabs/RISE. ${PRIVATE_NOTE}`],
-    ],
-  },
 ];
 
 // The Menu (the Atlas): every product, the research, the company's ways of working with customers, and the account
@@ -254,23 +162,17 @@ export const siteMap = [
   { title: 'Products', items: [
     { label: 'SyberWork', note: 'Tests AI-written code before a person approves it', href: '/projects/syberwork/' },
     { label: 'Attest', note: 'Runs every step in your docs', href: '/projects/attest/' },
-    { label: 'RISE', note: 'Reading app with timed text, sound and visuals', href: '/projects/rise/' },
+    { label: 'The factory', note: 'How SyberWork handles one code change', href: '/factory/' },
   ] },
   { title: 'Research', items: [
-    { label: 'Research index', note: 'Reports, notes and working papers', href: '/research/' },
+    { label: 'Research index', note: 'Three reports, with sources and limits', href: '/research/' },
     { label: 'Driftbench', note: 'Documentation drift as tasks for coding agents: 25 tasks, one grader', href: '/research/driftbench/' },
   ] },
   { title: 'Company', items: [
-    { label: FOUNDER.name, note: `${FOUNDER.role}. Credits for his projects`, href: FOUNDER.href },
-    { label: 'Overview', note: 'The three products on one page', href: '/overview/' },
     { label: 'Consulting and partnerships', note: 'Services, engagement steps and pilots', href: '/services/' },
-    { label: 'The factory', note: 'How a code change is written, tested and approved', href: '/factory/' },
-    { label: 'Games', note: 'Four browser games to play now', href: '/games/' },
+    { label: FOUNDER.name, note: `${FOUNDER.role}. Credits for his projects`, href: FOUNDER.href },
     { label: 'Email', note: EMAIL, href: CONTACT },
-  ] },
-  { title: 'Account', items: [
     { label: 'Privacy', note: 'Data and contact policy', href: '/privacy/' },
   ] },
 ];
 
-export const skills = ['Python', 'TypeScript', 'JavaScript', 'SQL', 'React', 'Next.js', 'FastAPI', 'PostgreSQL', 'SQLite', 'Redis', 'Cloudflare Workers', 'LightGBM', 'scikit-learn', 'pandas', 'NumPy', 'LLM applications', 'AI agents', 'pytest', 'Vitest', 'Playwright'];

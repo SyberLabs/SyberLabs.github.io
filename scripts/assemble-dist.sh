@@ -17,13 +17,13 @@ cp -r staff dist/
 # every typeface the site uses is served from /fonts/ (fonts/README.md); no page asks another company for a font
 mkdir -p dist/fonts
 cp -r fonts/v1 fonts/licenses dist/fonts/
-cp fonts/site.css fonts/rise.css dist/fonts/
+cp fonts/site.css dist/fonts/
 # kit/v2 is the canonical public home of the design kit: https://syberlabs.io/kit/v2/
 mkdir -p dist/kit
 cp -r kit/v2 dist/kit/
 # social preview cards, one per page (regenerate with `node scripts/og-cards.mjs`)
 cp -r og dist/
-for dir in rise-demo media projects factory research services privacy stack psycho-syber tycoon syberverse games mateo consult; do
+for dir in projects factory research services privacy mateo consult; do
   cp -r "$dir" dist/
 done
 # "What changed" is staff-only (MasterMind RFC 0002): its source projects/latest.js is deleted, and nothing here removes
@@ -32,8 +32,6 @@ done
 mkdir -p dist/githits
 cp data/githits/*.json dist/githits/
 # llms.txt / llms-full.txt are generated from projects/site-data.js; fails the build if stale (regenerate with `node scripts/llms.mjs`)
-# the game's Node tests are not part of the site
-rm -rf dist/psycho-syber/test dist/psycho-syber/README.md
 node scripts/llms.mjs --check; cp llms.txt llms-full.txt dist/
 node scripts/prerender.mjs
 # last: add each local stylesheet's and script's content hash to the links that name it
