@@ -102,11 +102,15 @@ jobs:
           grep -Fq 'class="run-flows"' dist/index.html
           grep -Fq 'class="attest-found"' dist/index.html
           grep -Fq 'class="factory-map"' dist/factory/index.html
-          # No decoration (December 5 cuts): no video, framework or Midjourney art on any public page, and one canvas on
-          # the whole site, the Line on the homepage, which shows how SyberWork handles a change.
+          # Pictures show the product or are Mateo's three computed pieces (CLAUDE.md, "SyberLabs website design"): no
+          # video, framework or generated art on any public page, and canvases only on the homepage: Elan, the Line and
+          # the phase field. The Menu's attractor field is added by script when the Menu opens.
           if grep -rqiE '<video|assets/react-|midjourney' dist --include='*.html' --exclude-dir=kit; then echo 'a video, framework or generated art returned'; exit 1; fi
           if grep -rlE '<canvas' dist --include='*.html' --exclude-dir=kit | grep -vxq 'dist/index.html'; then echo 'a canvas on a page other than the homepage'; exit 1; fi
-          if [ "$(grep -oE '<canvas[^>]*>' dist/index.html | grep -vc 'data-visual="line"')" != 0 ]; then echo 'a canvas other than the Line on the homepage'; exit 1; fi
+          if [ "$(grep -oE '<canvas[^>]*>' dist/index.html | grep -vcE 'data-visual="(line|elan|field)"')" != 0 ]; then echo 'an unexpected canvas on the homepage'; exit 1; fi
+          grep -Fq 'data-visual="elan"' dist/index.html
+          grep -Fq 'data-visual="field"' dist/index.html
+          ls dist/assets/attractor-*.js > /dev/null
           # The site names one person: its founder, Mateo Robles, whose page is /mateo/ (CLAUDE.md, "The founder"). His page,
           # his name and the link to his page that every footer carries are required.
           test -s dist/mateo/index.html
