@@ -300,6 +300,16 @@ carries the rest); on the reports, the numbered section labels, the numbers in t
 hero, Sybershoke's changelog section ("What revision 2 adds") and the plans sections ("Next steps") of Sybershoke and
 GrokCell Execution. Driftbench keeps its agenda ("Driftbench").
 
+A fourth pass ("ULTRA AGGGRESSIVE DE SLOPPIFICATION PASS ON ALL PAGES 10x more aggressive than all prior passes") cut:
+the product pages' Why and How-it-is-built sections and the Other products block (a product page is the hero, the
+recorded run where there is one, Use, Evidence and Facts); on the factory page the "What the record contains" and
+"SyberWork is built with SyberWork" sections, with each of the six steps down to one or two sentences; the services
+page's "What to put in the first message"; and on the reports everything but results, limits and sources: the
+derivation sections of all three, Sybershoke's method, decision-path model and red-team sections, Driftbench's
+abstract, first task and grader sections (its agenda stays), and GrokCell Execution's contract and durability
+sections. The founder's page and `/privacy/` were left as they are: the first needs Mateo's sign-off ("The
+founder"), the second says what the site does with data.
+
 ## Wording
 
 Every line of public copy states a fact a reader can check or act on. Before

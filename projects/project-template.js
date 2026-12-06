@@ -202,7 +202,6 @@ export function renderProject(p) {
     </div>
   </section>
   ${sections(p)}
-  ${others(p)}
 </main>
 ${footer()}`,
   };
