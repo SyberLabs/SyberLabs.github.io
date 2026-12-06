@@ -9,8 +9,10 @@ Static pages on Cloudflare Pages, built with Vite. `pnpm install` and `pnpm buil
 `pnpm dev` serves it for work on the homepage and the shared styles.
 
 - **Homepage.** `src/home/page.js` renders it to HTML at build time (Vite writes it into `index.html`): what SyberLabs
-  makes, the products, SyberWork's recorded run, the GitHits partnership, the research and contact, inside the shared
-  header and footer. `src/home/home.css` styles it. It ships no script of its own and no framework.
+  makes, the Line (how SyberWork handles a change), the products, SyberWork's recorded run as two flows, Attest's
+  findings, the GitHits partnership, the research and contact, inside the shared header and footer.
+  `src/home/home.css` styles it; `src/home/main.js` starts the Line (`src/visuals/line.js`, rules in
+  `src/visuals/line-sim.js`, tested by `node --test src/visuals/line-sim.test.mjs`) when it scrolls near. No framework.
 - **Shared stylesheet.** `/syberlabs.css` is `fonts/site.css` followed by `src/styles/` (`tokens`, `base`, `type`,
   `chrome`, `components`). The Midnight theme is defined once, in `tokens.css`. Each static page links it and, where it
   needs one, its own small stylesheet.
@@ -43,7 +45,7 @@ Git history keeps every cut page; `_redirects` sends each old address to the nea
   running at rise.syberlabs.io, and `/projects/rise/` sends readers there), the games hub and its four games (PSYCHO
   SYBER, PSYCHO SYBER: ARENA with its duel relay, SYBER TYCOON, SYBERVERSE), `/elan/`, `/stack/`, the overview page
   (merged into the homepage), the two working-paper cards on the research index, the system maps and React, and every
-  decorative visual: Elan, the overview's clip and canvases, the Menu's attractor field, the product sigils and the
+  decorative visual: Elan, the overview's clip and canvases (the Line came back to the homepage that evening), the Menu's attractor field, the product sigils and the
   Midjourney art.
 - **2026-12-05, FLYSPACE** (CLAUDE.md, "FLYSPACE sunset"): its page, film, card, system map and dependency snapshot.
 - **2026-12-04** (CLAUDE.md, "December 4 cuts"): `/vertical/`, `/approach/`, `/kev/`, `/jev/`, `/plus/`,

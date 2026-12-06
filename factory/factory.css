@@ -42,3 +42,20 @@ body.syber-factory { background:var(--sy-ink); }
   .factory-grid { grid-template-columns:1fr; }
   .factory-line li { grid-template-columns:40px 1fr; gap:12px; }
 }
+
+/* The six steps as one line (index.html, .factory-map): who acts at each step. Blue is SyberWork, orange the model's
+   proposal, green what a person approves. The words carry the meaning; the colours repeat it. */
+.factory-map { margin:28px 0 8px; }
+.factory-map ol { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); margin:0; padding:0; list-style:none; counter-reset:none; }
+.factory-map li { --d:var(--sy-electric-hi); position:relative; display:grid; gap:6px; padding:18px 14px 16px 0; border-top:2px solid var(--d); }
+.factory-map li::before { content:""; position:absolute; top:-7px; left:0; width:12px; height:12px; border-radius:50%; background:var(--sy-ink); border:2px solid var(--d); }
+.factory-map li.is-agent { --d:var(--sy-cantaloupe); }
+.factory-map li.is-person { --d:var(--sy-success); }
+.factory-map b { color:var(--sy-vellum); font:500 15px/1.3 var(--sy-sans); }
+.factory-map span { color:var(--sy-mist); font-size:13.5px; line-height:1.4; }
+.factory-map figcaption { margin-top:14px; max-width:70ch; color:var(--sy-mist); font-size:14px; line-height:1.6; }
+@media (max-width:800px) {
+  .factory-map ol { grid-template-columns:1fr; }
+  .factory-map li { border-top:0; border-left:2px solid var(--d); padding:4px 0 18px 20px; }
+  .factory-map li::before { top:4px; left:-7px; }
+}
