@@ -114,14 +114,15 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   screen, by the owner's direction ("not as a huge card right next to my name"): it is one line in PorchLight's entry. The page's `<meta name="description">`,
   its link preview and the `description` in its structured data say the same in short: change them together.
 - The Work part ("Projects") has six entries, strongest proof first: PorchLight, RISE Composer, SyberWork, Attest,
-  GitHits and Engines. Each is a tag, the name, what it is, its links, then his part as three or four bullets and,
+  GitHits and Engines. Each is a tag, the name, what it is, its links, then his part as two bullets (since December 5,
+  2026; three or four before) and,
   where there is one, a "Checked by" line. RISE's entry links the app itself (its product page was cut on December 5,
   2026) and carries a still (`mateo/work/rise-composer.webp`), and Engines four
   of its plates (`mateo/work/`, cropped from the plates in sykosyber/engines). Lines that state nothing a reader can
   use ("No placing is recorded", the on-screen-marker example) were taken off on that day; the GitHits entry keeps
   its two limits (stand-in, "GitHits has not reviewed or endorsed this page.", C-056, C-057).
-- Method is three practices, each with the project that shows it. Roles is one card per group with one line of
-  evidence and its résumé.
+- Roles is one card per group with one line of evidence and its résumé. The Method part (three practices) was cut on
+  December 5, 2026: each practice repeated a project's credits.
 - `FOUNDER` in `projects/site-data.js` holds his name, his title and the page's address. From it come the header's
   `Founder` item, the line above the bar in every shared footer ("Founded by Mateo Robles.", his name linking to his
   page; his own page leaves the line out, and the homepage carries it as every page does) and an entry in the Menu's
@@ -315,6 +316,12 @@ where, for how long, by whom, the cookies and their lifetimes; only the note abo
 left), shortened SyberWork's recorded-run caption, and cut GrokCell Execution's abstract and Sybershoke's "One bug is
 invisible to the combined campaign" finding. The founder's page is still as it was.
 
+A sixth pass, chosen by Seth from a proposed list plus "more aggression": the research index and two of its three
+reports, Sybershoke and GrokCell Execution, were cut (`/research/`, `/research/sybershoke/` and
+`/research/jev-execution/` redirect to `/research/driftbench/`); Driftbench lost its two tables and its planted-defect
+section; and the founder's page lost its Method part and kept two bullets of credit per project, every remaining word
+his approved wording.
+
 ## Wording
 
 Every line of public copy states a fact a reader can check or act on. Before
@@ -363,6 +370,8 @@ Product pages and research pages point a reader at their evidence. A link the re
   the same day. Check with a request that is not signed in to GitHub: a signed-in member sees the page either way,
   which is how these went unseen.
 - The list records which repositories are private. It does not decide which should be: that is the owner's decision.
+  Since December 5, 2026 the only private repository a public page names is attest (RISE and grokcell-execution left
+  with the pages that named them).
 
 ## Driftbench
 
@@ -373,13 +382,14 @@ its program into a task for an AI coding agent, graded by fixed rules on top of 
 the private repository SyberLabs/attest (`driftbench/`, pull requests 81 and 82). Revision 2, the same day, added the
 task factory and its 24 tasks, by the owner's direction to keep going.
 
-- It is research in progress and is listed under Research: second in the Menu's Research group, first card on the
-  research index, in `sitemap.xml`, with a link preview (`og/driftbench.png`). It is not a product. The homepage
-  lists it under Research with the other two reports, and the founder's page does not mention it: every sentence there comes from his
+- It is research in progress and, since December 5, 2026, the site's one research page: the header's Research link,
+  the Menu's Research group and `/research/` (a redirect) lead to it, it is in `sitemap.xml` with a link preview
+  (`og/driftbench.png`), and the homepage lists it under Research. It is not a product. The founder's page does not
+  mention it: every sentence there comes from his
   career files ("The founder").
 - Every number on the page comes from a run recorded in the Attest repository: the gate's table (`python -m driftbench
   selfcheck counter-cli` and `selfcheck --all`), the factory's table (`driftbench/seeds/report.json`), the count of tests
-  and the count of planted defects. The Menu's note and the research index's card repeat the count of tasks. Change a number only from a new run,
+  and the count of planted defects. The Menu's note repeats the count of tasks. Change a number only from a new run,
   and change the page's revision and date with it.
 - The page says "No AI agent has attempted a task.", and CI fails if that sentence leaves the page. Take it out on the
   day an agent's attempt is recorded, and say which agent and what it earned.
@@ -387,8 +397,8 @@ task factory and its 24 tasks, by the owner's direction to keep going.
   give no dates for planned steps.
 - SyberLabs/attest is private (`PRIVATE_REPOS`), so the page names the pull request as text with the sentence in
   `PRIVATE_NOTE` and links to nothing under it. When the repository is made public, link the code and the pull request.
-- The research index's first line counts its artifacts and its reports. A new report changes both counts and the
-  index's meta description.
+- Since December 5, 2026 the page has no gate table and no factory table, and no section on the planted defects: it
+  states the results in words, and the tables are in the Attest repository's records.
 
 ## Lacuna Institute
 
@@ -419,7 +429,7 @@ footer and, in this order:
   the picture and the product page cannot disagree; then Attest's outdated text from Kane CLI Hack Day (what the docs
   said, what the product shows) and its five marks, every word from Attest's intro and evidence rows; then the GitHits
   design partnership (`#partners`) with its limit.
-- Research (`#research`): the three reports on this site, a name and one line each.
+- Research (`#research`): Driftbench, its name and one line.
 - Contact (`#contact`): over the phase field (`src/visuals/phase.js`, WebGL), in which coupled oscillators fall
   into step and the letters of SyberLabs appear as the strokes that stay a quarter turn out of phase; then one
   heading, `Book a consultation` as a line button and the company inbox. Without WebGL the field is hidden.

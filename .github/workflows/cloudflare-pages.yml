@@ -152,23 +152,23 @@ jobs:
           if grep -rqF 'home-latest__row' dist --include='*.html' --include='*.js'; then echo 'What changed leaked: row markup in dist/'; exit 1; fi
           if grep -rqF 'Each line links to its evidence' dist --include='*.html' --include='*.js'; then echo 'What changed leaked: section copy in dist/'; exit 1; fi
           if grep -rqF 'Capability engine security close' dist; then echo 'What changed leaked: canary entry'; exit 1; fi
-          # Research: the index and its three reports. Driftbench's note keeps its statement that no agent has attempted a task.
-          test -s dist/research/index.html
-          test -s dist/research/research.css
-          for r in jev-execution sybershoke driftbench; do test -s "dist/research/$r/index.html"; test -s "dist/research/$r/report.css"; done
+          # Research: Driftbench is the research page (CLAUDE.md, "Driftbench"); the index and the other two reports were cut.
+          test -s dist/research/driftbench/index.html
+          test -s dist/research/driftbench/report.css
           grep -Fq 'No AI agent has attempted a task.' dist/research/driftbench/index.html
           # Pages cut on December 4 and 5, 2026 (CLAUDE.md, "December 4 cuts", "FLYSPACE sunset", "December 5 cuts"). Their
           # old addresses 301 in _redirects. FLYSPACE, the games and RISE's product page do not return.
           for cut in approach jev kev plus vertical satisfactions fishtanks research/decision-arena lacuna parade review impact \
             projects/flyspace projects/omnios omni-demo projects/rise rise-demo games psycho-syber tycoon syberverse elan stack overview \
-            projects/relay projects/osahr commons projects/commons media duel workers src; do test ! -e "dist/$cut"; done
+            projects/relay projects/osahr commons projects/commons media duel workers src research/index.html research/sybershoke research/jev-execution; do test ! -e "dist/$cut"; done
           test ! -e dist/og/flyspace.png
           test ! -e dist/githits/flyspace.json
           if grep -rqiE 'flyspace|omni\.syberlabs\.io|omnios' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js; then echo 'FLYSPACE returned to a public page'; exit 1; fi
-          if grep -rqE 'href="/(games|psycho-syber|tycoon|syberverse|elan|stack|overview|lacuna|projects/rise|rise-demo)/' dist --include='*.html'; then echo 'a page links a cut page'; exit 1; fi
+          if grep -rqE 'href="/(games|psycho-syber|tycoon|syberverse|elan|stack|overview|lacuna|projects/rise|rise-demo|research/sybershoke|research/jev-execution)/' dist --include='*.html'; then echo 'a page links a cut page'; exit 1; fi
           grep -Fxq '/projects/flyspace/* / 301' dist/_redirects
           grep -Fxq '/projects/rise/* https://rise.syberlabs.io/ 301' dist/_redirects
           grep -Fxq '/overview/ / 301' dist/_redirects
+          grep -Fxq '/research/ /research/driftbench/ 301' dist/_redirects
           grep -Fxq '/games/* / 301' dist/_redirects
           grep -Fxq '/rise https://rise.syberlabs.io/ 301' dist/_redirects
           grep -Fxq '/review/* / 301' dist/_redirects

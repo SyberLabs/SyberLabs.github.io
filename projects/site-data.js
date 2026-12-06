@@ -33,7 +33,7 @@ export const FOUNDER = {
 // for any address under them. A page that links to one says so with PRIVATE_NOTE, and a product whose repository is
 // here does not call itself public source or offer View source (scripts/qa.mjs fails the build on both; CLAUDE.md,
 // "Sources a reader can open"). Take a name off this list on the day its repository is made public.
-export const PRIVATE_REPOS = ['RISE', 'attest', 'grokcell-execution'];
+export const PRIVATE_REPOS = ['attest'];
 export const PRIVATE_NOTE = 'Private repository; authorized access required.';
 
 // The header row: products, research, services, the founder and one direct contact action. Products is the
@@ -41,7 +41,7 @@ export const PRIVATE_NOTE = 'Private repository; authorized access required.';
 
 export const nav = [
   { id: 'products', label: 'Products', href: '/#products' },
-  { id: 'research', label: 'Research', href: '/research/' },
+  { id: 'research', label: 'Research', href: '/research/driftbench/' },
   { id: 'services', label: 'Services', href: '/services/' },
   { id: 'founder', label: 'Founder', href: FOUNDER.href },
 ];
@@ -134,7 +134,6 @@ export const siteMap = [
     { label: 'The factory', note: 'How SyberWork handles one code change', href: '/factory/' },
   ] },
   { title: 'Research', items: [
-    { label: 'Research index', note: 'Three reports, with sources and limits', href: '/research/' },
     { label: 'Driftbench', note: 'Documentation drift as tasks for coding agents: 25 tasks, one grader', href: '/research/driftbench/' },
   ] },
   { title: 'Company', items: [
