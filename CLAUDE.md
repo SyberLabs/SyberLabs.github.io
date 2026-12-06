@@ -276,7 +276,7 @@ old address on.
   the factory page's emblem and Midjourney illustration, the artwork beside the consultation form, the chromatic
   wordmark, gradient text on the research pages, and the glow and lift on buttons and badges. The system maps and React
   went with the last page that mounted one.
-- **"Construct possibility."** is no longer used: the homepage's heading says what SyberLabs makes. It was the owner's
+- **"Construct possibility."** is no longer used. It was the owner's
   one motto exception from December 2; bringing it back is his decision.
 - The Menu lists Products (SyberWork, Attest, the factory), Research (the index, Driftbench) and Company (services, the
   founder, email, privacy).
@@ -335,8 +335,7 @@ the answer is nothing, delete it.
   Society's motto, "Nullius in verba": take nobody's word for it). It left the
   site when the homepage became one visual. From December 2 to December 5,
   2026 the owner's headline "Construct possibility." was the one exception; it
-  left with the December 5 cuts. Since then the site has no motto: the
-  homepage's heading and `<title>` say what SyberLabs makes.
+  left with the December 5 cuts. The homepage now opens with the company mission, followed by what the products do.
 - Name the actor. SyberWork runs the checks, a person approves, the client
   logs the call. Never use the word "host" in public copy (`scripts/qa.mjs`
   fails the build on it): write SyberWork, the application or the machine.
@@ -416,9 +415,8 @@ Since December 5, 2026 the homepage is the company's front page (`src/home/page.
 "way too plain", and Seth chose visuals that show the product over the old decoration. It has the shared header and
 footer and, in this order:
 
-- A heading that says what SyberLabs makes ("SyberLabs makes software that checks AI's work."), one paragraph that
-  names the two products and the consulting, `Book a consultation` (the page's one solid button) and a link to the
-  factory page; beside them on a wide screen (above them on a narrow one) Elan, Mateo's piece (`src/visuals/elan.js`):
+- The mission heading ("Give everyone the power to build what they imagine."), a short description of SyberWork and Attest,
+  and `Book a consultation` (the page’s one solid button). Beside them on a wide screen (above them on a narrow one) Elan, Mateo's piece (`src/visuals/elan.js`):
   loose dots dock one by one into a branching figure, which lights, lets go and builds again; a press starts the next
   form.
 - How SyberWork handles a change (`#how`): the Line in its card (below).
