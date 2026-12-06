@@ -1,21 +1,8 @@
 # SyberLabs
 
-> SyberLabs makes software for checking AI’s work. SyberWork tests AI-written code changes before a person approves them. Attest runs every step in your docs. Also: AI consulting, custom builds and design partnerships. Founded by Mateo Robles.
+> SyberWork tests AI-written code. Attest checks documentation against the app. SyberLabs also builds AI agent systems for clients.
 
-This file is generated from the site’s own data (projects/site-data.js in github.com/SyberLabs/SyberLabs.github.io) by scripts/llms.mjs. Each project line carries a "Reflects" stamp: the repository commit and date its claims were checked against. Every project claim is taken from its repository at the commit named in `reflects` or its public page. Evidence states: implemented (the behaviour exists in code), tested (a named test exercises it), measured (numbers exist under stated conditions), deployed (it runs somewhere people can reach). Nothing is promoted from one state to the next by wording.
-
-## When to use this file
-
-- Use it to learn what SyberLabs is, which projects exist, what state each one has reached, and where its page, source and live app are.
-- Use the "Reflects" commit as the version to read: for code-level questions, read the source repository at that commit (for example with a code index such as GitHits, where the repository is public).
-- Quote the evidence lines as written. A project that is implemented or tested is not thereby deployed or measured, and "not yet" lines are part of the claim.
-- Read the [full text](https://syberlabs.io/llms-full.txt) for every field each project page shows, including demo captions and run output.
-
-## When not to use this file
-
-- Do not treat it as newer than the Reflects stamp. If a repository has moved on, the repository is the authority for code and this file for what the site claims.
-- Do not infer capabilities, users, metrics or deployments that are not stated here; the site states its limits on purpose.
-- It describes a website. It is not an API, SDK or package, and it carries no credentials. Never send keys or private data to the contact address.
+Product details reflect the repository revisions listed below. See the [full text](https://syberlabs.io/llms-full.txt) for test results and limits.
 
 # Products
 
@@ -26,7 +13,7 @@ Status: Work in progress
 Reflects: SyberLabs/SyberWork@208eaf6 · verified 2026-10-05
 Source: https://github.com/SyberLabs/SyberWork
 
-SyberWork is an open-source Python runtime for AI agents that write, test and repair code. It runs the checks on every change itself. Rules define the allowed steps, a named person approves the work, and a hash-chained log records what was proposed, checked, approved and done.
+An open-source Python runtime. Agents propose Git commits. SyberWork tests each commit, records the result and waits for a named reviewer to accept it.
 
 Page title: SyberWork: Tests Every AI-Written Code Change
 
@@ -42,13 +29,13 @@ Also: [Build Thread in ten minutes](https://github.com/SyberLabs/SyberWork/blob/
 
 Python 3.11+ and git. No account, no model and no network required.
 
-- 01 / init, Name your checks: syberlabs init writes a contract into .syberlabs/ and guesses the test command. When it cannot, it writes a check that fails until you name one, so an unchecked change never looks accepted.
-- 02 / propose, Keep proposed edits separate: Your edit, a coding tool’s edit, or an automated search result is saved as a separate Git commit for review. It does not change your working files.
-- 03 / accept and publish, Accept the change, then choose what to publish: Accept updates one branch only if it still points to the expected commit. Pushing code, opening a pull request and publishing each require a separate allowed action, with duplicate prevention and recovery checks.
+- 01 / init, Name your checks: syberlabs init detects your test command. If detection fails, you must supply a check before a change can pass.
+- 02 / propose, Keep proposed edits separate: Save the proposed edit as a Git commit. Your working files stay untouched.
+- 03 / accept and publish, Accept the change, then choose what to publish: Acceptance moves one branch if its starting commit still matches. Pushing, opening a pull request and publishing each need separate permission.
 
-### The change claimed its tests passed. SyberWork ran them and they failed.
+### SyberWork rejected a patch that claimed to pass.
 
-The repository’s own Build Thread example, run on 2026-10-05 from SyberWork@208eaf6 with Python 3.11 and git. No model, no network.
+Build Thread example, 5 October 2026. Python 3.11 and Git, offline, without a model.
 
 ```
 $ PYTHONPATH=. python examples/build_thread.py
@@ -74,14 +61,13 @@ $ PYTHONPATH=. python examples/build_thread.py
 build-thread complete
 ```
 
-c1 claimed its tests passed with 0.97 confidence; SyberWork ran them on its exact files, they failed, and c1 was rejected. c2 passed every check and was accepted. Replaying the 18-event history with a new lint check rejects both.
+SyberWork rejected c1 and accepted c2. Adding a required lint check on replay disqualified both.
 
 ### Evidence
 
 - tested: Twenty-three golden conformance traces, a clean-install release gate and CI green on CPython 3.11 to 3.13.
 - measured: On one development machine with the default SQLite sync: explain.allowed median 3.8 µs, complete_case median 37.4 ms, chain verification of 501 events median 10.2 ms.
-- implemented: The included procurement case runs end to end against a separate reference system, with a real order POST under an idempotency key and manager sign-off.
-- not yet: The service binds to loopback and has no deployment beyond one machine. No outside project consumes the SDK. The model-versus-patch benchmark has had one pilot against a real model, on three fixtures that proved too easy; it has no general result yet.
+- not yet: Runs on one machine. No outside project used the SDK at the recorded revision. The three-fixture pilot was too small to compare models and patches.
 
 ### Facts
 
@@ -96,7 +82,7 @@ Page: https://syberlabs.io/projects/attest/
 Status: Private source · early
 Reflects: SyberLabs/attest@274b8e7 · verified 2026-11-05
 
-Give Attest a README, a quickstart, an AI assistant’s how-to answer or a product spec. It runs every step against the running app: commands in a scratch directory, browser steps in Chrome. It returns the document with each step marked proven, stale, broken, unverifiable or skipped, and the evidence for each mark.
+Attest runs shell commands and browser steps from a README or spec. It marks each step proven, stale, broken, unverifiable or skipped and shows the evidence.
 
 Page title: Attest: Runs Every Step in Your Docs
 
@@ -110,17 +96,17 @@ Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pi
 
 Python 3.11 or newer. Browser steps use Kane CLI, TestMu’s browser agent.
 
-- 01 / Prove, Test a doc: Run attest prove on a Markdown document. Shell steps run in a scratch directory and browser steps run in Chrome. The result is one page with a badge on every claim.
-- 02 / Repair, Fix an outdated doc: When a description is out of date, an agent writes a patch that changes only the doc, in a temporary checkout. The browser check runs again before the patch is applied.
-- 03 / Protect, Protect required behaviour: A policy file marks statements the product must satisfy. Attest will not edit those to make a check pass. It writes an implementation handoff instead.
-- 04 / Spec, Build to a spec: In spec mode a failing claim becomes a ticket. An agent implements it in a copy of the app, never the original, and the browser checks the copy. Applying the change needs a person’s approval.
+- 01 / Prove, Test a doc: Run attest prove on Markdown. Commands run in a scratch directory and browser steps run in Chrome.
+- 02 / Repair, Fix an outdated doc: An agent patches the document in a temporary checkout. Attest reruns the browser check before applying the patch.
+- 03 / Protect, Protect required behaviour: Mark required behaviour in a policy file. If the app breaks a promise, Attest flags the code for repair.
+- 04 / Spec, Build to a spec: A failed check creates a ticket. An agent edits a copy of the app. A person approves the tested change.
 
 ### Evidence
 
-- measured: At Kane CLI Hack Day in San Francisco on 24 October 2026, Attest proved 9 documents across 23 turns, with 31 browser claims proven by Kane, each with a screenshot.
-- measured: Outdated text it found that day: Vite’s starter page now reads “Get started”, not “Vite + React”, and GitHub’s “Security & analysis” is now “Advanced Security”.
+- measured: At Kane CLI Hack Day on 24 October 2026, Kane verified 31 browser claims with screenshots across 9 documents and 23 turns.
+- measured: Two stale labels were Vite’s “Vite + React” and GitHub’s “Security & analysis”.
 - tested: Unit tests and red-team cases cover forged approvals, attempts to weaken a protected promise and path-escape attacks on the apply step.
-- not yet: There is no hosted service. Attest runs locally as a command-line tool, and its repository is private, so running it yourself needs access to the repository. Shell steps run directly on your machine, with no sandbox. No outside team runs it in production yet.
+- not yet: Private local CLI. Shell commands run on your machine without a sandbox. No outside production use at the recorded revision.
 
 ### Facts
 
@@ -130,15 +116,21 @@ Python 3.11 or newer. Browser steps use Kane CLI, TestMu’s browser agent.
 - License: MIT, declared in pyproject.toml
 - Source: github.com/SyberLabs/attest. Private repository; authorized access required.
 
+## Agent projects
+
+- Syber: Answers questions about our repositories and turns coding requests into tested pull requests for review.
+- Bus: A draft protocol for agents to hand off tasks through GitHub issues and comments.
+- Botforce: A local app where you assign work to specialist bots, chat with them together and inspect their tool calls.
+
 ## Research
 
-- [Driftbench](https://syberlabs.io/research/driftbench/): Research note on Driftbench: a disagreement between a project’s documentation and its program becomes a task for an AI coding agent, graded by fixed rules. Revision 2: 25 tasks, 24 of them written by a task factory, and a grader that gave reward 1 to each reference fix and 0 to every scripted cheat. No agent has attempted a task yet.
+- [Driftbench](https://syberlabs.io/research/driftbench/): Driftbench tests a grader on 25 documentation repair tasks. Every reference fix passed and every scripted cheat failed. Agent performance is unmeasured.
 
 ## Company
 
-- [Consulting and partnerships](https://syberlabs.io/services/): AI consulting, custom builds and design partnerships from SyberLabs. We build agent systems in which software runs the checks, every step is logged in a signed record and a person approves before anything ships.
-- [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, founder of SyberLabs, runs teams of AI coding agents: he decides what they build and tests what comes back before it merges. He directed three agents to build PorchLight in an afternoon, and RISE’s Composer, the feature he owned, is live in beta. B.S. Computer Science, Santa Clara University. Open to full-time roles in the San Francisco Bay Area.
-- [Privacy](https://syberlabs.io/privacy/): What syberlabs.io does with visitor data: a static site with no accounts or cookies for visitors, one consultation form that emails the SyberLabs inbox and keeps nothing, page views counted by Cloudflare Web Analytics, and an invite-only staff sign-in.
+- [Consulting and partnerships](https://syberlabs.io/services/): AI consulting, custom agent systems and design partnerships. Get a written scope, price and test plan before the build.
+- [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, founder of SyberLabs. Selected projects, individual credits and résumés for full-time roles in the San Francisco Bay Area.
+- [Privacy](https://syberlabs.io/privacy/): How SyberLabs handles page views, consultation messages, staff accounts and optional app backups.
 
 ## Design system
 
@@ -147,7 +139,7 @@ Python 3.11 or newer. Browser steps use Kane CLI, TestMu’s browser agent.
 
 ## How we build
 
-- [The factory](https://syberlabs.io/factory/): How SyberWork handles one code change: an AI agent proposes it as a Git commit, SyberWork runs every check on that exact commit, rules and a person approve it, and each step is logged in a signed record.
+- [The factory](https://syberlabs.io/factory/): How SyberWork takes a proposed Git commit through tests, review, approval and publication.
 
 ## Full text
 

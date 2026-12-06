@@ -41,24 +41,24 @@ const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // mark as the page); `line` is the single sentence under the headline.
 const pages = [
   { slug: 'home', path: '/', eyebrow: 'SyberLabs', headline: 'Software that checks AI’s work.',
-    line: 'SyberWork and Attest, plus AI consulting, custom builds and design\u00a0partnerships.', seed: 'syberlabs', accent: ICE },
+    line: 'SyberWork tests code. Attest checks your docs.', seed: 'syberlabs', accent: ICE },
   // The founder's card carries his photograph in the plate in place of a sigil (`photo`, with its caption in `name`).
   { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Founder', headline: 'Mateo Robles',
-    line: 'He directs the AI coding agents behind SyberLabs’ software factory, documentation testing and MCP\u00a0tooling. Open to full-time roles in the San\u00a0Francisco Bay\u00a0Area.', seed: 'mateo', accent: ICE,
+    line: 'Projects, credits and résumés for full-time roles in the San Francisco Bay Area.', seed: 'mateo', accent: ICE,
     photo: 'mateo/mateo-robles-640.webp', name: 'Founder of SyberLabs' },
-  { slug: 'factory', path: '/factory/', eyebrow: 'SyberLabs · The factory', headline: 'How SyberWork handles a code change.',
-    line: 'An AI agent proposes a commit. SyberWork runs every check on it, twenty-one rules and a person approve it, and each step is logged in a signed\u00a0record.', seed: 'syberwork', accent: ICE },
+  { slug: 'factory', path: '/factory/', eyebrow: 'SyberLabs · The factory', headline: 'How SyberWork checks a change',
+    line: 'Follow one Git commit through tests, review and approval.', seed: 'syberwork', accent: ICE },
   ...projects.map(p => ({
     slug: p.slug, path: `/projects/${p.slug}/`, eyebrow: `Project ${p.number} · ${p.category}`, headline: p.headline,
     // the whole intro when it fits four lines, otherwise its first sentence
     line: p.intro.length > 200 ? p.intro.replace(/\.\s[\s\S]*$/, '.') : p.intro, seed: p.slug, accent: p.accent, badge: p.status, name: p.name,
   })),
-  { slug: 'driftbench', path: '/research/driftbench/', eyebrow: 'Research · Research note · Revision 2', headline: 'Twenty-five tasks, one grader, no reward for a scripted cheat.',
-    line: 'Driftbench: documentation drift as tasks for AI coding agents, graded by fixed rules. 24 tasks written by a task factory.', seed: 'driftbench', accent: RESEARCH },
-  { slug: 'services', path: '/services/', eyebrow: 'SyberLabs · Consulting and partnerships', headline: 'Consulting, custom builds and design partnerships.',
-    line: 'We work out what AI agents should automate, then build it with SyberWork: checks on every change, a signed record and human\u00a0approval.', seed: 'services', accent: ICE },
-  { slug: 'privacy', path: '/privacy/', eyebrow: 'SyberLabs · Privacy', headline: 'What this site does with your data.',
-    line: 'A static site with no accounts, forms or cookies. Page views are counted by Cloudflare.', seed: 'privacy', accent: ICE },
+  { slug: 'driftbench', path: '/research/driftbench/', eyebrow: 'Research · Revision 2', headline: 'Driftbench',
+    line: '25 documentation repair tasks. Every reference fix passed and every scripted cheat failed.', seed: 'driftbench', accent: RESEARCH },
+  { slug: 'services', path: '/services/', eyebrow: 'SyberLabs · Consulting and partnerships', headline: 'Work with SyberLabs',
+    line: 'Consulting, custom builds and design partnerships.', seed: 'services', accent: ICE },
+  { slug: 'privacy', path: '/privacy/', eyebrow: 'SyberLabs · Privacy', headline: 'Privacy',
+    line: 'Page views, consultation messages, staff accounts and app backups.', seed: 'privacy', accent: ICE },
 ];
 
 const logo = `data:image/png;base64,${(await readFile(resolve(root, 'syber-logo-96.png'))).toString('base64')}`;

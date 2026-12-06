@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#02070a">
-  <meta name="description" content="How SyberWork handles one code change: an AI agent proposes it as a Git commit, SyberWork runs every check on that exact commit, rules and a person approve it, and each step is logged in a signed record.">
+  <meta name="description" content="How SyberWork takes a proposed Git commit through tests, review, approval and publication.">
   <link rel="canonical" href="https://syberlabs.io/factory/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="The Factory | SyberLabs">
-  <meta property="og:description" content="How SyberWork handles one code change: an AI agent proposes it as a Git commit, SyberWork runs every check on that exact commit, rules and a person approve it, and each step is logged in a signed record.">
+  <meta property="og:description" content="How SyberWork takes a proposed Git commit through tests, review, approval and publication.">
   <meta property="og:url" content="https://syberlabs.io/factory/">
-  <meta property="og:image" content="https://syberlabs.io/og/factory.png?v=20261113">
+  <meta property="og:image" content="https://syberlabs.io/og/factory.png?v=20261205c">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Factory | SyberLabs">
-  <meta name="twitter:description" content="How SyberWork handles one code change: an AI agent proposes it as a Git commit, SyberWork runs every check on that exact commit, rules and a person approve it, and each step is logged in a signed record.">
-  <meta name="twitter:image" content="https://syberlabs.io/og/factory.png?v=20261113">
+  <meta name="twitter:description" content="How SyberWork takes a proposed Git commit through tests, review, approval and publication.">
+  <meta name="twitter:image" content="https://syberlabs.io/og/factory.png?v=20261205c">
   <link rel="icon" href="/favicon-32x32.png?v=prism" type="image/png" sizes="32x32">
   <link rel="preload" href="/fonts/v1/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/syberlabs.css">
@@ -30,50 +30,38 @@
   <span class="sy-atlas__backdrop" aria-hidden="true"></span>
   <div class="sy-atlas__panel">
     <div class="sy-atlas__head"><p class="sy-eyebrow">SyberLabs / Site map</p><button class="sy-atlas__close" type="button" aria-label="Close menu"><svg class="sy-icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <nav class="sy-atlas__groups" aria-label="Explore"><section class="sy-atlas__group" aria-labelledby="atlas-products"><h2 id="atlas-products" class="sy-atlas__title">Products</h2><ul><li><a href="/projects/syberwork/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">SyberWork</span><span class="sy-atlas__note">Tests AI-written code before a person approves it</span></a></li><li><a href="/projects/attest/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Attest</span><span class="sy-atlas__note">Runs every step in your docs</span></a></li><li><a href="/factory/" aria-current="page"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">The factory</span><span class="sy-atlas__note">How SyberWork handles one code change</span></a></li></ul></section><section class="sy-atlas__group" aria-labelledby="atlas-research"><h2 id="atlas-research" class="sy-atlas__title">Research</h2><ul><li><a href="/research/driftbench/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Driftbench</span><span class="sy-atlas__note">Documentation drift as tasks for coding agents: 25 tasks, one grader</span></a></li></ul></section><section class="sy-atlas__group" aria-labelledby="atlas-company"><h2 id="atlas-company" class="sy-atlas__title">Company</h2><ul><li><a href="/services/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Consulting and partnerships</span><span class="sy-atlas__note">Services, engagement steps and pilots</span></a></li><li><a href="/mateo/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Mateo Robles</span><span class="sy-atlas__note">Founder. Credits for his projects</span></a></li><li><a href="mailto:syberlabs.support@gmail.com"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Email</span><span class="sy-atlas__note">syberlabs.support@gmail.com</span></a></li><li><a href="/privacy/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Privacy</span><span class="sy-atlas__note">Data and contact policy</span></a></li></ul></section></nav>
+    <nav class="sy-atlas__groups" aria-label="Explore"><section class="sy-atlas__group" aria-labelledby="atlas-products"><h2 id="atlas-products" class="sy-atlas__title">Products</h2><ul><li><a href="/projects/syberwork/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">SyberWork</span><span class="sy-atlas__note">Tests AI-written code before a person approves it</span></a></li><li><a href="/projects/attest/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Attest</span><span class="sy-atlas__note">Runs every step in your docs</span></a></li><li><a href="/factory/" aria-current="page"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">The factory</span><span class="sy-atlas__note">How SyberWork handles one code change</span></a></li></ul></section><section class="sy-atlas__group" aria-labelledby="atlas-research"><h2 id="atlas-research" class="sy-atlas__title">Research</h2><ul><li><a href="/research/driftbench/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Driftbench</span><span class="sy-atlas__note">25 documentation repair tasks</span></a></li></ul></section><section class="sy-atlas__group" aria-labelledby="atlas-company"><h2 id="atlas-company" class="sy-atlas__title">Company</h2><ul><li><a href="/services/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Consulting and partnerships</span><span class="sy-atlas__note">Builds, pilots and terms</span></a></li><li><a href="/mateo/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Mateo Robles</span><span class="sy-atlas__note">Founder. Credits for his projects</span></a></li><li><a href="mailto:syberlabs.support@gmail.com"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Email</span><span class="sy-atlas__note">syberlabs.support@gmail.com</span></a></li><li><a href="/privacy/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Privacy</span><span class="sy-atlas__note">Data collection and retention</span></a></li></ul></section></nav>
   </div>
 </div></details>
 </div></header>
 <script type="module" src="/syberlabs.js"></script>
   <main class="factory" id="main">
     <section class="factory-hero sy-wrap" aria-labelledby="factory-title">
-      <p class="sy-eyebrow">SyberLabs / The factory</p>
-      <h1 id="factory-title">How SyberWork handles a code change.</h1>
-      <p class="factory-lede">AI agents write and repair the code. SyberWork runs every check itself, logs each step in a signed record, and changes your branch only after a person approves.</p>
+      <h1 id="factory-title">How SyberWork checks a change</h1>
+      <p class="factory-lede">A Build Thread tracks one proposed change from its starting commit to publication.</p>
       <p class="factory-links"><a class="sy-btn sy-btn--solid" href="/consult/">Book a consultation</a><a href="https://github.com/SyberLabs/SyberWork">Source code <span aria-hidden="true">↗</span></a><a href="https://github.com/SyberLabs/SyberWork/pull/134">Example pull request <span aria-hidden="true">↗</span></a></p>
     </section>
 
     <section class="factory-steps-detail sy-wrap" aria-labelledby="steps-title">
       <h2 id="steps-title">The six steps</h2>
-      <p class="factory-note">SyberWork calls one change to one repository a Build Thread.</p>
       <figure class="factory-map" aria-label="The six steps as a line: who acts at each and what is logged">
         <ol>
-          <li class="is-machine"><b>01 Start</b><span>SyberWork</span></li>
-          <li class="is-machine"><b>02 Context</b><span>SyberWork</span></li>
-          <li class="is-agent"><b>03 Propose</b><span>The model</span></li>
-          <li class="is-machine"><b>04 Check</b><span>SyberWork, then a reviewer</span></li>
-          <li class="is-person"><b>05 Approve</b><span>Rules and a person</span></li>
-          <li class="is-person"><b>06 Publish</b><span>A separate approved action</span></li>
+          <li class="is-machine"><b>01 Start</b><span>SyberWork records the starting commit, allowed paths and checks.</span></li>
+          <li class="is-machine"><b>02 Context</b><span>SyberWork selects files and symbols and records why.</span></li>
+          <li class="is-agent"><b>03 Propose</b><span>The model submits a commit on a separate ref.</span></li>
+          <li class="is-machine"><b>04 Check</b><span>SyberWork tests the commit. A reviewer can block it.</span></li>
+          <li class="is-person"><b>05 Approve</b><span>A person accepts the change under the thread&rsquo;s rules. Only its branch moves.</span></li>
+          <li class="is-person"><b>06 Publish</b><span>Pushing, opening a pull request and publishing each need separate permission.</span></li>
         </ol>
         <figcaption>Every step is logged in the Build Thread&rsquo;s signed hash chain.</figcaption>
       </figure>
-      <ol class="factory-line">
-        <li><span class="factory-line__n">01</span><div><h3>Start</h3><p>Records the starting commit, the paths the change may touch and the contract that sets the checks, rules and budget.</p></div></li>
-        <li><span class="factory-line__n">02</span><div><h3>Context</h3><p>Picks the code the agent reads by file path and symbol name, and logs why. No embeddings.</p></div></li>
-        <li><span class="factory-line__n">03</span><div><h3>Propose</h3><p>Models write changes as Git commits on separate refs. A model&rsquo;s report that its tests pass changes nothing.</p></div></li>
-        <li><span class="factory-line__n">04</span><div><h3>Check</h3><p>SyberWork runs the checks on the exact files in the commit, then a separate reviewer examines it. A high-severity finding blocks approval.</p></div></li>
-        <li><span class="factory-line__n">05</span><div><h3>Approve</h3><p>Twenty-one rules decide, the same for agents and people, and a person accepts the change. Only the thread&rsquo;s own branch moves.</p></div></li>
-        <li><span class="factory-line__n">06</span><div><h3>Publish</h3><p>Pushing, opening a pull request and publishing a package are separate actions, each through the rules. Accepting never publishes.</p></div></li>
-      </ol>
     </section>
 
     <section class="factory-limits sy-wrap" aria-labelledby="limits-title">
       <h2 id="limits-title">Limits</h2>
       <ul>
-        <li>Checks run in a temporary worktree with a scrubbed environment. That is not a sandbox, so untrusted agent code runs as a separate command.</li>
-        <li>An approved change is <em>tested</em>: the named checks passed on those files. That does not show the change is correct, wanted, measured or deployed.</li>
-        <li>The hash chain is evidence of integrity only as far as you trust the database that stores it. It is not a public transparency service.</li>
-        <li>Browser checks of documentation run in <a href="/projects/attest/">Attest</a>, a local command-line tool. There is no hosted service yet.</li>
+        <li>Checks run in a temporary worktree without a sandbox. Isolate untrusted code separately.</li>
+        <li>Verifying the log requires trusting the database that stores it.</li>
       </ul>
     </section>
   </main>
