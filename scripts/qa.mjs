@@ -12,7 +12,7 @@
 //   - sitemap.xml URLs with no page, and pages (except 404.html and the kit demo) missing from the sitemap
 //   - files the CI workflow tests for (`test -s dist/...`) that are missing
 //   - the word "host" in public copy (banned: CLAUDE.md)
-//   - a homepage without what SyberLabs makes, its product links, Book a consultation, the founder's name or the
+//   - a homepage missing the mission, its product links, Book a consultation, the founder's name or the
 //     link to his page (/mateo/)
 //   - a link into a private SyberLabs repository on a page that does not say the repository is private, and a
 //     product page that calls a private repository public source or offers View source
@@ -187,7 +187,7 @@ for (const [rel, { html, list }] of parsed) {
   }
 }
 
-// The homepage says what SyberLabs makes, links each product, offers the one conversion action and says who founded
+// The homepage states the mission, links each product, offers the one conversion action and says who founded
 // it (CLAUDE.md, "Homepage" and "The founder"). Checked in the page's own markup, outside the Menu, so the Menu's list
 // of links does not satisfy it.
 {
@@ -195,7 +195,7 @@ for (const [rel, { html, list }] of parsed) {
   if (home) {
     const page = home.html.replace(/<details class="sy-menu[\s\S]*?<\/details>/, '');
     const needs = [
-      ['a heading that says what SyberLabs makes', /<h1[^>]*>\s*SyberLabs makes software/],
+      ['the mission heading', /<h1[^>]*>Give everyone the power to build what they imagine\.<\/h1>/],
       ['a link to SyberWork', /href="\/projects\/syberwork\/"/],
       ['a link to Attest', /href="\/projects\/attest\/"/],
       ['Book a consultation', /href="\/consult\/"[^>]*>Book a consultation</],

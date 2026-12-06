@@ -116,7 +116,7 @@ export const renderHome = () => `${header('', { here: '/' })}
 <main id="main" class="home">
   <section class="home-intro sy-wrap" aria-labelledby="home-title">
     <div class="home-intro__copy">
-      <h1 id="home-title">SyberLabs makes software that checks AI&rsquo;s work.</h1>
+      <h1 id="home-title">Give everyone the power to build what they imagine.</h1>
       <p class="home-lede">SyberWork tests code before you approve it. Attest checks whether your docs still work.</p>
       <p class="home-actions"><a class="sy-btn sy-btn--solid" href="${CONSULT}">Book a consultation</a></p>
     </div>
