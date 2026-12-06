@@ -102,7 +102,7 @@ from November 5 to December 2 the site named nobody, so a hiring manager who fol
 the work was his. `/mateo/` had returned 301 to the homepage in that time.
 
 - His page is `/mateo/` (`mateo/index.html`, `mateo/mateo.css`, `mateo/mateo.js`, his photograph at three sizes and
-  his three résumés in `mateo/resumes/`). It has the shared header and footer (`scripts/site-chrome.mjs`), is in
+  his five résumés in `mateo/resumes/`). It has the shared header and footer (`scripts/site-chrome.mjs`), is in
   `sitemap.xml`, and has a link preview with his photograph (`og/mateo.png`, the `mateo` entry in
   `scripts/og-cards.mjs`; render it with `OG_PLAYWRIGHT` and `OG_CHROME` set, and give the page's `og:image` and
   `twitter:image` a new `?v=`).
@@ -128,9 +128,8 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   page; his own page leaves the line out, and the homepage carries it as every page does) and an entry in the Menu's
   Company group (note: "Founder. Credits for his projects"). The homepage's organization data names him as `founder`. The footer's line is in `/syberlabs.css`: when it changes, change the
   staff pages' token too ("How the site is built").
-- The Roles part has one card for each group of roles (`#ai-automation`, `#qa`, `#solutions`, `#support`), so an
-  application can link to the group it is for. Each card has one line of evidence from `truth/roles.md` ("Evidence
-  map") and the one-page résumé for that group. The résumés are copies of the ones on his own site, built in
+- The Roles section starts with Mateo’s August 2026 systems engineering résumé and the archived October 2026
+  software and product engineering résumé. The other four role cards link to three PDFs from his own site, built in
   SyberLabs/mateo-career on October 27, 2026; replace all three together when they are rebuilt there. They say
   "Co-founder", as the career files do.
 - The page prints: saved as a PDF from the browser it is black on white, without the header, footer and buttons, and
