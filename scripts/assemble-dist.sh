@@ -23,7 +23,7 @@ mkdir -p dist/kit
 cp -r kit/v2 dist/kit/
 # social preview cards, one per page (regenerate with `node scripts/og-cards.mjs`)
 cp -r og dist/
-for dir in projects factory research services privacy mateo consult; do
+for dir in projects factory research services privacy mateo consult studio games psycho-syber tycoon syberverse fishtanks satisfactions; do
   cp -r "$dir" dist/
 done
 # "What changed" is staff-only (MasterMind RFC 0002): its source projects/latest.js is deleted, and nothing here removes
@@ -31,6 +31,8 @@ done
 # GitHits dependency snapshots (regenerate with `node scripts/githits-snapshot.mjs`)
 mkdir -p dist/githits
 cp data/githits/*.json dist/githits/
+# the game's Node tests are not part of the site
+rm -rf dist/psycho-syber/test dist/psycho-syber/README.md
 # llms.txt / llms-full.txt are generated from projects/site-data.js; fails the build if stale (regenerate with `node scripts/llms.mjs`)
 node scripts/llms.mjs --check; cp llms.txt llms-full.txt dist/
 node scripts/prerender.mjs

@@ -13,8 +13,8 @@ site's own data, and says so where it is an illustration ("Homepage"). Then Mate
 "psychedelic ephemeral vibe", and three of his computed pieces came back as the site's art: Elan beside the homepage's
 heading, the phase field behind the homepage's contact part, and the strange attractors in the open Menu ("The Menu's
 field"). Each is computed in the browser, fetched only when it nears the screen or the Menu opens, and holds still
-with reduced motion. Nothing else is decoration. CI fails if a public page carries a `<video>`, or a `<canvas>` other
-than the homepage's three (Elan, the Line and the phase field).
+with reduced motion. Nothing else is decoration on the company pages. CI fails if a company page carries a `<video>`,
+or a `<canvas>` other than the homepage's three (Elan, the Line and the phase field). Studio pages are exempt ("Studio").
 Since December 2, 2026, by the owner's direction to be "very conscious about use of red", the header's
 `Book a consultation` is outlined in off-white and turns Electric Blue on hover. `kit/v2/README.md` ("Current website
 direction: an AI lab") has an account of the look before November 2026.
@@ -52,8 +52,8 @@ published at `/kit/v2/` unchanged, and the site does not load it.
   Do not colour a phrase in a title: on this site Electric Blue means a link.
 - Mono is for data (coordinates, hashes, commit references, status labels). Nothing is set below 12px.
 
-The site is a company site: it sells SyberLabs' two products (SyberWork and Attest)
-and its consulting and design partnerships. Keep `Book a
+The site has two parts ("Studio" below). The company pages sell SyberLabs' two products (SyberWork and Attest)
+and its consulting and design partnerships. Studio holds the work made to be played and watched. Keep `Book a
 consultation`, which opens the consultation form ("The consultation form" below), as the one conversion action (header,
 the homepage, services and the factory page) and
 the single company inbox in `projects/site-data.js` (`EMAIL`). The site speaks
@@ -275,8 +275,8 @@ old address on.
   the factory page's emblem and Midjourney illustration, the artwork beside the consultation form, the chromatic
   wordmark, gradient text on the research pages, and the glow and lift on buttons and badges. The system maps and React
   went with the last page that mounted one.
-- **"Construct possibility."** is no longer used. It was the owner's
-  one motto exception from December 2; bringing it back is his decision.
+- **"Construct possibility."** left with these cuts. The owner brought it back as the homepage's headline on
+  December 6 ("Studio").
 - The Menu lists Products (SyberWork, Attest, the factory), Research (the index, Driftbench) and Company (services, the
   founder, email, privacy).
 - Kept: the homepage, the two product pages, `/factory/`, `/services/`, `/consult/`, `/mateo/`, `/privacy/`, the
@@ -341,7 +341,9 @@ the answer is nothing, delete it.
   Society's motto, "Nullius in verba": take nobody's word for it). It left the
   site when the homepage became one visual. From December 2 to December 5,
   2026 the owner's headline "Construct possibility." was the one exception; it
-  left with the December 5 cuts. The homepage now opens with the company mission, followed by what the products do.
+  left with the December 5 cuts and came back on December 6, by the owner's
+  decision, with the line "Build what you imagine." over the homepage's contact
+  part and the Studio page's. Those two lines are the site's exceptions now.
 - Name the actor. SyberWork runs the checks, a person approves, the client
   logs the call. Never use the word "host" in public copy (`scripts/qa.mjs`
   fails the build on it): write SyberWork, the application or the machine.
@@ -419,23 +421,31 @@ Since December 5, 2026 the homepage is the company's front page (`src/home/page.
 "way too plain", and Seth chose visuals that show the product over the old decoration. It has the shared header and
 footer and, in this order:
 
-- The mission heading ("Give everyone the power to build what they imagine."), a short description of SyberWork and Attest,
-  and `Book a consultation` (the page’s one solid button). Beside them on a wide screen (above them on a narrow one) Elan, Mateo's piece (`src/visuals/elan.js`):
+- The headline ("Construct possibility."), one line on what SyberLabs is ("SyberLabs is a studio for AI software and
+  generative worlds.") and `Book a consultation` as an off-white pill (`sy-btn--light`, the owner's calm action style
+  of December 3; no orange in the hero). Until December 6 the heading was Seth's mission line ("Give everyone the power
+  to build what they imagine."), with a description of SyberWork and Attest and an orange button. Beside them on a wide screen (above them on a narrow one) Elan, Mateo's piece (`src/visuals/elan.js`):
   loose dots dock one by one into a branching figure, which lights, lets go and builds again; a press starts the next
   form.
 - Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
-  (`projectRow` in `projects/project-template.js`, `intro: false`): name, category, headline and status.
+  (`projectRow` in `projects/project-template.js`, `intro: false, status: false`): name, category and headline. The
+  status badges ("Work in progress", "Private source · early") are on the product pages, not on the first screen, by
+  the owner's direction of December 6.
 - How SyberWork handles a change (`#how`): the Line in its card (below).
 - Test results (`#proof`): SyberWork's recorded run drawn as two flows, one per proposed change (what the
   model claimed, what SyberWork's checks found, accepted or rejected), read from `run` in `projects/site-data.js` so
   the picture and the product page cannot disagree; then Attest's outdated text from Kane CLI Hack Day (what the docs
   said, what the product shows) and its five marks, every word from Attest's intro and evidence rows; then the GitHits
-  design partnership (`#partners`) with its limit.
+  design partnership (`#partners`) in one line. Its limits (a local API fixture, live impact unmeasured) are on the
+  services page, not the homepage, since December 6.
 - Agent projects (`#agent-projects`): Syber, Bus and Botforce, each a name and one line from `agentProjects` in
   `projects/site-data.js`. Their repositories are private (`PRIVATE_REPOS`), so the list links none of them.
+- Studio (`#studio`): one line and the three Studio cards (`studioCard`, from `studio` in `projects/site-data.js`),
+  linking Games, Fishtanks, Satisfactions and `/studio/` ("Studio").
 - Contact (`#contact`): over the phase field (`src/visuals/phase.js`, WebGL), in which coupled oscillators fall
-  into step and the letters of SyberLabs appear as the strokes that stay a quarter turn out of phase; then one
-  heading, `Book a consultation` as a line button and the company inbox. Without WebGL the field is hidden.
+  into step and the letters of SyberLabs appear as the strokes that stay a quarter turn out of phase; then the heading
+  "Build what you imagine.", the line "We'll help you ship it.", `Book a consultation` as a line button and the
+  company inbox. Without WebGL the field is hidden.
 
 The Line (`src/visuals/line.js` draws it, `src/visuals/line-sim.js` holds its rules, `src/home/line.js` joins it to the
 words and the button; `src/home/main.js` fetches it when the card scrolls near). A model, drawn as a small network,
@@ -467,6 +477,37 @@ each (SyberWork, the model, rules and a person) in the same three colours, from 
 From November 25 to December 5, 2026 the homepage was a threshold: Elan (a canvas of dots that built a branching
 figure), the name, "Construct possibility." and the word Enter, leading to an overview page at `/overview/` with a hero
 clip, a factory canvas, the Line and the product rows. Git history keeps both; restoring either is the owner's decision.
+
+## Studio
+
+Since December 6, 2026 the site has a second part, Studio, by the owner's direction: the games, Fishtanks and
+Satisfactions came back ("i want to bring games back and fishtanks and satisfactions... the website should be a place
+where not everything has to be on the home page necessarily but a place where we can try to bring the many sides of
+syberlabs to the people"). The reason, kept here so the next agent does not cut them again by the company-page test:
+they are the landing pages for SyberLabs' social media. Someone who follows a clip of a satisfying scene or a game must
+land on that piece and be playing at once; the company homepage is a dead end for them. The company pages are judged
+by "does a client, partner or hiring manager need it?"; Studio pages are judged by whether they are finished, premium
+work that someone would share.
+
+- Structure: the header is Products, Studio, Research, Founder (Services moved to the Menu and the footer). `/studio/`
+  (`studio/index.html`, `studio/studio.css`, with the shared header and footer) is the index: the three cards and
+  "Build what you imagine." The homepage carries the same cards in its Studio strip. The Menu has a Studio group.
+  `studio` in `projects/site-data.js` is the list; the cards on `/studio/` are written out in its markup, so change
+  both together. Card pictures are in `studio/`.
+- The wings, each at its own address, each keeping its own look: `/games/` (Escaped Specimens, the games hub) with
+  `/psycho-syber/`, `/psycho-syber/arena/`, `/tycoon/` and `/syberverse/`; `/fishtanks/` with Elan, Turritopsis,
+  Strata and The Generative Principle; `/satisfactions/`. They were restored from git history: the games from the
+  commit before the December 5 cuts (`366deff`, which already had FLYSPACE out of PSYCHO SYBER and no links to
+  Lacuna), Fishtanks and Satisfactions from `71c85da`. Links to pages cut on December 4 and 5 were pointed at their
+  current homes (the homepage, rise.syberlabs.io). The duel relay's source (`workers/duel/`) and its workflow came
+  back with ARENA, and `/privacy/` again says what a duel sends ("Game duels") and what Studio pages keep on the
+  device ("Studio pages").
+- Rules: Studio pages may carry canvases, video and sound, and are exempt from the company pages' decoration checks
+  in CI. They keep the site's privacy rule: no font, script or stylesheet from another origin. Keep each page's link
+  preview (`og:image`) working: these pages are shared more than any other. Keep the weight on the page that uses it
+  (Fishtanks' film loads only on `/fishtanks/`); the homepage loads only the three card pictures, lazily.
+- Studio pages do not carry `Book a consultation` or product pitches in their own design; the shared header (where a
+  page has it) is the only bridge back.
 
 ## Public dependency lookup (GitHits)
 

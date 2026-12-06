@@ -164,14 +164,24 @@ function facts(p) {
 </section>`;
 }
 
-export function projectRow(item, { intro = true } = {}) {
+export function projectRow(item, { intro = true, status = true } = {}) {
   const tech = item.facts.find(([k]) => k === 'Technology')?.[1];
   return `<li><a class="sy-project-row" href="/projects/${item.slug}/" style="--sy-accent:${item.accent}">
     <span class="sy-project-row__name"><span class="sy-project-row__title">${esc(item.name)}</span><span class="sy-project-row__cat">${esc(item.category)}</span></span>
     <span class="sy-project-row__body"><span class="sy-project-row__headline">${esc(item.headline)}</span>${intro ? `<span class="sy-project-row__intro">${esc(item.intro)}</span>${tech ? `<span class="sy-project-row__stack">${esc(tech)}</span>` : ''}` : ''}</span>
-    ${badge(item.status)}
+    ${status ? badge(item.status) : ''}
     <svg class="sy-project-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS.arrow}</svg>
   </a></li>`;
+}
+
+// A Studio wing as a card: its picture, name and one line, linking to its own page (CLAUDE.md, "Studio"). The homepage's
+// Studio strip and /studio/ use the same card.
+export function studioCard(w, { heading = 'h3' } = {}) {
+  return `<li class="sy-studio-card"><a href="${w.href}">
+      <img src="${w.image}" alt="" loading="lazy" decoding="async" width="960" height="600">
+      <${heading} class="sy-studio-card__name">${esc(w.name)}</${heading}>
+      <span class="sy-studio-card__note">${esc(w.note)}</span>
+    </a></li>`;
 }
 
 // Every other project, closing the page: its one cross-project list. (The previous / next cards that used to follow

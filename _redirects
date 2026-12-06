@@ -36,14 +36,14 @@
 /relay-demo/* / 301
 /impact /projects/attest/ 301
 /impact/* /projects/attest/ 301
-/play / 301
-/game / 301
-/parade / 301
-/parade/ / 301
-/parade/* / 301
-/psychosyber / 301
-/psycho-cyber / 301
-/psycho-cyber/ / 301
+/play /psycho-syber/ 301
+/game /games/ 301
+/parade /games/ 301
+/parade/ /games/ 301
+/parade/* /games/ 301
+/psychosyber /psycho-syber/ 301
+/psycho-cyber /psycho-syber/ 301
+/psycho-cyber/ /psycho-syber/ 301
 # December 4, 2026: pages cut from the site (CLAUDE.md, "December 4 cuts"). Old links land on the nearest page that stays.
 /jev https://rise.syberlabs.io/ 301
 /jev/* https://rise.syberlabs.io/ 301
@@ -55,10 +55,6 @@
 /vertical/* /research/driftbench/ 301
 /approach / 301
 /approach/* / 301
-/satisfactions / 301
-/satisfactions/* / 301
-/fishtanks / 301
-/fishtanks/* / 301
 /research/decision-arena /research/driftbench/ 301
 /research/decision-arena/* /research/driftbench/ 301
 # Old RISE demo cuts that no page linked; the current film is on /rise-demo/.
@@ -73,20 +69,12 @@
 # lacunainstitute.com forward to /lacuna/ path for path, so their visitors land on the homepage.
 /lacuna / 301
 /lacuna/* / 301
-# December 5, 2026: the focus cuts (CLAUDE.md, "December 5 cuts"). RISE's page goes to the app itself; the games,
+# December 5, 2026: the focus cuts (CLAUDE.md, "December 5 cuts"). RISE's page goes to the app itself; the games (restored on December 6 as Studio),
 # Elan's full-screen page, the stack page and the overview page (merged into the homepage) go to the homepage.
 /projects/rise https://rise.syberlabs.io/ 301
 /projects/rise/* https://rise.syberlabs.io/ 301
 /rise-demo https://rise.syberlabs.io/ 301
 /rise-demo/* https://rise.syberlabs.io/ 301
-/games / 301
-/games/* / 301
-/psycho-syber / 301
-/psycho-syber/* / 301
-/tycoon / 301
-/tycoon/* / 301
-/syberverse / 301
-/syberverse/* / 301
 /elan / 301
 /elan/* / 301
 /stack / 301
@@ -104,3 +92,6 @@
 /research/sybershoke/* /research/driftbench/ 301
 /research/jev-execution /research/driftbench/ 301
 /research/jev-execution/* /research/driftbench/ 301
+
+# December 6, 2026: Studio (CLAUDE.md, "Studio"). The games, Fishtanks and Satisfactions are back at their own addresses; /studio/ is the index.
+/arcade /studio/ 301
