@@ -1,38 +1,40 @@
-// Single source of site navigation and project data.
-// Read at build time by the homepage (src/home/page.js), the product pages (scripts/prerender.mjs through
-// projects/project-template.js) and the shared header and footer (scripts/site-chrome.mjs). No page loads it in
-// the browser, except a product page opened in `pnpm dev` (projects/experience-v7.js).
-// Every project claim is taken from its repository at the commit named in `reflects` or its public
-// page. Evidence states: implemented
-// (the behaviour exists in code), tested (a named test exercises it), measured (numbers exist
-// under stated conditions), deployed (it runs somewhere people can reach). Nothing is promoted
-// from one state to the next by wording.
+// @ts-check
+// Site navigation and product data, read at build time by the homepage, the product pages, the shared header and
+// footer, llms.txt and the staff pages. Every product claim comes from its repository at the commit in `reflects`.
+// Evidence states: implemented (in code), tested (a named test runs it), measured (numbers under stated
+// conditions), deployed (people can reach it). Wording never promotes a claim from one state to the next.
 
-// One company inbox is the single contact everywhere (site, structured data, product pages). Change it here only.
+/** @typedef {{ label: string, href: string, external?: boolean }} Link */
+/** @typedef {{ label: string, note: string, href: string, external?: boolean }} MenuItem */
+/** @typedef {'deployed' | 'measured' | 'tested' | 'implemented' | 'not yet'} EvidenceState */
+/**
+ * @typedef {{
+ *   slug: string, number: string, name: string, category: string, accent: string, reflects: string,
+ *   pageTitle: string, headline: string, intro: string, status: { kind: 'wip', label: string },
+ *   primary: Link, secondary: Link, ghost?: Link,
+ *   run?: { title: string, note: string, command: string, output: string, caption: string },
+ *   use?: { title: string, steps: [string, string, string][] },
+ *   evidence: [EvidenceState, string][],
+ *   facts: [string, string | Link][],
+ * }} Project
+ */
+
+// The company inbox, the one contact everywhere.
 export const EMAIL = 'syberlabs.support@gmail.com';
 export const CONTACT = `mailto:${EMAIL}`;
-// Book a consultation opens the consultation form (consult/, workers/consult/). Since December 2, 2026; until then
-// it opened an email with the subject "AI consultation".
+// Book a consultation opens the consultation form (consult/, workers/consult/).
 export const CONSULT = '/consult/';
-export const CONSULT_PILOT = '/consult/?topic=pilot';
-export const GITHUB = 'https://github.com/SyberLabs';            // the company's organisation
-// The one person the site names: its founder (CLAUDE.md, "The founder"). Since December 2, 2026 the site says who
-// founded SyberLabs and how to interview him, because his LinkedIn profile sends readers here for his work and the
-// site named nobody. His page is mateo/index.html, at /mateo/. His own address, profiles and site appear on that
-// page only; every other page carries his name and a link to it. CI fails if they appear anywhere else.
+const CONSULT_PILOT = '/consult/?topic=pilot';
+// The one person the site names (CLAUDE.md, "The founder"). `open` and `action` are said on /mateo/ only.
 export const FOUNDER = {
   name: 'Mateo Robles',
   role: 'Founder',
   href: '/mateo/',
-  // `open` and `action` are said on his own page (/mateo/) and nowhere else: the company's pages sell SyberLabs, and a
-  // line saying its founder wants a job, beside Book a consultation, undercuts both (CLAUDE.md, "The founder").
   open: 'Open to full-time roles in the San Francisco Bay Area',
   action: 'Interview Mateo',
 };
-// SyberLabs repositories that public pages name and that are private: a signed-out visitor gets GitHub's 404 page
-// for any address under them. A page that links to one says so with PRIVATE_NOTE, and a product whose repository is
-// here does not call itself public source or offer View source (scripts/qa.mjs fails the build on both; CLAUDE.md,
-// "Sources a reader can open"). Take a name off this list on the day its repository is made public.
+// Private repositories that public pages name. A page linking one carries PRIVATE_NOTE, and its product is not
+// called public source (scripts/qa.mjs; CLAUDE.md, "Sources a reader can open").
 export const PRIVATE_REPOS = ['attest', 'syber', 'bus', 'botforce'];
 export const PRIVATE_NOTE = 'Private repository; authorized access required.';
 
@@ -60,12 +62,11 @@ export const studio = [
 
 export const workWithUs = { label: 'Book a consultation', href: CONSULT };
 
-// The footer carries a few essentials, the contact route and the legal page. It does not repeat the site map: the
-// menu (siteMap below) is the header's Menu (the Atlas), a <details> that opens and closes without JavaScript.
+/** @type {Link[]} */
 export const footerLinks = [
   { label: 'Contact', href: CONTACT },
   { label: 'Services', href: '/services/' },
-  { label: 'GitHub', href: GITHUB, external: true },
+  { label: 'GitHub', href: 'https://github.com/SyberLabs', external: true },
   { label: 'Privacy', href: '/privacy/' },
   { label: 'Staff sign in', href: '/admin/' },
 ];
@@ -76,6 +77,7 @@ export const agentProjects = [
   ['Botforce', 'A local app where you assign work to specialist bots, chat with them together and inspect their tool calls.'],
 ];
 
+/** @type {Project[]} */
 export const projects = [
   {
     slug: 'syberwork', number: '01', name: 'SyberWork', category: 'Software factory', accent: '#0297de',
@@ -135,8 +137,8 @@ export const projects = [
   },
 ];
 
-// The Menu (the Atlas): every product, the research, the company's ways of working with customers, and the account
-// and legal routes. A group title is one word: project-template.js builds an element id from it.
+// The Menu. A group title is one word: project-template.js builds an element id from it.
+/** @type {{ title: string, items: MenuItem[] }[]} */
 export const siteMap = [
   { title: 'Products', items: [
     { label: 'SyberWork', note: 'Tests AI-written code before a person approves it', href: '/projects/syberwork/' },

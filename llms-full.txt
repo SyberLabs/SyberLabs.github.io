@@ -85,8 +85,6 @@ Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pi
 
 ### Four ways to use it
 
-undefined
-
 - 01 / Prove, Test a doc: Run attest prove on Markdown. Commands run in a scratch directory and browser steps run in Chrome.
 - 02 / Repair, Fix an outdated doc: An agent patches the document in a temporary checkout. Attest reruns the browser check before applying the patch.
 - 03 / Protect, Protect required behaviour: Mark required behaviour in a policy file. If the app breaks a promise, Attest flags the code for repair.

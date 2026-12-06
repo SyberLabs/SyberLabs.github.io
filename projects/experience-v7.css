@@ -9,7 +9,6 @@
 .pj-name { font: 400 40px/1 var(--sy-serif); color: var(--sy-vellum); }
 .pj-title { margin-top: var(--space-5); max-width: 15em; }
 .pj-intro { margin-top: var(--space-5); max-width: 640px; }
-.pj-summary { margin: var(--space-5) 0 0; max-width: 68ch; color: var(--sy-mist); font-size: 16px; line-height: 1.6; }
 .pj-actions { margin-top: var(--space-6); }
 
 /* Sections */
@@ -22,27 +21,14 @@
 .pj-how__item:first-child { padding-left: 0; }
 .pj-how__item:last-child { padding-right: 0; }
 .pj-how__item + .pj-how__item { border-left: 1px solid var(--sy-rule); }
-.pj-how__item .sy-icon { display: block; color: var(--sy-accent); }
 .pj-how__item h3 { margin-top: var(--space-4); }
 .pj-how__item p { margin: var(--space-2) 0 0; font-size: 16px; line-height: 24px; color: var(--sy-mist); }
 
-/* Use: the numbered steps, in mono like a plate caption. --4/--5 set the column count. */
+/* Use: the numbered steps, in mono like a plate caption. */
 .pj-how--steps { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 0; padding: 0; list-style: none; }
-.pj-how--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.pj-how--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pj-how--steps .sy-label { color: var(--sy-accent); }
 .pj-how--steps h3 { margin-top: var(--space-3); }
 .pj-split__note { margin: var(--space-3) 0 0; }
-
-/* Live bar: the running thing, one tap from the hero */
-
-
-/* Why: two measured paragraphs */
-.pj-why { margin-top: var(--space-5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
-.pj-why p { margin: 0; color: var(--sy-mist); }
-
-
-/* Inspect: the system map exhibit (its own styles travel with /system-map.js) */
 
 /* Recorded run: a command and its output, in a plate */
 .pj-run__figure { margin: var(--space-7) 0 0; }
@@ -50,12 +36,6 @@
 .pj-run__cmd { margin: 0; padding: 14px var(--space-5); border-bottom: 1px solid var(--sy-rule); color: var(--sy-accent); text-transform: none; letter-spacing: 0; font-size: 13px; }
 .pj-run__out { margin: 0; padding: var(--space-5); overflow-x: auto; font: 400 13px/1.55 var(--sy-mono); color: var(--sy-vellum); white-space: pre; }
 .pj-run__caption { margin: var(--space-4) 0 0; max-width: 72ch; color: var(--sy-dim); }
-
-/* Design: named mechanisms */
-.pj-design { margin: var(--space-7) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
-.pj-design__item { padding: var(--space-6); }
-.pj-design__item h3 { margin: 0; color: var(--sy-vellum); }
-.pj-design__item p { margin: var(--space-3) 0 0; font-size: 15px; line-height: 24px; color: var(--sy-mist); }
 
 /* Evidence: state label, then the claim */
 .pj-evidence { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--sy-rule); }
@@ -82,46 +62,6 @@
 .pj-facts__link { gap: var(--space-1); color: var(--sy-vellum); background: linear-gradient(var(--sy-accent), var(--sy-accent)) 0 100%/100% 1px no-repeat; }
 .pj-facts__link:hover { color: var(--sy-ice); }
 
-/* Dependency evidence: the declared packages as GitHits reported them (filled by experience-v7.js from
-   /githits/<slug>.json). A real table; it scrolls inside its own frame, never the page. */
-.pj-deps__main { min-width: 0; }
-.pj-deps__source { margin: 0; padding-top: 14px; color: var(--sy-mist); }
-.pj-deps__code, .pj-deps__mono { font: 400 13px/1.5 var(--sy-mono); color: var(--sy-vellum); }
-.pj-deps__link { display: inline; color: var(--sy-vellum); text-decoration: none; background: linear-gradient(var(--sy-accent), var(--sy-accent)) 0 100%/100% 1px no-repeat; padding-bottom: 1px; }
-.pj-deps__link:hover { color: var(--sy-ice); }
-.pj-deps__link .sy-icon { vertical-align: -2px; margin-left: 2px; }
-.pj-deps__pending { display: flex; align-items: center; gap: 8px; margin: var(--space-4) 0 0; padding: 10px 14px; border: 1px solid var(--sy-rule-2); border-left: 3px solid var(--sy-warning); border-radius: var(--sy-r-sm); background: var(--sy-ink-2); color: var(--sy-vellum); text-transform: none; letter-spacing: .02em; line-height: 1.5; }
-.pj-deps__pending i { flex: none; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--sy-warning); }
-.pj-deps__scroll { position: relative; margin-top: var(--space-4); max-width: 100%; max-height: 32rem; overflow: auto; border-top: 1px solid var(--sy-rule); overscroll-behavior-x: contain; }
-.pj-deps__scroll:focus-visible { outline: 2px solid var(--sy-ice); outline-offset: 3px; }
-.pj-deps__table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; line-height: 22px; color: var(--sy-body); }
-.pj-deps__caption { caption-side: top; padding: 12px 0; text-align: left; font: 400 14px/20px var(--sy-sans); color: var(--sy-mist); position: sticky; left: 0; max-width: calc(100vw - 2 * var(--sy-gutter)); }
-.pj-deps__table th, .pj-deps__table td { padding: 12px var(--space-4) 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--sy-rule); }
-.pj-deps__table thead th { position: sticky; top: 0; z-index: 1; background: var(--sy-ink); font: 500 12px/1.4 var(--sy-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--sy-dim); white-space: nowrap; }
-.pj-deps__table tbody th { font-weight: 400; }
-.pj-deps__table td:last-child, .pj-deps__table th:last-child { padding-right: 0; }
-.pj-deps__pkg { font: 400 13px/22px var(--sy-mono); color: var(--sy-vellum); overflow-wrap: anywhere; }
-.pj-deps__ver { color: var(--sy-mist); }
-.pj-deps__registry { display: block; font: 500 12px/1.4 var(--sy-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--sy-dim); }
-.pj-deps__na { color: var(--sy-dim); }
-.pj-deps__mono.is-newer { color: var(--sy-ice); }
-.pj-deps__none { color: var(--sy-mist); }
-.pj-deps__vuln { --d: var(--sy-mist); display: inline-flex; align-items: baseline; gap: 6px; color: var(--sy-body); }
-.pj-deps__vuln i { align-self: center; width: 8px; height: 8px; border-radius: 50%; background: var(--d); }
-.pj-deps__vuln b { font-weight: 600; color: var(--sy-vellum); }
-.pj-deps__vuln.is-high { --d: var(--sy-danger); }
-.pj-deps__vuln.is-moderate { --d: var(--sy-warning); }
-.pj-deps__ids { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 4px; }
-.pj-deps__id { font: 400 12px/1.5 var(--sy-mono); color: var(--sy-mist); text-decoration: none; }
-.pj-deps__id:hover { color: var(--sy-ice); }
-.pj-deps__summary { margin: var(--space-4) 0 0; font-size: 16px; line-height: 24px; color: var(--sy-body); }
-.pj-deps__licenses, .pj-deps__errors, .pj-deps__omitted { margin: var(--space-2) 0 0; }
-.pj-deps__attr { margin: var(--space-3) 0 0; max-width: 72ch; color: var(--sy-dim); }
-@media (prefers-reduced-motion: no-preference) {
-  .pj-deps[data-state="ready"] { animation: pj-deps-in 500ms var(--sy-ease) both; }
-  @keyframes pj-deps-in { from { opacity: 0; transform: translate3d(0, 12px, 0); } }
-}
-
 /* Evidence-led reading layout, scoped to template-rendered project bodies; colours from the Midnight theme. */
 main.pj-page {
   background: var(--sy-ink);
@@ -135,7 +75,6 @@ main.pj-page {
 .pj-page .pj-title { max-width: 18ch; }
 .pj-page .sy-title { font: 600 clamp(26px, 3vw, 40px)/1.18 var(--sy-sans); letter-spacing: -.03em; text-wrap: balance; }
 .pj-page .pj-intro { max-width: 58ch; font-size: clamp(19px, 2vw, 23px); line-height: 1.6; }
-.pj-page .pj-summary { max-width: 72ch; }
 .pj-page .pj-section { padding-top: clamp(64px, 8vw, 112px); }
 .pj-page .pj-split { grid-template-columns: minmax(140px, 1fr) minmax(0, 4fr); gap: 32px; }
 .pj-page .pj-split__main { grid-column: 2; padding-left: 0; }
@@ -145,21 +84,12 @@ main.pj-page {
 .pj-page .sy-btn--line { color: var(--sy-vellum); border-color: var(--sy-rule-2); background: transparent; }
 .pj-page .sy-badge { background: transparent; }
 .pj-page .sy-badge::before, .pj-page .pj-evidence__state i { box-shadow: none; }
-.pj-page .pj-design { gap: 0 32px; }
-.pj-page .pj-design__item { padding: 28px 0; border-top: 1px solid var(--sy-rule); }
 .pj-page .pj-how__item { background: transparent; }
-.pj-page .pj-why { grid-template-columns: 1fr; max-width: 72ch; }
-.pj-page .pj-others .sy-project-row__title { font-family: var(--sy-sans); font-weight: 600; }
-.pj-page .pj-others .sy-project-row:hover { background: rgba(2, 151, 222, .05); }
 
 @media (max-width: 1023px) {
   .pj-page .pj-split { grid-template-columns: 1fr; gap: 16px; }
   .pj-page .pj-split__main { grid-column: 1; }
 }
-
-.pj-others__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-5); }
-.pj-others__all { min-height: 44px; color: var(--sy-vellum); }
-.pj-others .sy-project-row { padding-top: 22px; padding-bottom: 22px; }
 
 main#main { padding-bottom: var(--space-10); }
 
@@ -167,8 +97,7 @@ main#main { padding-bottom: var(--space-10); }
   .pj-split { grid-template-columns: 1fr; row-gap: var(--space-4); }
   .pj-split__main { grid-column: 1; padding-left: 0; }
   .pj-facts__label { padding-top: 0; }
-  .pj-how--steps, .pj-how--5, .pj-how--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pj-design { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pj-how--steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pj-how--steps .pj-how__item { padding: var(--space-5) var(--space-5) var(--space-5) 0; }
   .pj-how--steps .pj-how__item:nth-child(even) { padding: var(--space-5) 0 var(--space-5) var(--space-5); }
   .pj-how--steps .pj-how__item:nth-child(odd) { border-left: 0; }
@@ -186,10 +115,9 @@ main#main { padding-bottom: var(--space-10); }
   .pj-how { grid-template-columns: 1fr; margin-top: var(--space-6); }
   .pj-how__item, .pj-how__item:first-child, .pj-how__item:last-child { padding: var(--space-5) 0; }
   .pj-how__item + .pj-how__item { border-left: 0; border-top: 1px solid var(--sy-rule); }
-  .pj-how--steps, .pj-how--5, .pj-how--3, .pj-design, .pj-why { grid-template-columns: 1fr; }
+  .pj-how--steps { grid-template-columns: 1fr; }
   .pj-evidence__row { grid-template-columns: 1fr; row-gap: var(--space-1); }
   .pj-how--steps .pj-how__item, .pj-how--steps .pj-how__item:nth-child(even) { padding: var(--space-5) 0; }
   .pj-facts > div { grid-template-columns: 1fr; row-gap: var(--space-1); }
-  .pj-others__head { margin-bottom: var(--space-4); }
   main#main { padding-bottom: var(--space-8); }
 }

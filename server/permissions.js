@@ -1,3 +1,4 @@
+// @ts-check
 // The permission catalogue. It must match migrations/*.sql exactly (server/test/migration.test.js diffs
 // them). A key means nothing until code checks it, so keys are added here and by migration together.
 export const CATALOGUE = {

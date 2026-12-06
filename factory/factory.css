@@ -16,12 +16,7 @@ body.syber-factory { background:var(--sy-ink); }
 .factory-links .sy-btn { min-height:44px; padding:0 20px; border-radius:2px; font-size:14px; }
 .factory-links a:not(.sy-btn) { display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:15px; }
 
-.factory-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 56px; margin:26px 0 0; }
-.factory-grid dt { color:var(--sy-vellum); font:500 19px/1.3 var(--sy-sans); }
-.factory-grid dd { margin:10px 0 0; color:var(--sy-mist); font-size:15px; line-height:1.65; }
 
-.factory-self-built { display:block; }
-.factory-self-built p { max-width:54ch; font-size:16px; line-height:1.65; }
 
 .factory-limits ul { display:grid; gap:14px; max-width:70ch; margin:16px 0 0; padding:0; list-style:none; }
 .factory-limits li { position:relative; padding-left:20px; color:var(--sy-mist); font-size:15px; line-height:1.65; }
@@ -30,7 +25,6 @@ body.syber-factory { background:var(--sy-ink); }
 
 @media (max-width:800px) {
   .factory section { padding-block:52px; }
-  .factory-grid { grid-template-columns:1fr; }
 }
 
 /* The six steps as one line (index.html, .factory-map): who acts at each step. Blue is SyberWork, orange the model's

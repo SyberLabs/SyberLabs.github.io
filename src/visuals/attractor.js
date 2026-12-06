@@ -12,7 +12,6 @@
    null where there is no WebGL (the Menu is then as it was). It draws only while the Menu is open. With reduced
    motion the form is drawn still and a change of form is immediate. src/site/nav.js drives it. */
 const root = typeof window !== 'undefined' ? window : globalThis;
-const TAU = Math.PI * 2;
 
 // dt: the step. every: one point is kept for each `every` steps, so a slow system still covers its whole attractor.
 // spread: how far apart the seeds start. axes: which of x, y, z is drawn across, up and toward the viewer.

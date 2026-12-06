@@ -30,6 +30,10 @@ jobs:
           node-version: '24'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Lint and typecheck
+        # eslint.config.js holds the complexity and size limits and the per-file ratchet; tsconfig.json checks every
+        # file marked // @ts-check (SIMPLIFY.md). Never raise a limit to pass: refactor.
+        run: pnpm lint
       - name: Production probe tests
         run: node --test scripts/probe.test.mjs
       - name: Staff sign-in tests
