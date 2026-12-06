@@ -12,7 +12,8 @@ import { nav } from '../projects/site-data.js';
 
 const pages = ['404.html', 'mateo/index.html', 'factory/index.html', 'privacy/index.html',
   'services/index.html',
-  'research/driftbench/index.html', 'consult/index.html', 'consult/sent/index.html'];
+  'research/driftbench/index.html', 'studio/index.html', 'psycho-syber/index.html', 'psycho-syber/arena/index.html', 'tycoon/orientation/index.html',
+  'consult/index.html', 'consult/sent/index.html'];
 
 const HEADER = /<a class="sy-skip" href="#(\w+)">Skip to content<\/a>\s*(?:<div class="sy-field-host"[\s\S]*?<\/div>\s*)?<header class="sy-header[\s\S]*?<\/header>(?:\s*<script type="module" src="\/syberlabs\.js(?:\?[^\"]*)?"><\/script>)?/;
 const FOOTER = /<footer class="sy-footer[\s\S]*?<\/footer>/;

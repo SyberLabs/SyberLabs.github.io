@@ -38,11 +38,26 @@ export const FOUNDER = {
 export const PRIVATE_REPOS = ['attest', 'syber', 'bus', 'botforce'];
 export const PRIVATE_NOTE = 'Private repository; authorized access required.';
 
+// The header row: products, Studio, research, the founder and one direct contact action. Products is the homepage's
+// product list (CLAUDE.md, "Homepage"); Studio is the index of the games, Fishtanks and Satisfactions (CLAUDE.md,
+// "Studio"); services and the factory page are in the Menu and the footer.
+
 export const nav = [
   { id: 'products', label: 'Products', href: '/#products' },
+  { id: 'studio', label: 'Studio', href: '/studio/' },
   { id: 'research', label: 'Research', href: '/research/driftbench/' },
-  { id: 'services', label: 'Services', href: '/services/' },
   { id: 'founder', label: 'Founder', href: FOUNDER.href },
+];
+
+// Studio: the work SyberLabs makes to be played and looked at (CLAUDE.md, "Studio"). Each wing keeps its own page and
+// its own look; the homepage's Studio strip and /studio/ both read this list. Every line comes from the wing's own page.
+export const studio = [
+  { slug: 'games', name: 'Games', href: '/games/', image: '/studio/games.webp',
+    note: 'Escaped Specimens: the browser games that got out of SyberLabs. Desktop or phone.' },
+  { slug: 'fishtanks', name: 'Fishtanks', href: '/fishtanks/', image: '/studio/fishtanks.webp',
+    note: 'Interactive tanks, each about one deep concept, and the film The Generative Principle.' },
+  { slug: 'satisfactions', name: 'Satisfactions', href: '/satisfactions/', image: '/studio/satisfactions.webp',
+    note: 'Fifteen small things that can be finished, in three rounds of five. Sound on.' },
 ];
 
 export const workWithUs = { label: 'Book a consultation', href: CONSULT };
@@ -129,6 +144,11 @@ export const siteMap = [
     { label: 'SyberWork', note: 'Tests AI-written code before a person approves it', href: '/projects/syberwork/' },
     { label: 'Attest', note: 'Runs every step in your docs', href: '/projects/attest/' },
     { label: 'The factory', note: 'How SyberWork handles one code change', href: '/factory/' },
+  ] },
+  { title: 'Studio', items: [
+    { label: 'Games', note: 'Escaped Specimens: browser games', href: '/games/' },
+    { label: 'Fishtanks', note: 'Interactive tanks and a short film', href: '/fishtanks/' },
+    { label: 'Satisfactions', note: 'Fifteen tactile scenes with sound', href: '/satisfactions/' },
   ] },
   { title: 'Research', items: [
     { label: 'Driftbench', note: '25 documentation repair tasks', href: '/research/driftbench/' },

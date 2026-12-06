@@ -125,9 +125,15 @@ const facts = p => `
 export const projectRow = item => `<li><a class="sy-project-row" href="/projects/${item.slug}/" style="--sy-accent:${item.accent}">
     <span class="sy-project-row__name"><span class="sy-project-row__title">${esc(item.name)}</span><span class="sy-project-row__cat">${esc(item.category)}</span></span>
     <span class="sy-project-row__body"><span class="sy-project-row__headline">${esc(item.headline)}</span></span>
-    ${badge(item.status)}
     <svg class="sy-project-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS.arrow}</svg>
   </a></li>`;
+
+/** @param {(typeof import('./site-data.js').studio)[number]} w */
+export const studioCard = w => `<li class="sy-studio-card"><a href="${w.href}">
+      <img src="${w.image}" alt="" loading="lazy" decoding="async" width="960" height="600">
+      <h3 class="sy-studio-card__name">${esc(w.name)}</h3>
+      <span class="sy-studio-card__note">${esc(w.note)}</span>
+    </a></li>`;
 
 /** @param {Project} p */
 export const renderProject = p => ({

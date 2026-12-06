@@ -1,8 +1,8 @@
 // @ts-check
 // The homepage, as HTML. vite.config.js writes it into index.html, so the page is complete without JavaScript;
 // src/home/main.js starts the three visuals. CLAUDE.md ("Homepage") has the rules for each part.
-import { esc, header, footer, projectRow } from '../../projects/project-template.js';
-import { CONSULT, CONTACT, EMAIL, agentProjects, projects } from '../../projects/site-data.js';
+import { esc, header, footer, projectRow, studioCard } from '../../projects/project-template.js';
+import { CONSULT, CONTACT, EMAIL, agentProjects, projects, studio } from '../../projects/site-data.js';
 
 const syberwork = projects.find(p => p.slug === 'syberwork');
 if (!syberwork) throw new Error('homepage: no SyberWork in projects/site-data.js');
@@ -93,9 +93,9 @@ export const renderHome = () => `${header('', '/')}
 <main id="main" class="home">
   <section class="home-intro sy-wrap" aria-labelledby="home-title">
     <div class="home-intro__copy">
-      <h1 id="home-title">Give everyone the power to build what they imagine.</h1>
-      <p class="home-lede">SyberWork tests code before you approve it. Attest checks whether your docs still work.</p>
-      <p class="home-actions"><a class="sy-btn sy-btn--solid" href="${CONSULT}">Book a consultation</a></p>
+      <h1 id="home-title">Construct possibility.</h1>
+      <p class="home-lede">SyberLabs is a studio for AI software and generative worlds.</p>
+      <p class="home-actions"><a class="sy-btn sy-btn--light" href="${CONSULT}">Book a consultation</a></p>
     </div>
     <canvas class="home-elan" data-visual="elan" role="img" aria-label="Elan: loose dots dock one by one into a branching figure in which each finished strand forks into two. Press it for the next form."></canvas>
   </section>
@@ -114,7 +114,7 @@ export const renderHome = () => `${header('', '/')}
     <h2 id="proof-title">Test results</h2>
     <div class="home-proof">${recordedRun(syberwork)}${attestFigure()}
     </div>
-    <p id="partners" class="home-note"><b>GitHits.</b> We built a Python client and a Claude Code integration for its code search. Tests used a local API fixture. Live impact is unmeasured. <a href="/services/#partnerships">Design partnerships</a></p>
+    <p id="partners" class="home-note"><b>GitHits.</b> We built a Python client and a Claude Code integration for its code search. <a href="/services/#partnerships">Design partnerships</a></p>
   </section>
 
   <section id="agent-projects" class="home-part sy-wrap" aria-labelledby="agent-projects-title">
@@ -125,10 +125,18 @@ export const renderHome = () => `${header('', '/')}
   </section>
 
 
+  <section id="studio" class="home-part sy-wrap" aria-labelledby="studio-title">
+    <h2 id="studio-title">Studio</h2>
+    <p>Games, generative tanks and tactile pieces, made at SyberLabs. They run in your browser. <a href="/studio/">All of Studio</a></p>
+    <ul class="sy-studio-cards">${studio.map(w => studioCard(w)).join('')}
+    </ul>
+  </section>
+
   <section id="contact" class="home-contact" aria-labelledby="contact-title">
     <div class="home-contact__field"><canvas data-visual="field" role="img" aria-label="A field of coupled oscillators falls into step. The letters of SyberLabs appear as the strokes that stay a quarter turn out of phase."></canvas></div>
     <div class="home-contact__copy sy-wrap">
-      <h2 id="contact-title">Work with SyberLabs</h2>
+      <h2 id="contact-title">Build what you imagine.</h2>
+      <p class="home-contact__lede">We&rsquo;ll help you ship it.</p>
       <p class="home-actions"><a class="sy-btn sy-btn--line" href="${CONSULT}">Book a consultation</a><a class="home-more" href="${CONTACT}">${EMAIL}</a></p>
     </div>
   </section>

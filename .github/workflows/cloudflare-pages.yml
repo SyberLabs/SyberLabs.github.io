@@ -41,6 +41,13 @@ jobs:
         run: node --test 'server/test/**/*.test.js'
       - name: Check shared header and footer
         run: node scripts/site-chrome.mjs --check
+      - name: Play every PSYCHO SYBER stage to its exit
+        # Studio (CLAUDE.md, "Studio"): a scripted run per stage (psycho-syber/test/scripts.mjs).
+        run: node psycho-syber/test/run.mjs
+      - name: "Check PSYCHO SYBER: ARENA's page and script, and its duel relay"
+        run: |
+          node psycho-syber/test/arena.mjs
+          node --test workers/duel/room.test.mjs
       - name: Consultation form Worker tests
         run: node --test workers/consult/consult.test.mjs
       - name: Rules of the homepage's Line
@@ -109,8 +116,10 @@ jobs:
           # Pictures show the product or are Mateo's three computed pieces (CLAUDE.md, "SyberLabs website design"): no
           # video, framework or generated art on any public page, and canvases only on the homepage: Elan, the Line and
           # the phase field. The Menu's attractor field is added by script when the Menu opens.
-          if grep -rqiE '<video|assets/react-|midjourney' dist --include='*.html' --exclude-dir=kit; then echo 'a video, framework or generated art returned'; exit 1; fi
-          if grep -rlE '<canvas' dist --include='*.html' --exclude-dir=kit | grep -vxq 'dist/index.html'; then echo 'a canvas on a page other than the homepage'; exit 1; fi
+          # Studio pages (CLAUDE.md, "Studio") are exempt: they are pieces to play and watch, and carry their own canvas and film.
+          STUDIO='--exclude-dir=kit --exclude-dir=games --exclude-dir=psycho-syber --exclude-dir=tycoon --exclude-dir=syberverse --exclude-dir=fishtanks --exclude-dir=satisfactions'
+          if grep -rqiE '<video|assets/react-|midjourney' dist --include='*.html' $STUDIO; then echo 'a video, framework or generated art returned'; exit 1; fi
+          if grep -rlE '<canvas' dist --include='*.html' $STUDIO | grep -vxq 'dist/index.html'; then echo 'a canvas on a page other than the homepage'; exit 1; fi
           if [ "$(grep -oE '<canvas[^>]*>' dist/index.html | grep -vcE 'data-visual="(line|elan|field)"')" != 0 ]; then echo 'an unexpected canvas on the homepage'; exit 1; fi
           grep -Fq 'data-visual="elan"' dist/index.html
           grep -Fq 'data-visual="field"' dist/index.html
@@ -163,19 +172,24 @@ jobs:
           test -s dist/research/driftbench/report.css
           grep -Fq 'No AI agent has attempted a task.' dist/research/driftbench/index.html
           # Pages cut on December 4 and 5, 2026 (CLAUDE.md, "December 4 cuts", "FLYSPACE sunset", "December 5 cuts"). Their
-          # old addresses 301 in _redirects. FLYSPACE, the games and RISE's product page do not return.
-          for cut in approach jev kev plus vertical satisfactions fishtanks research/decision-arena lacuna parade review impact \
-            projects/flyspace projects/omnios omni-demo projects/rise rise-demo games psycho-syber tycoon syberverse elan stack overview \
+          # old addresses 301 in _redirects. FLYSPACE and RISE's product page do not return. The games, Fishtanks and
+          # Satisfactions came back on December 6 as Studio (CLAUDE.md, "Studio").
+          for cut in approach jev kev plus vertical research/decision-arena lacuna parade review impact \
+            projects/flyspace projects/omnios omni-demo projects/rise rise-demo elan stack overview \
             projects/relay projects/osahr commons projects/commons media duel workers src research/index.html research/sybershoke research/jev-execution; do test ! -e "dist/$cut"; done
           test ! -e dist/og/flyspace.png
           test ! -e dist/githits/flyspace.json
           if grep -rqiE 'flyspace|omni\.syberlabs\.io|omnios' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js; then echo 'FLYSPACE returned to a public page'; exit 1; fi
-          if grep -rqE 'href="/(games|psycho-syber|tycoon|syberverse|elan|stack|overview|lacuna|projects/rise|rise-demo|research/sybershoke|research/jev-execution)/' dist --include='*.html'; then echo 'a page links a cut page'; exit 1; fi
+          if grep -rqE 'href="/(elan|stack|overview|lacuna|projects/rise|rise-demo|research/sybershoke|research/jev-execution)/' dist --include='*.html'; then echo 'a page links a cut page'; exit 1; fi
           grep -Fxq '/projects/flyspace/* / 301' dist/_redirects
           grep -Fxq '/projects/rise/* https://rise.syberlabs.io/ 301' dist/_redirects
           grep -Fxq '/overview/ / 301' dist/_redirects
           grep -Fxq '/research/ /research/driftbench/ 301' dist/_redirects
-          grep -Fxq '/games/* / 301' dist/_redirects
+          # Studio: its index and the three wings are published, and the homepage carries the Studio strip.
+          for page in studio games fishtanks satisfactions psycho-syber psycho-syber/arena tycoon syberverse; do test -s "dist/$page/index.html"; done
+          grep -Fq 'id="studio"' dist/index.html
+          grep -Fq 'href="/studio/"' dist/index.html
+          if grep -Eq '^/(games|fishtanks|satisfactions|psycho-syber|tycoon|syberverse)(/\*)? / 301$' dist/_redirects; then echo 'a Studio page still redirects to the homepage'; exit 1; fi
           grep -Fxq '/rise https://rise.syberlabs.io/ 301' dist/_redirects
           grep -Fxq '/review/* / 301' dist/_redirects
           test ! -e dist/admin
