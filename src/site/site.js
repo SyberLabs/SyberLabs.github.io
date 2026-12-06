@@ -1,3 +1,4 @@
+// @ts-check
 /* The one script every page loads, built unhashed to /syberlabs.js (vite.config.js, src/site/boot.js). Every page
    reads and works without it: it adds the
    Menu's keyboard and focus behaviour (src/site/nav.js) and a back-to-top button. */

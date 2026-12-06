@@ -4,7 +4,8 @@
 import { esc, header, footer, projectRow } from '../../projects/project-template.js';
 import { CONSULT, CONTACT, EMAIL, agentProjects, projects } from '../../projects/site-data.js';
 
-const [syberwork] = projects;
+const syberwork = projects.find(p => p.slug === 'syberwork');
+if (!syberwork) throw new Error('homepage: no SyberWork in projects/site-data.js');
 
 // SyberWork's recorded run, parsed from the output its product page prints, so the two cannot disagree. Each
 // proposed change is a flow: what was claimed, what SyberWork's check found, what happened. A change of shape

@@ -26,19 +26,19 @@ function attrs(tag) {
   /** @type {Record<string, string>} */
   const out = {};
   const body = tag.replace(/^<\s*[a-zA-Z][\w:-]*/, '').replace(/\/?>$/, '');
-  for (const m of body.matchAll(/([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>`]+)))?/g)) out[m[1].toLowerCase()] = m[2] ?? m[3] ?? m[4] ?? '';
+  for (const m of body.matchAll(/([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>`]+)))?/g)) out[String(m[1]).toLowerCase()] = m[2] ?? m[3] ?? m[4] ?? '';
   return out;
 }
 // Script, style and comment bodies are skipped so attribute-like text inside them is not read as markup.
 /** @param {string} html @returns {Tag[]} */
 function tags(html) {
   const stripped = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, m => m.replace(/>[\s\S]*</, '><'));
-  return [...stripped.matchAll(/<([a-zA-Z][\w:-]*)\b([^>]*)>/g)].map(m => ({ name: m[1].toLowerCase(), raw: m[0], attrs: attrs(m[0]), index: m.index }));
+  return [...stripped.matchAll(/<([a-zA-Z][\w:-]*)\b([^>]*)>/g)].map(m => ({ name: String(m[1]).toLowerCase(), raw: m[0], attrs: attrs(m[0]), index: m.index }));
 }
 
 /** @param {string} name */
 const readText = async name => (existsSync(join(root, name)) ? readFile(join(root, name), 'utf8') : '');
-const redirects = (await readText('_redirects')).split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => l.split(/\s+/)[0]);
+const redirects = (await readText('_redirects')).split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => l.split(/\s+/)[0] ?? '');
 /** @param {string} path */
 const redirected = path => redirects.some(rule => (rule.endsWith('/*') ? path.startsWith(rule.slice(0, -1)) || path === rule.slice(0, -2) : rule === path));
 /** @type {{ include: string[], exclude: string[] }} */
@@ -48,6 +48,8 @@ const routeMatches = (rule, path) => (rule.endsWith('*') ? path.startsWith(rule.
 /** @param {string} path */
 const dynamicRoute = path => functionRoutes.include.some(rule => routeMatches(rule, path)) && !functionRoutes.exclude.some(rule => routeMatches(rule, path));
 
+/** @param {string} url */
+const pathOf = url => url.split(/[?#]/)[0] ?? '';
 /** @param {string} target a path without query or hash @param {string} rel the linking page */
 function resolves(target, rel) {
   const fsPath = target.startsWith('/') ? join(root, target) : resolve(root, posix.dirname(rel), target);
@@ -60,6 +62,7 @@ const reachable = (path, rel = '') => resolves(path, rel) || redirected(path) ||
 
 /** @type {{ page: string, issue: string, fatal: boolean }[]} */
 const findings = [];
+/** @param {string} page @param {string} issue */
 const report = (page, issue, fatal = false) => findings.push({ page, issue, fatal });
 
 const files = (await readdir(root, { recursive: true })).map(f => f.split('\\').join('/')).filter(f => f.endsWith('.html')).sort();
@@ -135,7 +138,7 @@ function malformed(value) {
 /** @param {string} rel @param {string} key @param {string} value */
 function checkExternal(rel, key, value) {
   if (malformed(value)) report(rel, `malformed external link (${key}): ${value}`);
-  const path = value.startsWith(ORIGIN + '/') ? value.slice(ORIGIN.length).split('#')[0].split('?')[0] : null;
+  const path = value.startsWith(ORIGIN + '/') ? pathOf(value.slice(ORIGIN.length)) : null;
   if (path !== null && !reachable(path)) report(rel, `broken internal link (${key}): ${value}`, true);
 }
 
@@ -151,8 +154,8 @@ function checkFragment(rel, path, hash) {
 
 /** @param {string} rel @param {string} key @param {string} value */
 function checkInternal(rel, key, value) {
-  const [pathAndQuery, hash] = value.split('#');
-  const path = pathAndQuery.split('?')[0];
+  const path = pathOf(value);
+  const hash = value.split('#')[1];
   const found = path === '' || resolves(path, rel);
   if (!found && !redirected(path) && !dynamicRoute(path)) report(rel, `broken internal link (${key}): ${value}`, true);
   if (found && hash) checkFragment(rel, path, hash);
@@ -161,11 +164,11 @@ function checkInternal(rel, key, value) {
 /** @param {Page} page */
 function checkLinks({ rel, list }) {
   const refs = list.flatMap(t => [
-    ...['href', 'src', 'poster'].filter(key => t.attrs[key] !== undefined).map(key => [key, t.attrs[key]]),
-    ...(t.attrs.srcset ? t.attrs.srcset.split(',').map(part => ['srcset', part.trim().split(/\s+/)[0]]) : []),
+    ...['href', 'src', 'poster'].map(key => ({ key, raw: t.attrs[key] })),
+    ...(t.attrs.srcset ?? '').split(',').map(part => ({ key: 'srcset', raw: part.trim().split(/\s+/)[0] })),
   ]);
-  for (const [key, raw] of refs) {
-    const value = decode(raw).trim();
+  for (const { key, raw } of refs) {
+    const value = decode(raw ?? '').trim();
     if (!value || /^(mailto:|tel:|javascript:|data:|#$)/i.test(value)) continue;
     if (/^[a-z][a-z0-9+.-]*:/i.test(value) || value.startsWith('//')) checkExternal(rel, key, value);
     else checkInternal(rel, key, value);
@@ -177,6 +180,7 @@ for (const page of parsed.values()) for (const check of [checkMetadata, checkBan
 
 // The homepage states the mission, links each product, offers the one conversion action and names the founder
 // (CLAUDE.md, "Homepage"), outside the Menu so the Menu's links do not satisfy it.
+/** @type {[string, RegExp][]} */
 const HOME_NEEDS = [
   ['the mission heading', /<h1[^>]*>Give everyone the power to build what they imagine\.<\/h1>/],
   ['a link to SyberWork', /href="\/projects\/syberwork\/"/],
@@ -186,10 +190,11 @@ const HOME_NEEDS = [
   ['a link to the founder’s page', /href="\/mateo\/"/],
 ];
 const home = parsed.get('index.html')?.html.replace(/<details class="sy-menu[\s\S]*?<\/details>/, '');
-for (const [what, re] of home ? HOME_NEEDS : []) if (!re.test(home)) report('index.html', `the homepage is missing ${what}`, true);
+for (const [what, re] of HOME_NEEDS) if (home !== undefined && !re.test(home)) report('index.html', `the homepage is missing ${what}`, true);
 
 // Sources a reader can open (CLAUDE.md): a page linking a private repository says PRIVATE_NOTE, and a product whose
 // repository is private is not called public or open source and offers no View source.
+/** @type {import('../projects/site-data.js')} */
 const { PRIVATE_REPOS, PRIVATE_NOTE, projects } = await import(pathToFileURL(resolve('projects/site-data.js')).href);
 /** @param {string | undefined} name */
 const isPrivate = name => Boolean(name) && PRIVATE_REPOS.some(r => r.toLowerCase() === String(name).toLowerCase());
@@ -207,9 +212,10 @@ for (const p of projects) {
   if (wrong) report(`projects/${p.slug}/index.html`, `SyberLabs/${repo} is private, and the page says "${wrong}"`, true);
 }
 
+/** @param {string} rel */
 const pageUrl = rel => `${ORIGIN}/${rel.slice(0, -'index.html'.length)}`;
 const pageUrls = new Set(files.filter(rel => rel.endsWith('index.html')).map(pageUrl));
-const locs = [...(await readText('sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim());
+const locs = [...(await readText('sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => String(m[1]).trim());
 if (!existsSync(join(root, 'sitemap.xml'))) report('sitemap.xml', 'sitemap.xml missing from dist', true);
 for (const loc of locs.filter(loc => !pageUrls.has(loc))) report('sitemap.xml', `sitemap URL has no page: ${loc}`, true);
 const unlisted = existsSync(join(root, 'sitemap.xml')) ? files.filter(rel => rel.endsWith('index.html') && !SITEMAP_EXEMPT.has(rel) && !locs.includes(pageUrl(rel))) : [];

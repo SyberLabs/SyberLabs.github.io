@@ -1,3 +1,4 @@
+// @ts-check
 // One header and footer for every static page, generated from projects/project-template.js (the same source
 // as the project pages; the homepage gets the same markup at build time, from src/home/page.js).
 // `node scripts/site-chrome.mjs` rewrites the chrome in place after a navigation change.
@@ -16,7 +17,8 @@ const pages = ['404.html', 'mateo/index.html', 'factory/index.html', 'privacy/in
 const HEADER = /<a class="sy-skip" href="#(\w+)">Skip to content<\/a>\s*(?:<div class="sy-field-host"[\s\S]*?<\/div>\s*)?<header class="sy-header[\s\S]*?<\/header>(?:\s*<script type="module" src="\/syberlabs\.js(?:\?[^\"]*)?"><\/script>)?/;
 const FOOTER = /<footer class="sy-footer[\s\S]*?<\/footer>/;
 
-export function applyChrome(html, file) {
+/** @param {string} html @param {string} file */
+function applyChrome(html, file) {
   const head = HEADER.exec(html);
   if (!head || !FOOTER.test(html)) throw new Error(`site-chrome: ${file} needs a skip link, header and footer`);
   const self = file.endsWith('/index.html') ? `/${file.slice(0, -'index.html'.length)}` : `/${file}`;
