@@ -11,7 +11,7 @@
 // would otherwise exceed 200 KB.
 //
 //   node scripts/og-cards.mjs            all cards
-//   node scripts/og-cards.mjs flyspace kev  only those slugs
+//   node scripts/og-cards.mjs home mateo  only those slugs
 //
 // Playwright is resolved from OG_PLAYWRIGHT (a directory holding node_modules/playwright) or the
 // scratchpad install used when the cards were first made; Chromium from OG_CHROME. Where Playwright's
@@ -41,7 +41,7 @@ const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // mark as the page); `line` is the single sentence under the headline.
 const pages = [
   { slug: 'home', path: '/', eyebrow: 'SyberLabs', headline: 'Construct possibility.',
-    line: 'SyberWork, Attest, RISE and FLYSPACE, plus AI consulting, custom builds and design\u00a0partnerships.', seed: 'syberlabs', accent: ICE },
+    line: 'SyberWork, Attest and RISE, plus AI consulting, custom builds and design\u00a0partnerships.', seed: 'syberlabs', accent: ICE },
   // The founder's card carries his photograph in the plate in place of a sigil (`photo`, with its caption in `name`).
   { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Founder', headline: 'Mateo Robles',
     line: 'He directs the AI coding agents behind SyberLabs’ software factory, documentation testing and MCP\u00a0tooling. Open to full-time roles in the San\u00a0Francisco Bay\u00a0Area.', seed: 'mateo', accent: ICE,

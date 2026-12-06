@@ -4,24 +4,6 @@
 // in code). Evidence for each claim is listed in docs/SYSTEM_MAPS.md.
 
 export const outcomes = {
-  omnios: {
-    headline: 'Wire live data into AI personas, and see exactly what each answer used. The public preview lets you explore the data and wiring; asking runs locally with your own model.',
-    audience: 'For people who think through markets, economics and news with AI.',
-    steps: [
-      { who: 'you', actor: 'You', title: 'Place live data', text: 'Prediction markets, crypto, economic series, news and research, as blocks on a canvas.' },
-      { who: 'you', actor: 'You', title: 'Wire it to a persona', text: 'A wire means “this feeds that”. A persona knows only what its wires carry.' },
-      { who: 'system', actor: 'FLYSPACE', title: 'Ask a question', text: 'Locally, with your own model (for example through Ollama); AI answers are off on the public preview. Only working, up-to-date feeds go into the answer. Stale or broken ones are left out.' },
-      { who: 'check', actor: 'FLYSPACE', title: 'See the sources', text: 'Every answer shows the sources that fed it.' },
-    ],
-    results: [
-      { title: 'Know what the AI knows', text: 'The answer’s context is the wires you drew, and nothing hidden.' },
-      { title: 'Bad data stays out', text: 'Feeds that fail or go stale stop counting automatically.' },
-      { title: 'Traceable chains', text: 'With the optional ledger, follow an answer back through other personas to the original data.' },
-    ],
-    control: 'Your canvas stays in your browser, and you decide every connection.',
-    status: 'Local-first preview',
-    link: { href: '/projects/flyspace/', label: 'Explore FLYSPACE' },
-  },
   rise: {
     headline: 'Reading that moves at your pace, with images and sound around the words.',
     audience: 'For readers who want a book to feel like an experience.',

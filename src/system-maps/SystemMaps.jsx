@@ -1,12 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Stage from './Stage.jsx';
-import omnios from './systems/omnios.jsx';
 import rise from './systems/rise.jsx';
 import { outcomes } from './outcomes.js';
 import './system-maps.css';
 
 // Only the product maps are published; the research maps stay in the repository, unbundled.
-const systems = [rise, omnios];
+const systems = [rise];
 
 const GRADES = {
   recorded: ['Recorded', 'Produced by running the repository’s code. The export script in scripts/ reproduces it.'],

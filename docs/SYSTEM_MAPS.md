@@ -1,6 +1,6 @@
 # System maps: technical basis
 
-This document specifies the **System maps** (`src/system-maps/`). Since 2026-10-05 the OmniOS, Relay and OSAHR maps are mounted on their project pages as an Inspect section (`src/system-map-embed.jsx`); the RISE map records the Worker-side Jev path that RISE #294 retired and is not mounted; Barn and SyberRuntime have no project page. It
+This document specifies the **System maps** (`src/system-maps/`). Since 2026-10-05 the OmniOS, Relay and OSAHR maps are mounted on their project pages as an Inspect section (`src/system-map-embed.jsx`). On 2026-12-05 FLYSPACE (formerly OmniOS) was taken off the site and its map's source (`systems/omnios.jsx`) and outcomes were deleted; its section below is kept as a record, and git history keeps the code; the RISE map records the Worker-side Jev path that RISE #294 retired and is not mounted; Barn and SyberRuntime have no project page. It
 states the network form chosen for each system, what its nodes and edges mean, what
 changes over time, what a visitor can inspect, and the repository evidence behind
 each choice.

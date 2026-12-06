@@ -10,7 +10,7 @@ import { defineConfig, transformWithEsbuild } from 'vite';
 //   /elan/          Elan, full screen. Its markup is elan/index.html as it is; its script is src/elan/main.js.
 //   /syberlabs.css  the stylesheet every page links: fonts/site.css, then src/styles/ in the order below.
 //   /syberlabs.js   the script every static page loads (src/site/boot.js): the Menu and a back-to-top button.
-//   /system-map.js  a small loader on the RISE and FLYSPACE pages (src/system-map-embed.js). It fetches React and
+//   /system-map.js  a small loader on the RISE page (src/system-map-embed.js). It fetches React and
 //                   the maps (src/system-map-mount.jsx) only when an Inspect section nears the viewport.
 // The three are emitted unhashed, because hand-written pages link them by name; scripts/stamp.mjs then adds each
 // file's content hash to those links in dist/, so a changed file is never served from a browser's cache.

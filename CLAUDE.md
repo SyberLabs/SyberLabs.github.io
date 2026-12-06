@@ -56,8 +56,8 @@ published at `/kit/v2/` unchanged, and the site does not load it.
   Do not colour a phrase in a title: on this site Electric Blue means a link.
 - Mono is for data (coordinates, hashes, commit references, status labels). Nothing is set below 12px.
 
-The site is a company site: it sells SyberLabs' four products (SyberWork, Attest,
-RISE, FLYSPACE) and its consulting and design partnerships. Keep `Book a
+The site is a company site: it sells SyberLabs' three products (SyberWork, Attest,
+RISE) and its consulting and design partnerships. Keep `Book a
 consultation`, which opens the consultation form ("The consultation form" below), as the one conversion action (header, services and the overview page's
 contact part; the homepage is a threshold and carries Enter instead, "Homepage") and
 the single company inbox in `projects/site-data.js` (`EMAIL`). The site speaks
@@ -248,6 +248,27 @@ of it, so any cut can be restored.
   `/privacy/`, the research reports, the games hub and the four games, and `/elan/`.
 
 CI fails if a cut page is in `dist/` again. Restoring one is the owner's decision.
+
+## FLYSPACE sunset
+
+On December 5, 2026 FLYSPACE (formerly OmniOS) was taken off the site, by Seth's direction: "sunset flyspace
+completely from syberlabs.io". It had been the fourth product, in the overview page's Studio beside RISE.
+
+- Deleted: `/projects/flyspace/` and its entry in `projects/site-data.js`, the Menu's entry, its film (`omni-demo/`),
+  its link preview (`og/flyspace.png`), its system map (`src/system-maps/systems/omnios.jsx` and its outcomes), its
+  GitHits dependency snapshot and target, and its line in `sitemap.xml`, `llms.txt` and the meta descriptions.
+- `/projects/flyspace/`, `/projects/omnios/`, `/flyspace`, `/omni`, `/omnios` and `/omni-demo/*` redirect to
+  `/overview/` (`_redirects`). Until that day the short addresses forwarded to the preview at omni.syberlabs.io; no
+  public page points there now.
+- PSYCHO SYBER keeps its third stage, THE LINES, without the product's name or link (the card says SyberLabs), and
+  the command ship's Seth lost his FLYSPACE line. The game's `?v=` token was raised.
+- Kept, because they serve the FLYSPACE app at omni.syberlabs.io, which is deployed from its own repository and is
+  not part of this site: the account API's `omni` origin and saved backups (`server/account-api.js`,
+  `server/views/saves.js`, migration 0003), its tile on the signed-in launchpad (`server/views/admin-home.js`), and the
+  production probes of the preview (`server/probes.js`, `scripts/probe.mjs`). Retiring the app itself, and deciding
+  what happens to backups people saved, is the owner's decision; remove these then.
+- CI fails if a page, card, film or snapshot for FLYSPACE is in `dist/` again, or if a public page names FLYSPACE,
+  OmniOS or omni.syberlabs.io.
 
 ## Wording
 
@@ -506,7 +527,7 @@ overview page and that game's title do not: one more button on the title pushes 
   run it by hand after a change to `game.js` or `workers/duel/` and put what it printed in the pull request.
 - The relay is deployed by `.github/workflows/duel-relay.yml`, not by the Pages workflow, so a relay that cannot
   deploy never holds back the site. `workers/duel/README.md` has the messages, the limits and how to deploy.
-- The page's first section names the four products. With reduced motion the picture behind the
+- The page's first section names the three products. With reduced motion the picture behind the
   title holds still.
 
 ## Homepage
@@ -703,7 +724,7 @@ its number). `Products` in the header, the breadcrumb on product pages and every
   (`src/visuals/factory.js`), then a block (`#products`) with the Line's card, SyberWork and Attest, SyberWork's
   recorded run as a table read from `run` in `projects/site-data.js`, and the GitHits design partnership
   (`#partners`).
-- Studio (`#studio`): RISE and FLYSPACE.
+- Studio (`#studio`): RISE. FLYSPACE left it on December 5, 2026 ("FLYSPACE sunset").
 - Contact (`#contact`): the field in which the letters of SyberLabs appear (`src/visuals/phase.js`), one sentence and
   `Book a consultation`, and beside them the owner's artwork (`media/home/contact.jpg`, restored December 2, 2026).
   From 900px wide the copy sits on the left and the artwork on the right; narrower, the artwork follows the links.

@@ -1,13 +1,18 @@
 /rise https://rise.syberlabs.io/ 301
 /rise/* https://rise.syberlabs.io/:splat 301
-/omni https://omni.syberlabs.io/ 301
-/omni/* https://omni.syberlabs.io/:splat 301
-/omnios https://omni.syberlabs.io/ 301
-/omnios/* https://omni.syberlabs.io/:splat 301
-/flyspace https://omni.syberlabs.io/ 301
-/flyspace/* https://omni.syberlabs.io/:splat 301
-/projects/omnios /projects/flyspace/ 301
-/projects/omnios/* /projects/flyspace/:splat 301
+# December 5, 2026: FLYSPACE (formerly OmniOS) was taken off the site (CLAUDE.md, "FLYSPACE sunset"). Its old addresses
+# and shortcuts land on the overview page.
+/omni /overview/ 301
+/omni/* /overview/ 301
+/omnios /overview/ 301
+/omnios/* /overview/ 301
+/flyspace /overview/ 301
+/flyspace/* /overview/ 301
+/projects/omnios /overview/ 301
+/projects/omnios/* /overview/ 301
+/projects/flyspace /overview/ 301
+/projects/flyspace/* /overview/ 301
+/omni-demo/* /overview/ 301
 /sketch https://sketch.syberlabs.io/ 301
 /sketch/* https://sketch.syberlabs.io/:splat 301
 /commons / 301

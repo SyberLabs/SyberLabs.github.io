@@ -47,7 +47,7 @@ const relayDir = new URL('../../workers/duel/', import.meta.url), relay = name =
   rule('no personal name or handle in the page, the script, the styles or the relay', !names, String(names));
   const sizes = [...css.matchAll(/font(?:-size)?:\s*([^;}]+)/g)].flatMap(m => [...m[1].matchAll(/(?<![\w.(-])(\d+(?:\.\d+)?)px/g)].slice(0, 1).map(n => +n[1])).filter(n => n < 12);
   rule('nothing in arena.css is set below 12px', sizes.length === 0, sizes.join(' '));
-  rule('the page says the arena is invented and lists the four products', /are invented/.test(html) && ['/projects/syberwork/', '/projects/attest/', '/projects/rise/', '/projects/flyspace/'].every(h => html.includes(`<a href="${h}">`)));
+  rule('the page says the arena is invented and lists the three products', /are invented/.test(html) && ['/projects/syberwork/', '/projects/attest/', '/projects/rise/'].every(h => html.includes(`<a href="${h}">`)));
   rule('the page says what a duel sends, what the relay keeps and what it does not check', html.includes('id="sent"') && html.includes('The two browsers do not connect to each other') && html.includes('The relay writes no log and stores nothing') && html.includes('It does not check aim'));
 }
 

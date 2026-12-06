@@ -4,9 +4,9 @@
 //
 // This was the homepage until November 18, 2026 (commit ff2ae68). On November 25 the homepage became one visual
 // (src/home/) and this page took everything else. Since December 4, 2026 it has a first screen and three parts: Factory
-// (the software that checks AI's work, with the Line in a card), Studio (RISE and FLYSPACE) and contact. The Lacuna
+// (the software that checks AI's work, with the Line in a card), Studio (RISE) and contact. The Lacuna
 // part, the Games row, the four pieces that move to sound and the notes on PSYCHO SYBER and VERTICAL left it that day
-// (CLAUDE.md, "December 4 cuts"). Each product is described once, by its headline in projects/site-data.js. No individual is
+// (CLAUDE.md, "December 4 cuts"). FLYSPACE left Studio on December 5 (CLAUDE.md, "FLYSPACE sunset"). Each product is described once, by its headline in projects/site-data.js. No individual is
 // named: the site speaks for the company.
 // Wording follows CLAUDE.md: every line states a fact a reader can check or act on. Factory and Studio are names,
 // and "Construct possibility." under the wordmark is the owner's headline, the one exception (CLAUDE.md, "Wording").
@@ -19,7 +19,7 @@ import { HERO } from './media.js';
 const esc = value => String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const bySlug = slug => projects.find(p => p.slug === slug);
 const FACTORY = ['syberwork', 'attest'].map(bySlug);
-const STUDIO = ['rise', 'flyspace'].map(bySlug);
+const STUDIO = ['rise'].map(bySlug);
 
 const status = s => `<span class="home-status${s.kind === 'live' ? ' is-live' : ''}"><i aria-hidden="true"></i>${esc(s.label)}</span>`;
 
@@ -102,7 +102,7 @@ const main = () => `<main id="main">
         <p class="home-hero__line">Construct possibility.</p>
         <ul class="home-index" aria-label="Parts of SyberLabs">
           <li><a href="#factory"><b>Factory</b> <span>SyberWork tests AI-written code changes. Attest runs every step in your docs.</span></a></li>
-          <li><a href="#studio"><b>Studio</b> <span>RISE is a reading app. FLYSPACE shows which data fed each AI answer.</span></a></li>
+          <li><a href="#studio"><b>Studio</b> <span>RISE is a reading app with timed text, sound and visuals.</span></a></li>
         </ul>
       </div>
     </section>

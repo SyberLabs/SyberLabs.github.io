@@ -30,9 +30,7 @@ const CAP = 12;
 
 // Direct runtime dependencies beyond the cap, dropped by hand as the least significant to what the
 // project does (small UI/build utilities). Listed in targets.json under `omitted` so nothing is hidden.
-const OMIT = {
-  flyspace: ['clsx', 'cmdk', 'react-server-dom-webpack', 'remark-gfm', 'server-only', 'tailwind-merge'],
-};
+const OMIT = {};
 
 // ---------- --targets: read manifests at the default-branch head ----------
 
