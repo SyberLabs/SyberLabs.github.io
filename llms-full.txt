@@ -132,7 +132,6 @@ Python 3.11 or newer. Browser steps use Kane CLI, TestMu’s browser agent.
 
 ## Research
 
-- [Research index](https://syberlabs.io/research/): SyberLabs research on one page: three reports and notes on testing and running AI agents, each with its claim, date and source.
 - [Driftbench](https://syberlabs.io/research/driftbench/): Research note on Driftbench: a disagreement between a project’s documentation and its program becomes a task for an AI coding agent, graded by fixed rules. Revision 2: 25 tasks, 24 of them written by a task factory, and a grader that gave reward 1 to each reference fix and 0 to every scripted cheat. No agent has attempted a task yet.
 
 ## Company

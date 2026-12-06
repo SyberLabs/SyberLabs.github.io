@@ -107,11 +107,9 @@ const lineCard = () => `
         </figure>`;
 
 
-// The three reports on this site, in the research index's order (research/index.html).
+// The research on this site: Driftbench, built on Attest's verdict rules (research/driftbench/).
 const RESEARCH = [
   ['/research/driftbench/', 'Driftbench', 'A disagreement between a project’s documentation and its program becomes a task for an AI coding agent, graded by fixed rules.'],
-  ['/research/jev-execution/', 'GrokCell Execution', 'A Python and SQLite execution layer for AI agents: bounded operations, durable evidence, atomic acceptance and crash recovery.'],
-  ['/research/sybershoke/', 'Sybershoke', 'A deterministic fault-injection harness: seeded faults, invariants checked from a plain-text history, and shrinking to a small failing plan.'],
 ];
 
 export const renderHome = () => `${header('', { here: '/' })}

@@ -51,16 +51,16 @@
 /kev/* https://rise.syberlabs.io/ 301
 /plus https://rise.syberlabs.io/ 301
 /plus/* https://rise.syberlabs.io/ 301
-/vertical /research/ 301
-/vertical/* /research/ 301
+/vertical /research/driftbench/ 301
+/vertical/* /research/driftbench/ 301
 /approach / 301
 /approach/* / 301
 /satisfactions / 301
 /satisfactions/* / 301
 /fishtanks / 301
 /fishtanks/* / 301
-/research/decision-arena /research/ 301
-/research/decision-arena/* /research/ 301
+/research/decision-arena /research/driftbench/ 301
+/research/decision-arena/* /research/driftbench/ 301
 # Old RISE demo cuts that no page linked; the current film is on /rise-demo/.
 /rise-demo/rise-demo-20260926.mp4 /rise-demo/ 301
 /rise-demo/rise-demo-20260927.mp4 /rise-demo/ 301
@@ -96,3 +96,11 @@
 /overview/* / 301
 /media/demos/* / 301
 /media/lab/* / 301
+# December 5, 2026, sixth pass: the research index, Sybershoke and GrokCell Execution were cut; Driftbench is the
+# research page (CLAUDE.md, "December 5 cuts").
+/research /research/driftbench/ 301
+/research/ /research/driftbench/ 301
+/research/sybershoke /research/driftbench/ 301
+/research/sybershoke/* /research/driftbench/ 301
+/research/jev-execution /research/driftbench/ 301
+/research/jev-execution/* /research/driftbench/ 301
