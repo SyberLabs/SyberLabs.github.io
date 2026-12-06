@@ -2,7 +2,6 @@
 // and Add person (20), which replaced invites (RFC-0002 R3-4).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sha256Hex } from '../crypto.js';
 import { call, makeEnv, seedSession, signIn, stubFetch } from './helpers.js';
 
 const q = (db, sql, ...a) => db.sqlite.prepare(sql).get(...a);
@@ -12,7 +11,7 @@ test('people page: one list item per person (no table); readers get no actions; 
   const env = makeEnv();
   const admin = await signIn(env.DB, { roles: ['role_admin'], login: 'boss' });
   const reader = await signIn(env.DB, { perms: ['id:users.read'], login: '<b>reader</b>' });
-  let res = await call(env, '/admin/people', { cookie: reader.cookie });
+  const res = await call(env, '/admin/people', { cookie: reader.cookie });
   assert.equal(res.status, 200);
   let page = await res.text();
   assert.match(page, /boss/);

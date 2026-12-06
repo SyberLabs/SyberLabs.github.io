@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeEnv, seedUser, seedSession, stubFetch, ORIGIN, HOUR } from './helpers.js';
-import { b64urlDecode, b64urlEncode, stateKey, openJson, randomToken, sha256Hex, newId } from '../crypto.js';
+import { b64urlDecode, b64urlEncode, stateKey, openJson, randomToken, sha256Hex } from '../crypto.js';
 import { HttpError } from '../http.js';
 import { OAUTH_COOKIE, STATE_TTL_MS, sealState, openState, startLogin, callback } from '../oauth.js';
 

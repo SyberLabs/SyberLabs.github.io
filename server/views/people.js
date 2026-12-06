@@ -150,37 +150,38 @@ const ADD_COPY = {
   taken: who => `${who} already has a SyberLabs account.`,
 };
 
+/**
+ * The account field, read as a GitHub identity. Digits are an id (never looked up), anything else must be a
+ * username (looked up once); anything that is neither is refused without a fetch. A leading @ is dropped.
+ * @typedef {{ kind: 'found', subject: string, login: string | null } | { kind: 'refused', errors: Record<string, string> }} Account
+ * @returns {Promise<Account>}
+ */
+async function readAccount(ctx, account) {
+  const raw = account.replace(/^@/, '');
+  if (/^[0-9]+$/.test(raw)) {
+    if (!GITHUB_ID.test(raw)) return { kind: 'refused', errors: { account: ADD_COPY.format } };
+    // The confirm page re-posts the id with the login it showed, so confirming makes no second lookup.
+    const shown = ctx.form.get('login') || '';
+    return { kind: 'found', subject: raw, login: confirmed(ctx) && LOGIN_RE.test(shown) ? shown : null };
+  }
+  if (!LOGIN_RE.test(raw)) return { kind: 'refused', errors: { account: ADD_COPY.format } };
+  const found = await lookupLogin(raw);
+  if (found === 'missing') return { kind: 'refused', errors: { account: ADD_COPY.missing(raw) } };
+  if (!found) return { kind: 'refused', errors: { accountHtml: ADD_COPY.down(raw) } };
+  return { kind: 'found', subject: found.id, login: found.login };
+}
+
 export async function addPerson(ctx) {
   const { env, form, now, user } = ctx;
   const db = env.DB;
   const values = { account: (form.get('account') || '').trim(), role: (form.get('role') || '').trim() };
-  const errors = {};
-  const invalid = () => renderPeople(ctx, { status: 422, values, errors });
+  const invalid = errors => renderPeople(ctx, { status: 422, values, errors });
 
   const role = await roleById(db, values.role);
-  if (!role) { errors.role = 'Choose a role.'; return invalid(); }
-
-  // One field: digits are an id (never looked up), anything else must be a username (looked up once).
-  // Anything that is neither is refused without a fetch. A leading @ is dropped, as people paste it.
-  const raw = values.account.replace(/^@/, '');
-  let subject;
-  let login = null;
-  if (/^[0-9]+$/.test(raw)) {
-    if (!GITHUB_ID.test(raw)) { errors.account = ADD_COPY.format; return invalid(); }
-    subject = raw;
-    // The confirm page re-posts the id with the login it showed, so confirming makes no second lookup.
-    const shown = form.get('login') || '';
-    if (confirmed(ctx) && LOGIN_RE.test(shown)) login = shown;
-  } else if (LOGIN_RE.test(raw)) {
-    const found = await lookupLogin(raw);
-    if (found === 'missing') { errors.account = ADD_COPY.missing(raw); return invalid(); }
-    if (!found) { errors.accountHtml = ADD_COPY.down(raw); return invalid(); }
-    subject = found.id;
-    login = found.login;
-  } else {
-    errors.account = ADD_COPY.format;
-    return invalid();
-  }
+  if (!role) return invalid({ role: 'Choose a role.' });
+  const account = await readAccount(ctx, values.account);
+  if (account.kind === 'refused') return invalid(account.errors);
+  const { subject, login } = account;
   const who = login ? `@${login}` : `GitHub id ${subject}`;
 
   if (!confirmed(ctx)) {
@@ -210,8 +211,7 @@ export async function addPerson(ctx) {
     ]);
   } catch (err) {
     if (!/UNIQUE/.test(String(err && err.message))) throw err;
-    errors.account = ADD_COPY.taken(who);
-    return invalid();
+    return invalid({ account: ADD_COPY.taken(who) });
   }
   return done('added');
 }
