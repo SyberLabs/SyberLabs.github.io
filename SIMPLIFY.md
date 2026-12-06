@@ -13,9 +13,9 @@ Code LOC = `git ls-files '*.js' '*.mjs' '*.css' '*.py' '*.sh' | xargs cat | wc -
 
 | | Before (`eddaae1`) | After |
 |---|---|---|
-| Code LOC | 13,885 | 13,344 (-541, -3.9%) |
-| Code LOC excluding tests and `kit/` | 8,443 | 7,944 (-5.9%) |
-| Files counted | 99 | 97 |
+| Code LOC | 13,885 | 13,388 (-497, -3.6%) |
+| Code LOC excluding tests and `kit/` | 8,443 | 7,988 (-5.4%) |
+| Files counted | 99 | 98 |
 | Functions | 1,416 | 1,408 |
 | Decision points | 2,375 | 2,285 (-3.8%) |
 | Functions over CC 10 | 54 | 54 (the worst ones are split, see below) |
@@ -48,9 +48,9 @@ dependencies in `pnpm-lock.yaml`.
   - `kit/v2`: out of scope, and published at `/kit/v2/`.
   - The probe: CI and staff pages use it.
   - `scripts/stamp.mjs`, `site-chrome.mjs` and `og-cards.mjs`: each has one job.
-- **One-off scripts**: deleted.
-  - `scripts/changes-import.mjs` and its test.
-  - `scripts/brand-recolor.py`.
+- **One-off scripts**: `scripts/changes-import.mjs` and its test, deleted. `scripts/brand-recolor.py` is kept: it is
+  the repository's only Python file, and the code scanning default setup's Python analysis fails when there is none.
+  Deleting it needs Python taken off that setup's languages first (an owner setting, 44 lines).
 - **CSS no page or view uses**: deleted from 8 stylesheets. `research/driftbench/report.css` now holds only
   the rules its page uses.
 
