@@ -15,7 +15,7 @@
 // where the letters of SyberLabs form, behind contact. With the Menu's attractor field they are the site's three
 // pieces of art; each is computed in the browser and holds still with reduced motion.
 import { header, footer, projectRow } from '../../projects/project-template.js';
-import { CONSULT, CONTACT, EMAIL, projects } from '../../projects/site-data.js';
+import { CONSULT, CONTACT, EMAIL, agentProjects, projects } from '../../projects/site-data.js';
 
 const esc = value => String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -33,12 +33,12 @@ function recordedRun(p) {
     const accepted = c.accept === 'succeeded', denied = typeof c.accept === 'string' && c.accept.startsWith('denied');
     if (!c.candidate || !checked || (!accepted && !denied)) return null;
     const claimed = c.claimed ? `Tests ${esc(c.claimed.tests)}, confidence ${esc(c.claimed.confidence)}` : 'No claim in the record';
-    const after = accepted ? 'One branch updated, after SyberWork confirmed it had not moved' : 'Nothing changed';
+    const after = accepted ? 'One branch updated' : 'Nothing changed';
     return `
         <li class="run-flow ${accepted ? 'is-accepted' : 'is-rejected'}">
           <span class="run-flow__id">${esc(c.candidate)}</span>
-          <span class="run-flow__step"><small>The model claimed</small>${claimed}</span>
-          <span class="run-flow__step is-check"><small>SyberWork ran the checks</small>${checked}</span>
+          <span class="run-flow__step"><small>Reported tests</small>${claimed}</span>
+          <span class="run-flow__step is-check"><small>Independent check</small>${checked}</span>
           <span class="run-flow__step is-outcome"><small>${accepted ? 'Accepted' : 'Rejected'}</small>${after}</span>
         </li>`;
   });
@@ -67,13 +67,13 @@ const FOUND = [
 const attestFigure = () => `
       <figure class="home-attest">
         <figcaption>
-          <h3>Outdated text Attest found.</h3>
-          <p>At Kane CLI Hack Day on 24 October 2026, Attest proved 9 documents across 23 turns, with 31 browser claims proven by Kane, each with a screenshot. <a href="/projects/attest/">Attest</a></p>
+          <h3>Labels Attest flagged</h3>
+          <p>Two labels changed after the docs were written. <a href="/projects/attest/">Attest</a></p>
         </figcaption>
         <ul class="attest-found">${FOUND.map(([where, said, now]) => `
           <li><span class="attest-found__where">${esc(where)}</span><span class="attest-found__diff"><del><span>The docs said</span>${esc(said)}</del><ins><span>The product shows</span>${esc(now)}</ins></span></li>`).join('')}
         </ul>
-        <p class="attest-marks"><span>Each step comes back marked</span>${MARKS.map(([k, name]) => `<span class="attest-mark is-${k}">${name}</span>`).join('')}</p>
+        <p class="attest-marks"><span>Verdicts</span>${MARKS.map(([k, name]) => `<span class="attest-mark is-${k}">${name}</span>`).join('')}</p>
       </figure>`;
 
 // The Line (src/visuals/line.js, src/home/line.js), in a card. A model, drawn as a small network, proposes changes; each goes down the
@@ -102,14 +102,14 @@ const lineCard = () => `
           <figcaption>
             <p class="home-line__state" data-line-state role="status"></p>
             <ul class="home-line__key" aria-label="What the colours mean">${KEY.map(([kind, what]) => `<li><i class="is-${kind}" aria-hidden="true"></i>${what}</li>`).join('')}</ul>
-            <p class="home-line__note">The picture is an illustration with invented changes, drawn in your browser.</p>
+            <p class="home-line__note">Simulation with sample changes.</p>
           </figcaption>
         </figure>`;
 
 
 // The research on this site: Driftbench, built on Attest's verdict rules (research/driftbench/).
 const RESEARCH = [
-  ['/research/driftbench/', 'Driftbench', 'A disagreement between a project’s documentation and its program becomes a task for an AI coding agent, graded by fixed rules.'],
+  ['/research/driftbench/', 'Driftbench', '25 tasks ask a coding agent to make a program match its documentation.'],
 ];
 
 export const renderHome = () => `${header('', { here: '/' })}
@@ -117,15 +117,10 @@ export const renderHome = () => `${header('', { here: '/' })}
   <section class="home-intro sy-wrap" aria-labelledby="home-title">
     <div class="home-intro__copy">
       <h1 id="home-title">SyberLabs makes software that checks AI&rsquo;s work.</h1>
-      <p class="home-lede">SyberWork tests every code change an AI agent proposes, and a person approves it. Attest runs every step in your docs against the running app. We also build agent systems for clients.</p>
-      <p class="home-actions"><a class="sy-btn sy-btn--solid" href="${CONSULT}">Book a consultation</a><a class="home-more" href="/factory/">How SyberWork handles a code change</a></p>
+      <p class="home-lede">SyberWork tests code before you approve it. Attest checks whether your docs still work.</p>
+      <p class="home-actions"><a class="sy-btn sy-btn--solid" href="${CONSULT}">Book a consultation</a></p>
     </div>
     <canvas class="home-elan" data-visual="elan" role="img" aria-label="Elan: loose dots dock one by one into a branching figure in which each finished strand forks into two. Press it for the next form."></canvas>
-  </section>
-
-  <section id="how" class="home-part sy-wrap" aria-labelledby="how-title">
-    <h2 id="how-title">How SyberWork handles a change</h2>
-    <p>Press Approve to publish a change that passed its checks. <a href="/factory/">The six steps in detail</a></p>${lineCard()}
   </section>
 
   <section id="products" class="home-part sy-wrap" aria-labelledby="products-title">
@@ -133,11 +128,23 @@ export const renderHome = () => `${header('', { here: '/' })}
     <ul class="sy-project-rows">${projects.map(p => projectRow(p, { intro: false })).join('')}</ul>
   </section>
 
+  <section id="how" class="home-part sy-wrap" aria-labelledby="how-title">
+    <h2 id="how-title">How SyberWork handles a change</h2>
+    <p>Select Approve to publish a tested change. <a href="/factory/">The six steps in detail</a></p>${lineCard()}
+  </section>
+
   <section id="proof" class="home-part sy-wrap" aria-labelledby="proof-title">
-    <h2 id="proof-title">What the products found</h2>
+    <h2 id="proof-title">Test results</h2>
     <div class="home-proof">${recordedRun(projects.find(p => p.slug === 'syberwork'))}${attestFigure()}
     </div>
-    <p id="partners" class="home-note"><b>Design partnership: GitHits.</b> A Python client and a Claude Code integration for GitHits code search, both built through SyberWork. They were tested against a local stand-in for the API, so we claim no live usage or savings. <a href="/services/#partnerships">Design partnerships</a></p>
+    <p id="partners" class="home-note"><b>GitHits.</b> We built a Python client and a Claude Code integration for its code search. Tests used a local API fixture. Live impact is unmeasured. <a href="/services/#partnerships">Design partnerships</a></p>
+  </section>
+
+  <section id="agent-projects" class="home-part sy-wrap" aria-labelledby="agent-projects-title">
+    <h2 id="agent-projects-title">Agent projects</h2>
+    <ul class="home-list">${agentProjects.map(([name, description]) => `
+      <li><strong>${esc(name)}</strong><span>${esc(description)}</span></li>`).join('')}
+    </ul>
   </section>
 
   <section id="research" class="home-part sy-wrap" aria-labelledby="research-title">
@@ -150,7 +157,7 @@ export const renderHome = () => `${header('', { here: '/' })}
   <section id="contact" class="home-contact" aria-labelledby="contact-title">
     <div class="home-contact__field"><canvas data-visual="field" role="img" aria-label="A field of coupled oscillators falls into step. The letters of SyberLabs appear as the strokes that stay a quarter turn out of phase."></canvas></div>
     <div class="home-contact__copy sy-wrap">
-      <h2 id="contact-title">Tell us what you are building.</h2>
+      <h2 id="contact-title">Work with SyberLabs</h2>
       <p class="home-actions"><a class="sy-btn sy-btn--line" href="${CONSULT}">Book a consultation</a><a class="home-more" href="${CONTACT}">${EMAIL}</a></p>
     </div>
   </section>

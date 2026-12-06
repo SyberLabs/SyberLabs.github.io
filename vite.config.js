@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { defineConfig, transformWithEsbuild } from 'vite';
+import { defineConfig, normalizePath, transformWithEsbuild } from 'vite';
 
 // What this build makes:
 //   /index.html     the homepage. Its markup is src/home/page.js, written into index.html here, at build time and in
@@ -50,7 +50,7 @@ function homepage() {
       order: 'post',
       async handler(html, ctx) {
         // `pnpm dev` also serves the hand-written pages through here; only the homepage has a marker.
-        const page = RENDERED.find(p => p.html === ctx.filename);
+        const page = RENDERED.find(p => normalizePath(p.html) === normalizePath(ctx.filename));
         if (!page) return html;
         if (!html.includes(page.marker)) throw new Error(`${ctx.path} has no ${page.marker} marker`);
         const rendered = server ? await server.ssrLoadModule(page.module) : await import(new URL(`.${page.module}`, import.meta.url).href);

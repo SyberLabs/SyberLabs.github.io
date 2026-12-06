@@ -16,15 +16,6 @@ body.syber-factory { background:var(--sy-ink); }
 .factory-links .sy-btn { min-height:44px; padding:0 20px; border-radius:2px; font-size:14px; }
 .factory-links a:not(.sy-btn) { display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:15px; }
 
-.factory-note { max-width:60ch; margin:0 0 30px; font-size:16px; line-height:1.6; }
-.factory-line { display:grid; margin:0; padding:0; list-style:none; }
-.factory-line li { display:grid; grid-template-columns:64px 1fr; gap:20px; padding:26px 0; border-top:1px solid var(--sy-rule); }
-.factory-line li:first-child { border-top:0; }
-.factory-line__n { color:var(--sy-ice); font:400 13px/1.9 var(--sy-mono); }
-.factory-line p { max-width:66ch; margin:10px 0 0; font-size:16px; line-height:1.65; }
-.factory-line .factory-never { position:relative; padding-left:16px; font-size:14px; color:var(--sy-dim); }
-.factory-line .factory-never::before { content:""; position:absolute; left:0; top:.6em; width:6px; height:6px; border:1px solid var(--sy-dim); border-radius:50%; }
-
 .factory-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 56px; margin:26px 0 0; }
 .factory-grid dt { color:var(--sy-vellum); font:500 19px/1.3 var(--sy-sans); }
 .factory-grid dd { margin:10px 0 0; color:var(--sy-mist); font-size:15px; line-height:1.65; }
@@ -40,7 +31,6 @@ body.syber-factory { background:var(--sy-ink); }
 @media (max-width:800px) {
   .factory section { padding-block:52px; }
   .factory-grid { grid-template-columns:1fr; }
-  .factory-line li { grid-template-columns:40px 1fr; gap:12px; }
 }
 
 /* The six steps as one line (index.html, .factory-map): who acts at each step. Blue is SyberWork, orange the model's

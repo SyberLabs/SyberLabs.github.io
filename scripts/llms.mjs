@@ -12,7 +12,7 @@ import { dirname, resolve } from 'node:path';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://syberlabs.io';
 const dataFile = resolve(root, 'projects/site-data.js');
-const { projects, siteMap } = await import(pathToFileURL(dataFile).href);
+const { projects, siteMap, agentProjects } = await import(pathToFileURL(dataFile).href);
 
 const abs = href => (href.startsWith('/') ? ORIGIN + href : href);
 const decode = s => s.replace(/&(amp|lt|gt|quot|#39|apos);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'" }[e]));
@@ -30,10 +30,6 @@ async function describe(href) {
   const meta = (await readFile(file, 'utf8')).match(/<meta name="description" content="([^"]*)"/);
   return meta ? decode(meta[1]) : null;
 }
-
-// The evidence vocabulary, from the header comment of site-data.js.
-const header = (await readFile(dataFile, 'utf8')).match(/^(?:\/\/.*\n)+/)[0].replace(/^\/\/ ?/gm, '').replace(/\s*\n\s*/g, ' ');
-const discipline = header.slice(header.indexOf('Every project claim')).trim();
 
 const homeDescription = await describe('/');
 const source = p => p.facts.find(([k]) => k === 'Source')?.[1]?.href;
@@ -98,24 +94,9 @@ const head = [
   '# SyberLabs',
   `> ${homeDescription}`,
   readmeNote,
-  'This file is generated from the site’s own data (projects/site-data.js in github.com/SyberLabs/SyberLabs.github.io) by scripts/llms.mjs. '
-    + `Each project line carries a "Reflects" stamp: the repository commit and date its claims were checked against. ${discipline}`,
+  `Product details reflect the repository revisions listed below. See the [full text](${ORIGIN}/llms-full.txt) for test results and limits.`,
 ].filter(Boolean).join('\n\n');
 
-const whenTo = [
-  '## When to use this file',
-  '',
-  '- Use it to learn what SyberLabs is, which projects exist, what state each one has reached, and where its page, source and live app are.',
-  '- Use the "Reflects" commit as the version to read: for code-level questions, read the source repository at that commit (for example with a code index such as GitHits, where the repository is public).',
-  '- Quote the evidence lines as written. A project that is implemented or tested is not thereby deployed or measured, and "not yet" lines are part of the claim.',
-  `- Read the [full text](${ORIGIN}/llms-full.txt) for every field each project page shows, including demo captions and run output.`,
-  '',
-  '## When not to use this file',
-  '',
-  '- Do not treat it as newer than the Reflects stamp. If a repository has moved on, the repository is the authority for code and this file for what the site claims.',
-  '- Do not infer capabilities, users, metrics or deployments that are not stated here; the site states its limits on purpose.',
-  '- It describes a website. It is not an API, SDK or package, and it carries no credentials. Never send keys or private data to the contact address.',
-].join('\n');
 
 const kitSections = 'Sections: ' + [...(await readFile(resolve(root, 'kit/v2/README.md'), 'utf8')).matchAll(/^## (.*)$/gm)].map(m => m[1]).join(', ');
 
@@ -128,6 +109,7 @@ async function tail() {
     if (d) how.push(`- [${item?.label ?? href}](${abs(href)}): ${d}`);
   }
   return [
+    `## Agent projects\n\n${agentProjects.map(([name, description]) => `- ${name}: ${description}`).join('\n')}`,
     // A group whose links are all listed elsewhere (the products, listed above) gets no empty heading.
     ...(await Promise.all(siteMap.map(async group => [group.title, await linkList(group.items)])))
       .filter(([, links]) => links.length).map(([title, links]) => `## ${title}\n\n${links.join('\n')}`),
@@ -139,8 +121,8 @@ async function tail() {
 
 const rest = await tail();
 const outputs = {
-  'llms.txt': [head, whenTo, `## Products\n\n${projects.map(projectSummary).join('\n')}`, rest].join('\n\n') + '\n',
-  'llms-full.txt': [head, whenTo, '# Products', ...projects.map(projectFull), rest].join('\n\n') + '\n',
+  'llms.txt': [head, `## Products\n\n${projects.map(projectSummary).join('\n')}`, rest].join('\n\n') + '\n',
+  'llms-full.txt': [head, '# Products', ...projects.map(projectFull), rest].join('\n\n') + '\n',
 };
 
 const check = process.argv.includes('--check');

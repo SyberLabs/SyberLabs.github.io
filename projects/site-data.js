@@ -33,7 +33,7 @@ export const FOUNDER = {
 // for any address under them. A page that links to one says so with PRIVATE_NOTE, and a product whose repository is
 // here does not call itself public source or offer View source (scripts/qa.mjs fails the build on both; CLAUDE.md,
 // "Sources a reader can open"). Take a name off this list on the day its repository is made public.
-export const PRIVATE_REPOS = ['attest'];
+export const PRIVATE_REPOS = ['attest', 'syber', 'bus', 'botforce'];
 export const PRIVATE_NOTE = 'Private repository; authorized access required.';
 
 // The header row: products, research, services, the founder and one direct contact action. Products is the
@@ -58,33 +58,38 @@ export const footerLinks = [
   { label: 'Staff sign in', href: '/admin/' },
 ];
 
+export const agentProjects = [
+  ['Syber', 'Answers questions about our repositories and turns coding requests into tested pull requests for review.'],
+  ['Bus', 'A draft protocol for agents to hand off tasks through GitHub issues and comments.'],
+  ['Botforce', 'A local app where you assign work to specialist bots, chat with them together and inspect their tool calls.'],
+];
+
 export const projects = [
   {
     slug: 'syberwork', number: '01', name: 'SyberWork', category: 'Software factory', accent: '#0297de',
     reflects: 'SyberLabs/SyberWork@208eaf6 · verified 2026-10-05',
     pageTitle: 'SyberWork: Tests Every AI-Written Code Change',
     headline: 'Tests every AI-written code change before a person approves it.',
-    intro: 'SyberWork is an open-source Python runtime for AI agents that write, test and repair code. It runs the checks on every change itself. Rules define the allowed steps, a named person approves the work, and a hash-chained log records what was proposed, checked, approved and done.',
+    intro: 'An open-source Python runtime. Agents propose Git commits. SyberWork tests each commit, records the result and waits for a named reviewer to accept it.',
     status: { kind: 'wip', label: 'Work in progress' },
     primary: { label: 'View source', href: 'https://github.com/SyberLabs/SyberWork', external: true },
     secondary: { label: 'Discuss a pilot', href: CONSULT_PILOT },
     ghost: { label: 'Build Thread in ten minutes', href: 'https://github.com/SyberLabs/SyberWork/blob/main/docs/BUILD_THREAD.md' },
     use: { title: 'Build Thread: review one code change', note: 'Python 3.11+ and git. No account, no model and no network required.',
       steps: [
-        ['01 / init', 'Name your checks', 'syberlabs init writes a contract into .syberlabs/ and guesses the test command. When it cannot, it writes a check that fails until you name one, so an unchecked change never looks accepted.'],
-        ['02 / propose', 'Keep proposed edits separate', 'Your edit, a coding tool’s edit, or an automated search result is saved as a separate Git commit for review. It does not change your working files.'],
-        ['03 / accept and publish', 'Accept the change, then choose what to publish', 'Accept updates one branch only if it still points to the expected commit. Pushing code, opening a pull request and publishing each require a separate allowed action, with duplicate prevention and recovery checks.'],
+        ['01 / init', 'Name your checks', 'syberlabs init detects your test command. If detection fails, you must supply a check before a change can pass.'],
+        ['02 / propose', 'Keep proposed edits separate', 'Save the proposed edit as a Git commit. Your working files stay untouched.'],
+        ['03 / accept and publish', 'Accept the change, then choose what to publish', 'Acceptance moves one branch if its starting commit still matches. Pushing, opening a pull request and publishing each need separate permission.'],
       ] },
-    run: { title: 'The change claimed its tests passed. SyberWork ran them and they failed.',
-      note: 'The repository’s own Build Thread example, run on 2026-10-05 from SyberWork@208eaf6 with Python 3.11 and git. No model, no network.',
+    run: { title: 'SyberWork rejected a patch that claimed to pass.',
+      note: 'Build Thread example, 5 October 2026. Python 3.11 and Git, offline, without a model.',
       command: 'PYTHONPATH=. python examples/build_thread.py',
       output: '{\n  "context": ["tests/test_report.py:1-7", "src/report.py:1-2"],\n  "model": {\n    "candidate": "c1",\n    "claimed": { "tests": "passed", "confidence": 0.97 },\n    "verdict": "candidate_check_failed:tests",\n    "accept": "denied:candidate_check_failed:tests"\n  },\n  "patch": {\n    "candidate": "c2",\n    "verdict": "all_checks_passed",\n    "accept": "succeeded",\n    "branch": "refs/heads/syberlabs/e643ed26",\n    "commit": "7c606ae8f44f3f999c010799e1d2fdcee1166011"\n  },\n  "working_tree_and_main_untouched": true,\n  "resumed": { "status": "complete", "accepted": "c2", "events": 18, "chain_valid": true },\n  "replay_under_v2": ["candidate_check_missing:lint", "candidate_check_missing:lint"]\n}\nbuild-thread complete',
-      caption: 'c1 claimed its tests passed with 0.97 confidence; SyberWork ran them on its exact files, they failed, and c1 was rejected. c2 passed every check and was accepted. Replaying the 18-event history with a new lint check rejects both.' },
+      caption: 'SyberWork rejected c1 and accepted c2. Adding a required lint check on replay disqualified both.' },
     evidence: [
       ['tested', 'Twenty-three golden conformance traces, a clean-install release gate and CI green on CPython 3.11 to 3.13.'],
       ['measured', 'On one development machine with the default SQLite sync: explain.allowed median 3.8 µs, complete_case median 37.4 ms, chain verification of 501 events median 10.2 ms.'],
-      ['implemented', 'The included procurement case runs end to end against a separate reference system, with a real order POST under an idempotency key and manager sign-off.'],
-      ['not yet', 'The service binds to loopback and has no deployment beyond one machine. No outside project consumes the SDK. The model-versus-patch benchmark has had one pilot against a real model, on three fixtures that proved too easy; it has no general result yet.'],
+      ['not yet', 'Runs on one machine. No outside project used the SDK at the recorded revision. The three-fixture pilot was too small to compare models and patches.'],
     ],
     facts: [
       ['Stage', 'Open-source runtime and SDK, version 0.1.0, wheel verified'],
@@ -98,22 +103,22 @@ export const projects = [
     reflects: 'SyberLabs/attest@274b8e7 · verified 2026-11-05',
     pageTitle: 'Attest: Runs Every Step in Your Docs',
     headline: 'Runs every step in your docs and marks the ones that fail.',
-    intro: 'Give Attest a README, a quickstart, an AI assistant’s how-to answer or a product spec. It runs every step against the running app: commands in a scratch directory, browser steps in Chrome. It returns the document with each step marked proven, stale, broken, unverifiable or skipped, and the evidence for each mark.',
+    intro: 'Attest runs shell commands and browser steps from a README or spec. It marks each step proven, stale, broken, unverifiable or skipped and shows the evidence.',
     status: { kind: 'wip', label: 'Private source · early' },
     primary: { label: 'Discuss a pilot', href: CONSULT_PILOT },
     secondary: { label: 'What the pilot covers', href: '/services/#attest-pilot' },
     use: { title: 'Four ways to use it', note: 'Python 3.11 or newer. Browser steps use Kane CLI, TestMu’s browser agent.',
       steps: [
-        ['01 / Prove', 'Test a doc', 'Run attest prove on a Markdown document. Shell steps run in a scratch directory and browser steps run in Chrome. The result is one page with a badge on every claim.'],
-        ['02 / Repair', 'Fix an outdated doc', 'When a description is out of date, an agent writes a patch that changes only the doc, in a temporary checkout. The browser check runs again before the patch is applied.'],
-        ['03 / Protect', 'Protect required behaviour', 'A policy file marks statements the product must satisfy. Attest will not edit those to make a check pass. It writes an implementation handoff instead.'],
-        ['04 / Spec', 'Build to a spec', 'In spec mode a failing claim becomes a ticket. An agent implements it in a copy of the app, never the original, and the browser checks the copy. Applying the change needs a person’s approval.'],
+        ['01 / Prove', 'Test a doc', 'Run attest prove on Markdown. Commands run in a scratch directory and browser steps run in Chrome.'],
+        ['02 / Repair', 'Fix an outdated doc', 'An agent patches the document in a temporary checkout. Attest reruns the browser check before applying the patch.'],
+        ['03 / Protect', 'Protect required behaviour', 'Mark required behaviour in a policy file. If the app breaks a promise, Attest flags the code for repair.'],
+        ['04 / Spec', 'Build to a spec', 'A failed check creates a ticket. An agent edits a copy of the app. A person approves the tested change.'],
       ] },
     evidence: [
-      ['measured', 'At Kane CLI Hack Day in San Francisco on 24 October 2026, Attest proved 9 documents across 23 turns, with 31 browser claims proven by Kane, each with a screenshot.'],
-      ['measured', 'Outdated text it found that day: Vite’s starter page now reads “Get started”, not “Vite + React”, and GitHub’s “Security & analysis” is now “Advanced Security”.'],
+      ['measured', 'At Kane CLI Hack Day on 24 October 2026, Kane verified 31 browser claims with screenshots across 9 documents and 23 turns.'],
+      ['measured', 'Two stale labels were Vite’s “Vite + React” and GitHub’s “Security & analysis”.'],
       ['tested', 'Unit tests and red-team cases cover forged approvals, attempts to weaken a protected promise and path-escape attacks on the apply step.'],
-      ['not yet', 'There is no hosted service. Attest runs locally as a command-line tool, and its repository is private, so running it yourself needs access to the repository. Shell steps run directly on your machine, with no sandbox. No outside team runs it in production yet.'],
+      ['not yet', 'Private local CLI. Shell commands run on your machine without a sandbox. No outside production use at the recorded revision.'],
     ],
     facts: [
       ['Stage', 'Command-line tool, version 0.1.0'],
@@ -134,13 +139,13 @@ export const siteMap = [
     { label: 'The factory', note: 'How SyberWork handles one code change', href: '/factory/' },
   ] },
   { title: 'Research', items: [
-    { label: 'Driftbench', note: 'Documentation drift as tasks for coding agents: 25 tasks, one grader', href: '/research/driftbench/' },
+    { label: 'Driftbench', note: '25 documentation repair tasks', href: '/research/driftbench/' },
   ] },
   { title: 'Company', items: [
-    { label: 'Consulting and partnerships', note: 'Services, engagement steps and pilots', href: '/services/' },
+    { label: 'Consulting and partnerships', note: 'Builds, pilots and terms', href: '/services/' },
     { label: FOUNDER.name, note: `${FOUNDER.role}. Credits for his projects`, href: FOUNDER.href },
     { label: 'Email', note: EMAIL, href: CONTACT },
-    { label: 'Privacy', note: 'Data and contact policy', href: '/privacy/' },
+    { label: 'Privacy', note: 'Data collection and retention', href: '/privacy/' },
   ] },
 ];
 
