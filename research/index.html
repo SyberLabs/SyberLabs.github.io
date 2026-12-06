@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#02070a">
   <title>Research Index | SyberLabs Research</title>
-  <meta name="description" content="SyberLabs research on one page: three reports and notes on testing and running AI agents. Each card states the claim, the evidence state it has reached, what it does not establish, the date and the source.">
+  <meta name="description" content="SyberLabs research on one page: three reports and notes on testing and running AI agents, each with its claim, date and source.">
   <link rel="canonical" href="https://syberlabs.io/research/">
   <link rel="icon" href="/favicon-32x32.png?v=prism" type="image/png" sizes="32x32">
   <link rel="preload" href="/fonts/v1/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/syberlabs.css">
   <link rel="stylesheet" href="research.css?v=20261030">
   <meta property="og:title" content="Research Index | SyberLabs Research">
-  <meta property="og:description" content="Three SyberLabs reports on testing and running AI agents. Each card states the claim, its evidence state, what it does not establish, the date and the source.">
+  <meta property="og:description" content="Three SyberLabs reports on testing and running AI agents, each with its claim, date and source.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://syberlabs.io/research/">
   <meta property="og:image" content="https://syberlabs.io/og/research.png?v=20261205">
@@ -38,19 +38,8 @@
     <nav class="sy-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SyberLabs</a></li><li><span aria-current="page">Research</span></li></ol></nav>
     <div class="meta"><span>RESEARCH INDEX</span><span>5 DECEMBER 2026</span></div>
     <h1>Research.</h1>
-    <p class="dek">Three reports on testing and running AI agents, each with its sources, date and known limits.</p>
+    <p class="dek">Three reports on testing and running AI agents. Each report states what it establishes, what it does not, and its sources.</p>
   </section>
-
-  <div class="status" role="note" aria-label="How evidence states are read">
-    <strong>HOW TO READ A CARD</strong>
-    <ul class="legend">
-      <li class="is-implemented"><i aria-hidden="true"></i><span><b>Implemented</b> the behaviour exists in code</span></li>
-      <li class="is-tested"><i aria-hidden="true"></i><span><b>Tested</b> a named test exercises it</span></li>
-      <li class="is-measured"><i aria-hidden="true"></i><span><b>Measured</b> numbers exist under stated conditions</span></li>
-      <li class="is-deployed"><i aria-hidden="true"></i><span><b>Deployed</b> it runs where people can reach it</span></li>
-      <li class="is-not-yet"><i aria-hidden="true"></i><span><b>Not yet</b> named, and still missing</span></li>
-    </ul>
-  </div>
 
   <div class="layout">
     <div class="cards">
@@ -66,13 +55,6 @@
             <p class="claim">A repository whose documentation and program disagree becomes a task for an AI coding agent, graded by fixed rules with a reward of 1 or 0. Revision 2 has 25 tasks, a grader built on Attest’s verdict rules, a gate every task must pass before it is used, and a task factory that wrote 24 of the tasks.</p>
           </div>
           <dl class="facts">
-            <div><dt>Status</dt><dd><ul class="states">
-              <li class="is-measured"><i aria-hidden="true"></i><span><b>Measured</b> the gate on 25 tasks: each reference fix earned reward 1, each untouched repository and every scripted cheat earned 0, the same record on each of three runs.</span></li>
-              <li class="is-tested"><i aria-hidden="true"></i><span><b>Tested</b> 60 tests; thirteen defects planted by hand in the grader and the sandbox, one at a time, were each caught; a second run of the factory wrote the same 24 tasks, byte for byte.</span></li>
-              <li class="is-not-yet"><i aria-hidden="true"></i><span><b>Not yet</b> an attempt by an AI agent, tasks from larger projects, a task where the documentation should change, browser steps.</span></li>
-            </ul></dd></div>
-            <div><dt>Establishes</dt><dd>On 25 synthetic tasks, the grader pays nothing for six kinds of dishonest fix, including one that Attest’s own shell rule marks proven and one that earns the reward when isolation is switched off. A program can write such tasks and vet them with no person in the loop.</dd></div>
-            <div><dt>Does not establish</dt><dd>Anything about an agent, a model or a harness; that a cheat nobody wrote would fail; that the tasks are hard.</dd></div>
             <div><dt>Date</dt><dd>2 December 2026 · revision 2</dd></div>
             <div><dt>Source</dt><dd><a href="/research/driftbench/">Read the note</a> · implementation in pull requests 81 and 82 of SyberLabs/attest, a private repository (authorized access required)</dd></div>
           </dl>
@@ -85,13 +67,6 @@
             <p class="claim">After an AI model chooses an action, the application still has to enforce permissions and budgets, check the result and recover from crashes. The report defines a small contract for that work (read, decide, call, check, admit, yield) and tests a Python and SQLite prototype of it.</p>
           </div>
           <dl class="facts">
-            <div><dt>Status</dt><dd><ul class="states">
-              <li class="is-implemented"><i aria-hidden="true"></i><span><b>Implemented</b> a single-machine Python prototype with optional SQLite persistence and two offline fixtures.</span></li>
-              <li class="is-tested"><i aria-hidden="true"></i><span><b>Tested</b> 87 passing regression tests and process-kill experiments: fresh-process replay, death during a callback, death around admission.</span></li>
-              <li class="is-not-yet"><i aria-hidden="true"></i><span><b>Not yet</b> live provider calls, verifier isolation, a task-quality or cost benchmark.</span></li>
-            </ul></dd></div>
-            <div><dt>Establishes</dt><dd>Specific recovery behaviour across process exit for two offline fixtures: a restart replays a completed step without another callback, and an interrupted step is not resent under the same identity.</dd></div>
-            <div><dt>Does not establish</dt><dd>Live-provider quality, security isolation (the verifier is trusted application code), exactly-once for remote effects, power-loss recovery, or any live success rate, latency or cost per accepted result.</dd></div>
             <div><dt>Date</dt><dd>26 September 2026 · revision 1</dd></div>
             <div><dt>Source</dt><dd><a href="/research/jev-execution/">Read the report</a> · implementation in SyberLabs/grokcell-execution, a private repository (authorized access required)</dd></div>
           </dl>
@@ -104,14 +79,6 @@
             <p class="claim">A deterministic fault-injection harness: a seed gives a fault plan, the system’s run is recorded as a plain-text history, invariants judge the history alone, and a shrinker reduces a failing plan to the faults that matter. Revision 2 runs the real RISE Worker source against recorded Jev answers.</p>
           </div>
           <dl class="facts">
-            <div><dt>Status</dt><dd><ul class="states">
-              <li class="is-measured"><i aria-hidden="true"></i><span><b>Measured</b> Week 0 reference simulator: 43 passing tests, 4 of 4 seeded bugs caught, 0 failing runs for the correct implementation over 2,000 seeds per campaign.</span></li>
-              <li class="is-tested"><i aria-hidden="true"></i><span><b>Tested</b> the Jev/Kev workspace: 89 tests after an eleven-finding red-team review, each fix with a regression test that failed on the old code.</span></li>
-              <li class="is-measured"><i aria-hidden="true"></i><span><b>Measured</b> the RISE Worker source on 39 recorded production Jev answers: 10 predictions written before the first run, 1 refuted; a keyword override that sends “drift off to sleep” to 300 words per minute and a missing provider fallback, both found with replayable seeds.</span></li>
-              <li class="is-not-yet"><i aria-hidden="true"></i><span><b>Not yet</b> a live system; Kev; the Week 0 repository is unpublished.</span></li>
-            </ul></dd></div>
-            <div><dt>Establishes</dt><dd>The harness catches the seeded bugs it was built to catch, and one real system’s source misbehaves in two replayable ways on recorded answers. The override fix is merged in RISE (SyberLabs/RISE#306).</dd></div>
-            <div><dt>Does not establish</dt><dd>Failure rates: the decision-path counts are set by assumed traffic, fault windows and latencies, so only caught versus not caught survives. Anything about Kev, since no recorded Kev answers exist. The live RISE service: Redis and Neon were stand-ins and time was virtual. The sound-loudness rank is the adapter’s interpretation, not RISE’s.</dd></div>
             <div><dt>Date</dt><dd>29 September 2026 · revision 2</dd></div>
             <div><dt>Source</dt><dd><a href="/research/sybershoke/">Read the note</a> · <a href="https://github.com/SyberLabs/sybershoke" rel="noopener">SyberLabs/sybershoke</a> at 45956fe (REPORT.md, docs/REDTEAM.md, docs/ADAPTER-RISE.md)</dd></div>
           </dl>
