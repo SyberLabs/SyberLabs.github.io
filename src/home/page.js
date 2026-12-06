@@ -132,7 +132,7 @@ export const renderHome = () => `${header('', { here: '/' })}
 
   <section id="products" class="home-part sy-wrap" aria-labelledby="products-title">
     <h2 id="products-title">Products</h2>
-    <ul class="sy-project-rows">${projects.map(p => projectRow(p)).join('')}</ul>
+    <ul class="sy-project-rows">${projects.map(p => projectRow(p, { intro: false })).join('')}</ul>
   </section>
 
   <section id="proof" class="home-part sy-wrap" aria-labelledby="proof-title">

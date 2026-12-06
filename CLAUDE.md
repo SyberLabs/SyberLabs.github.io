@@ -293,6 +293,13 @@ the services page's repeated privacy sentences and an eyebrow over its own headi
 counter, contents sidebar, section label and provenance section; and the homepage's restatement of the hero above the
 Line.
 
+A third pass the same evening ("MORE DE SLOPPIFICATION NOW") cut: the homepage product rows' intro and technology line
+(each row is the name, category, headline and status; the product page carries the rest); the research index's
+Status, Establishes and Does-not-establish rows and its legend (each card is the claim, date and source; the report
+carries the rest); on the reports, the numbered section labels, the numbers in the contents, the byline under the
+hero, Sybershoke's changelog section ("What revision 2 adds") and the plans sections ("Next steps") of Sybershoke and
+GrokCell Execution. Driftbench keeps its agenda ("Driftbench").
+
 ## Wording
 
 Every line of public copy states a fact a reader can check or act on. Before
@@ -391,7 +398,7 @@ footer and, in this order:
   form.
 - How SyberWork handles a change (`#how`): the Line in its card (below).
 - Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
-  (`projectRow` in `projects/project-template.js`): name, category, headline, intro, technology and status.
+  (`projectRow` in `projects/project-template.js`, `intro: false`): name, category, headline and status.
 - What the products found (`#proof`): SyberWork's recorded run drawn as two flows, one per proposed change (what the
   model claimed, what SyberWork's checks found, accepted or rejected), read from `run` in `projects/site-data.js` so
   the picture and the product page cannot disagree; then Attest's outdated text from Kane CLI Hack Day (what the docs
