@@ -310,6 +310,11 @@ abstract, first task and grader sections (its agenda stays), and GrokCell Execut
 sections. The founder's page and `/privacy/` were left as they are: the first needs Mateo's sign-off ("The
 founder"), the second says what the site does with data.
 
+A fifth pass ("more AGGRESSIVE FULL DE SLOP") rewrote `/privacy/` tighter with every fact kept (what is collected,
+where, for how long, by whom, the cookies and their lifetimes; only the note about the page's own December 1 correction
+left), shortened SyberWork's recorded-run caption, and cut GrokCell Execution's abstract and Sybershoke's "One bug is
+invisible to the combined campaign" finding. The founder's page is still as it was.
+
 ## Wording
 
 Every line of public copy states a fact a reader can check or act on. Before
