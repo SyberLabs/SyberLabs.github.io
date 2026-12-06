@@ -1,4 +1,4 @@
-/* The homepage (src/home/page.js): text, the product rows, one table and two actions. No visual, no motion. */
+/* The homepage (src/home/page.js): text, the Line, the product rows, two evidence figures and two actions. */
 .home { padding-bottom: clamp(64px, 8vw, 112px); }
 
 .home-intro { padding-top: clamp(56px, 9vw, 128px); padding-bottom: clamp(48px, 6vw, 80px); }
@@ -12,17 +12,10 @@
 .home-part h2 { margin: 0 0 28px; font: 500 clamp(26px, 2.6vw, 36px)/1.15 var(--sy-sans); letter-spacing: -.02em; color: var(--sy-vellum); }
 .home-part > p:not(.home-note) { max-width: 62ch; color: var(--sy-body); line-height: 1.6; }
 
-/* SyberWork's recorded run, as a table */
+/* SyberWork's recorded run: title and note */
 .home-run { margin: 0; }
 .home-run h3 { margin: 0; max-width: 34em; font: 500 20px/1.35 var(--sy-sans); color: var(--sy-vellum); }
 .home-run figcaption p { margin: 10px 0 0; max-width: 72ch; font-size: 15px; line-height: 1.6; color: var(--sy-mist); }
-.home-run table { width: 100%; margin-top: 24px; border-collapse: collapse; font-size: 15px; }
-.home-run th, .home-run td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--sy-rule); text-align: left; vertical-align: top; }
-.home-run thead th { font: 500 12px/1.4 var(--sy-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--sy-dim); }
-.home-run tbody th { font: 500 14px/1.5 var(--sy-mono); color: var(--sy-vellum); }
-.home-run td { color: var(--sy-body); }
-.home-run__outcome.is-accepted { color: var(--sy-success); }
-.home-run__outcome.is-rejected { color: var(--sy-cantaloupe); }
 .home-note { max-width: none; margin: 32px 0 0; padding-top: 24px; border-top: 1px solid var(--sy-rule); font-size: 15px; }
 .home-note b { color: var(--sy-vellum); font-weight: 600; }
 
@@ -34,8 +27,122 @@
 
 @media (max-width: 640px) {
   .home-list li { grid-template-columns: 1fr; }
-  .home-run thead { display: none; }
-  .home-run tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--sy-rule); }
-  .home-run th, .home-run td { display: block; padding: 2px 0; border: 0; }
-  .home-run td::before { content: attr(data-label) ": "; color: var(--sy-dim); }
 }
+
+/* ---------- the Line, in a card under "How SyberWork handles a change" ----------
+   The zone is the box the canvas draws the picture in (src/visuals/line.js). The step names are set beside their
+   stations: --ax and the --y-* values are the stations' positions in the zone, which src/home/line.js sets
+   exactly once the picture has been laid out; the values written here hold the names in place until then.
+   Three colours, and the key under the picture says them: blue is the model and its checks, green is what passed,
+   was approved or is published, orange is what was stopped or returned. Approve is green: it is what publishes. */
+.home-line { position: relative; margin: 28px 0 0; border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-panel); background: var(--sy-ink); overflow: hidden; overflow: clip;
+  --ax: 50%; --label: 62px; --button: 58px; --y-model: calc(40% + 50px); --y-propose: calc(49.47% + 36.7px); --y-check: calc(60% + 22px); --y-review: calc(70.53% + 7.3px); --y-approve: calc(90.53% - 20.7px); --y-publish: calc(100% - 34px); }
+.home-line__zone { position: relative; height: 640px; }
+.home-line__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; }
+/* What the network is: named beside its one output, at the head of the column of step names. */
+.home-line__model { position: absolute; top: var(--y-model); right: calc(100% - var(--ax) + var(--label)); display: grid; justify-items: end; gap: 3px; margin: 0; transform: translateY(-50%); white-space: nowrap; pointer-events: none; }
+.home-line__model b { color: var(--sy-vellum); font: 500 16px/1.2 var(--sy-sans); letter-spacing: -.01em; }
+.home-line__steps { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.home-line__steps li { position: absolute; top: var(--y); right: calc(100% - var(--ax) + var(--label)); display: grid; justify-items: end; gap: 3px; transform: translateY(-50%); white-space: nowrap; }
+.home-line__steps li[data-step="propose"] { --y: var(--y-propose); }
+.home-line__steps li[data-step="check"] { --y: var(--y-check); }
+.home-line__steps li[data-step="review"] { --y: var(--y-review); }
+.home-line__steps li[data-step="approve"] { --y: var(--y-approve); }
+.home-line__steps li[data-step="publish"] { --y: var(--y-publish); }
+.home-line__steps b { color: var(--sy-vellum); font: 500 16px/1.2 var(--sy-sans); letter-spacing: -.01em; }
+.home-line__steps li[data-step="approve"] b, .home-line__steps li[data-step="publish"] b { color: var(--sy-success); }
+.home-line__tally { min-height: 16px; color: var(--sy-mist); font: 400 12.5px/1.3 var(--sy-mono); }
+.home-line__what { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.home-line__approve { position: absolute; left: calc(var(--ax) + var(--button)); top: var(--y-approve); transform: translateY(-50%); min-width: 104px; min-height: 44px; padding: 0 16px; border: 1px solid var(--sy-success); border-radius: var(--sy-r-pill); background: rgba(111, 245, 168, .14); color: var(--sy-vellum); font: 600 14px/1 var(--sy-sans); white-space: nowrap; cursor: pointer; transition: background var(--sy-t-hover), color var(--sy-t-hover), border-color var(--sy-t-hover); }
+.home-line__approve:hover, .home-line__approve:active { background: var(--sy-success); color: var(--sy-midnight); }
+.home-line__approve:focus-visible { outline: 2px solid var(--sy-vellum); outline-offset: 3px; }
+.home-line__approve[aria-disabled="true"] { border-color: var(--sy-rule-2); background: rgba(2, 7, 10, .5); color: var(--sy-dim); cursor: default; }
+.home-line figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 32px; padding: 16px 22px 18px; border-top: 1px solid var(--sy-rule); }
+.home-line__state { min-height: 1.45em; margin: 0; color: var(--sy-vellum); font: 500 15.5px/1.45 var(--sy-sans); }
+.home-line__key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; color: var(--sy-body); font-size: 13.5px; line-height: 1.5; }
+.home-line__key li { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.home-line__key i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.home-line__key i.is-machine { background: var(--sy-electric-hi); }
+.home-line__key i.is-go { background: var(--sy-success); }
+.home-line__key i.is-stop { background: var(--sy-cantaloupe); }
+.home-line__note { grid-column: 1 / -1; margin: 0; color: var(--sy-mist); font-size: 13.5px; line-height: 1.5; }
+/* Under 1000px the key goes under the line of state, so neither is squeezed. */
+@media (max-width: 1000px) { .home-line figcaption { grid-template-columns: minmax(0, 1fr); } }
+/* Under 720px of card the picture is drawn narrow, its axis left of the middle (src/home/line.js makes the same switch). */
+@media (max-width: 800px) {
+  .home-line { margin-bottom: 44px; --ax: 44%; --label: 56px; --button: 54px; --y-model: calc(34% + 14px); --y-propose: calc(44.42% + 7px); --y-check: calc(56% - .7px); --y-review: calc(67.58% - 8.4px); --y-approve: calc(89.58% - 23px); --y-publish: calc(100% - 30px); }
+  .home-line__zone { height: 620px; }
+  .home-line figcaption { grid-template-columns: minmax(0, 1fr); padding: 14px 16px 16px; }
+}
+@media (max-width: 600px) {
+  .home-line__zone { height: 580px; }
+  .home-line__steps b, .home-line__model b { font-size: 15px; }
+}
+/* Without JavaScript the five steps read as a numbered list, and what only a script can draw is left out. */
+@media (scripting: none) {
+  .home-line__canvas, .home-line__approve, .home-line__model, .home-line figcaption { display: none; }
+  .home-line { border: 0; }
+  .home-line__zone { height: auto; }
+  .home-line__steps { position: static; counter-reset: step; border-top: 1px solid var(--sy-rule-2); }
+  .home-line__steps li { position: static; display: grid; grid-template-columns: 30px 104px minmax(0, 1fr); justify-items: start; align-items: baseline; gap: 0 8px; padding: 14px 0; border-bottom: 1px solid var(--sy-rule); transform: none; white-space: normal; counter-increment: step; }
+  .home-line__steps li::before { content: counter(step); color: var(--sy-dim); font: 400 13px/1.5 var(--sy-mono); }
+  .home-line__what { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; color: var(--sy-body); font-size: 15.5px; line-height: 1.5; }
+  .home-line__tally { display: none; }
+}
+
+.home-part--studio h2 { margin-bottom: 36px; }
+
+
+/* ---------- what the products found: SyberWork's run as two flows, Attest's outdated text ---------- */
+.home-proof { display: grid; gap: 56px; }
+.run-flows { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
+.run-flow { display: grid; grid-template-columns: 48px repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 0; }
+.run-flow__id { display: grid; place-items: center; border: 1px solid var(--sy-rule-2); border-right: 0; border-radius: var(--sy-r-panel) 0 0 var(--sy-r-panel); font: 500 14px/1 var(--sy-mono); color: var(--sy-vellum); }
+.run-flow__step { position: relative; display: grid; align-content: start; gap: 6px; padding: 16px 18px 16px 30px; border: 1px solid var(--sy-rule-2); border-left: 0; color: var(--sy-vellum); font-size: 15px; line-height: 1.45; background: var(--sy-ink-2); }
+.run-flow__step:last-child { border-radius: 0 var(--sy-r-panel) var(--sy-r-panel) 0; }
+/* the arrow between steps: a notch cut into the left edge of each step */
+.run-flow__step::before { content: ""; position: absolute; left: -1px; top: 50%; width: 12px; height: 12px; border: solid var(--sy-rule-2); border-width: 1px 1px 0 0; background: var(--sy-ink-2); transform: translate(-50%, -50%) rotate(45deg); }
+.run-flow__step small { font: 500 12px/1.3 var(--sy-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--sy-dim); }
+.run-flow.is-rejected .run-flow__step.is-check { color: var(--sy-cantaloupe); }
+.run-flow.is-accepted .run-flow__step.is-check { color: var(--sy-success); }
+.run-flow.is-rejected .is-outcome { border-color: var(--sy-cantaloupe); }
+.run-flow.is-rejected .is-outcome small { color: var(--sy-cantaloupe); }
+.run-flow.is-accepted .is-outcome { border-color: var(--sy-success); }
+.run-flow.is-accepted .is-outcome small { color: var(--sy-success); }
+.run-facts { display: flex; flex-wrap: wrap; gap: 8px 32px; list-style: none; margin: 16px 0 0; padding: 0; color: var(--sy-mist); font-size: 14px; }
+.run-facts b { color: var(--sy-vellum); font: 500 14px/1 var(--sy-mono); margin-right: 4px; }
+
+.home-attest { margin: 0; }
+.home-attest h3 { margin: 0; font: 500 20px/1.35 var(--sy-sans); color: var(--sy-vellum); }
+.home-attest figcaption p { margin: 10px 0 0; max-width: 72ch; font-size: 15px; line-height: 1.6; color: var(--sy-mist); }
+.attest-found { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
+.attest-found li { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); align-items: center; gap: 12px 24px; padding: 16px 18px; border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-panel); background: var(--sy-ink-2); }
+.attest-found__where { color: var(--sy-vellum); font-weight: 600; }
+.attest-found__diff { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.attest-found del, .attest-found ins { display: grid; gap: 4px; padding: 10px 12px; border-left: 2px solid; font: 500 15px/1.4 var(--sy-mono); text-decoration: none; }
+.attest-found del { border-color: var(--sy-cantaloupe); color: var(--sy-body); }
+.attest-found del::after { content: ""; }
+.attest-found ins { border-color: var(--sy-success); color: var(--sy-vellum); }
+.attest-found del span, .attest-found ins span { font: 500 12px/1.3 var(--sy-sans); color: var(--sy-dim); }
+.attest-marks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 0; color: var(--sy-mist); font-size: 14px; }
+.attest-marks > span:first-child { margin-right: 4px; }
+.attest-mark { --d: var(--sy-mist); display: inline-flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 11px; border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-pill); font: 500 12px/1 var(--sy-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--sy-vellum); }
+.attest-mark::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--d); }
+.attest-mark.is-proven { --d: var(--sy-success); }
+.attest-mark.is-stale { --d: var(--sy-warning); }
+.attest-mark.is-broken { --d: var(--sy-cantaloupe); }
+.attest-mark.is-unverifiable { --d: var(--sy-electric-hi); }
+.attest-mark.is-skipped { --d: var(--sy-dim); }
+
+@media (max-width: 800px) {
+  .run-flow { grid-template-columns: 40px minmax(0, 1fr); }
+  .run-flow__id { grid-row: span 3; border-right: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-panel) 0 0 var(--sy-r-panel); }
+  .run-flow__step { border-left: 0; border-top: 0; padding: 14px 16px; }
+  .run-flow__step:nth-child(2) { border-top: 1px solid var(--sy-rule-2); border-radius: 0 var(--sy-r-panel) 0 0; }
+  .run-flow__step:last-child { border-radius: 0 0 var(--sy-r-panel) 0; }
+  .run-flow__step::before { left: 50%; top: -1px; transform: translate(-50%, -50%) rotate(135deg); }
+  .run-flow__step:nth-child(2)::before { display: none; }
+  .run-flow.is-rejected .is-outcome, .run-flow.is-accepted .is-outcome { border-top: 1px solid; }
+  .attest-found li { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) { .attest-found__diff { grid-template-columns: 1fr; } }

@@ -6,9 +6,11 @@ The direction is the Midnight theme, kept plain: Midnight Black `#02070A` surfac
 `#0297DE` for links and focus, and Cantaloupe Orange `#FC734D` used a little (the one solid action button in a page's
 body, a live or rejected mark), with Instrument Sans headings, generous whitespace and sparse actions. Since December 5,
 2026, by Seth's direction ("ultra aggressive de sloppification of all public syberlabs.io pages and the look too"), the
-site carries no decoration: no canvas, no video, no generated or Midjourney art, no animated backdrop, no glow, no
-gradient text and no button lift ("December 5 cuts" below). A page is text, tables and the few images that are evidence
-(the founder's photograph and the stills of his work). CI fails if a public page carries a `<canvas>` or `<video>`.
+site carries no decoration: no video, no generated or Midjourney art, no animated backdrop, no glow, no gradient text
+and no button lift ("December 5 cuts" below). Later that day Mateo found the result "way too plain", and Seth chose
+visuals that show the product: a picture on this site shows what a product does or what it found, drawn from the
+site's own data, and says so where it is an illustration ("Homepage"). The one canvas is the Line on the homepage.
+CI fails if a public page carries a `<video>`, or a `<canvas>` other than the Line.
 Since December 2, 2026, by the owner's direction to be "very conscious about use of red", the header's
 `Book a consultation` is outlined in off-white and turns Electric Blue on hover. `kit/v2/README.md` ("Current website
 direction: an AI lab") has an account of the look before November 2026.
@@ -263,8 +265,9 @@ old address on.
 - Kept: the homepage, the two product pages, `/factory/`, `/services/`, `/consult/`, `/mateo/`, `/privacy/`, the
   research index and its three reports, the 404 page, `/kit/v2/` and the staff pages.
 
-CI fails if a cut page is in `dist/` again, if a page links one, or if a public page carries a canvas, a video or
-React. Restoring any of it is the owner's decision.
+CI fails if a cut page is in `dist/` again, if a page links one, or if a public page carries a video, React or a canvas
+other than the homepage's Line. Restoring any of it is the owner's decision. The Line came back the same evening
+("Homepage").
 
 ## Wording
 
@@ -352,32 +355,54 @@ material stays out of it.
 
 ## Homepage
 
-Since December 5, 2026 the homepage is the company's front page (`src/home/page.js`, `src/home/home.css`), by Seth's
-direction to de-slop the site ("December 5 cuts"). It has the shared header and footer and, in this order:
+Since December 5, 2026 the homepage is the company's front page (`src/home/page.js`, `src/home/home.css`,
+`src/home/main.js`), by Seth's direction to de-slop the site ("December 5 cuts"). The same evening Mateo said it looked
+"way too plain", and Seth chose visuals that show the product over the old decoration. It has the shared header and
+footer and, in this order:
 
 - A heading that says what SyberLabs makes ("SyberLabs makes software that checks AI's work."), one paragraph that
   names the two products and the consulting, `Book a consultation` (the page's one solid button) and a link to the
   factory page.
+- How SyberWork handles a change (`#how`): the Line in its card (below).
 - Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
   (`projectRow` in `projects/project-template.js`): name, category, headline, intro, technology and status.
-- Recorded run (`#proof`): SyberWork's recorded run as a table, read from `run` in `projects/site-data.js`, so the
-  table and the product page cannot disagree; then the GitHits design partnership (`#partners`) with its limit.
+- What the products found (`#proof`): SyberWork's recorded run drawn as two flows, one per proposed change (what the
+  model claimed, what SyberWork's checks found, accepted or rejected), read from `run` in `projects/site-data.js` so
+  the picture and the product page cannot disagree; then Attest's outdated text from Kane CLI Hack Day (what the docs
+  said, what the product shows) and its five marks, every word from Attest's intro and evidence rows; then the GitHits
+  design partnership (`#partners`) with its limit.
 - Research (`#research`): the three reports on this site, a name and one line each.
 - Contact (`#contact`): one sentence, `Book a consultation` as a line button and the company inbox.
+
+The Line (`src/visuals/line.js` draws it, `src/visuals/line-sim.js` holds its rules, `src/home/line.js` joins it to the
+words and the button; `src/home/main.js` fetches it when the card scrolls near). A model, drawn as a small network,
+proposes changes. Each goes down a line of stations: Propose, Check, Review, Approve. A change that reaches Approve waits
+there until the visitor presses `Approve`; only then does it turn onto the published line. When three changes are
+waiting the line stops and the model stops proposing. The network is computed: every frame runs a forward pass through
+fixed weights, two of its inputs are the pointer's position, and a press on the network sends a signal down from the
+input unit nearest the press. It was on the overview page from November 25 to December 5, 2026.
 
 Rules:
 
 - Each product is described by its own data; do not restate a product in the page's own words beyond the opening
   paragraph. Add a product to the page by adding it to `projects` in `projects/site-data.js`.
-- No visual, no motion, no script of its own. Do not add a hero image, a canvas, a clip or a second motto.
+- Every picture shows the product or what it found. Do not add a hero image, a decorative canvas, a clip or a motto.
+- The Line is an illustration, and its card says so. Its changes are invented; the first two follow the recorded run.
+  No timer publishes a change: only the visitor's `Approve` does, and `node --test src/visuals/line-sim.test.mjs` (in
+  CI) checks it. Three colours, and the key says them: blue is the model and its checks, green what passed, was
+  approved or is published, orange what was stopped or returned. The run's flows and Attest's figure use the same
+  colours. With reduced motion the Line is drawn still and its controls still work; without JavaScript its five steps
+  read as a numbered list.
 - `scripts/qa.mjs` fails the build if the heading, the links to both products, `Book a consultation`, the founder's
-  name or the link to his page is missing outside the Menu. CI also requires the header, `#products`, `#partners`,
-  `#contact` and the table.
+  name or the link to his page is missing outside the Menu. CI also requires the header, the Line, the run's flows,
+  Attest's figure, `#products`, `#partners` and `#contact`.
+
+The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
+each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.
 
 From November 25 to December 5, 2026 the homepage was a threshold: Elan (a canvas of dots that built a branching
 figure), the name, "Construct possibility." and the word Enter, leading to an overview page at `/overview/` with a hero
-clip, a factory canvas, an interactive illustration of SyberWork's stations (the Line) and the product rows. Git
-history keeps both; restoring either is the owner's decision.
+clip, a factory canvas, the Line and the product rows. Git history keeps both; restoring either is the owner's decision.
 
 ## Public dependency lookup (GitHits)
 

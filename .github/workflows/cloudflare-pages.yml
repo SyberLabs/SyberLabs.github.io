@@ -39,6 +39,9 @@ jobs:
         run: node scripts/site-chrome.mjs --check
       - name: Consultation form Worker tests
         run: node --test workers/consult/consult.test.mjs
+      - name: Rules of the homepage's Line
+        # In the Line's card nothing is published without a press on Approve (CLAUDE.md, "Homepage").
+        run: node --test src/visuals/line-sim.test.mjs
       - name: Refresh dependency panel targets
         run: |
           node scripts/githits-snapshot.mjs --targets || echo "githits: keeping committed targets.json"
@@ -86,8 +89,8 @@ jobs:
           test -s dist/syberlabs.js
           grep -Fq '@font-face' dist/syberlabs.css
           test ! -e dist/.private-githits
-          # The homepage (CLAUDE.md, "Homepage"): the shared header and footer, what SyberLabs makes, the products, the
-          # recorded run, the GitHits partnership, the research and contact. No canvas, no video and no framework.
+          # The homepage (CLAUDE.md, "Homepage"): the shared header and footer, what SyberLabs makes, the Line, the
+          # products, SyberWork's run and Attest's findings, the GitHits partnership, the research and contact.
           grep -Fq 'class="sy-header' dist/index.html
           grep -Fq 'id="products"' dist/index.html
           grep -Fq 'id="partners"' dist/index.html
@@ -95,9 +98,15 @@ jobs:
           grep -Fq 'Book a consultation' dist/index.html
           grep -Fq 'href="/projects/syberwork/"' dist/index.html
           grep -Fq 'href="/projects/attest/"' dist/index.html
-          grep -Fq '<table>' dist/index.html
-          # No decoration (December 5 cuts): no canvas, video, framework or Midjourney art on any public page.
-          if grep -rqiE '<canvas|<video|data-visual=|assets/react-|midjourney' dist --include='*.html' --exclude-dir=kit; then echo 'a decorative canvas, video or framework returned'; exit 1; fi
+          grep -Fq 'data-visual="line"' dist/index.html
+          grep -Fq 'class="run-flows"' dist/index.html
+          grep -Fq 'class="attest-found"' dist/index.html
+          grep -Fq 'class="factory-map"' dist/factory/index.html
+          # No decoration (December 5 cuts): no video, framework or Midjourney art on any public page, and one canvas on
+          # the whole site, the Line on the homepage, which shows how SyberWork handles a change.
+          if grep -rqiE '<video|assets/react-|midjourney' dist --include='*.html' --exclude-dir=kit; then echo 'a video, framework or generated art returned'; exit 1; fi
+          if grep -rlE '<canvas' dist --include='*.html' --exclude-dir=kit | grep -vxq 'dist/index.html'; then echo 'a canvas on a page other than the homepage'; exit 1; fi
+          if [ "$(grep -oE '<canvas[^>]*>' dist/index.html | grep -vc 'data-visual="line"')" != 0 ]; then echo 'a canvas other than the Line on the homepage'; exit 1; fi
           # The site names one person: its founder, Mateo Robles, whose page is /mateo/ (CLAUDE.md, "The founder"). His page,
           # his name and the link to his page that every footer carries are required.
           test -s dist/mateo/index.html

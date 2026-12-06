@@ -46,6 +46,17 @@
     <section class="factory-steps-detail sy-wrap" aria-labelledby="steps-title">
       <h2 id="steps-title">The six steps</h2>
       <p class="factory-note">SyberWork calls one change to one repository a Build Thread. Each step below is logged, and each lists what it never does.</p>
+      <figure class="factory-map" aria-label="The six steps as a line: who acts at each and what is logged">
+        <ol>
+          <li class="is-machine"><b>01 Start</b><span>SyberWork</span></li>
+          <li class="is-machine"><b>02 Context</b><span>SyberWork</span></li>
+          <li class="is-agent"><b>03 Propose</b><span>The model</span></li>
+          <li class="is-machine"><b>04 Check</b><span>SyberWork, then a reviewer</span></li>
+          <li class="is-person"><b>05 Approve</b><span>Rules and a person</span></li>
+          <li class="is-person"><b>06 Publish</b><span>A separate approved action</span></li>
+        </ol>
+        <figcaption>Every step is logged in the Build Thread&rsquo;s signed hash chain. A model&rsquo;s report that its tests pass is logged as unverified and changes nothing.</figcaption>
+      </figure>
       <ol class="factory-line">
         <li><span class="factory-line__n">01</span><div><h3>Start</h3><p>Records the starting commit, the paths the change may touch and the version of the contract, the file that sets the checks, rules and budget.</p><p class="factory-never">Never moves a branch or changes your working files.</p></div></li>
         <li><span class="factory-line__n">02</span><div><h3>Context</h3><p>Picks the code excerpts the agent will read by matching file paths and symbol names, and logs why each was picked. It uses no embeddings.</p><p class="factory-never">Never stores the excerpt text. It is read from Git again when the agent runs.</p></div></li>
