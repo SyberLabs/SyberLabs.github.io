@@ -11,26 +11,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://syberlabs.io/overview/</loc>
-    <lastmod>2026-11-25</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://syberlabs.io/elan/</loc>
-    <lastmod>2026-11-26</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://syberlabs.io/projects/rise/</loc>
-    <lastmod>2026-11-05</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://syberlabs.io/projects/flyspace/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://syberlabs.io/projects/attest/</loc>
     <lastmod>2026-11-05</lastmod>
     <priority>0.9</priority>
@@ -61,19 +41,9 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://syberlabs.io/rise-demo/</loc>
-    <lastmod>2026-09-27</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://syberlabs.io/factory/</loc>
     <lastmod>2026-11-05</lastmod>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://syberlabs.io/stack/</loc>
-    <lastmod>2026-11-05</lastmod>
-    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://syberlabs.io/services/</loc>
@@ -89,35 +59,5 @@
     <loc>https://syberlabs.io/privacy/</loc>
     <lastmod>2026-11-05</lastmod>
     <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://syberlabs.io/psycho-syber/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://syberlabs.io/tycoon/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://syberlabs.io/tycoon/orientation/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://syberlabs.io/syberverse/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://syberlabs.io/games/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://syberlabs.io/psycho-syber/arena/</loc>
-    <lastmod>2026-11-19</lastmod>
-    <priority>0.5</priority>
   </url>
 </urlset>

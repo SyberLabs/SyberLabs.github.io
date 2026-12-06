@@ -1,13 +1,18 @@
 /rise https://rise.syberlabs.io/ 301
 /rise/* https://rise.syberlabs.io/:splat 301
-/omni https://omni.syberlabs.io/ 301
-/omni/* https://omni.syberlabs.io/:splat 301
-/omnios https://omni.syberlabs.io/ 301
-/omnios/* https://omni.syberlabs.io/:splat 301
-/flyspace https://omni.syberlabs.io/ 301
-/flyspace/* https://omni.syberlabs.io/:splat 301
-/projects/omnios /projects/flyspace/ 301
-/projects/omnios/* /projects/flyspace/:splat 301
+# December 5, 2026: FLYSPACE (formerly OmniOS) was taken off the site (CLAUDE.md, "FLYSPACE sunset"). Its old addresses
+# and shortcuts land on the homepage.
+/omni / 301
+/omni/* / 301
+/omnios / 301
+/omnios/* / 301
+/flyspace / 301
+/flyspace/* / 301
+/projects/omnios / 301
+/projects/omnios/* / 301
+/projects/flyspace / 301
+/projects/flyspace/* / 301
+/omni-demo/* / 301
 /sketch https://sketch.syberlabs.io/ 301
 /sketch/* https://sketch.syberlabs.io/:splat 301
 /commons / 301
@@ -31,29 +36,29 @@
 /relay-demo/* / 301
 /impact /projects/attest/ 301
 /impact/* /projects/attest/ 301
-/play /psycho-syber/ 301
-/game /games/ 301
-/parade /games/ 301
-/parade/ /games/ 301
-/parade/* /games/ 301
-/psychosyber /psycho-syber/ 301
-/psycho-cyber /psycho-syber/ 301
-/psycho-cyber/ /psycho-syber/ 301
+/play / 301
+/game / 301
+/parade / 301
+/parade/ / 301
+/parade/* / 301
+/psychosyber / 301
+/psycho-cyber / 301
+/psycho-cyber/ / 301
 # December 4, 2026: pages cut from the site (CLAUDE.md, "December 4 cuts"). Old links land on the nearest page that stays.
-/jev /projects/rise/ 301
-/jev/* /projects/rise/ 301
-/kev /projects/rise/ 301
-/kev/* /projects/rise/ 301
-/plus /projects/rise/ 301
-/plus/* /projects/rise/ 301
+/jev https://rise.syberlabs.io/ 301
+/jev/* https://rise.syberlabs.io/ 301
+/kev https://rise.syberlabs.io/ 301
+/kev/* https://rise.syberlabs.io/ 301
+/plus https://rise.syberlabs.io/ 301
+/plus/* https://rise.syberlabs.io/ 301
 /vertical /research/ 301
 /vertical/* /research/ 301
-/approach /overview/ 301
-/approach/* /overview/ 301
-/satisfactions /games/ 301
-/satisfactions/* /games/ 301
-/fishtanks /games/ 301
-/fishtanks/* /games/ 301
+/approach / 301
+/approach/* / 301
+/satisfactions / 301
+/satisfactions/* / 301
+/fishtanks / 301
+/fishtanks/* / 301
 /research/decision-arena /research/ 301
 /research/decision-arena/* /research/ 301
 # Old RISE demo cuts that no page linked; the current film is on /rise-demo/.
@@ -68,3 +73,26 @@
 # lacunainstitute.com forward to /lacuna/ path for path, so their visitors land on the homepage.
 /lacuna / 301
 /lacuna/* / 301
+# December 5, 2026: the focus cuts (CLAUDE.md, "December 5 cuts"). RISE's page goes to the app itself; the games,
+# Elan's full-screen page, the stack page and the overview page (merged into the homepage) go to the homepage.
+/projects/rise https://rise.syberlabs.io/ 301
+/projects/rise/* https://rise.syberlabs.io/ 301
+/rise-demo https://rise.syberlabs.io/ 301
+/rise-demo/* https://rise.syberlabs.io/ 301
+/games / 301
+/games/* / 301
+/psycho-syber / 301
+/psycho-syber/* / 301
+/tycoon / 301
+/tycoon/* / 301
+/syberverse / 301
+/syberverse/* / 301
+/elan / 301
+/elan/* / 301
+/stack / 301
+/stack/* / 301
+/overview / 301
+/overview/ / 301
+/overview/* / 301
+/media/demos/* / 301
+/media/lab/* / 301

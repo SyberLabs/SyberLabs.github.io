@@ -1,5 +1,5 @@
 // One header and footer for every static page, generated from projects/project-template.js (the same source
-// as the project pages; the overview page gets the same markup at build time, from src/overview/page.js).
+// as the project pages; the homepage gets the same markup at build time, from src/home/page.js).
 // `node scripts/site-chrome.mjs` rewrites the chrome in place after a navigation change.
 // `node scripts/site-chrome.mjs --check` changes nothing and fails if any page is out of date (run in CI).
 // The route determines each page's current nav item (aria-current); the skip-link target is preserved. The Menu (the
@@ -9,11 +9,9 @@ import { pathToFileURL } from 'node:url';
 import { header, footer } from '../projects/project-template.js';
 import { nav } from '../projects/site-data.js';
 
-const pages = ['404.html', 'mateo/index.html', 'factory/index.html', 'stack/index.html', 'privacy/index.html',
-  'rise-demo/index.html', 'services/index.html', 'research/index.html', 'research/jev-execution/index.html', 'research/sybershoke/index.html',
-  'research/driftbench/index.html',
-  'projects/rise/index.html', 'psycho-syber/index.html', 'psycho-syber/arena/index.html', 'tycoon/orientation/index.html',
-  'consult/index.html', 'consult/sent/index.html'];
+const pages = ['404.html', 'mateo/index.html', 'factory/index.html', 'privacy/index.html',
+  'services/index.html', 'research/index.html', 'research/jev-execution/index.html', 'research/sybershoke/index.html',
+  'research/driftbench/index.html', 'consult/index.html', 'consult/sent/index.html'];
 
 const HEADER = /<a class="sy-skip" href="#(\w+)">Skip to content<\/a>\s*(?:<div class="sy-field-host"[\s\S]*?<\/div>\s*)?<header class="sy-header[\s\S]*?<\/header>(?:\s*<script type="module" src="\/syberlabs\.js(?:\?[^\"]*)?"><\/script>)?/;
 const FOOTER = /<footer class="sy-footer[\s\S]*?<\/footer>/;

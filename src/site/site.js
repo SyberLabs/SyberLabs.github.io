@@ -1,12 +1,12 @@
-/* The one script every static page loads, built unhashed to /syberlabs.js (vite.config.js, src/site/boot.js). The
-   homepage's and the overview page's own scripts (src/home/main.js, src/overview/main.js) call boot() too. Every page reads and works without it: it adds the
+/* The one script every page loads, built unhashed to /syberlabs.js (vite.config.js, src/site/boot.js). Every page
+   reads and works without it: it adds the
    Menu's keyboard and focus behaviour (src/site/nav.js) and a back-to-top button. */
 import { menu } from './nav.js';
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function boot() {
-  document.documentElement.classList.add('sy-js');   // src/styles/chrome.css and plus/plus.css read this
+  document.documentElement.classList.add('sy-js');   // src/styles/chrome.css reads this
   menu();
   toTop();
 }

@@ -1,82 +1,41 @@
-/* The homepage: one small visual (Elan, src/visuals/elan.js) on the Midnight ground, then the name, one line and the
-   word Enter, with Menu in the top right corner and the founder's name at the foot. Markup: src/home/page.js. Tokens, the buttons and the Menu's panel come from /syberlabs.css
-   (src/styles/). The whole page fits one screen at laptop and phone sizes, so nothing a first visitor needs is below
-   the fold. */
+/* The homepage (src/home/page.js): text, the product rows, one table and two actions. No visual, no motion. */
+.home { padding-bottom: clamp(64px, 8vw, 112px); }
 
-/* Three places, each in its usual spot (December 3, 2026, by the owner's direction to arrange the page "according to
-   good principles"): the visual, the name, the line and the two links in the middle; Menu as a small circle in the top
-   right corner, where people look for a menu and where the open Menu's close button sits, so ☰ turns into ✕ in place;
-   the founder's line at the foot, as a colophon. The first child and the founder's line take the free space above and
-   below the middle, so the middle stays centred in what is left and the foot never overlaps it. */
-.home { display: flex; flex-direction: column; align-items: center; box-sizing: border-box; min-height: 100vh; min-height: 100svh; padding: 24px var(--sy-gutter) max(20px, env(safe-area-inset-bottom)); background: var(--sy-ink); text-align: center; }
-.home > :first-child { margin-top: auto; }
+.home-intro { padding-top: clamp(56px, 9vw, 128px); padding-bottom: clamp(48px, 6vw, 80px); }
+.home-intro h1 { max-width: 16em; }
+.home-lede { margin: 28px 0 0; max-width: 62ch; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; color: var(--sy-body); }
+.home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin: 32px 0 0; }
+.home-more { display: inline-flex; align-items: center; min-height: 44px; color: var(--sy-vellum); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--sy-rule-2); }
+.home-more:hover { text-decoration-color: currentColor; }
 
-/* The visual: a square, small on every screen, and never so tall that it pushes the words off a short one. It is a
-   link: a press opens it full screen at /elan/. */
-.home-view { display: block; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
-.home-view:focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: -6px; }
-.home-elan { display: block; width: min(72vmin, 460px, 44vh); width: min(72vmin, 460px, 44svh); aspect-ratio: 1; cursor: pointer; touch-action: manipulation; }
+.home-part { padding-top: clamp(56px, 7vw, 96px); }
+.home-part h2 { margin: 0 0 28px; font: 500 clamp(26px, 2.6vw, 36px)/1.15 var(--sy-sans); letter-spacing: -.02em; color: var(--sy-vellum); }
+.home-part > p:not(.home-note) { max-width: 62ch; color: var(--sy-body); line-height: 1.6; }
 
-/* The name, the line and the two links. Elan carries no letters, so these are the page's words. The name keeps the
-   site's title face (main h1, src/styles/type.css) at a smaller size, because here it sits under a visual. */
-.home-name { margin: 4px 0 0; font-size: clamp(36px, 4.6vw, 60px); }
-.home-line { margin: 10px 0 0; color: var(--sy-body); font: 400 clamp(17px, 1.5vw, 20px)/1.35 var(--sy-sans); letter-spacing: -.01em; text-wrap: balance; }
+/* SyberWork's recorded run, as a table */
+.home-run { margin: 0; }
+.home-run h3 { margin: 0; max-width: 34em; font: 500 20px/1.35 var(--sy-sans); color: var(--sy-vellum); }
+.home-run figcaption p { margin: 10px 0 0; max-width: 72ch; font-size: 15px; line-height: 1.6; color: var(--sy-mist); }
+.home-run table { width: 100%; margin-top: 24px; border-collapse: collapse; font-size: 15px; }
+.home-run th, .home-run td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--sy-rule); text-align: left; vertical-align: top; }
+.home-run thead th { font: 500 12px/1.4 var(--sy-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--sy-dim); }
+.home-run tbody th { font: 500 14px/1.5 var(--sy-mono); color: var(--sy-vellum); }
+.home-run td { color: var(--sy-body); }
+.home-run__outcome.is-accepted { color: var(--sy-success); }
+.home-run__outcome.is-rejected { color: var(--sy-cantaloupe); }
+.home-note { max-width: none; margin: 32px 0 0; padding-top: 24px; border-top: 1px solid var(--sy-rule); font-size: 15px; }
+.home-note b { color: var(--sy-vellum); font-weight: 600; }
 
-/* The way in (December 3, 2026, the owner's choice from three mock-ups): the figure is a link to the overview page, and
-   one word under the line says so. "Enter" and an arrow, no shape and no colour; the arrow moves on hover. It replaced
-   Book a consultation and See what we make, which the owner found generic; the consultation is one step in. */
-.home-enter { margin: 30px 0 0; }
-.home-enter a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; color: var(--sy-body); font: 400 15px/1 var(--sy-sans); letter-spacing: .02em; text-decoration: none; transition: color var(--sy-t-hover); }
-.home-enter a::after { content: "\2192"; transition: transform var(--sy-t-hover); }
-.home-enter a:hover { color: var(--sy-vellum); }
-.home-enter a:hover::after { transform: translateX(4px); }
-.home-enter a:focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: 2px; }
-.home-view:hover + .home-name + .home-line + .home-enter a { color: var(--sy-vellum); }
+/* Research: name and one line each */
+.home-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sy-rule); }
+.home-list li { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 32px; padding: 18px 0; border-bottom: 1px solid var(--sy-rule); }
+.home-list a { color: var(--sy-vellum); font-weight: 600; }
+.home-list span { color: var(--sy-body); line-height: 1.55; }
 
-/* Who founded SyberLabs: his name, linking to his page (/mateo/). Attribution only; his job search is said on his page
-   and not on the company's (CLAUDE.md, "The founder"). It stands at the foot of the screen, small and quiet. */
-.home-founder { margin: auto 0 0; padding-top: 32px; color: var(--sy-dim); font: 400 13px/1.5 var(--sy-sans); }
-.home-founder a { display: inline-block; padding: 12px 0; margin: -12px 0; color: var(--sy-mist); text-decoration: underline; text-decoration-color: rgba(241, 246, 249, .25); text-underline-offset: 4px; }
-.home-founder a:hover { color: var(--sy-vellum); text-decoration-color: currentColor; }
-.home-founder a:focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: 2px; }
-
-/* Menu: a 44px circle with the menu mark, fixed in the top right corner at the exact place of the open Menu's close
-   button (.sy-atlas__close in chrome.css: the panel's top padding plus half its head, at the panel's right edge). Its
-   word stays for screen readers (the summary's aria-label). It opens and closes without JavaScript. */
-.home-menu summary { position: fixed; z-index: 20; top: calc(24px + (var(--sy-header-h) - 44px) / 2); right: max(var(--sy-gutter), calc((100vw - var(--sy-max)) / 2 + var(--sy-gutter)));
-  justify-content: center; width: 44px; height: 44px; min-height: 0; padding: 0; border: 1px solid var(--sy-rule-2); border-radius: 50%; background: rgba(2, 7, 10, .6); color: var(--sy-vellum); transition: border-color var(--sy-t-hover), background var(--sy-t-hover); }
-.home-menu summary > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.home-menu summary .sy-icon { width: 18px; height: 18px; }
-.home-menu summary:hover { border-color: var(--sy-ice); background: rgba(2, 151, 222, .1); }
-.home-menu summary:focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: 3px; }
-.home-menu[open] summary { background: rgba(2, 7, 10, .6); }
-/* Until the script runs, Menu itself closes the panel. */
-/* chrome.css sets this summary to position: relative when scripts are off (it closes the panel then); keep it fixed
-   here, so opening the Menu leaves the only close control where it was. */
-html:not(.sy-js) .home-menu[open] > summary { position: fixed; z-index: 95; }
-/* The open Menu's panel has less top padding on phones (chrome.css, 640px), and its close button moves up with it. */
 @media (max-width: 640px) {
-  .home-menu summary { top: calc(12px + (var(--sy-header-h) - 44px) / 2); }
-}
-
-/* On a phone held upright the visual is a little smaller, so the name, the line, both links and the founder's line
-   stay on the first screen of a 320 by 568 phone. Menu follows the panel's smaller top padding on phones. */
-@media (max-width: 480px) {
-  .home-elan { width: min(62vmin, 34vh); width: min(62vmin, 34svh); }
-  .home-enter { margin-top: 22px; }
-}
-
-/* On a short screen (a phone held sideways) the visual gives way, so the words, both links and Menu still fit. */
-@media (max-height: 480px) {
-  .home { padding-top: 12px; padding-bottom: 12px; }
-  .home-line { margin-top: 6px; }
-  .home-enter { margin-top: 10px; }
-  .home-elan { width: min(72vmin, 460px, 25vh); width: min(72vmin, 460px, 25svh); }
-  .home-founder { padding-top: 12px; }
-}
-
-/* Without JavaScript nothing draws the visual, so the page is its words. */
-@media (scripting: none) {
-  .home-view { display: none; }
-  .home-name { margin-top: auto; }
+  .home-list li { grid-template-columns: 1fr; }
+  .home-run thead { display: none; }
+  .home-run tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--sy-rule); }
+  .home-run th, .home-run td { display: block; padding: 2px 0; border: 0; }
+  .home-run td::before { content: attr(data-label) ": "; color: var(--sy-dim); }
 }

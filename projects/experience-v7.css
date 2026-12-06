@@ -1,10 +1,9 @@
-/* Project case studies use the existing Atlas kit. The page-local reading theme
-   below leaves site chrome, the RISE landing hero and other kit consumers intact. */
+/* Product pages. The page-local reading theme below leaves the site chrome intact. */
 
 #app { min-height: 100vh; }
 
 /* Hero foundations; .pj-page below supplies the evidence-led reading layout. */
-.pj-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); column-gap: var(--space-8); align-items: center; padding-top: var(--space-9); }
+.pj-hero { padding-top: var(--space-9); }
 .pj-eyebrow { display: flex; align-items: center; gap: var(--space-2); }
 .pj-identity { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-5); }
 .pj-name { font: 400 40px/1 var(--sy-serif); color: var(--sy-vellum); }
@@ -12,7 +11,6 @@
 .pj-intro { margin-top: var(--space-5); max-width: 640px; }
 .pj-summary { margin: var(--space-5) 0 0; max-width: 68ch; color: var(--sy-mist); font-size: 16px; line-height: 1.6; }
 .pj-actions { margin-top: var(--space-6); }
-.pj-sigil { justify-self: end; width: 100%; }
 
 /* Sections */
 .pj-section { padding-top: var(--space-9); }
@@ -37,43 +35,14 @@
 .pj-split__note { margin: var(--space-3) 0 0; }
 
 /* Live bar: the running thing, one tap from the hero */
-.pj-live { margin-top: var(--space-8); }
-.pj-live__card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-5); padding: var(--space-5) var(--space-6); text-decoration: none; color: var(--sy-body); }
-.pj-live__card:hover { text-decoration: none; }
-.pj-live__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--sy-live); box-shadow: 0 0 14px var(--sy-live); animation: pj-pulse 2.4s ease-in-out infinite; }
-@keyframes pj-pulse { 0%, 100% { box-shadow: 0 0 10px var(--sy-live); } 50% { box-shadow: 0 0 22px var(--sy-live); } }
-.pj-live__text { display: grid; gap: 4px; }
-.pj-live__label { font: 500 12px/1.4 var(--sy-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--sy-mist); }
-.pj-live__label b { font-weight: 500; color: var(--sy-vellum); text-transform: none; letter-spacing: 0; font-size: 15px; }
-.pj-live__note { font-size: 15px; line-height: 1.5; color: var(--sy-mist); }
-.pj-live__go { pointer-events: none; }
 
-/* Demo film, in a plate frame */
-.pj-video__figure { margin: var(--space-7) 0 0; }
-.pj-video__box { padding: 0; overflow: hidden; background: var(--sy-ink-2); }
-.pj-video__box video { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; background: var(--sy-ink); }
-.pj-video__caption { margin: var(--space-4) 0 0; max-width: 72ch; color: var(--sy-dim); }
 
 /* Why: two measured paragraphs */
 .pj-why { margin-top: var(--space-5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
 .pj-why p { margin: 0; color: var(--sy-mist); }
 
-/* Gallery: screenshots of the rooms, in plate frames; 3 columns, 2 on a tablet, 1 on a phone */
-.pj-gallery__grid { margin: var(--space-7) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); }
-.pj-gallery__figure { margin: 0; }
-.pj-gallery__plate { padding: 0; overflow: hidden; background: var(--sy-ink-2); }
-.pj-gallery__plate img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--sy-ink); }
-.pj-gallery__caption { margin: var(--space-3) 0 0; color: var(--sy-dim); }
-.pj-gallery__caption b { display: block; margin-bottom: 2px; font-weight: 500; color: var(--sy-vellum); }
-.pj-gallery__link { color: var(--sy-vellum); }
 
 /* Inspect: the system map exhibit (its own styles travel with /system-map.js) */
-.pj-map__host { margin-top: var(--space-7); }
-.pj-map__fallback { margin: 0; padding: var(--space-5); border: 1px solid var(--sy-rule); border-radius: var(--sy-r-panel); color: var(--sy-mist); }
-.pj-map .maps-section { padding: 0; }
-.pj-map .network-inner { max-width: none; padding: 0; }
-.pj-map .maps-exhibit { border-radius: var(--sy-r-panel); overflow: hidden; }
-.pj-map .maps-notes { margin-top: var(--space-5); }
 
 /* Recorded run: a command and its output, in a plate */
 .pj-run__figure { margin: var(--space-7) 0 0; }
@@ -93,7 +62,7 @@
 .pj-evidence__row { display: grid; grid-template-columns: 170px minmax(0, 1fr); column-gap: var(--space-5); padding: 14px 0; border-bottom: 1px solid var(--sy-rule); }
 .pj-evidence__row p { margin: 0; font-size: 16px; line-height: 24px; color: var(--sy-body); }
 .pj-evidence__state { --d: var(--sy-mist); display: inline-flex; align-items: center; gap: 8px; line-height: 24px; color: var(--sy-vellum); }
-.pj-evidence__state i { width: 8px; height: 8px; border-radius: 50%; background: var(--d); box-shadow: 0 0 10px var(--d); }
+.pj-evidence__state i { width: 8px; height: 8px; border-radius: 50%; background: var(--d); }
 .is-deployed .pj-evidence__state { --d: var(--sy-live); }
 .is-measured .pj-evidence__state { --d: var(--sy-ice); }
 .is-tested .pj-evidence__state { --d: var(--sy-accent); }
@@ -176,13 +145,6 @@ main.pj-page {
 .pj-page .sy-btn--line { color: var(--sy-vellum); border-color: var(--sy-rule-2); background: transparent; }
 .pj-page .sy-badge { background: transparent; }
 .pj-page .sy-badge::before, .pj-page .pj-evidence__state i { box-shadow: none; }
-.pj-page .pj-live__card { border-block: 1px solid var(--sy-rule); padding-inline: 0; }
-.pj-page .pj-live__dot { animation: none; box-shadow: none; }
-.pj-page .pj-live__card:hover .pj-live__label b { text-decoration: underline; text-underline-offset: 4px; }
-.pj-page .pj-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
-.pj-page .pj-gallery__plate, .pj-page .pj-video__box, .pj-page .pj-run__box { border: 1px solid var(--sy-rule); border-radius: 4px; }
-.pj-page .pj-gallery__plate img { aspect-ratio: auto; object-fit: contain; }
-.pj-page .pj-gallery__caption, .pj-page .pj-video__caption, .pj-page .pj-run__caption { line-height: 1.6; }
 .pj-page .pj-design { gap: 0 32px; }
 .pj-page .pj-design__item { padding: 28px 0; border-top: 1px solid var(--sy-rule); }
 .pj-page .pj-how__item { background: transparent; }
@@ -190,18 +152,9 @@ main.pj-page {
 .pj-page .pj-others .sy-project-row__title { font-family: var(--sy-sans); font-weight: 600; }
 .pj-page .pj-others .sy-project-row:hover { background: rgba(2, 151, 222, .05); }
 
-/* Shared RISE evidence keeps its own dark palette and authored hero, while
-   the real screenshots and demo retain full, unframed source dimensions. */
-.rise-page .pj-section .sy-title { font-family: var(--sy-sans); font-weight: 600; line-height: 1.2; }
-.rise-page .pj-gallery__plate img { aspect-ratio: auto; object-fit: contain; }
-
 @media (max-width: 1023px) {
   .pj-page .pj-split { grid-template-columns: 1fr; gap: 16px; }
   .pj-page .pj-split__main { grid-column: 1; }
-}
-@media (max-width: 640px) {
-  .pj-page .pj-gallery__grid { grid-template-columns: 1fr; gap: 32px; }
-  .pj-page .pj-live__card { padding: 24px 0; }
 }
 
 .pj-others__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-5); }
@@ -211,15 +164,11 @@ main.pj-page {
 main#main { padding-bottom: var(--space-10); }
 
 @media (max-width: 1023px) {
-  .pj-hero { grid-template-columns: minmax(0, 1fr) 220px; column-gap: var(--space-6); }
   .pj-split { grid-template-columns: 1fr; row-gap: var(--space-4); }
   .pj-split__main { grid-column: 1; padding-left: 0; }
   .pj-facts__label { padding-top: 0; }
   .pj-how--steps, .pj-how--5, .pj-how--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pj-design { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pj-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pj-live__card { grid-template-columns: auto minmax(0, 1fr); }
-  .pj-live__go { grid-column: 2; justify-self: start; }
   .pj-how--steps .pj-how__item { padding: var(--space-5) var(--space-5) var(--space-5) 0; }
   .pj-how--steps .pj-how__item:nth-child(even) { padding: var(--space-5) 0 var(--space-5) var(--space-5); }
   .pj-how--steps .pj-how__item:nth-child(odd) { border-left: 0; }
@@ -228,9 +177,6 @@ main#main { padding-bottom: var(--space-10); }
 
 @media (max-width: 720px) {
   .pj-hero { grid-template-columns: 1fr; padding-top: var(--space-7); }
-  .pj-sigil { order: -1; justify-self: start; display: grid; grid-template-columns: 112px 1fr; gap: 20px; align-items: center; margin-bottom: var(--space-6); max-width: none; }
-  .pj-sigil .sy-plate { margin: 6px; }
-  .pj-sigil figcaption { margin: 0; }
 }
 
 @media (max-width: 640px) {
@@ -241,10 +187,7 @@ main#main { padding-bottom: var(--space-10); }
   .pj-how__item, .pj-how__item:first-child, .pj-how__item:last-child { padding: var(--space-5) 0; }
   .pj-how__item + .pj-how__item { border-left: 0; border-top: 1px solid var(--sy-rule); }
   .pj-how--steps, .pj-how--5, .pj-how--3, .pj-design, .pj-why { grid-template-columns: 1fr; }
-  .pj-gallery__grid { grid-template-columns: 1fr; gap: var(--space-6); }
   .pj-evidence__row { grid-template-columns: 1fr; row-gap: var(--space-1); }
-  .pj-live { margin-top: var(--space-7); }
-  .pj-live__card { grid-template-columns: auto minmax(0, 1fr); padding: var(--space-5); }
   .pj-how--steps .pj-how__item, .pj-how--steps .pj-how__item:nth-child(even) { padding: var(--space-5) 0; }
   .pj-facts > div { grid-template-columns: 1fr; row-gap: var(--space-1); }
   .pj-others__head { margin-bottom: var(--space-4); }

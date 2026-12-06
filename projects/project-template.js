@@ -1,10 +1,9 @@
 // Project page template: one template for every product page, and the header and footer every page shares.
-// Pure module: used at build time by scripts/prerender.mjs (the product pages), src/overview/page.js (the overview
-// page's header and footer), src/home/page.js (the homepage's Menu) and scripts/site-chrome.mjs (which writes the same header and footer into the static pages),
+// Pure module: used at build time by scripts/prerender.mjs (the product pages), src/home/page.js (the homepage's
+// header, product rows and footer) and scripts/site-chrome.mjs (which writes the same header and footer into the static pages),
 // and by the staff pages (server/views/). projects/experience-v7.js loads it in the browser only when a product
 // page arrives without its prerendered markup, which happens in `pnpm dev`.
 import { projects, nav, footerLinks, siteMap, EMAIL, workWithUs, FOUNDER } from './site-data.js';
-import { params as sigilParams } from '../kit/v2/syber-sigil.js';
 export { projects };
 
 const ICONS = {
@@ -37,13 +36,11 @@ const atlas = (here = '') => `<div class="sy-atlas" id="sy-atlas" role="dialog" 
   <span class="sy-atlas__backdrop" aria-hidden="true"></span>
   <div class="sy-atlas__panel">
     <div class="sy-atlas__head"><p class="sy-eyebrow">SyberLabs / Site map</p><button class="sy-atlas__close" type="button" aria-label="Close menu">${icon('close', 20)}</button></div>
-    <nav class="sy-atlas__groups" aria-label="Explore">${siteMap.map(group => `<section class="sy-atlas__group" aria-labelledby="atlas-${group.title.toLowerCase()}"><h2 id="atlas-${group.title.toLowerCase()}" class="sy-atlas__title">${esc(group.title)}</h2><ul>${group.items.map(item => `<li><a href="${item.href}"${item.href === here ? ' aria-current="page"' : ''}${item.external ? ' rel="noopener"' : ''}${item.accent ? ` style="--sy-accent:${item.accent}"` : ''}>${item.sigil ? `<canvas class="sy-atlas__sigil" data-sigil="${item.sigil}" data-color="${item.accent}" aria-hidden="true"></canvas>` : '<span class="sy-atlas__dot" aria-hidden="true"></span>'}<span class="sy-atlas__label">${esc(item.label)}${item.external ? ' ' + icon('external', 14) : ''}</span><span class="sy-atlas__note">${esc(item.note)}</span></a></li>`).join('')}</ul></section>`).join('')}</nav>
-    <p class="sy-atlas__foot"><span>Press <kbd>/</kbd> anywhere to open the menu · <kbd>Esc</kbd> closes</span><a href="mailto:${EMAIL}">${EMAIL}</a></p>
+    <nav class="sy-atlas__groups" aria-label="Explore">${siteMap.map(group => `<section class="sy-atlas__group" aria-labelledby="atlas-${group.title.toLowerCase()}"><h2 id="atlas-${group.title.toLowerCase()}" class="sy-atlas__title">${esc(group.title)}</h2><ul>${group.items.map(item => `<li><a href="${item.href}"${item.href === here ? ' aria-current="page"' : ''}${item.external ? ' rel="noopener"' : ''}>${'<span class="sy-atlas__dot" aria-hidden="true"></span>'}<span class="sy-atlas__label">${esc(item.label)}${item.external ? ' ' + icon('external', 14) : ''}</span><span class="sy-atlas__note">${esc(item.note)}</span></a></li>`).join('')}</ul></section>`).join('')}</nav>
   </div>
 </div>`;
 
-// Menu: the button and its panel. The header carries it on every page; the homepage, which has no header, carries it
-// alone as its one link (`cls` adds a class, and `icon: false` leaves the word by itself).
+// Menu: the button and its panel, in the header of every page.
 export const menu = (here = '', { cls = '', icon: mark = true } = {}) =>
   `<details class="sy-menu${cls ? ` ${cls}` : ''}"><summary aria-label="Menu" aria-controls="sy-atlas">${mark ? icon('menu', 18) : ''}<span>Menu</span></summary>${atlas(here)}</details>`;
 
@@ -55,7 +52,6 @@ const navLinks = (current = '', here = '') => nav.map(item => `<li><a href="${it
 // `current` marks the page's section in the header row (a nav id); `here` is the page's path, marked in the Atlas.
 // The footer takes the path too. The summary carries no aria-expanded of its own: <details> reports its state without
 // JS, and src/site/nav.js keeps the attribute in step once it runs.
-// `sticky` (default) keeps the header in flow; the overview page passes false so it floats over the hero.
 // The customer subscription route is separate from staff sign-in in the footer.
 // The header row ends with the one conversion action, Book a consultation, which stays visible on phones too.
 export const header = (current = '', { sticky = true, script = true, here = '' } = {}) => `<a class="sy-skip" href="#main">Skip to content</a>
@@ -83,44 +79,12 @@ export const footer = (current = '') => `<footer class="sy-footer">
 // Breadcrumb for every page below the homepage.
 export const crumbs = (items) => `<nav class="sy-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SyberLabs</a></li>${items.map((it, i) => `<li>${i === items.length - 1 ? `<span aria-current="page">${esc(it.label)}</span>` : `<a href="${it.href}">${esc(it.label)}</a>`}</li>`).join('')}</ol></nav>`;
 
-// A product sigil in a plate frame, with its de Jong parameters as the plate caption.
-export function sigilPlate(seed, plate, title, cls = '') {
-  const id = `params-${seed}`;
-  return `<figure class="sy-plate-figure site-sigil ${cls}" aria-hidden="true">
-    <div class="sy-plate sy-plate--sigil"><canvas data-sigil="${esc(seed)}" data-caption-for="${id}"></canvas></div>
-    <figcaption><b>Plate ${plate} · ${esc(title)}</b>de Jong map · <span class="sy-nowrap">seed “${esc(seed)}”</span><span class="sy-params" id="${id}">${sigilParams(seed).caption}</span></figcaption>
-  </figure>`;
-}
-
 function actions(p) {
   const primary = p.primary ? `<a class="sy-btn sy-btn--solid" href="${p.primary.href}">${esc(p.primary.label)}${icon(p.primary.external ? 'external' : 'arrow', 18, 'sy-icon--trail')}</a>` : '';
   const secondary = p.secondary ? `<a class="sy-btn sy-btn--line" href="${p.secondary.href}">${esc(p.secondary.label)}</a>` : '';
   const ghost = p.ghost ? `<a class="sy-btn sy-btn--ghost" href="${p.ghost.href}">${icon(p.ghost.icon || 'arrow', 18)}${esc(p.ghost.label)}</a>` : '';
   return `<div class="sy-actions pj-actions">${primary}${secondary}${ghost}</div>`;
 }
-
-// A live destination, named at the top of the page so a visitor can reach the running thing in one tap.
-const liveBar = p => p.live ? `
-<section class="pj-live sy-container" aria-label="Where to use ${esc(p.name)}">
-  <a class="pj-live__card" href="${p.live.href}" rel="noopener">
-    <span class="pj-live__dot" aria-hidden="true"></span>
-    <span class="pj-live__text"><span class="pj-live__label">${esc(p.status.label)} · <b>${esc(p.live.label)}</b></span><span class="pj-live__note">${esc(p.live.note)}</span></span>
-    <span class="sy-btn sy-btn--solid pj-live__go">Open${icon('external', 18, 'sy-icon--trail')}</span>
-  </a>
-</section>` : '';
-
-// A real demo film. The video never autoplays; the poster is the page's still.
-const videoSection = p => p.video ? `
-<section class="pj-section pj-video sy-container" aria-labelledby="video-title">
-  <div class="pj-split">
-    <h2 id="video-title" class="sy-eyebrow">Demo film</h2>
-    <p class="sy-title pj-split__main">${esc(p.video.title)}</p>
-  </div>
-  <figure class="pj-video__figure">
-    <div class="pj-video__box"><video controls preload="none" playsinline poster="${p.video.poster}" aria-label="${esc(p.video.title)}"><source src="${p.video.src}" type="video/mp4"><a href="${p.video.src}">Download the film (MP4)</a></video></div>
-    <figcaption class="sy-small pj-video__caption">${esc(p.video.caption)}</figcaption>
-  </figure>
-</section>` : '';
 
 // Motivation: why the thing exists, in two paragraphs.
 const whySection = p => p.why ? `
@@ -141,19 +105,6 @@ const useSection = p => p.use ? `
   <ol class="pj-how pj-how--steps pj-how--${p.use.steps.length}">
     ${p.use.steps.map(([label, title, text]) => `<li class="pj-how__item"><span class="sy-label">${esc(label)}</span><h3 class="sy-subheading">${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}
   </ol>
-</section>` : '';
-
-// Gallery: screenshots of the real thing, each with a caption that says exactly what it shows
-// (room, build, date, source of the text). p.gallery = { title, note, link?, items: [{ src, alt, label?, caption, width?, height? }] }.
-const gallerySection = p => p.gallery ? `
-<section class="pj-section pj-gallery sy-container" aria-labelledby="gallery-title">
-  <div class="pj-split">
-    <h2 id="gallery-title" class="sy-eyebrow">${esc(p.gallery.eyebrow || 'Gallery')}</h2>
-    <div class="pj-split__main"><p class="sy-title">${esc(p.gallery.title)}</p>${p.gallery.note ? `<p class="sy-small pj-split__note">${esc(p.gallery.note)}${p.gallery.link ? ` <a class="sy-link pj-gallery__link" href="${p.gallery.link.href}">${esc(p.gallery.link.label)}</a>` : ''}</p>` : ''}</div>
-  </div>
-  <ul class="pj-gallery__grid">
-    ${p.gallery.items.map(it => `<li class="pj-gallery__item"><figure class="pj-gallery__figure"><div class="pj-gallery__plate"><img src="${it.src}" alt="${esc(it.alt)}" width="${it.width || 1440}" height="${it.height || 900}" loading="lazy" decoding="async"></div><figcaption class="sy-small pj-gallery__caption">${it.label ? `<b>${esc(it.label)}</b>` : ''}${esc(it.caption)}</figcaption></figure></li>`).join('')}
-  </ul>
 </section>` : '';
 
 // Design: how it is built, as a grid of named mechanisms.
@@ -181,18 +132,6 @@ const evidenceSection = p => p.evidence ? `
   </div>
 </section>` : '';
 
-// An inspectable system map (src/system-maps/), drawn from the repository's own recorded or rule-based trace.
-// The host keeps a paragraph for readers without JavaScript; /system-map.js replaces it with the exhibit.
-const mapSection = p => p.map ? `
-<section class="pj-section pj-map sy-container" aria-labelledby="map-title">
-  <div class="pj-split">
-    <h2 id="map-title" class="sy-eyebrow">Inspect</h2>
-    <div class="pj-split__main"><p class="sy-title">${esc(p.map.title)}</p><p class="sy-small pj-split__note">${esc(p.map.note)}</p></div>
-  </div>
-  <div class="pj-map__host" data-system-map="${esc(p.map.id)}"><p class="sy-small pj-map__fallback">${esc(p.map.fallback)}</p></div>
-  <script type="module" src="/system-map.js"></script>
-</section>` : '';
-
 // A recorded run: the output of running the repository's own example, shown as it came back.
 const runSection = p => p.run ? `
 <section class="pj-section pj-run sy-container" aria-labelledby="run-title">
@@ -211,13 +150,7 @@ const runSection = p => p.run ? `
 const depsSection = p => `
 <section id="dependency-evidence" class="pj-section pj-deps sy-container" aria-labelledby="deps-title" data-githits="${esc(p.slug)}" hidden></section>`;
 
-const sections = p => `${liveBar(p)}${videoSection(p)}${gallerySection(p)}${runSection(p)}${mapSection(p)}${whySection(p)}${useSection(p)}${designSection(p)}${evidenceSection(p)}${facts(p)}${depsSection(p)}`;
-
-// Every section below the hero, in reading order. Exported so the static RISE page (projects/rise/index.html,
-// authored by hand) can carry the same sections: scripts/prerender.mjs fills its marker at build time. That page
-// does not otherwise load experience-v7.js, so the sections bring it along to fill the dependency panel.
-export const renderSections = p => `${sections(p)}
-<script type="module" src="/projects/experience-v7.js"></script>`;
+const sections = p => `${runSection(p)}${whySection(p)}${useSection(p)}${designSection(p)}${evidenceSection(p)}${facts(p)}${depsSection(p)}`;
 
 function facts(p) {
   const value = v => typeof v === 'string' ? esc(v) : `<a class="sy-link pj-facts__link" href="${v.href}">${esc(v.label)}${/^https?:/.test(v.href) ? icon('external', 16) : ''}</a>`;
@@ -234,7 +167,6 @@ function facts(p) {
 export function projectRow(item, { intro = true } = {}) {
   const tech = item.facts.find(([k]) => k === 'Technology')?.[1];
   return `<li><a class="sy-project-row" href="/projects/${item.slug}/" style="--sy-accent:${item.accent}">
-    <canvas class="sy-project-row__sigil" data-sigil="${item.slug}" aria-hidden="true"></canvas>
     <span class="sy-project-row__name"><span class="sy-project-row__title">${esc(item.name)}</span><span class="sy-project-row__cat">${esc(item.category)}</span></span>
     <span class="sy-project-row__body"><span class="sy-project-row__headline">${esc(item.headline)}</span>${intro ? `<span class="sy-project-row__intro">${esc(item.intro)}</span>${tech ? `<span class="sy-project-row__stack">${esc(tech)}</span>` : ''}` : ''}</span>
     ${badge(item.status)}
@@ -243,7 +175,7 @@ export function projectRow(item, { intro = true } = {}) {
 }
 
 // Every other project, closing the page: its one cross-project list. (The previous / next cards that used to follow
-// it named two of the same four projects again; the Menu holds the whole site map.)
+// it named the same projects again; the Menu holds the whole site map.)
 export function others(p) {
   return `
 <section class="pj-section sy-container" aria-labelledby="others-title">
@@ -260,7 +192,7 @@ export function renderProject(p) {
 <main id="main" class="pj-page">
   <section class="pj-hero sy-container" aria-labelledby="project-title">
     <div class="pj-hero__copy">
-      ${crumbs([{ label: 'Products', href: '/overview/#products' }, { label: p.name }])}
+      ${crumbs([{ label: 'Products', href: '/#products' }, { label: p.name }])}
       <p class="pj-eyebrow sy-eyebrow">${esc(p.category)}</p>
       <div class="pj-identity"><span class="pj-name">${esc(p.name)}</span>${badge(p.status)}</div>
       <h1 id="project-title" class="sy-display pj-title">${keepHyphens(esc(p.headline))}</h1>

@@ -78,7 +78,7 @@ pre code { font-size: 13px; overflow-wrap: normal; color: inherit; }
 .metrics > div { padding: var(--space-5) var(--space-4) var(--space-5) 0; }
 .metrics > div + div { padding-left: var(--space-4); border-left: 1px solid var(--line); }
 .metrics strong { white-space: nowrap; display: block; font-family: var(--font-display); font-weight: 400; font-size: 64px; line-height: 64px; color: var(--text); }
-.metrics > div:first-child strong { background: var(--sy-spectrum); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.metrics > div:first-child strong { color: var(--sy-vellum); }
 .metrics span { display: block; margin-top: var(--space-2); font-size: 14px; line-height: 20px; color: var(--text-3); }
 
 main details { padding: var(--space-4) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius); }

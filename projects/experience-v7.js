@@ -1,9 +1,6 @@
 // Product pages ship prerendered HTML (scripts/prerender.mjs), so their text is readable without JavaScript.
-// This module draws the product sigils (kit/v2/syber-sigil.js) as they scroll into view and fills the dependency
-// evidence panel. Only when a page arrives without its markup, which happens in `pnpm dev`, does it fetch the
-// template and the product data and render the page here. The hand-authored RISE page has no #app; it loads this
-// module for the sigils and the panel (see renderSections in project-template.js).
-import { drawAll } from '../kit/v2/syber-sigil.js';
+// This module fills the dependency evidence panel. Only when a page arrives without its markup, which happens in
+// `pnpm dev`, does it fetch the template and the product data and render the page here.
 
 const app = document.getElementById('app');
 if (app && !app.firstElementChild) {
@@ -20,7 +17,6 @@ if (app && !app.firstElementChild) {
     app.innerHTML = page.body;
   }
 }
-drawAll(document);
 
 // ---------- Dependency evidence ----------
 // The project's declared packages as GitHits reported them, from /githits/<slug>.json (a snapshot made at build
