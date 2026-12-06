@@ -6,7 +6,7 @@
 // sloppification of all public syberlabs.io pages and the look too" (CLAUDE.md, "December 5 cuts"). It took in the
 // overview page (/overview/ now redirects here) and lost every decorative visual. In reading order: what SyberLabs
 // makes and the one conversion action; the products; the proof (SyberWork's recorded run and the GitHits design
-// partnership); the research; contact. Each product is described by its own data in projects/site-data.js.
+// partnership); the agent projects; contact. Each product is described by its own data in projects/site-data.js.
 // Until that day it was a threshold: Elan, the name, "Construct possibility." and the word Enter (git history).
 // Since later that day, by Mateo's note that the page looked "way too plain" and Seth's choice of visuals that show
 // the product: the Line (how SyberWork handles a change, interactive), SyberWork's recorded run drawn as two flows,
@@ -43,8 +43,6 @@ function recordedRun(p) {
         </li>`;
   });
   if (flows.length !== 2 || flows.includes(null)) return '';
-  const resumed = data.resumed && data.resumed.chain_valid ? `<li><b>${esc(data.resumed.events)}</b> events in the record, chain valid on resume</li>` : '';
-  const untouched = data.working_tree_and_main_untouched ? '<li><b>0</b> changes to your working files or main</li>' : '';
   return `
       <figure class="home-run">
         <figcaption>
@@ -53,7 +51,6 @@ function recordedRun(p) {
         </figcaption>
         <ol class="run-flows" aria-label="The two proposed changes in the run">${flows.join('')}
         </ol>
-        <ul class="run-facts">${resumed}${untouched}</ul>
       </figure>`;
 }
 
@@ -107,11 +104,6 @@ const lineCard = () => `
         </figure>`;
 
 
-// The research on this site: Driftbench, built on Attest's verdict rules (research/driftbench/).
-const RESEARCH = [
-  ['/research/driftbench/', 'Driftbench', '25 tasks ask a coding agent to make a program match its documentation.'],
-];
-
 export const renderHome = () => `${header('', { here: '/' })}
 <main id="main" class="home">
   <section class="home-intro sy-wrap" aria-labelledby="home-title">
@@ -147,12 +139,6 @@ export const renderHome = () => `${header('', { here: '/' })}
     </ul>
   </section>
 
-  <section id="research" class="home-part sy-wrap" aria-labelledby="research-title">
-    <h2 id="research-title">Research</h2>
-    <ul class="home-list">${RESEARCH.map(([href, name, line]) => `
-      <li><a href="${href}">${name}</a><span>${line}</span></li>`).join('')}
-    </ul>
-  </section>
 
   <section id="contact" class="home-contact" aria-labelledby="contact-title">
     <div class="home-contact__field"><canvas data-visual="field" role="img" aria-label="A field of coupled oscillators falls into step. The letters of SyberLabs appear as the strokes that stay a quarter turn out of phase."></canvas></div>

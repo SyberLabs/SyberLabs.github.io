@@ -127,7 +127,7 @@ const evidenceSection = p => p.evidence ? `
     <h2 id="evidence-title" class="sy-eyebrow pj-facts__label">Evidence</h2>
     <div class="pj-split__main">
       <ul class="pj-evidence">${p.evidence.map(([state, text]) => `<li class="pj-evidence__row is-${state.replace(/\s+/g, '-')}"><span class="pj-evidence__state sy-label"><i aria-hidden="true"></i>${esc(STATES[state] || state)}</span><p>${esc(text)}</p></li>`).join('')}</ul>
-      ${p.reflects ? `<p class="sy-small pj-evidence__ref">Reflects ${esc(p.reflects)}. Each state is backed by code, a named test, a measurement under stated conditions, or a deployment.</p>` : ''}
+      ${p.reflects ? `<p class="sy-small pj-evidence__ref">Reflects ${esc(p.reflects)}.</p>` : ''}
     </div>
   </div>
 </section>` : '';
@@ -154,7 +154,7 @@ const sections = p => `${runSection(p)}${whySection(p)}${useSection(p)}${designS
 
 function facts(p) {
   const value = v => typeof v === 'string' ? esc(v) : `<a class="sy-link pj-facts__link" href="${v.href}">${esc(v.label)}${/^https?:/.test(v.href) ? icon('external', 16) : ''}</a>`;
-  const rows = [['Status', badge(p.status)], ...p.facts.map(([k, v]) => [k, k === 'Technology' ? `<span class="pj-facts__tech">${value(v)}</span>` : value(v)])];
+  const rows = [...p.facts.map(([k, v]) => [k, k === 'Technology' ? `<span class="pj-facts__tech">${value(v)}</span>` : value(v)])];
   return `
 <section class="pj-section sy-container" aria-labelledby="facts-title">
   <div class="pj-split pj-split--facts">
