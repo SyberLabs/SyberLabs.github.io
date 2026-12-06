@@ -74,7 +74,7 @@ $ PYTHONPATH=. python examples/build_thread.py
 build-thread complete
 ```
 
-The provider claimed c1 passed its tests with 0.97 confidence, but checks run on its exact files failed, so SyberWork rejected it. Candidate c2 passed all checks. It was accepted by updating one branch only after confirming the branch had not changed (compare-and-swap). The working files and main branch were untouched. The thread resumed from a valid 18-event history. Replaying that history with a new lint-check requirement shows both candidates would be rejected for the missing check.
+c1 claimed its tests passed with 0.97 confidence; SyberWork ran them on its exact files, they failed, and c1 was rejected. c2 passed every check and was accepted. Replaying the 18-event history with a new lint check rejects both.
 
 ### Evidence
 
