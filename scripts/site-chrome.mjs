@@ -26,7 +26,7 @@ export function applyChrome(html, file) {
     && (self === item.href || self.startsWith(item.href)))?.id
     || (self.startsWith('/projects/') ? 'products' : '');
   return html
-    .replace(HEADER, () => header(current, { here: self }).replace('href="#main"', `href="#${head[1]}"`))
+    .replace(HEADER, () => header(current, self).replace('href="#main"', `href="#${head[1]}"`))
     .replace(FOOTER, () => footer(self));
 }
 

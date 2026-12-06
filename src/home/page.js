@@ -1,55 +1,43 @@
-// The homepage, as HTML. The build writes this into index.html (vite.config.js), so the page a browser receives is
-// complete without JavaScript. src/home/main.js starts the three visuals: Elan beside the heading, the Line, and the
-// phase field behind contact, each fetched when it nears the screen.
-//
-// Since December 5, 2026 the homepage is the front page of a company site, by Seth's direction: "ultra aggressive de
-// sloppification of all public syberlabs.io pages and the look too" (CLAUDE.md, "December 5 cuts"). It took in the
-// overview page (/overview/ now redirects here) and lost every decorative visual. In reading order: what SyberLabs
-// makes and the one conversion action; the products; the proof (SyberWork's recorded run and the GitHits design
-// partnership); the agent projects; contact. Each product is described by its own data in projects/site-data.js.
-// Until that day it was a threshold: Elan, the name, "Construct possibility." and the word Enter (git history).
-// Since later that day, by Mateo's note that the page looked "way too plain" and Seth's choice of visuals that show
-// the product: the Line (how SyberWork handles a change, interactive), SyberWork's recorded run drawn as two flows,
-// and Attest's marks with the stale text it found (CLAUDE.md, "Homepage"). Then, by Mateo's wish to keep his
-// "psychedelic ephemeral vibe", two of his computed pieces came back: Elan beside the heading and the phase field,
-// where the letters of SyberLabs form, behind contact. With the Menu's attractor field they are the site's three
-// pieces of art; each is computed in the browser and holds still with reduced motion.
-import { header, footer, projectRow } from '../../projects/project-template.js';
+// @ts-check
+// The homepage, as HTML. vite.config.js writes it into index.html, so the page is complete without JavaScript;
+// src/home/main.js starts the three visuals. CLAUDE.md ("Homepage") has the rules for each part.
+import { esc, header, footer, projectRow } from '../../projects/project-template.js';
 import { CONSULT, CONTACT, EMAIL, agentProjects, projects } from '../../projects/site-data.js';
 
-const esc = value => String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const [syberwork] = projects;
 
-// SyberWork's recorded run, read from the same output its product page prints (projects/site-data.js, `run`), so the
-// two cannot disagree. Each proposed change is drawn as a flow: what was claimed, what SyberWork's own check found,
-// and what happened to the change. If the output stops parsing or changes shape, the figure is left out.
+// SyberWork's recorded run, parsed from the output its product page prints, so the two cannot disagree. Each
+// proposed change is a flow: what was claimed, what SyberWork's check found, what happened. A change of shape
+// fails the build.
+/** @typedef {{ candidate: string, verdict: string, accept: string, claimed?: { tests: string, confidence: number } }} Candidate */
+/** @type {Record<string, string>} */
 const CHECK_WORDS = { 'candidate_check_failed:tests': 'Tests failed', all_checks_passed: 'All checks passed' };
-function recordedRun(p) {
-  const run = p && p.run;
-  if (!run) return '';
-  let data;
-  try { data = JSON.parse(run.output.slice(0, run.output.lastIndexOf('}') + 1)); } catch { return ''; }
-  const flows = [data.model, data.patch].filter(Boolean).map(c => {
-    const checked = CHECK_WORDS[c.verdict];
-    const accepted = c.accept === 'succeeded', denied = typeof c.accept === 'string' && c.accept.startsWith('denied');
-    if (!c.candidate || !checked || (!accepted && !denied)) return null;
-    const claimed = c.claimed ? `Tests ${esc(c.claimed.tests)}, confidence ${esc(c.claimed.confidence)}` : 'No claim in the record';
-    const after = accepted ? 'One branch updated' : 'Nothing changed';
-    return `
+/** @param {Candidate} c */
+function runFlow(c) {
+  const checked = CHECK_WORDS[c.verdict];
+  if (!checked) throw new Error(`homepage: unknown verdict ${c.verdict} in the recorded run`);
+  const accepted = c.accept === 'succeeded';
+  const claimed = c.claimed ? `Tests ${esc(c.claimed.tests)}, confidence ${esc(c.claimed.confidence)}` : 'No claim in the record';
+  return `
         <li class="run-flow ${accepted ? 'is-accepted' : 'is-rejected'}">
           <span class="run-flow__id">${esc(c.candidate)}</span>
           <span class="run-flow__step"><small>Reported tests</small>${claimed}</span>
           <span class="run-flow__step is-check"><small>Independent check</small>${checked}</span>
-          <span class="run-flow__step is-outcome"><small>${accepted ? 'Accepted' : 'Rejected'}</small>${after}</span>
+          <span class="run-flow__step is-outcome"><small>${accepted ? 'Accepted' : 'Rejected'}</small>${accepted ? 'One branch updated' : 'Nothing changed'}</span>
         </li>`;
-  });
-  if (flows.length !== 2 || flows.includes(null)) return '';
+}
+
+/** @param {import('../../projects/site-data.js').Project} p */
+function recordedRun(p) {
+  if (!p.run) throw new Error(`homepage: ${p.slug} has no recorded run`);
+  const { model, patch } = JSON.parse(p.run.output.slice(0, p.run.output.lastIndexOf('}') + 1));
   return `
       <figure class="home-run">
         <figcaption>
-          <h3>${esc(run.title)}</h3>
-          <p>${esc(run.note)} <a href="/projects/${p.slug}/#run-title">Full output</a></p>
+          <h3>${esc(p.run.title)}</h3>
+          <p>${esc(p.run.note)} <a href="/projects/${p.slug}/#run-title">Full output</a></p>
         </figcaption>
-        <ol class="run-flows" aria-label="The two proposed changes in the run">${flows.join('')}
+        <ol class="run-flows" aria-label="The two proposed changes in the run">${runFlow(model)}${runFlow(patch)}
         </ol>
       </figure>`;
 }
@@ -73,10 +61,8 @@ const attestFigure = () => `
         <p class="attest-marks"><span>Verdicts</span>${MARKS.map(([k, name]) => `<span class="attest-mark is-${k}">${name}</span>`).join('')}</p>
       </figure>`;
 
-// The Line (src/visuals/line.js, src/home/line.js), in a card. A model, drawn as a small network, proposes changes; each goes down the
-// stations, and one that reaches Approve waits until the visitor presses Approve. The five steps are a list in the
-// markup: with JavaScript each name is set beside its station on the canvas (src/overview/line.js), and without it
-// the list reads as it is. The steps are in the factory page's words (/factory/).
+// The Line's five steps, in the factory page's words. Without JavaScript they read as a list; src/home/line.js sets
+// each name beside its station on the canvas.
 const STEPS = [
   ['propose', 'Propose', 'A model proposes a change and reports its own test result.'],
   ['check', 'Check', 'SyberWork runs the checks on the files in the change.'],
@@ -84,7 +70,6 @@ const STEPS = [
   ['approve', 'Approve', 'A person approves it.'],
   ['publish', 'Publish', 'The change is published after that approval.'],
 ];
-// What each colour in the picture means. The same three colours mark the recorded run under it.
 const KEY = [['machine', 'The model and its checks'], ['go', 'Passed, approved or published'], ['stop', 'Stopped or returned']];
 const lineCard = () => `
         <figure class="home-line" data-line>
@@ -103,8 +88,7 @@ const lineCard = () => `
           </figcaption>
         </figure>`;
 
-
-export const renderHome = () => `${header('', { here: '/' })}
+export const renderHome = () => `${header('', '/')}
 <main id="main" class="home">
   <section class="home-intro sy-wrap" aria-labelledby="home-title">
     <div class="home-intro__copy">
@@ -117,7 +101,7 @@ export const renderHome = () => `${header('', { here: '/' })}
 
   <section id="products" class="home-part sy-wrap" aria-labelledby="products-title">
     <h2 id="products-title">Products</h2>
-    <ul class="sy-project-rows">${projects.map(p => projectRow(p, { intro: false })).join('')}</ul>
+    <ul class="sy-project-rows">${projects.map(projectRow).join('')}</ul>
   </section>
 
   <section id="how" class="home-part sy-wrap" aria-labelledby="how-title">
@@ -127,7 +111,7 @@ export const renderHome = () => `${header('', { here: '/' })}
 
   <section id="proof" class="home-part sy-wrap" aria-labelledby="proof-title">
     <h2 id="proof-title">Test results</h2>
-    <div class="home-proof">${recordedRun(projects.find(p => p.slug === 'syberwork'))}${attestFigure()}
+    <div class="home-proof">${recordedRun(syberwork)}${attestFigure()}
     </div>
     <p id="partners" class="home-note"><b>GitHits.</b> We built a Python client and a Claude Code integration for its code search. Tests used a local API fixture. Live impact is unmeasured. <a href="/services/#partnerships">Design partnerships</a></p>
   </section>

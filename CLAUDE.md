@@ -27,7 +27,7 @@ published at `/kit/v2/` unchanged, and the site does not load it.
 - `/syberlabs.css`, the stylesheet every page links, is `fonts/site.css` then `src/styles/` in this order: `tokens`,
   `base`, `type`, `chrome` (header, Menu, breadcrumbs, footer), `components` (`vite.config.js`). A page's own
   stylesheet holds only what that page alone needs.
-- The homepage is plain HTML written at build time (`RENDERED` in `vite.config.js`) by `src/home/page.js`, styled by
+- The homepage is plain HTML written at build time (`vite.config.js`) by `src/home/page.js`, styled by
   `src/home/home.css`. No page ships a framework, and the site has no React.
 - `/syberlabs.js` (`src/site/`) is the Menu's keyboard and focus behaviour and a back-to-top button. Every page reads
   and works without it. There are no scroll-in animations: text is on the page when it loads. The first time the
@@ -424,7 +424,7 @@ footer and, in this order:
   loose dots dock one by one into a branching figure, which lights, lets go and builds again; a press starts the next
   form.
 - Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
-  (`projectRow` in `projects/project-template.js`, `intro: false`): name, category, headline and status.
+  (`projectRow` in `projects/project-template.js`): name, category, headline and status.
 - How SyberWork handles a change (`#how`): the Line in its card (below).
 - Test results (`#proof`): SyberWork's recorded run drawn as two flows, one per proposed change (what the
   model claimed, what SyberWork's checks found, accepted or rejected), read from `run` in `projects/site-data.js` so

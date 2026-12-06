@@ -1,139 +1,103 @@
-// Project page template: one template for every product page, and the header and footer every page shares.
-// Pure module: used at build time by scripts/prerender.mjs (the product pages), src/home/page.js (the homepage's
-// header, product rows and footer) and scripts/site-chrome.mjs (which writes the same header and footer into the static pages),
-// and by the staff pages (server/views/). projects/experience-v7.js loads it in the browser only when a product
-// page arrives without its prerendered markup, which happens in `pnpm dev`.
-import { projects, nav, footerLinks, siteMap, EMAIL, workWithUs, FOUNDER } from './site-data.js';
+// @ts-check
+// The product page template and the header and footer every page shares. Pure module: used at build time by
+// scripts/prerender.mjs, src/home/page.js and scripts/site-chrome.mjs, and by the staff pages (server/views/).
+import { projects, nav, footerLinks, siteMap, workWithUs, FOUNDER } from './site-data.js';
 export { projects };
+
+/** @typedef {import('./site-data.js').Project} Project */
+/** @typedef {import('./site-data.js').Link} Link */
 
 const ICONS = {
   arrow: '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
-  back: '<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>',
   external: '<path d="M7 17L17 7"/><path d="M8 7h9v9"/>',
-  play: '<circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z"/>',
-  pause: '<path d="M9 6v12M15 6v12"/>',
-  sound: '<path d="M4 10v4h3l5 4V6l-5 4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
-  stream: '<path d="M4 7h9M4 12h13M4 17h6"/><path d="M17 14l3 3-3 3"/>',
-  page: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
-  conditions: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
-  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
 };
-export const icon = (name, size = 20, cls = '') =>
+/** @param {keyof ICONS} name @param {number} size @param {string} [cls] */
+const icon = (name, size, cls = '') =>
   `<svg class="sy-icon ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
-const esc = value => String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-// A hyphenated word in a headline stays on one line ("AI-written" never breaks after "AI-"). A word joiner after
-// the hyphen forbids the break there. A no-wrap span did too, but with one in the title Chrome stops balancing its lines.
+/** @type {Record<string, string>} */
+const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+/** @param {unknown} value */
+export const esc = value => String(value).replace(/[&<>"]/g, c => ENTITIES[c] ?? c);
+// A word joiner after an inner hyphen keeps "AI-written" on one line without a no-wrap span (which stops Chrome
+// balancing the title).
+/** @param {string} html */
 const keepHyphens = html => html.replace(/(?<=[^\s<>])-(?=[^\s<>])/g, '-&#8288;');
-const badge = (status, cls = '') => `<span class="sy-badge sy-badge--${status.kind}${cls ? ' ' + cls : ''}">${esc(status.label)}</span>`;
+/** @param {Project['status']} status */
+const badge = status => `<span class="sy-badge sy-badge--${status.kind}">${esc(status.label)}</span>`;
+/** @param {Link} item */
+const externalMark = item => (item.external ? ' ' + icon('external', 14) : '');
+/** @param {Link} item @param {string} here */
+const current = (item, here) => (item.href === here ? ' aria-current="page"' : '');
 
-// The Menu's panel: the full-screen site map inside the header's <details>, and the site's one directory (the footer
-// does not repeat it). Works without JS: Menu opens and closes it (src/styles/chrome.css keeps Menu above the panel
-// until JS boots), and `here`, the page's own path, marks its link aria-current in the markup. src/site/nav.js adds
-// Esc, the close button, focus handling and the "/" shortcut.
-const atlas = (here = '') => `<div class="sy-atlas" id="sy-atlas" role="dialog" aria-label="Site map">
+// The Menu: a <details> holding the site map. It opens without JS; src/site/nav.js adds keyboard and focus handling.
+/** @param {string} here */
+const menu = here => `<details class="sy-menu"><summary aria-label="Menu" aria-controls="sy-atlas">${icon('menu', 18)}<span>Menu</span></summary><div class="sy-atlas" id="sy-atlas" role="dialog" aria-label="Site map">
   <span class="sy-atlas__backdrop" aria-hidden="true"></span>
   <div class="sy-atlas__panel">
     <div class="sy-atlas__head"><p class="sy-eyebrow">SyberLabs / Site map</p><button class="sy-atlas__close" type="button" aria-label="Close menu">${icon('close', 20)}</button></div>
-    <nav class="sy-atlas__groups" aria-label="Explore">${siteMap.map(group => `<section class="sy-atlas__group" aria-labelledby="atlas-${group.title.toLowerCase()}"><h2 id="atlas-${group.title.toLowerCase()}" class="sy-atlas__title">${esc(group.title)}</h2><ul>${group.items.map(item => `<li><a href="${item.href}"${item.href === here ? ' aria-current="page"' : ''}${item.external ? ' rel="noopener"' : ''}>${'<span class="sy-atlas__dot" aria-hidden="true"></span>'}<span class="sy-atlas__label">${esc(item.label)}${item.external ? ' ' + icon('external', 14) : ''}</span><span class="sy-atlas__note">${esc(item.note)}</span></a></li>`).join('')}</ul></section>`).join('')}</nav>
+    <nav class="sy-atlas__groups" aria-label="Explore">${siteMap.map(group => `<section class="sy-atlas__group" aria-labelledby="atlas-${group.title.toLowerCase()}"><h2 id="atlas-${group.title.toLowerCase()}" class="sy-atlas__title">${esc(group.title)}</h2><ul>${group.items.map(item => `<li><a href="${item.href}"${current(item, here)}${item.external ? ' rel="noopener"' : ''}><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">${esc(item.label)}${externalMark(item)}</span><span class="sy-atlas__note">${esc(item.note)}</span></a></li>`).join('')}</ul></section>`).join('')}</nav>
   </div>
-</div>`;
+</div></details>`;
 
-// Menu: the button and its panel, in the header of every page.
-export const menu = (here = '', { cls = '', icon: mark = true } = {}) =>
-  `<details class="sy-menu${cls ? ` ${cls}` : ''}"><summary aria-label="Menu" aria-controls="sy-atlas">${mark ? icon('menu', 18) : ''}<span>Menu</span></summary>${atlas(here)}</details>`;
-
-// The three primary links use the header row on wide screens; selected work and contact destinations also live in Menu.
-// The header row marks its section; Menu marks exact destinations.
-const navLinks = (current = '', here = '') => nav.map(item => `<li><a href="${item.href}"${item.id === current || item.href === here ? ' aria-current="page"' : ''}${item.external ? ' rel="noopener"' : ''}>${item.label}${item.external ? ' ' + icon('external', 14) : ''}</a></li>`).join('');
-
-// Site chrome: identical markup on every static page (see scripts/site-chrome.mjs) and the project pages.
-// `current` marks the page's section in the header row (a nav id); `here` is the page's path, marked in the Atlas.
-// The footer takes the path too. The summary carries no aria-expanded of its own: <details> reports its state without
-// JS, and src/site/nav.js keeps the attribute in step once it runs.
-// The customer subscription route is separate from staff sign-in in the footer.
-// The header row ends with the one conversion action, Book a consultation, which stays visible on phones too.
-export const header = (current = '', { sticky = true, script = true, here = '' } = {}) => `<a class="sy-skip" href="#main">Skip to content</a>
-<header class="sy-header${sticky ? ' sy-header--sticky' : ''}"><div class="sy-header__in">
+// `section` is the nav id marked in the header row; `here` is the page's own path, marked in the Menu.
+/** @param {string} section @param {string} here */
+export const header = (section, here) => `<a class="sy-skip" href="#main">Skip to content</a>
+<header class="sy-header sy-header--sticky"><div class="sy-header__in">
   <a class="sy-lockup" href="/" aria-label="SyberLabs home"><img src="/syber-logo-96.png" alt="" width="22" height="24">SYBERLABS</a>
-  <nav class="sy-nav" aria-label="Primary"><ul>${navLinks(current)}<li class="sy-nav__cta-item"><a class="sy-nav__cta" href="${workWithUs.href}">${workWithUs.label}</a></li></ul></nav>
+  <nav class="sy-nav" aria-label="Primary"><ul>${nav.map(item => `<li><a href="${item.href}"${item.id === section ? ' aria-current="page"' : ''}>${item.label}</a></li>`).join('')}<li class="sy-nav__cta-item"><a class="sy-nav__cta" href="${workWithUs.href}">${workWithUs.label}</a></li></ul></nav>
   ${menu(here)}
-</div></header>${script ? '\n<script type="module" src="/syberlabs.js"></script>' : ''}`;
+</div></header>
+<script type="module" src="/syberlabs.js"></script>`;
 
-// The footer: one hairline bar of essential contact, account and legal links. Every contact
-// route is defined by projects/site-data.js footerLinks. The site map is not repeated here: it is the header's
-// Menu, which works without JavaScript.
-// Above the bar, since December 2, 2026: one line that says who founded SyberLabs, that he is open to roles, and the
-// way to his page (CLAUDE.md, "The founder"). His own page leaves it out: it says all three already.
-export const footer = (current = '') => `<footer class="sy-footer">
-<div class="sy-footer__in">${current === FOUNDER.href ? '' : `
+// The founder's own page leaves out the line that names him (CLAUDE.md, "The founder").
+/** @param {string} [here] */
+export const footer = (here = '') => `<footer class="sy-footer">
+<div class="sy-footer__in">${here === FOUNDER.href ? '' : `
   <p class="sy-footer__founder">Founded by <a href="${FOUNDER.href}">${FOUNDER.name}</a>.</p>`}
   <div class="sy-footer__bar">
     <a class="sy-lockup" href="/"><img src="/syber-logo-96.png" alt="" width="18" height="20">SyberLabs</a>
-    <nav aria-label="Footer">${footerLinks.map(link => `<a href="${link.href}"${link.href === current ? ' aria-current="page"' : ''}>${link.label}${link.external ? ' ' + icon('external', 14) : ''}</a>`).join('')}</nav>
+    <nav aria-label="Footer">${footerLinks.map(link => `<a href="${link.href}"${current(link, here)}>${link.label}${externalMark(link)}</a>`).join('')}</nav>
     <span class="sy-footer__copy">© 2026 SyberLabs</span>
   </div>
 </div></footer>`;
 
-// Breadcrumb for every page below the homepage.
-export const crumbs = (items) => `<nav class="sy-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SyberLabs</a></li>${items.map((it, i) => `<li>${i === items.length - 1 ? `<span aria-current="page">${esc(it.label)}</span>` : `<a href="${it.href}">${esc(it.label)}</a>`}</li>`).join('')}</ol></nav>`;
-
+/** @param {Project} p */
 function actions(p) {
-  const primary = p.primary ? `<a class="sy-btn sy-btn--solid" href="${p.primary.href}">${esc(p.primary.label)}${icon(p.primary.external ? 'external' : 'arrow', 18, 'sy-icon--trail')}</a>` : '';
-  const secondary = p.secondary ? `<a class="sy-btn sy-btn--line" href="${p.secondary.href}">${esc(p.secondary.label)}</a>` : '';
-  const ghost = p.ghost ? `<a class="sy-btn sy-btn--ghost" href="${p.ghost.href}">${icon(p.ghost.icon || 'arrow', 18)}${esc(p.ghost.label)}</a>` : '';
+  const primary = `<a class="sy-btn sy-btn--solid" href="${p.primary.href}">${esc(p.primary.label)}${icon(p.primary.external ? 'external' : 'arrow', 18, 'sy-icon--trail')}</a>`;
+  const secondary = `<a class="sy-btn sy-btn--line" href="${p.secondary.href}">${esc(p.secondary.label)}</a>`;
+  const ghost = p.ghost ? `<a class="sy-btn sy-btn--ghost" href="${p.ghost.href}">${icon('arrow', 18)}${esc(p.ghost.label)}</a>` : '';
   return `<div class="sy-actions pj-actions">${primary}${secondary}${ghost}</div>`;
 }
 
-// Motivation: why the thing exists, in two paragraphs.
-const whySection = p => p.why ? `
-<section class="pj-section sy-container" aria-labelledby="why-title">
-  <div class="pj-split">
-    <h2 id="why-title" class="sy-eyebrow">Why</h2>
-    <div class="pj-split__main"><p class="sy-title">${esc(p.why.title)}</p><div class="pj-why">${p.why.paragraphs.map(t => `<p class="sy-body">${esc(t)}</p>`).join('')}</div></div>
-  </div>
-</section>` : '';
-
-// Use case: the numbered steps a person actually takes.
-const useSection = p => p.use ? `
+/** @param {Project} p */
+const useSection = p => (p.use ? `
 <section class="pj-section sy-container" aria-labelledby="use-title">
   <div class="pj-split">
     <h2 id="use-title" class="sy-eyebrow">Use</h2>
-    <div class="pj-split__main"><p class="sy-title">${esc(p.use.title)}</p>${p.use.note ? `<p class="sy-small pj-split__note">${esc(p.use.note)}</p>` : ''}</div>
+    <div class="pj-split__main"><p class="sy-title">${esc(p.use.title)}</p></div>
   </div>
   <ol class="pj-how pj-how--steps pj-how--${p.use.steps.length}">
     ${p.use.steps.map(([label, title, text]) => `<li class="pj-how__item"><span class="sy-label">${esc(label)}</span><h3 class="sy-subheading">${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}
   </ol>
-</section>` : '';
+</section>` : '');
 
-// Design: how it is built, as a grid of named mechanisms.
-const designSection = p => p.design ? `
-<section class="pj-section sy-container" aria-labelledby="design-title">
-  <div class="pj-split">
-    <h2 id="design-title" class="sy-eyebrow">Design</h2>
-    <p class="sy-title pj-split__main">${esc(p.design.title)}</p>
-  </div>
-  <ul class="pj-design">
-    ${p.design.items.map(([title, text]) => `<li class="pj-design__item"><h3 class="sy-subheading">${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}
-  </ul>
-</section>` : '';
-
-// Evidence: each claim labelled with the state it has reached, and what has not been shown.
 const STATES = { deployed: 'Deployed', measured: 'Measured', tested: 'Tested', implemented: 'Implemented', 'not yet': 'Not yet' };
-const evidenceSection = p => p.evidence ? `
+/** @param {Project} p */
+const evidenceSection = p => `
 <section class="pj-section sy-container" aria-labelledby="evidence-title">
   <div class="pj-split pj-split--facts">
     <h2 id="evidence-title" class="sy-eyebrow pj-facts__label">Evidence</h2>
     <div class="pj-split__main">
-      <ul class="pj-evidence">${p.evidence.map(([state, text]) => `<li class="pj-evidence__row is-${state.replace(/\s+/g, '-')}"><span class="pj-evidence__state sy-label"><i aria-hidden="true"></i>${esc(STATES[state] || state)}</span><p>${esc(text)}</p></li>`).join('')}</ul>
-      ${p.reflects ? `<p class="sy-small pj-evidence__ref">Reflects ${esc(p.reflects)}.</p>` : ''}
+      <ul class="pj-evidence">${p.evidence.map(([state, text]) => `<li class="pj-evidence__row is-${state.replace(/\s+/g, '-')}"><span class="pj-evidence__state sy-label"><i aria-hidden="true"></i>${esc(STATES[state])}</span><p>${esc(text)}</p></li>`).join('')}</ul>
+      <p class="sy-small pj-evidence__ref">Reflects ${esc(p.reflects)}.</p>
     </div>
   </div>
-</section>` : '';
+</section>`;
 
-// A recorded run: the output of running the repository's own example, shown as it came back.
-const runSection = p => p.run ? `
+/** @param {Project} p */
+const runSection = p => (p.run ? `
 <section class="pj-section pj-run sy-container" aria-labelledby="run-title">
   <div class="pj-split">
     <h2 id="run-title" class="sy-eyebrow">Recorded run</h2>
@@ -143,66 +107,45 @@ const runSection = p => p.run ? `
     <div class="pj-run__box"><p class="pj-run__cmd sy-label">${esc(p.run.command)}</p><pre class="pj-run__out"><code>${esc(p.run.output)}</code></pre></div>
     <figcaption class="sy-small pj-run__caption">${esc(p.run.caption)}</figcaption>
   </figure>
-</section>` : '';
+</section>` : '');
 
-// Dependency evidence: an empty, hidden host that experience-v7.js fills from /githits/<slug>.json (the
-// project's declared packages as GitHits reported them). No file, no JavaScript or a failed fetch: nothing shows.
-const depsSection = p => `
-<section id="dependency-evidence" class="pj-section pj-deps sy-container" aria-labelledby="deps-title" data-githits="${esc(p.slug)}" hidden></section>`;
-
-const sections = p => `${runSection(p)}${whySection(p)}${useSection(p)}${designSection(p)}${evidenceSection(p)}${facts(p)}${depsSection(p)}`;
-
-function facts(p) {
-  const value = v => typeof v === 'string' ? esc(v) : `<a class="sy-link pj-facts__link" href="${v.href}">${esc(v.label)}${/^https?:/.test(v.href) ? icon('external', 16) : ''}</a>`;
-  const rows = [...p.facts.map(([k, v]) => [k, k === 'Technology' ? `<span class="pj-facts__tech">${value(v)}</span>` : value(v)])];
-  return `
+/** @param {string | Link} v */
+const factValue = v => (typeof v === 'string' ? esc(v)
+  : `<a class="sy-link pj-facts__link" href="${v.href}">${esc(v.label)}${/^https?:/.test(v.href) ? icon('external', 16) : ''}</a>`);
+/** @param {Project} p */
+const facts = p => `
 <section class="pj-section sy-container" aria-labelledby="facts-title">
   <div class="pj-split pj-split--facts">
     <h2 id="facts-title" class="sy-eyebrow pj-facts__label">Facts</h2>
-    <dl class="pj-facts pj-split__main">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    <dl class="pj-facts pj-split__main">${p.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${k === 'Technology' ? `<span class="pj-facts__tech">${factValue(v)}</span>` : factValue(v)}</dd></div>`).join('')}</dl>
   </div>
 </section>`;
-}
 
-export function projectRow(item, { intro = true } = {}) {
-  const tech = item.facts.find(([k]) => k === 'Technology')?.[1];
-  return `<li><a class="sy-project-row" href="/projects/${item.slug}/" style="--sy-accent:${item.accent}">
+/** @param {Project} item */
+export const projectRow = item => `<li><a class="sy-project-row" href="/projects/${item.slug}/" style="--sy-accent:${item.accent}">
     <span class="sy-project-row__name"><span class="sy-project-row__title">${esc(item.name)}</span><span class="sy-project-row__cat">${esc(item.category)}</span></span>
-    <span class="sy-project-row__body"><span class="sy-project-row__headline">${esc(item.headline)}</span>${intro ? `<span class="sy-project-row__intro">${esc(item.intro)}</span>${tech ? `<span class="sy-project-row__stack">${esc(tech)}</span>` : ''}` : ''}</span>
+    <span class="sy-project-row__body"><span class="sy-project-row__headline">${esc(item.headline)}</span></span>
     ${badge(item.status)}
     <svg class="sy-project-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS.arrow}</svg>
   </a></li>`;
-}
 
-// Every other project, closing the page: its one cross-project list. (The previous / next cards that used to follow
-// it named the same projects again; the Menu holds the whole site map.)
-export function others(p) {
-  return `
-<section class="pj-section sy-container" aria-labelledby="others-title">
-  <div class="pj-others__head"><h2 id="others-title" class="sy-eyebrow">Other products</h2></div>
-  <ul class="sy-project-rows pj-others">${projects.filter(item => item.slug !== p.slug).map(item => projectRow(item, { intro: false })).join('')}</ul>
-</section>`;
-}
-
-export function renderProject(p) {
-  return {
-    title: `${p.pageTitle || p.name} | SyberLabs`,
-    description: `${p.intro} ${p.summary || ''}`.trim(),
-    body: `${header('products', { here: `/projects/${p.slug}/` })}
+/** @param {Project} p */
+export const renderProject = p => ({
+  title: `${p.pageTitle} | SyberLabs`,
+  description: p.intro,
+  body: `${header('products', `/projects/${p.slug}/`)}
 <main id="main" class="pj-page">
   <section class="pj-hero sy-container" aria-labelledby="project-title">
     <div class="pj-hero__copy">
-      ${crumbs([{ label: 'Products', href: '/#products' }, { label: p.name }])}
+      <nav class="sy-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SyberLabs</a></li><li><a href="/#products">Products</a></li><li><span aria-current="page">${esc(p.name)}</span></li></ol></nav>
       <p class="pj-eyebrow sy-eyebrow">${esc(p.category)}</p>
       <div class="pj-identity"><span class="pj-name">${esc(p.name)}</span>${badge(p.status)}</div>
       <h1 id="project-title" class="sy-display pj-title">${keepHyphens(esc(p.headline))}</h1>
       <p class="sy-body-lg pj-intro">${esc(p.intro)}</p>
-      ${p.summary ? `<p class="pj-summary">${esc(p.summary)}</p>` : ''}
       <div>${actions(p)}</div>
     </div>
   </section>
-  ${sections(p)}
+  ${runSection(p)}${useSection(p)}${evidenceSection(p)}${facts(p)}
 </main>
 ${footer()}`,
-  };
-}
+});

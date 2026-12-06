@@ -23,11 +23,13 @@ mkdir -p dist/kit
 cp -r kit/v2 dist/kit/
 # social preview cards, one per page (regenerate with `node scripts/og-cards.mjs`)
 cp -r og dist/
-for dir in projects factory research services privacy mateo consult; do
+for dir in factory research services privacy mateo consult; do
   cp -r "$dir" dist/
 done
-# "What changed" is staff-only (MasterMind RFC 0002): its source projects/latest.js is deleted, and nothing here removes
-# a re-added copy, so the workflow's `test ! -e dist/projects/latest.js` guard fails the build instead.
+# product pages: their HTML shells and stylesheet; scripts/prerender.mjs fills them in
+mkdir -p dist/projects
+cp projects/*.css dist/projects/
+cp -r projects/*/ dist/projects/
 # GitHits dependency snapshots (regenerate with `node scripts/githits-snapshot.mjs`)
 mkdir -p dist/githits
 cp data/githits/*.json dist/githits/
