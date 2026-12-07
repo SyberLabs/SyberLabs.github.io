@@ -115,16 +115,53 @@ turned off for that file only. Remove a file from the list once it passes.
 **Next hotspots:** `drawChip` 45, `drawNetwork` 34, probe `main` 33, `line-sim advance` 27, `elan frame` 27,
 `verifyIdToken` 22, `openState` 22.
 
-**Owner decisions.** These are the only way to get to 2x. Each is a feature, not dead code, so I left it in.
-Approve any of them in one line:
+**Owner decisions.** All six were approved ("Everything listed") and made in round 2 below.
 
-| Cut | Size | What breaks |
+# Round 2 (2026-12-07): the owner-approved cuts
+
+Branch `claude/simplify-round2` from `main` at `1c19885` (round 1 merged as #302, after Studio came back in #301).
+
+| | `main` before (`1c19885`) | After |
 |---|---|---|
-| GitHits snapshot pipeline: `scripts/githits-snapshot.mjs`, `data/githits`, its CI steps | about 260 lines, plus CI | Nothing on the site reads it now that the hidden dependency panel is gone |
-| Staff "Mission Control" board: `server/views/board.js` and its test | 336 + 435 lines | `/admin/board` |
-| Staff "What changed" view and API: `server/views/changes.js` and its test | 192 + 67 lines | `/admin/changes` |
-| Production probe: `scripts/probe.mjs`, `server/probes.js`, `probe.yml` and its test | about 750 lines | Uptime checks and the board's live status |
-| The homepage and founder-page visuals (`src/visuals/`) | about 1,200 lines | The animated canvases |
-| `kit/v2` | 2,440 lines | `/kit/v2/` for anyone who uses it (out of scope for this pass) |
+| Code LOC, same command as round 1 | 28,134 | 24,000 (-4,134, -14.7%) |
+| Code LOC without Studio (games, psycho-syber, tycoon, syberverse, fishtanks, satisfactions, studio, workers/duel) | 13,468 | 9,334 (-30.7%) |
+| Files counted | 142 | 124 |
+| Functions / decision points / functions over CC 10 (lizard, `.js`/`.mjs` without Studio and vendor) | 1,423 / 2,626 / 68 | 908 / 1,328 / 33 |
+| Tests (server, consult Worker, PSYCHO SYBER, duel relay) | 255 pass | 185 server + the rest pass; 70 went with the cut code (see below) |
 
-`githits-policy.yml` may flag the new dev dependencies (`eslint`, `typescript`, `globals` and `@types/node`).
+Against round 1's baseline (13,885 at `eddaae1`, before Studio returned) the non-Studio code is 9,334: 1.49x smaller.
+
+| Cut | Lines | Restore point | What it removed |
+|---|---|---|---|
+| GitHits snapshot pipeline | 228 + data + 5 CI steps | `archive/githits-snapshot-2026-12-07` | `scripts/githits-snapshot.mjs`, `data/githits/`; `/githits/*` redirects to `/` |
+| Mission Control `/admin/board` | 771 + 76 CSS | `archive/admin-board-2026-12-07` | `server/views/board.js` and its test; key `site:board.read` |
+| What changed `/admin/changes` | 259 + 22 CSS + its view tests | `archive/what-changed-2026-12-07` | `server/views/changes.js` and its tests; keys `site:changes.read/write` |
+| Production probe | 747 | `archive/production-probe-2026-12-07` | `scripts/probe.mjs`, its test, `probe.yml`, `server/probes.js` |
+| Animated visuals | 1,346 + CSS | `archive/animated-visuals-2026-12-07` | Elan and the phase field (nothing in their place), the Line (now the static five-step list it showed without JavaScript), the Menu's attractor field; `src/visuals/`, `src/home/line.js`, `src/home/main.js` |
+| `kit/v2` | 2,440 | `archive/kit-v2-2026-12-07` | the kit; `/kit` and `/kit/*` redirect to `/`. The sigil the link-preview cards draw moved to `scripts/vendor/syber-sigil.js` |
+
+The archive tags are made locally at `1c19885`; the session's git proxy refused to push tags (HTTP 403), so the
+restore point is that commit on `main`, which history keeps either way. The owner can push them with
+`git push origin 'refs/tags/archive/*'` from a clone that has them, or re-create them at `1c19885`.
+
+- **Data kept.** `migrations/0005_retire_board_and_changes.sql` removes the three keys and their grants (the `viewer`
+  role now holds none). The `change_entries` table and its rows stay, and the audit page still words old `changes.*`
+  rows. Until 0005 is applied, the roles page lists any leftover key by its raw name and nothing breaks.
+- **Removed URLs.** `/githits/*`, `/kit`, `/kit/*` (301 to `/` in `_redirects`). `/admin/board` and `/admin/changes` are
+  served by the staff Function, so they answer like any unknown staff path (404 signed in, sign-in signed out).
+- **Tests.** Deleted with their code: `board.test.js`, `changes-api.test.js`, the What changed tests in `views.test.js`,
+  `scripts/probe.test.mjs`, `src/visuals/line-sim.test.mjs`. Tests that used `/admin/changes` only as a generic gated
+  route now use `/admin/audit` or `/admin/roles`, and role tests use a seeded role in place of `viewer`. Added: a test
+  that 0005 removes only the three keys and keeps every other row.
+- **Also cut:** the staff pages' empty `.sy-field-host` div and `data-field` attribute; the homepage's script (its
+  stylesheet is linked directly); one ratchet entry (`src/site/nav.js` max-lines-per-function).
+- **Kept:** `scripts/brand-recolor.py` (CodeQL needs one Python file); `githits-policy.yml` (dependency policy on PRs,
+  not the snapshot pipeline); the "What changed leaked" absence guards in CI.
+
+Verified locally: `pnpm lint`; every step of `cloudflare-pages.yml`'s validate job (server tests 185/185, header and
+footer check, PSYCHO SYBER runs, ARENA and duel relay, consult Worker, `pnpm build:site` with every dist check,
+staff Function build, `node scripts/qa.mjs`: 23 pages, 0 errors); `scripts/shoot.mjs` on all public pages at desktop
+and phone (no page errors).
+
+Outside callers: MasterMind `docs/contracts/board-v1.md` names `server/views/board.js` as the board.v1 consumer;
+SyberLabs/presence links `https://syberlabs.io/kit/v2/`; SyberLabs/commons vendors the kit and cites that URL.
