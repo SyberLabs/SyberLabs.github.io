@@ -1,0 +1,23 @@
+/* Programs, /research/ (CLAUDE.md, "Programs"). Tokens, header and footer come from /syberlabs.css. */
+.pg-intro { padding-top: clamp(48px, 7vw, 104px); padding-bottom: clamp(24px, 3vw, 40px); }
+.pg-intro h1 { margin: 0; }
+.pg-lede { max-width: 60ch; margin: 18px 0 0; color: var(--sy-body); font-size: 18px; line-height: 1.6; }
+.pg-programs { padding-bottom: clamp(56px, 7vw, 96px); }
+.pg-program { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding: clamp(32px, 4vw, 56px) 0; border-top: 1px solid var(--sy-rule); scroll-margin-top: 88px; }
+.pg-program img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--sy-rule); border-radius: 14px; background: #0a1014; }
+.pg-program h2 { margin: 0; font: 500 clamp(24px, 2.4vw, 32px)/1.15 var(--sy-sans); letter-spacing: -.015em; color: var(--sy-vellum); }
+.pg-program__line { max-width: 56ch; margin: 12px 0 0; color: var(--sy-body); font-size: 17px; line-height: 1.6; }
+.pg-items { margin-top: 24px; }
+.pg-items h3 { margin: 0 0 10px; color: var(--sy-mist); }
+.pg-items ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pg-items li { display: grid; grid-template-columns: minmax(130px, 11rem) minmax(0, 1fr); gap: 16px; font-size: 15px; line-height: 1.5; }
+.pg-items li > span:last-child:not(.pg-name) { color: var(--sy-body); }
+.pg-items--internal ul { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.pg-items--internal li { display: block; }
+.pg-items--internal li > span:not(.pg-name) { display: block; color: var(--sy-body); }
+.pg-items--internal li:has(> span + span) { flex-basis: 100%; display: grid; grid-template-columns: minmax(130px, 11rem) minmax(0, 1fr); gap: 16px; }
+.pg-name { color: var(--sy-vellum); }
+@media (max-width: 860px) {
+  .pg-program { grid-template-columns: 1fr; }
+  .pg-items li, .pg-items--internal li:has(> span + span) { grid-template-columns: 1fr; gap: 2px; }
+}

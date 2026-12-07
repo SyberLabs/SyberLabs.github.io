@@ -6,7 +6,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
-import { projects, siteMap, agentProjects } from '../projects/site-data.js';
+import { projects, siteMap } from '../projects/site-data.js';
+import { programs } from '../projects/programs.js';
 
 /** @typedef {import('../projects/site-data.js').Project} Project */
 /** @typedef {import('../projects/site-data.js').Link} Link */
@@ -83,7 +84,7 @@ for (const group of siteMap) {
 }
 const factory = await describe('/factory/');
 const tail = [
-  `## Agent projects\n\n${agentProjects.map(([name, description]) => `- ${name}: ${description}`).join('\n')}`,
+  `## Programs\n\n${programs.map(p => `- [${p.name}](${ORIGIN}/research/#${p.slug}): ${p.line}`).join('\n')}`,
   ...groups,
   `## How we build\n\n${factory ? `- [The factory](${ORIGIN}/factory/): ${factory}` : ''}`,
   `## Full text\n\n- [Full text for agents](${ORIGIN}/llms-full.txt): Every project field in one file.`,

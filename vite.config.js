@@ -20,6 +20,15 @@ function site() {
   let server;
   /** @param {string} path */
   const load = path => (server ? server.ssrLoadModule(path) : import(new URL(`.${path}`, import.meta.url).href));
+  /** @param {string} html @param {string} path */
+  const devPage = async (html, path) => {
+    if (path.endsWith('/research/index.html')) return (await load('/projects/programs.js')).programsHtml(html);
+    const slug = /\/projects\/([\w-]+)\/index\.html$/.exec(path)?.[1];
+    if (!slug) return html;
+    const [{ projects }, { productHtml }] = await Promise.all([load('/projects/site-data.js'), load('/scripts/prerender.mjs')]);
+    const p = projects.find((/** @type {{ slug: string }} */ item) => item.slug === slug);
+    return p ? productHtml(html, p) : html;
+  };
   return {
     name: 'syberlabs-site',
     configureServer(s) {
@@ -46,12 +55,8 @@ function site() {
           if (!html.includes(MARKER)) throw new Error(`index.html has no ${MARKER} marker`);
           return html.replace(MARKER, (await load('/src/home/page.js')).renderHome());
         }
-        // In `pnpm dev` only: the build writes product pages with scripts/prerender.mjs.
-        const slug = /\/projects\/([\w-]+)\/index\.html$/.exec(path)?.[1];
-        if (!server || !slug) return html;
-        const [{ projects }, { productHtml }] = await Promise.all([load('/projects/site-data.js'), load('/scripts/prerender.mjs')]);
-        const p = projects.find((/** @type {{ slug: string }} */ item) => item.slug === slug);
-        return p ? productHtml(html, p) : html;
+        // In `pnpm dev` only: the build writes product pages and /research/ with scripts/prerender.mjs.
+        return server ? devPage(html, path) : html;
       },
     },
   };
