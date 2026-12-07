@@ -26,7 +26,7 @@ export function alert(kind, html) {
 export function page(ctx, { title, body, section = '', admin = true, signOut, compactFooter = false }) {
   const user = admin && ctx && ctx.user ? ctx.user : null;
   return `<!doctype html>
-<html lang="en" data-field="calm">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

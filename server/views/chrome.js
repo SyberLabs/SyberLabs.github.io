@@ -53,6 +53,5 @@ export function staffHeader(ctx, { section = '', user = ctx && ctx.user, signOut
   const name = user ? identityName(user) : '';
   const controls = user ? `<span class="workspace-page-name">${esc(NAV.find(item => item.id === section)?.label || 'Workspace')}</span><div class="staff-header__controls"><a class="staff-profile" href="/admin/account" aria-label="Profile: ${esc(name)} (${esc(providerLabel(user.provider))})"><span class="staff-profile__avatar" aria-hidden="true">${esc(Array.from(name.replace(/^@/, ''))[0]?.toLocaleUpperCase() || '•')}</span><span class="staff-profile__label">${esc(name)}<small>${esc(providerLabel(user.provider))}</small></span></a><details class="workspace-mobile-nav"><summary>Navigate</summary><div class="workspace-mobile-nav__panel">${workspaceNavigation(ctx, section)}</div></details></div>` : signOut ? SIGN_OUT : '';
   return `<a class="sy-skip" href="#main">Skip to content</a>
-<div class="sy-field-host" aria-hidden="true"></div>
 <header class="staff-header"><div class="staff-header__in"><div class="staff-header__row"><a class="sy-lockup" href="/" aria-label="SyberLabs home"><img src="/syber-logo-96.png" alt="" width="22" height="24">SYBERLABS</a>${controls}</div></div></header>`;
 }

@@ -106,7 +106,7 @@ session (RFC 2.2, 3.2); 303 to the sealed `r`).
 the `admins` view).
 
 **views/** — each returns HTML strings; handlers return Responses.
-- `chrome.js`: `staffHeader(ctx, {section, user, signOut})` (RFC 2.6: skip link, `.sy-field-host`, then
+- `chrome.js`: `staffHeader(ctx, {section, user, signOut})` (RFC 2.6: skip link, then
   `<header class="staff-header">` with wrapping rows: lockup + Sign out; `Staff` eyebrow + "Signed in as @login
   (GitHub)"; `<nav class="staff-nav" aria-label="Staff">`, always shown), `NAV`, `navItems(ctx)`, `PROVIDER_LABEL`,
   `providerLabel(p)`, `signedInAs(user)`, `GITHUB_MARK`. Never the public `header()`.
