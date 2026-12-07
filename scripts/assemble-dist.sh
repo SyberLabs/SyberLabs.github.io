@@ -18,9 +18,6 @@ cp -r staff dist/
 mkdir -p dist/fonts
 cp -r fonts/v1 fonts/licenses dist/fonts/
 cp fonts/site.css dist/fonts/
-# kit/v2 is the canonical public home of the design kit: https://syberlabs.io/kit/v2/
-mkdir -p dist/kit
-cp -r kit/v2 dist/kit/
 # social preview cards, one per page (regenerate with `node scripts/og-cards.mjs`)
 cp -r og dist/
 for dir in factory research services privacy mateo consult studio games psycho-syber tycoon syberverse fishtanks satisfactions; do

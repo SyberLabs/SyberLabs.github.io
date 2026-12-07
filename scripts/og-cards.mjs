@@ -1,6 +1,6 @@
 // Renders a 1200x630 social-preview card for every page into og/<slug>.png: the SyberLabs lockup,
 // the page's eyebrow, headline and one line of description, the status badge for projects, and a
-// de Jong sigil (kit/v2/syber-sigil.js) seeded by the page in its accent colour. The project cards
+// de Jong sigil (scripts/vendor/syber-sigil.js, from the retired kit/v2) seeded by the page in its accent colour. The project cards
 // read projects/site-data.js, so a changed headline or status only needs `node scripts/og-cards.mjs`
 // and a bump of the `?v=` on the og:image URLs. The PNGs are committed: they are the published assets.
 //
@@ -65,7 +65,7 @@ const pages = [
 
 const logo = `data:image/png;base64,${(await readFile(resolve(root, 'syber-logo-96.png'))).toString('base64')}`;
 // The sigil module, with its exports hoisted onto window so an inline module script can draw with it.
-const sigil = (await readFile(resolve(root, 'kit/v2/syber-sigil.js'), 'utf8')).replace(/^export /gm, '') + '\nwindow.__sigil = { params, draw };';
+const sigil = (await readFile(resolve(root, 'scripts/vendor/syber-sigil.js'), 'utf8')).replace(/^export /gm, '') + '\nwindow.__sigil = { params, draw };';
 
 const DOT = { live: '#fc734d', early: ICE, research: '#7fcff5', wip: '#fc734d' };
 

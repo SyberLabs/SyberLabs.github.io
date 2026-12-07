@@ -6,7 +6,7 @@
  *   the "you are here" dot, and a rejected change. Accepted is green (--sy-success).
  * Text on either colour fill is Midnight (white on the blue is 3.2:1; Midnight on it is 6.3:1, and 7.4:1 on orange).
  * /syberlabs.css is fonts/site.css followed by tokens, base, type, chrome and components, in that order
- * (vite.config.js). kit/v2/ is the separate kit that product apps vendor; the site does not load it.
+ * (vite.config.js).
  */
 :root {
   /* colour */

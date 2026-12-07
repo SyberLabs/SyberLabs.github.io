@@ -130,31 +130,3 @@ html:not(.sy-js) .sy-atlas__close { display: none; }
   .sy-header .sy-lockup { font-size: 0; gap: 0; }
   .sy-menu { margin-left: 8px; }
 }
-/* ---------- the Menu's field (src/visuals/attractor.js, woken by src/site/nav.js) ----------
-   A canvas behind the Menu's links: a cloud of points that is the name SyberLabs, then a strange attractor. These
-   rules apply only once the field is running (.sy-menu--live); without it the Menu is as it is above. On a wide
-   screen the links take the left of the panel and the form stands at the right. On a narrower one the form has a
-   band above the links (--sy-stage) and dims as they scroll over it. --sy-fx, --sy-fy and --sy-fr are the form's
-   centre and radius, which the script sets, and the caption stands under it. */
-.sy-atlas__field { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
-.sy-menu--live .sy-atlas__backdrop { background: rgba(2, 7, 10, .95); }
-.sy-menu--live .sy-atlas__panel { background: none; }
-.sy-menu--live .sy-atlas__head .sy-eyebrow { cursor: default; padding: 12px 0; }
-.sy-atlas__plate { position: absolute; left: var(--sy-fx, 50%); top: calc(var(--sy-fy, 50%) + var(--sy-fr, 0px) + 14px); display: grid; justify-items: center; gap: 3px; margin: 0; transform: translateX(-50%); color: var(--sy-dim); font: 400 12px/1.5 var(--sy-mono); white-space: nowrap; pointer-events: none; opacity: var(--sy-fade, 1); }
-.sy-atlas__plate b { color: var(--sy-mist); font-weight: 500; letter-spacing: .16em; text-transform: uppercase; margin-right: -.16em; }
-.sy-atlas__plate span { letter-spacing: .04em; }
-@media (min-width: 1100px) {
-  .sy-menu--live .sy-atlas__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; width: 55%; }
-  .sy-menu--live .sy-atlas__group[aria-labelledby="atlas-research"] { grid-column: 1; grid-row: 2; }
-  .sy-menu--live .sy-atlas__group[aria-labelledby="atlas-account"] { grid-column: 1; grid-row: 3; }
-  .sy-menu--live .sy-atlas__group[aria-labelledby="atlas-company"] { grid-column: 2; grid-row: 1 / span 3; }
-  .sy-menu--live .sy-atlas__label { font-size: 17px; letter-spacing: -.01em; }
-}
-/* In the band the caption is two centred lines, the name and the count, with air above and below: the form, 16px,
-   the caption, then the first heading well clear of it. The parameters are left to wide screens, where there is room. */
-@media (max-width: 1099.98px) {
-  .sy-menu--live .sy-atlas__groups { margin-top: calc(var(--sy-stage, 0px) + 8px); }
-  .sy-atlas__plate { top: calc(var(--sy-fy, 50%) + var(--sy-fr, 0px) + 16px); gap: 4px; }
-  .sy-atlas__plate .sy-atlas__params { display: none; }
-}
-@media (prefers-reduced-motion: no-preference) { .sy-menu[open] .sy-atlas__field { animation: sy-fade 700ms var(--sy-ease) both; } }

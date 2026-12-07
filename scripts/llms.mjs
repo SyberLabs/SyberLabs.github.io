@@ -31,8 +31,8 @@ async function describe(href) {
   return meta?.[1] === undefined ? null : decode(meta[1]);
 }
 
-// Listed elsewhere: the homepage, the products (their own section), the kit and the factory ("How we build").
-const LISTED = new Set(['/', '/kit/v2/', '/factory/', ...projects.map(p => `/projects/${p.slug}/`)]);
+// Listed elsewhere: the homepage, the products (their own section) and the factory ("How we build").
+const LISTED = new Set(['/', '/factory/', ...projects.map(p => `/projects/${p.slug}/`)]);
 /** @param {Project} p */
 const source = p => p.facts.flatMap(([k, v]) => (k === 'Source' && typeof v !== 'string' ? [v.href] : []))[0];
 /** @param {string | Link} v */
@@ -68,7 +68,6 @@ const projectFull = p => [
 ].join('\n\n');
 
 const readme = await read('README.md');
-const kit = await read('kit/v2/README.md');
 const head = [
   '# SyberLabs',
   `> ${await describe('/')}`,
@@ -86,7 +85,6 @@ const factory = await describe('/factory/');
 const tail = [
   `## Agent projects\n\n${agentProjects.map(([name, description]) => `- ${name}: ${description}`).join('\n')}`,
   ...groups,
-  `## Design system\n\n- [Atlas kit v2](${ORIGIN}/kit/v2/): ${kit.match(/^# (.*)$/m)?.[1]}. Files: ${kit.match(/^Files: (.*)$/m)?.[1]}\n- [Kit README](${ORIGIN}/kit/v2/README.md): Sections: ${[...kit.matchAll(/^## (.*)$/gm)].map(m => m[1]).join(', ')}.`,
   `## How we build\n\n${factory ? `- [The factory](${ORIGIN}/factory/): ${factory}` : ''}`,
   `## Full text\n\n- [Full text for agents](${ORIGIN}/llms-full.txt): Every project field in one file.`,
 ].join('\n\n');

@@ -48,9 +48,6 @@ jobs:
           node --test workers/duel/room.test.mjs
       - name: Consultation form Worker tests
         run: node --test workers/consult/consult.test.mjs
-      - name: Rules of the homepage's Line
-        # In the Line's card nothing is published without a press on Approve (CLAUDE.md, "Homepage").
-        run: node --test src/visuals/line-sim.test.mjs
       - name: Prepare public site
         run: |
           pnpm build:site
@@ -58,7 +55,7 @@ jobs:
           test -s dist/syberlabs.css
           test -s dist/syberlabs.js
           grep -Fq '@font-face' dist/syberlabs.css
-          # The homepage (CLAUDE.md, "Homepage"): the shared header and footer, what SyberLabs makes, the Line, the
+          # The homepage (CLAUDE.md, "Homepage"): the shared header and footer, what SyberLabs makes, the five steps, the
           # products, SyberWork's run and Attest's findings, the GitHits partnership, the research and contact.
           grep -Fq 'class="sy-header' dist/index.html
           grep -Fq 'id="products"' dist/index.html
@@ -67,21 +64,16 @@ jobs:
           grep -Fq 'Book a consultation' dist/index.html
           grep -Fq 'href="/projects/syberwork/"' dist/index.html
           grep -Fq 'href="/projects/attest/"' dist/index.html
-          grep -Fq 'data-visual="line"' dist/index.html
+          grep -Fq 'class="home-steps"' dist/index.html
           grep -Fq 'class="run-flows"' dist/index.html
           grep -Fq 'class="attest-found"' dist/index.html
           grep -Fq 'class="factory-map"' dist/factory/index.html
-          # Pictures show the product or are Mateo's three computed pieces (CLAUDE.md, "SyberLabs website design"): no
-          # video, framework or generated art on any public page, and canvases only on the homepage: Elan, the Line and
-          # the phase field. The Menu's attractor field is added by script when the Menu opens.
+          # Pictures show the product (CLAUDE.md, "SyberLabs website design"): no video, framework, generated art or
+          # canvas on any company page.
           # Studio pages (CLAUDE.md, "Studio") are exempt: they are pieces to play and watch, and carry their own canvas and film.
-          STUDIO='--exclude-dir=kit --exclude-dir=games --exclude-dir=psycho-syber --exclude-dir=tycoon --exclude-dir=syberverse --exclude-dir=fishtanks --exclude-dir=satisfactions'
+          STUDIO='--exclude-dir=games --exclude-dir=psycho-syber --exclude-dir=tycoon --exclude-dir=syberverse --exclude-dir=fishtanks --exclude-dir=satisfactions'
           if grep -rqiE '<video|assets/react-|midjourney' dist --include='*.html' $STUDIO; then echo 'a video, framework or generated art returned'; exit 1; fi
-          if grep -rlE '<canvas' dist --include='*.html' $STUDIO | grep -vxq 'dist/index.html'; then echo 'a canvas on a page other than the homepage'; exit 1; fi
-          if [ "$(grep -oE '<canvas[^>]*>' dist/index.html | grep -vcE 'data-visual="(line|elan|field)"')" != 0 ]; then echo 'an unexpected canvas on the homepage'; exit 1; fi
-          grep -Fq 'data-visual="elan"' dist/index.html
-          grep -Fq 'data-visual="field"' dist/index.html
-          ls dist/assets/attractor-*.js > /dev/null
+          if grep -rqE '<canvas' dist --include='*.html' $STUDIO; then echo 'a canvas on a company page'; exit 1; fi
           # The site names one person: its founder, Mateo Robles, whose page is /mateo/ (CLAUDE.md, "The founder"). His page,
           # his name and the link to his page that every footer carries are required.
           test -s dist/mateo/index.html
