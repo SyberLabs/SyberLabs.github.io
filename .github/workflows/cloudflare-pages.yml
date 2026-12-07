@@ -121,6 +121,8 @@ jobs:
           test -s dist/research/index.html
           for slug in manufacturing verification creative-media artificial-life symbiosis; do grep -Fq "id=\"$slug\"" dist/research/index.html; grep -Fq "href=\"/research/#$slug\"" dist/index.html; done
           if grep -Fq '<!-- programs:body -->' dist/research/index.html; then echo 'the Programs page was not filled in'; exit 1; fi
+          # Internal work is not named on the public site (CLAUDE.md, "Programs").
+          if grep -rliE 'MasterMind|Process Compiler|Botforce|Human Harness|Dynamic Kernel|\bLXIV\b|SyberZoo|Eidolon|Astroverse' dist --include='*.html' --include='*.txt' --include='*.xml' --exclude-dir=games --exclude-dir=psycho-syber --exclude-dir=tycoon --exclude-dir=syberverse --exclude-dir=fishtanks --exclude-dir=satisfactions; then echo 'a public page names internal work'; exit 1; fi
           # Driftbench (CLAUDE.md, "Driftbench"); the other two reports were cut.
           test -s dist/research/driftbench/index.html
           test -s dist/research/driftbench/report.css
