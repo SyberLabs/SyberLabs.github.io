@@ -426,7 +426,7 @@ footer and, in this order:
   services page, not the homepage, since December 6.
 - Programs (`#programs`): the five programs ("Programs"), each its name, linking to its row on `/research/`, and its
   line, from `programs` in `projects/programs.js`. Text only. Until December 7, 2026 this part was Agent projects
-  (Syber, Bus and Botforce); they are now items of the manufacturing program, with the same lines.
+  (Syber, Bus and Botforce); they are internal and no longer named ("Programs").
 - Studio (`#studio`): one line and the three Studio cards (`studioCard`, from `studio` in `projects/site-data.js`),
   linking Games, Fishtanks, Satisfactions and `/studio/` ("Studio").
 - Contact (`#contact`): the heading "Build what you imagine.", the line "We'll help you ship it.", `Book a
@@ -464,11 +464,13 @@ page replaced the redirect from `/research/` to Driftbench, and the header's Res
   into `research/index.html` (the `<!-- programs:body -->` marker) at build time (`scripts/prerender.mjs`, and
   `vite.config.js` in `pnpm dev`), and `homePrograms` writes the homepage's Programs part. `research/research.css`
   styles the page.
-- Each program lists what a visitor can open (an item with an `href`) under Open, and the internal work it covers
-  (an item without one) under Internal, as plain names. Link only what a signed-out visitor can open: the site's own
-  pages, rise.syberlabs.io and public repositories (OSAHR_Cell and dynamic-circulator were checked public on December
-  7, 2026). Do not name FLYSPACE or OmniOS here ("FLYSPACE sunset"). A note under an item is a fact from that item's
-  own page, repository README or the site's data; an internal item without a source gets no note.
+- Each program lists only what a signed-out visitor can open, each with a link and one line: the site's own pages,
+  rise.syberlabs.io and public repositories (OSAHR_Cell and dynamic-circulator were checked public on December 7,
+  2026). Internal work is not named anywhere on the public site, by the owner's direction of December 7 ("cut the
+  names out of the repos some are internal like mastermind and process compiler"): the first version of the page
+  listed internal names under each program, and they came off the same day. CI fails if a public page names one of
+  the internal projects in its list. Do not name FLYSPACE or OmniOS here ("FLYSPACE sunset"). Each item's line is a
+  fact from that item's own page, repository README or the site's data.
 - Each program's picture is a still of SyberLabs' own work in that program, in `research/img/`: the Line (from the
   homepage before December 7), SyberWork's recorded run with Attest's findings, Turritopsis, Elan (from its full-screen
   page before December 5) and RISE. They are images, not canvases, and each has alt text that says what it shows. No
