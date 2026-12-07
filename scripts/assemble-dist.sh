@@ -30,9 +30,6 @@ done
 mkdir -p dist/projects
 cp projects/*.css dist/projects/
 cp -r projects/*/ dist/projects/
-# GitHits dependency snapshots (regenerate with `node scripts/githits-snapshot.mjs`)
-mkdir -p dist/githits
-cp data/githits/*.json dist/githits/
 # the game's Node tests are not part of the site
 rm -rf dist/psycho-syber/test dist/psycho-syber/README.md
 # llms.txt / llms-full.txt are generated from projects/site-data.js; fails the build if stale (regenerate with `node scripts/llms.mjs`)

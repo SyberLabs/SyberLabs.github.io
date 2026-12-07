@@ -20,7 +20,6 @@ const RULES = {
 // Legacy files over a limit, each with the rules it still breaks (the ratchet). Shrink this list; never grow it.
 const RATCHET = {
   'consult/consult.js': ['complexity'],
-  'scripts/githits-snapshot.mjs': ['complexity', 'max-params'],
   'scripts/og-cards.mjs': ['complexity', 'max-lines-per-function', 'no-nested-ternary'],
   'scripts/probe.mjs': ['complexity', 'max-depth', 'max-lines-per-function', 'max-params', 'no-nested-ternary'],
   'scripts/probe.test.mjs': ['complexity'],

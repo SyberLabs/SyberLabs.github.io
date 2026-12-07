@@ -53,45 +53,6 @@ jobs:
       - name: Rules of the homepage's Line
         # In the Line's card nothing is published without a press on Approve (CLAUDE.md, "Homepage").
         run: node --test src/visuals/line-sim.test.mjs
-      - name: Refresh dependency panel targets
-        run: |
-          node scripts/githits-snapshot.mjs --targets || echo "githits: keeping committed targets.json"
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-      - name: Select private GitHits accounting
-        id: private-githits
-        if: github.ref == 'refs/heads/main'
-        run: |
-          if [ -n "$GITHITS_USAGE_TOKEN" ] && [ -n "$GITHITS_API_TOKEN" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-          fi
-        env:
-          GITHITS_USAGE_TOKEN: ${{ secrets.GITHITS_USAGE_TOKEN }}
-          GITHITS_API_TOKEN: ${{ secrets.GITHITS_WEBSITE_API_TOKEN }}
-      - name: Check out pinned private accounting
-        if: steps.private-githits.outputs.enabled == 'true'
-        uses: actions/checkout@v4
-        with:
-          repository: SyberLabs/MasterMind
-          ref: 274008ff945cbc69ee0b058bf8b84fb10e34f3a6
-          token: ${{ secrets.GITHITS_USAGE_TOKEN }}
-          path: .private-githits
-          persist-credentials: false
-          sparse-checkout: tools/githits-usage/**
-          sparse-checkout-cone-mode: false
-      - name: Snapshot dependencies with private usage retention
-        if: steps.private-githits.outputs.enabled == 'true'
-        run: node .private-githits/tools/githits-usage/ci-snapshot.mjs "$GITHUB_WORKSPACE"
-        env:
-          GITHITS_USAGE_TOKEN: ${{ secrets.GITHITS_USAGE_TOKEN }}
-          GITHITS_API_TOKEN: ${{ secrets.GITHITS_WEBSITE_API_TOKEN }}
-      - name: Snapshot dependencies without live lookups
-        if: steps.private-githits.outputs.enabled != 'true'
-        run: node scripts/githits-snapshot.mjs
-        env:
-          GITHITS_API_TOKEN: ''
       - name: Prepare public site
         run: |
           pnpm build:site
@@ -99,7 +60,6 @@ jobs:
           test -s dist/syberlabs.css
           test -s dist/syberlabs.js
           grep -Fq '@font-face' dist/syberlabs.css
-          test ! -e dist/.private-githits
           # The homepage (CLAUDE.md, "Homepage"): the shared header and footer, what SyberLabs makes, the Line, the
           # products, SyberWork's run and Attest's findings, the GitHits partnership, the research and contact.
           grep -Fq 'class="sy-header' dist/index.html
@@ -178,7 +138,6 @@ jobs:
             projects/flyspace projects/omnios omni-demo projects/rise rise-demo elan stack overview \
             projects/relay projects/osahr commons projects/commons media duel workers src research/index.html research/sybershoke research/jev-execution; do test ! -e "dist/$cut"; done
           test ! -e dist/og/flyspace.png
-          test ! -e dist/githits/flyspace.json
           if grep -rqiE 'flyspace|omni\.syberlabs\.io|omnios' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js; then echo 'FLYSPACE returned to a public page'; exit 1; fi
           if grep -rqE 'href="/(elan|stack|overview|lacuna|projects/rise|rise-demo|research/sybershoke|research/jev-execution)/' dist --include='*.html'; then echo 'a page links a cut page'; exit 1; fi
           grep -Fxq '/projects/flyspace/* / 301' dist/_redirects
