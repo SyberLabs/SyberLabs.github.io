@@ -53,6 +53,8 @@ const pages = [
     // the whole intro when it fits four lines, otherwise its first sentence
     line: p.intro.length > 200 ? p.intro.replace(/\.\s[\s\S]*$/, '.') : p.intro, seed: p.slug, accent: p.accent, badge: p.status, name: p.name,
   })),
+  { slug: 'research', path: '/research/', eyebrow: 'SyberLabs · Research', headline: 'Programs',
+    line: 'Software manufacturing, verification, creative media, artificial life, symbiosis.', seed: 'programs', accent: ICE },
   { slug: 'studio', path: '/studio/', eyebrow: 'SyberLabs · Studio', headline: 'Studio',
     line: 'Games, generative tanks and tactile pieces. They run in your browser.', seed: 'studio', accent: ICE },
   { slug: 'driftbench', path: '/research/driftbench/', eyebrow: 'Research · Revision 2', headline: 'Driftbench',

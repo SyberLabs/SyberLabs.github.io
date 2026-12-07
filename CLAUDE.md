@@ -375,8 +375,9 @@ its program into a task for an AI coding agent, graded by fixed rules on top of 
 the private repository SyberLabs/attest (`driftbench/`, pull requests 81 and 82). Revision 2, the same day, added the
 task factory and its 24 tasks, by the owner's direction to keep going.
 
-- It is research in progress and, since December 5, 2026, the site's one research page: the header's Research link,
-  the Menu's Research group and `/research/` (a redirect) lead to it, it is in `sitemap.xml` with a link preview
+- It is research in progress. From December 5 to 7, 2026 it was the site's one research page; since December 7 it is
+  one item of the computational verification program on `/research/` ("Programs") and keeps its place in the Menu's
+  Research group. It is in `sitemap.xml` with a link preview
   (`og/driftbench.png`). It is not a product. The founder's page does not
   mention it: every sentence there comes from his
   career files ("The founder").
@@ -423,8 +424,9 @@ footer and, in this order:
   said, what the product shows) and its five marks, every word from Attest's intro and evidence rows; then the GitHits
   design partnership (`#partners`) in one line. Its limits (a local API fixture, live impact unmeasured) are on the
   services page, not the homepage, since December 6.
-- Agent projects (`#agent-projects`): Syber, Bus and Botforce, each a name and one line from `agentProjects` in
-  `projects/site-data.js`. Their repositories are private (`PRIVATE_REPOS`), so the list links none of them.
+- Programs (`#programs`): the five programs ("Programs"), each its name, linking to its row on `/research/`, and its
+  line, from `programs` in `projects/programs.js`. Text only. Until December 7, 2026 this part was Agent projects
+  (Syber, Bus and Botforce); they are now items of the manufacturing program, with the same lines.
 - Studio (`#studio`): one line and the three Studio cards (`studioCard`, from `studio` in `projects/site-data.js`),
   linking Games, Fishtanks, Satisfactions and `/studio/` ("Studio").
 - Contact (`#contact`): the heading "Build what you imagine.", the line "We'll help you ship it.", `Book a
@@ -439,7 +441,7 @@ Rules:
   returned; the run's flows and Attest's figure use them.
 - `scripts/qa.mjs` fails the build if the heading, the links to both products, `Book a consultation`, the founder's
   name or the link to his page is missing outside the Menu. CI also requires the header, the five steps, the run's flows,
-  Attest's figure, `#products`, `#partners` and `#contact`.
+  Attest's figure, `#products`, `#partners`, `#contact` and a link to each program's row on `/research/`.
 
 The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
 each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.
@@ -447,6 +449,32 @@ each (SyberWork, the model, rules and a person) in the same three colours, from 
 From November 25 to December 5, 2026 the homepage was a threshold: Elan (a canvas of dots that built a branching
 figure), the name, "Construct possibility." and the word Enter, leading to an overview page at `/overview/` with a hero
 clip, a factory canvas, the Line and the product rows. Git history keeps both; restoring either is the owner's decision.
+
+## Programs
+
+Since December 7, 2026 `/research/` is the Programs page, by the owner's direction: SyberLabs' five areas of research
+and product work, as research and product focuses ("What about adding these 5 to the site as research and product
+focuses?"). The reason, kept here so the next agent does not cut the page by the company-page test: the programs are
+why one lab makes both SyberWork and Studio, and a buyer trusts a lab more when its research agenda is in view. The
+page replaced the redirect from `/research/` to Driftbench, and the header's Research link goes to it.
+
+- The five, in this order (what a visitor can open first): autonomous software manufacturing, computational
+  verification, creative computational media, artificial life and adaptive computation, human-computer symbiosis.
+  `programs` in `projects/programs.js` holds each one's name, line, picture and items; `renderPrograms` writes the page
+  into `research/index.html` (the `<!-- programs:body -->` marker) at build time (`scripts/prerender.mjs`, and
+  `vite.config.js` in `pnpm dev`), and `homePrograms` writes the homepage's Programs part. `research/research.css`
+  styles the page.
+- Each program lists what a visitor can open (an item with an `href`) under Open, and the internal work it covers
+  (an item without one) under Internal, as plain names. Link only what a signed-out visitor can open: the site's own
+  pages, rise.syberlabs.io and public repositories (OSAHR_Cell and dynamic-circulator were checked public on December
+  7, 2026). Do not name FLYSPACE or OmniOS here ("FLYSPACE sunset"). A note under an item is a fact from that item's
+  own page, repository README or the site's data; an internal item without a source gets no note.
+- Each program's picture is a still of SyberLabs' own work in that program, in `research/img/`: the Line (from the
+  homepage before December 7), SyberWork's recorded run with Attest's findings, Turritopsis, Elan (from its full-screen
+  page before December 5) and RISE. They are images, not canvases, and each has alt text that says what it shows. No
+  generated or stock picture goes on this page.
+- The two program lines that state a mission (creative media and symbiosis) are the owner's wording, kept short; the
+  rest of the page follows Wording.
 
 ## Studio
 

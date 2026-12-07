@@ -2,7 +2,8 @@
 // The homepage, as HTML. vite.config.js writes it into index.html, so the page is complete without JavaScript;
 // src/home/main.js starts the three visuals. CLAUDE.md ("Homepage") has the rules for each part.
 import { esc, header, footer, projectRow, studioCard } from '../../projects/project-template.js';
-import { CONSULT, CONTACT, EMAIL, agentProjects, projects, studio } from '../../projects/site-data.js';
+import { CONSULT, CONTACT, EMAIL, projects, studio } from '../../projects/site-data.js';
+import { homePrograms } from '../../projects/programs.js';
 
 const syberwork = projects.find(p => p.slug === 'syberwork');
 if (!syberwork) throw new Error('homepage: no SyberWork in projects/site-data.js');
@@ -101,10 +102,10 @@ export const renderHome = () => `${header('', '/')}
     <p id="partners" class="home-note"><b>GitHits.</b> We built a Python client and a Claude Code integration for its code search. <a href="/services/#partnerships">Design partnerships</a></p>
   </section>
 
-  <section id="agent-projects" class="home-part sy-wrap" aria-labelledby="agent-projects-title">
-    <h2 id="agent-projects-title">Agent projects</h2>
-    <ul class="home-list">${agentProjects.map(([name, description]) => `
-      <li><strong>${esc(name)}</strong><span>${esc(description)}</span></li>`).join('')}
+  <section id="programs" class="home-part sy-wrap" aria-labelledby="programs-title">
+    <h2 id="programs-title">Programs</h2>
+    <p>The five areas SyberLabs works in. <a href="/research/">What you can open in each</a></p>
+    <ul class="home-list home-list--programs">${homePrograms()}
     </ul>
   </section>
 

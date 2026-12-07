@@ -105,11 +105,13 @@ Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pi
 - License: MIT, declared in pyproject.toml
 - Source: github.com/SyberLabs/attest. Private repository; authorized access required.
 
-## Agent projects
+## Programs
 
-- Syber: Answers questions about our repositories and turns coding requests into tested pull requests for review.
-- Bus: A draft protocol for agents to hand off tasks through GitHub issues and comments.
-- Botforce: A local app where you assign work to specialist bots, chat with them together and inspect their tool calls.
+- [Autonomous software manufacturing](https://syberlabs.io/research/#manufacturing): Machinery that coordinates AI agents to produce and inspect software changes, and holds each change until a person approves it.
+- [Computational verification](https://syberlabs.io/research/#verification): Evidence, provenance, reproducibility and execution constraints for software that AI agents write and document.
+- [Creative computational media](https://syberlabs.io/research/#creative-media): Software as an artistic medium, a living environment and a way to build fictional worlds.
+- [Artificial life and adaptive computation](https://syberlabs.io/research/#artificial-life): Computational organisms, adaptive structures and hereditary representations.
+- [Human-computer symbiosis](https://syberlabs.io/research/#symbiosis): Interfaces between human intention, cognition and computational intelligence.
 
 ## Studio
 
@@ -119,6 +121,7 @@ Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pi
 
 ## Research
 
+- [Programs](https://syberlabs.io/research/): The five areas SyberLabs works in: autonomous software manufacturing, computational verification, creative computational media, artificial life and human-computer symbiosis.
 - [Driftbench](https://syberlabs.io/research/driftbench/): Driftbench tests a grader on 25 documentation repair tasks. Every reference fix passed and every scripted cheat failed. Agent performance is unmeasured.
 
 ## Company

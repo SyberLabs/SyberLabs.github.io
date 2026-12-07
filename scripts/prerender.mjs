@@ -5,6 +5,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { esc, projects, renderProject } from '../projects/project-template.js';
+import { programsHtml } from '../projects/programs.js';
 
 const META = /** @type {const} */ ([
   ['name="description"', 'description'], ['property="og:title"', 'title'], ['property="og:description"', 'description'],
@@ -27,5 +28,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const file = `dist/projects/${p.slug}/index.html`;
     await writeFile(file, productHtml(await readFile(file, 'utf8'), p));
   }
-  console.log(`prerender: ${projects.length} product pages`);
+  await writeFile('dist/research/index.html', programsHtml(await readFile('dist/research/index.html', 'utf8')));
+  console.log(`prerender: ${projects.length} product pages and /research/`);
 }

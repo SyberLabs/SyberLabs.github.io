@@ -82,10 +82,8 @@
 /overview/* / 301
 /media/demos/* / 301
 /media/lab/* / 301
-# December 5, 2026, sixth pass: the research index, Sybershoke and GrokCell Execution were cut; Driftbench is the
-# research page (CLAUDE.md, "December 5 cuts").
-/research /research/driftbench/ 301
-/research/ /research/driftbench/ 301
+# December 5, 2026, sixth pass: Sybershoke and GrokCell Execution were cut. /research/ came back on December 7 as the
+# Programs page (CLAUDE.md, "Programs").
 /research/sybershoke /research/driftbench/ 301
 /research/sybershoke/* /research/driftbench/ 301
 /research/jev-execution /research/driftbench/ 301

@@ -45,7 +45,7 @@ export const PRIVATE_NOTE = 'Private repository; authorized access required.';
 export const nav = [
   { id: 'products', label: 'Products', href: '/#products' },
   { id: 'studio', label: 'Studio', href: '/studio/' },
-  { id: 'research', label: 'Research', href: '/research/driftbench/' },
+  { id: 'research', label: 'Research', href: '/research/' },
   { id: 'founder', label: 'Founder', href: FOUNDER.href },
 ];
 
@@ -69,12 +69,6 @@ export const footerLinks = [
   { label: 'GitHub', href: 'https://github.com/SyberLabs', external: true },
   { label: 'Privacy', href: '/privacy/' },
   { label: 'Staff sign in', href: '/admin/' },
-];
-
-export const agentProjects = [
-  ['Syber', 'Answers questions about our repositories and turns coding requests into tested pull requests for review.'],
-  ['Bus', 'A draft protocol for agents to hand off tasks through GitHub issues and comments.'],
-  ['Botforce', 'A local app where you assign work to specialist bots, chat with them together and inspect their tool calls.'],
 ];
 
 /** @type {Project[]} */
@@ -151,6 +145,7 @@ export const siteMap = [
     { label: 'Satisfactions', note: 'Fifteen tactile scenes with sound', href: '/satisfactions/' },
   ] },
   { title: 'Research', items: [
+    { label: 'Programs', note: 'The five areas SyberLabs works in', href: '/research/' },
     { label: 'Driftbench', note: '25 documentation repair tasks', href: '/research/driftbench/' },
   ] },
   { title: 'Company', items: [

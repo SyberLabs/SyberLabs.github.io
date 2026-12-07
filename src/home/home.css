@@ -24,6 +24,8 @@
 .home-list li { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 32px; padding: 18px 0; border-bottom: 1px solid var(--sy-rule); }
 .home-list a { color: var(--sy-vellum); font-weight: 600; }
 .home-list span { color: var(--sy-body); line-height: 1.55; }
+.home-list--programs li { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+.home-list--programs strong { font-weight: 600; }
 
 @media (max-width: 640px) {
   .home-list li { grid-template-columns: 1fr; }
