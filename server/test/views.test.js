@@ -1,20 +1,17 @@
 // Views: every page renders inside the shared chrome with no script, every value is escaped, the nav
-// follows permissions, the sign-in page reads no D1 and never redirects, the changes form and href
-// rule (case 17).
+// follows permissions, the sign-in page reads no D1 and never redirects.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeEnv, signIn, call, seedUser, HOUR } from './helpers.js';
-import { freshDb } from './d1-shim.js';
 import { page, navItems, alert, field } from '../views/layout.js';
 import { ERROR_COPY, signinBody } from '../views/signin.js';
 import { forbiddenHtml, deniedHtml, notFoundHtml, errorHtml, unavailableHtml, CSRF_COPY } from '../views/forbidden.js';
 import { confirmHtml, actingAs } from '../views/confirm.js';
-import { changeRow, validHref, validateEntry } from '../views/changes.js';
 import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
 
 const XSS = `<script>alert(1)</script>'"><img src=x>`;
-const ALL = ['site:changes.read', 'site:changes.write', 'id:users.read', 'id:audit.read'];
+const ALL = ['id:users.read', 'id:audit.read'];
 
 // A ctx for calling views directly.
 function ctxFor({ perms = [], user = {}, path = '/admin/', method = 'GET' } = {}) {
@@ -30,8 +27,8 @@ function assertShell(body) {
   assert.match(body, /^<!doctype html>/);
   assert.match(body, /<html lang="en" data-field="calm">/);
   assert.match(body, /<meta name="robots" content="noindex, nofollow">/);
-  assert.match(body, /<link rel="stylesheet" href="\/syberlabs\.css\?v=20261206">/);
-  assert.match(body, /<link rel="stylesheet" href="\/staff\.css\?v=20261206">/);
+  assert.match(body, /<link rel="stylesheet" href="\/syberlabs\.css\?v=20261207">/);
+  assert.match(body, /<link rel="stylesheet" href="\/staff\.css\?v=20261207">/);
   assert.match(body, /<!--email_off-->[\s\S]*<main id="main" class="staff sy-container" tabindex="-1">[\s\S]*<\/main>[\s\S]*<!--\/email_off-->/);
   // RFC-0002 2.6 and test 10: the staff header, never the public one, its Atlas or remote fonts.
   assert.match(body, /<a class="sy-skip" href="#main">Skip to content<\/a>\n<div class="sy-field-host" aria-hidden="true"><\/div>\n<header class="staff-header">/);
@@ -53,7 +50,7 @@ const noRawXss = body => {
 
 test('nav is filtered by permissions and always includes Launchpad, Saved things and Account (RFC-0002 3.3, test 10)', () => {
   assert.deepEqual(navItems(ctxFor()).map(i => i.id), ['portal', 'saves', 'account']);
-  assert.deepEqual(navItems(ctxFor({ perms: ['site:changes.read'] })).map(i => i.id), ['portal', 'changes', 'saves', 'account']);
+  assert.deepEqual(navItems(ctxFor({ perms: ['id:audit.read'] })).map(i => i.id), ['portal', 'audit', 'saves', 'account']);
   assert.deepEqual(navItems(ctxFor({ perms: ['id:users.read', 'id:audit.read'] })).map(i => i.id), ['portal', 'people', 'roles', 'audit', 'saves', 'account']);
 
   const none = page(ctxFor(), { title: 'X', body: '', section: 'account' });
@@ -61,26 +58,26 @@ test('nav is filtered by permissions and always includes Launchpad, Saved things
   assert.match(none, /aria-label="Workspace"/);
   assert.match(none, /href="\/admin\/account" aria-current="page"/);
   assert.doesNotMatch(none, /aria-label="Team"/);
-  const reader = page(ctxFor({ perms: ['site:changes.read'] }), { title: 'X', body: '', section: 'changes' });
-  assert.match(reader, /<a href="\/admin\/changes" aria-current="page">[\s\S]*?<span>What changed<\/span><\/a>/);
+  const reader = page(ctxFor({ perms: ['id:audit.read'] }), { title: 'X', body: '', section: 'audit' });
+  assert.match(reader, /<a href="\/admin\/audit" aria-current="page">[\s\S]*?<span>Audit<\/span><\/a>/);
   assert.match(reader, /<a href="\/admin\/account">[\s\S]*?<span>Account<\/span><\/a>/);
-  assert.doesNotMatch(reader, /\/admin\/people|\/admin\/audit|\/admin\/roles/);
+  assert.doesNotMatch(reader, /\/admin\/people|\/admin\/roles/);
   assertShell(reader);
   assert.doesNotMatch(reader, /sy-badge--private|Staff only/, 'no Private badge (RFC-0002 2.6)');
 });
 
 test('workspace shell keeps profile and permission-filtered desktop and mobile navigation available without scripts', () => {
-  const html = page(ctxFor({ perms: ['site:changes.read'], user: { login: 'octocat' } }), { title: 'X', body: '', section: 'changes' });
+  const html = page(ctxFor({ perms: ['id:audit.read'], user: { login: 'octocat' } }), { title: 'X', body: '', section: 'audit' });
   assert.match(html, /<body class="workspace-app">/);
   assert.match(html, /class="workspace-sidebar"/);
   assert.match(html, /<details class="workspace-mobile-nav"><summary>Navigate<\/summary>/);
   assert.equal((html.match(/aria-label="Workspace"/g) || []).length, 2);
   assert.equal((html.match(/aria-label="Team"/g) || []).length, 2);
-  assert.equal((html.match(/href="\/admin\/changes" aria-current="page"/g) || []).length, 2);
+  assert.equal((html.match(/href="\/admin\/audit" aria-current="page"/g) || []).length, 2);
   assert.equal((html.match(/action="\/auth\/signout"/g) || []).length, 2);
   assert.match(html, /aria-label="Profile: @octocat \(GitHub\)"/);
   assert.match(html, /staff-profile__label">@octocat<small>GitHub<\/small>/);
-  assert.doesNotMatch(html, /\/admin\/people|\/admin\/roles|\/admin\/audit/);
+  assert.doesNotMatch(html, /\/admin\/people|\/admin\/roles/);
   const byId = page(ctxFor({ user: { login: null, subject: '4242' } }), { title: 'X', body: '' });
   assert.match(byId, /Profile: GitHub id 4242 \(GitHub\)/);
   assertShell(html);
@@ -127,13 +124,6 @@ test('display names and logins are escaped in every view that shows them', () =>
     noRawXss(html);
   }
   assert.ok(pages[0].includes('&lt;script&gt;alert(1)&lt;/script&gt;&#39;&quot;&gt;&lt;img src=x&gt;'));
-});
-
-test('changeRow escapes every field and the href attribute', () => {
-  const row = changeRow({ id: XSS, date: '2026-10-09', project: XSS, state: 'in progress', title: XSS, text: XSS, href: 'https://x" autofocus x="' }, { write: true });
-  noRawXss(row);
-  assert.ok(row.includes('href="https://x&quot; autofocus x=&quot;"'));
-  assert.match(row, /staff-change__state is-in-progress/);
 });
 
 // ---- the sign-in page -------------------------------------------------------------------------
@@ -219,12 +209,12 @@ test('the sign-in page makes zero D1 calls and answers 200 with no cookie, a val
   const real = env.DB;
   env.DB = { prepare: (...a) => { calls++; return real.prepare(...a); }, batch: (...a) => { calls++; return real.batch(...a); } };
   for (const cookie of [undefined, live.cookie, dead.cookie]) {
-    const res = await call(env, `/auth/signin?next=/admin/changes&invite=${'A'.repeat(43)}`, { cookie });
+    const res = await call(env, `/auth/signin?next=/admin/audit&invite=${'A'.repeat(43)}`, { cookie });
     assert.equal(res.status, 200, String(cookie));
     assert.equal(res.headers.get('Location'), null);
     assert.equal(res.headers.getSetCookie().length, 0, 'not even an expiry: no D1 read, so nothing is known');
     const body = await res.text();
-    assert.match(body, /name="next" value="\/admin\/changes"/);
+    assert.match(body, /name="next" value="\/admin\/audit"/);
     assert.match(body, /action="\/auth\/start\/github"/);
     assert.doesNotMatch(body, /AAAAAAAAAA|name="invite"|sy-alert/);
   }
@@ -273,7 +263,7 @@ test('no keys at all: personal pages remain available and the account page expla
   const portal = await home.text();
   noRawXss(portal);
   assert.match(portal, /<a\b(?=[^>]*class="[^"]*\bportal-card\b)(?=[^>]*href="\/admin\/account")[^>]*>/);
-  assert.doesNotMatch(portal, /href="\/admin\/(?:changes|people|roles|audit)"/);
+  assert.doesNotMatch(portal, /href="\/admin\/(?:people|roles|audit)"/);
   assert.match(portal, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
   const empty = await (await call(env, '/admin/account', { cookie: nobody.cookie })).text();
   assertShell(empty);
@@ -287,7 +277,7 @@ test('no keys at all: personal pages remain available and the account page expla
   assert.doesNotMatch(empty, /only this account page is open to you/);
   assert.ok(empty.indexOf('account-guidance') > empty.indexOf('id="session-h"'), 'optional team guidance follows the account controls');
 
-  const reader = await signIn(env.DB, { perms: ['site:changes.read'] });
+  const reader = await signIn(env.DB, { perms: ['id:audit.read'] });
   const page = await (await call(env, '/admin/account', { cookie: reader.cookie })).text();
   assert.doesNotMatch(page, /If you need team tools, ask an admin for a role/);
 });
@@ -310,7 +300,7 @@ test('account page: methods with date added, the session line, the "Don\'t recog
 
 test('a missing key renders the 403 page with switch-account sign-out', async () => {
   const env = makeEnv();
-  const u = await signIn(env.DB, { perms: ['site:changes.read'], login: 'reader-test' });
+  const u = await signIn(env.DB, { perms: ['id:users.read'], login: 'reader-test' });
   const res = await call(env, '/admin/audit', { cookie: u.cookie });
   assert.equal(res.status, 403);
   const body = await res.text();
@@ -321,11 +311,11 @@ test('a missing key renders the 403 page with switch-account sign-out', async ()
 });
 
 test('the denied page (case b): solid Try another account, Ask for access as a text link', () => {
-  const body = deniedHtml(ctxFor(), { provider: 'github', name: 'stranger', next: '/admin/changes' });
+  const body = deniedHtml(ctxFor(), { provider: 'github', name: 'stranger', next: '/admin/audit' });
   assertShell(body);
   assert.match(body, /<strong>This GitHub account \(@stranger\) doesn't have access to SyberLabs\.<\/strong>/);
   assert.match(body, /Only people SyberLabs has added can sign in\. If you were added, you may be signed in to GitHub as a different account\./);
-  assert.match(body, /action="\/auth\/start\/github"[^>]*><input type="hidden" name="next" value="\/admin\/changes"><input type="hidden" name="switch" value="1"><button class="sy-btn sy-btn--solid" type="submit">Try another account<\/button>/);
+  assert.match(body, /action="\/auth\/start\/github"[^>]*><input type="hidden" name="next" value="\/admin\/audit"><input type="hidden" name="switch" value="1"><button class="sy-btn sy-btn--solid" type="submit">Try another account<\/button>/);
   assert.match(body, /<a class="staff-link" href="mailto:[^"]+">Ask for access<\/a>/);
   assert.match(body, /<title>No access · Sign in · SyberLabs staff<\/title>/);
   assert.doesNotMatch(body, /Signed in as|staff-nav/);
@@ -342,7 +332,7 @@ test('404 and CSRF pages render in the chrome', async () => {
   assert.match(nfBody, /There's no staff page here\./);
   assert.match(nfBody, /href="\/admin\/">Back to staff home</);
   assert.match(nfBody, /<nav class="staff-nav" aria-label="Workspace">/);
-  const csrf = await call(env, '/admin/changes', { cookie: u.cookie, form: { a: 1 }, origin: 'https://sketch.syberlabs.io' });
+  const csrf = await call(env, '/admin/account/signout-everywhere', { cookie: u.cookie, form: { a: 1 }, origin: 'https://sketch.syberlabs.io' });
   assert.equal(csrf.status, 403);
   assert.ok((await csrf.text()).includes(CSRF_COPY.replace(/'/g, '&#39;')));
 });
@@ -370,113 +360,6 @@ test('audit page: an ordered list of one-line sentences, newest first, names nev
   assert.ok(body.includes('@octocat added GitHub id 4242 as admin.'));
   assert.ok(body.indexOf('added GitHub id 4242') < body.indexOf('turned off GitHub id 4242'), 'newest first');
   assert.doesNotMatch(body, /ffffffff|203\.0\.113/, 'no hex ids, no IP prefixes');
-});
-
-// ---- What changed -----------------------------------------------------------------------------
-
-test('case 17: validHref and the CHECK refuse the same hrefs', () => {
-  const db = freshDb();
-  const ins = db.sqlite.prepare(`INSERT INTO change_entries (id, date, project, state, title, text, href, created_at)
-    VALUES (?, '2026-10-09', 'Site', 'merged', 't', '', ?, 1)`);
-  for (const href of ['javascript:alert(1)', 'https://x" autofocus x="', 'https://x y', '//evil.com', '/\\evil.com', 'http://x.test', "https://x'y", '']) {
-    assert.equal(validHref(href), null, href);
-    if (href) assert.throws(() => ins.run(newId(), href), /CHECK/, `CHECK accepts ${href}`);
-  }
-  for (const href of ['https://github.com/SyberLabs/x/pull/1', '/plus/', '/']) {
-    assert.equal(validHref(href), href);
-    ins.run(newId(), href);
-  }
-  const { errors } = validateEntry({ date: '2026-02-30', project: '', state: 'shipped', title: '', text: 'x'.repeat(1201), href: 'x' });
-  // RFC-0002 3.4, word for word.
-  assert.deepEqual(errors, {
-    date: 'Use a date like 2026-10-09.',
-    project: 'Projects are 1 to 60 characters.',
-    state: 'Choose a state.',
-    title: 'Titles are 1 to 160 characters.',
-    text: 'Text is at most 1,200 characters (you have 1,201).',
-    href: 'Links must start with https:// or a single /.',
-  });
-});
-
-test('What changed: reader sees rows escaped, no form; writer gets the form; 422 re-render; audit with old rows', async () => {
-  const env = makeEnv();
-  const db = env.DB;
-  const reader = await signIn(db, { perms: ['site:changes.read'] });
-  const writer = await signIn(db, { perms: ['site:changes.read', 'site:changes.write'] });
-
-  const r0 = await (await call(env, '/admin/changes', { cookie: reader.cookie })).text();
-  assert.match(r0, /No entries yet\.</);
-  const w0 = await (await call(env, '/admin/changes', { cookie: writer.cookie })).text();
-  assert.match(w0, /No entries yet\. Add the first one above\./);
-  assert.match(w0, /<form method="post" action="\/admin\/changes"/);
-
-  // Create (XSS in title), then read back escaped.
-  const form = { date: '2026-10-09', project: 'Site', state: 'merged', title: XSS, text: XSS, href: '/plus/' };
-  const created = await call(env, '/admin/changes', { cookie: writer.cookie, form });
-  assert.equal(created.status, 303);
-  assert.equal(created.headers.get('Location'), '/admin/changes?done=added');
-  const r1 = await (await call(env, '/admin/changes', { cookie: reader.cookie })).text();
-  assertShell(r1);
-  noRawXss(r1);
-  assert.match(r1, /class="staff-change"/);
-  assert.doesNotMatch(r1, /action="\/admin\/changes"/, 'readers get no form');
-  const id = db.sqlite.prepare('SELECT id FROM change_entries').get().id;
-
-  // Bad date and link: 422, values kept, both errors, the summary, the title.
-  const bad = await call(env, '/admin/changes', { cookie: writer.cookie, form: { ...form, title: 'Kept title', date: '9 Oct', href: 'javascript:alert(1)' } });
-  assert.equal(bad.status, 422);
-  const badBody = await bad.text();
-  assert.match(badBody, /<title>Fix 2 fields · What changed · SyberLabs staff<\/title>/);
-  assert.match(badBody, /2 fields need attention:/);
-  assert.match(badBody, /<li><a href="#f-date">Date<\/a><\/li><li><a href="#f-href">Link<\/a><\/li>/);
-  // RFC-0002 2.6, 3.4: the date is type="date", every field carries required/maxlength, and the summary
-  // is the fixed .staff-errors markup.
-  assert.match(badBody, /id="f-date" name="date" type="date" value="9 Oct" aria-invalid="true" aria-describedby="f-date-err" required>/);
-  assert.match(badBody, /<div class="sy-alert sy-alert--danger staff-errors" role="alert"><p>2 fields need attention:<\/p>/);
-  assert.match(badBody, /id="f-title" name="title" type="text" value="Kept title" required maxlength="160">/);
-  assert.match(badBody, /<select class="sy-input staff-select" id="f-state" name="state" required>/);
-  assert.match(badBody, /value="Kept title"/);
-  assert.match(badBody, /Links must start with https:\/\/ or a single \/\./);
-  const one = await (await call(env, '/admin/changes', { cookie: writer.cookie, form: { ...form, title: '' } })).text();
-  assert.match(one, /<title>Fix 1 field · /);
-  assert.match(one, /1 field needs attention:/);
-
-  // Edit page, update, delete: audit rows keep the old row.
-  assert.match(r1, /class="staff-change"/);
-  const w1 = await (await call(env, '/admin/changes', { cookie: writer.cookie })).text();
-  assert.ok(w1.includes(`href="/admin/changes?edit=${id}#f-entry">Edit</a>`));
-  const edit = await (await call(env, `/admin/changes?edit=${id}`, { cookie: writer.cookie })).text();
-  assert.match(edit, new RegExp(`name="id" value="${id}"`));
-  assert.match(edit, /<section class="staff-section" id="f-entry"/);
-  assert.match(edit, />Save changes<\/button>/);
-  assert.match(edit, /<a class="staff-link" href="\/admin\/changes">Cancel edit<\/a>/);
-  assert.equal((await call(env, '/admin/changes', { cookie: writer.cookie, form: { ...form, id, title: 'New title' } })).status, 303);
-  assert.equal(db.sqlite.prepare('SELECT title FROM change_entries WHERE id = ?').get(id).title, 'New title');
-  // RFC-0002 8.5 case 15: delete without confirm=1 renders the confirm page and changes nothing.
-  const changesBefore = db.totalChanges();
-  const ask = await call(env, '/admin/changes/delete', { cookie: writer.cookie, form: { id } });
-  assert.equal(ask.status, 200);
-  const askBody = await ask.text();
-  assertShell(askBody);
-  assert.match(askBody, /Delete "New title"\? The audit log keeps a copy\./);
-  assert.match(askBody, /name="confirm" value="1"/);
-  assert.match(askBody, new RegExp(`name="id" value="${id}"`));
-  assert.match(askBody, /href="\/admin\/changes">Cancel</);
-  assert.equal(db.totalChanges(), changesBefore);
-  assert.equal(db.count('change_entries'), 1);
-  const del = await call(env, '/admin/changes/delete', { cookie: writer.cookie, form: { id, confirm: '1' } });
-  assert.equal(del.status, 303);
-  assert.equal(del.headers.get('Location'), '/admin/changes?done=deleted');
-  assert.equal(db.count('change_entries'), 0);
-  const audit = db.sqlite.prepare("SELECT action, detail_json FROM audit_events WHERE action LIKE 'changes.%' ORDER BY id").all();
-  assert.deepEqual(audit.map(a => a.action), ['changes.create', 'changes.update', 'changes.delete']);
-  assert.equal(JSON.parse(audit[1].detail_json).before.title, XSS);
-  assert.equal(JSON.parse(audit[2].detail_json).before.title, 'New title');
-
-  // Reader POST: 403 and no row.
-  const before = db.totalChanges();
-  assert.equal((await call(env, '/admin/changes', { cookie: reader.cookie, form })).status, 403);
-  assert.equal(db.totalChanges(), before);
 });
 
 test('Google account UI: fresh sessions can add it, older sessions reauthenticate, existing methods show success', async () => {
@@ -508,43 +391,4 @@ test('Google sign-in uses local branded assets, retains switch and next, and nam
   assert.match(body, /action="\/auth\/start\/google"[^>]*><input type="hidden" name="next" value="\/admin\/account"><input type="hidden" name="switch" value="1">/);
   assert.match(body, /src="\/staff\/google-signin-dark-360\.png"/);
   assert.match(body, /alt="Sign in with Google"/);
-});
-
-// Hold both requests after reading the original row, so they race with the same before snapshot.
-test('concurrent change deletions audit only the one deletion that actually took effect', async () => {
-  const env = makeEnv();
-  const user = await signIn(env.DB, { roles: ['role_admin'] });
-  const id = newId();
-  env.DB.sqlite.prepare('INSERT INTO change_entries (id, date, project, state, title, text, href, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-    .run(id, '2026-10-09', 'site', 'deployed', 'Race entry', 'Test entry', '/projects/', Date.now());
-  const real = env.DB;
-  let waiting = 0;
-  let release;
-  const barrier = new Promise(resolve => { release = resolve; });
-  env.DB = {
-    prepare(sql) {
-      const statement = real.prepare(sql);
-      if (!sql.startsWith('SELECT ') || !sql.includes('FROM change_entries WHERE id = ?')) return statement;
-      const originalBind = statement.bind.bind(statement);
-      statement.bind = (...params) => {
-        const bound = originalBind(...params);
-        const originalFirst = bound.first.bind(bound);
-        bound.first = async () => {
-          const row = await originalFirst();
-          if (++waiting === 2) release();
-          await barrier;
-          return row;
-        };
-        return bound;
-      };
-      return statement;
-    },
-    batch: rows => real.batch(rows),
-  };
-  const responses = await Promise.all([1, 2].map(() => call(env, '/admin/changes/delete', {
-    cookie: user.cookie, form: { id, confirm: '1' },
-  })));
-  assert.deepEqual(responses.map(r => r.status), [303, 303]);
-  assert.equal(real.count('change_entries'), 0);
-  assert.equal(real.sqlite.prepare("SELECT COUNT(*) AS n FROM audit_events WHERE action = 'changes.delete'").get().n, 1);
 });

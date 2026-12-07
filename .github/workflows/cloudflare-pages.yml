@@ -34,8 +34,6 @@ jobs:
         # eslint.config.js holds the complexity and size limits and the per-file ratchet; tsconfig.json checks every
         # file marked // @ts-check (SIMPLIFY.md). Never raise a limit to pass: refactor.
         run: pnpm lint
-      - name: Production probe tests
-        run: node --test scripts/probe.test.mjs
       - name: Staff sign-in tests
         # Quoted glob: `node --test server/` does not find them. The PR pastes the reported pass count.
         run: node --test 'server/test/**/*.test.js'

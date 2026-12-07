@@ -110,9 +110,9 @@ test('safeReturnTo (case 9): everything outside /admin/ on our origin becomes /a
     'admin/', ' /admin/', '/\t/evil.com', '/admin\\..\\x'];
   for (const raw of bad) assert.equal(safeReturnTo(raw, ORIGIN), '/admin/', String(raw));
   assert.equal(safeReturnTo('/admin/', ORIGIN), '/admin/');
-  assert.equal(safeReturnTo('/admin/changes', ORIGIN), '/admin/changes');
-  assert.equal(safeReturnTo('/admin/changes?edit=abc', ORIGIN), '/admin/changes?edit=abc');
-  assert.equal(safeReturnTo('/admin/changes#frag', ORIGIN), '/admin/changes');
+  assert.equal(safeReturnTo('/admin/audit', ORIGIN), '/admin/audit');
+  assert.equal(safeReturnTo('/admin/audit?edit=abc', ORIGIN), '/admin/audit?edit=abc');
+  assert.equal(safeReturnTo('/admin/audit#frag', ORIGIN), '/admin/audit');
   assert.equal(safeReturnTo('/admin/a/../people', ORIGIN), '/admin/people');
   assert.equal(safeReturnTo('/admin/' + 'a'.repeat(505), ORIGIN), '/admin/' + 'a'.repeat(505));
 });

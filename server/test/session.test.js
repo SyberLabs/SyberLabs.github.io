@@ -68,7 +68,7 @@ test('session cookie and its clearing carry exactly the __Host- attributes', () 
 
 test('loadSession resolves the user and effective permissions in one read with no writes', async () => {
   const env = makeEnv();
-  const viewer = 'role_viewer';
+  const viewer = seedRole(env.DB, ['id:users.read']);
   const extra = seedRole(env.DB, ['id:audit.read']);
   const u = await signIn(env.DB, { roles: [viewer, extra], login: 'octo-test', now: NOW });
   const before = env.DB.totalChanges();
@@ -83,7 +83,7 @@ test('loadSession resolves the user and effective permissions in one read with n
   assert.equal(out.user.login, 'octo-test');
   assert.equal(out.user.expiresAt, NOW + 12 * HOUR);
   assert.equal(out.user.createdAt, NOW);
-  assert.deepEqual([...out.perms].sort(), ['id:audit.read', 'site:changes.read']);
+  assert.deepEqual([...out.perms].sort(), ['id:audit.read', 'id:users.read']);
 });
 
 test('no cookie is signed out and not stale; a dead cookie is stale', async () => {
@@ -123,10 +123,11 @@ test('a disabled user, or an identity moved to another user, does not authentica
 
 test('keys come from every role held, and a revoked grant is gone on the next read', async () => {
   const env = makeEnv();
-  const u = await signIn(env.DB, { roles: ['role_viewer'], perms: ['id:audit.read'], now: NOW });
+  const users = seedRole(env.DB, ['id:users.read']);
+  const u = await signIn(env.DB, { roles: [users], perms: ['id:audit.read'], now: NOW });
   const read = async () => [...(await loadSession(env, req('/admin/', { cookie: u.cookie }), NOW + 1)).perms].sort();
-  assert.deepEqual(await read(), ['id:audit.read', 'site:changes.read']);
-  env.DB.sqlite.prepare("DELETE FROM user_roles WHERE user_id = ? AND role_id = 'role_viewer'").run(u.userId);
+  assert.deepEqual(await read(), ['id:audit.read', 'id:users.read']);
+  env.DB.sqlite.prepare('DELETE FROM user_roles WHERE user_id = ? AND role_id = ?').run(u.userId, users);
   assert.deepEqual(await read(), ['id:audit.read']);
 });
 
