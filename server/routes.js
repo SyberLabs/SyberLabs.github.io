@@ -9,13 +9,11 @@ import { signout, revokeOwnSessions } from './session.js';
 import { adminHome } from './views/admin-home.js';
 import { savedThings, downloadSave, appReturn } from './views/saves.js';
 import { accountPage } from './views/account.js';
-import { changesPage, saveChange, deleteChange } from './views/changes.js';
 import {
   peoplePage, addPerson, grantRole, revokeRole, disableUser, enableUser,
 } from './views/people.js';
 import { rolesPage, saveRole } from './views/roles.js';
 import { auditPage } from './views/audit.js';
-import { boardPage } from './views/board.js';
 
 // [method path, access, handler, opts?]; access = PUBLIC | SIGNED_IN | '<permission key>'. Each handler decides
 // for itself whether an action needs a confirm page first (views/confirm.js confirmed), and ownerPage()
@@ -34,10 +32,6 @@ export const ROUTES = [
   ['GET  /admin/return', SIGNED_IN, appReturn],
   ['GET  /admin/account',                      SIGNED_IN,            accountPage],
   ['POST /admin/account/signout-everywhere',   SIGNED_IN,            revokeOwnSessions],
-  // Packet 3
-  ['GET  /admin/changes',                      'site:changes.read',  changesPage],
-  ['POST /admin/changes',                      'site:changes.write', saveChange],
-  ['POST /admin/changes/delete',               'site:changes.write', deleteChange],
   // Packet 4
   ['GET  /admin/people',                       'id:users.read',      peoplePage],
   ['POST /admin/people/add',                   'id:users.manage',    addPerson],        // RFC-0002 R3-4: replaces invites
@@ -48,8 +42,6 @@ export const ROUTES = [
   ['GET  /admin/roles',                        'id:users.read',      rolesPage],
   ['POST /admin/roles',                        'id:roles.manage',    saveRole],         // RFC-0002 8.2: non-privileged keys only
   ['GET  /admin/audit',                        'id:audit.read',      auditPage],
-  // Mission Control: the board.v1 consumer (MasterMind docs/contracts/board-v1.md) and the live checks.
-  ['GET  /admin/board',                        'site:board.read',    boardPage],
   // Packet 5. Removing a sign-in method has no page in v1: it is the owner's runbook step (RFC-0002 2.5, 8.4.9).
   ['POST /admin/account/add-google',           SIGNED_IN,            addGoogle,         { provider: 'google' }],  // session under 10 min
 ];

@@ -9,11 +9,9 @@ Static pages on Cloudflare Pages, built with Vite. `pnpm install` and `pnpm buil
 `pnpm dev` serves it for work on the homepage and the shared styles.
 
 - **Homepage.** `src/home/page.js` renders it to HTML at build time (Vite writes it into `index.html`): what SyberLabs
-  makes, the products, the Line (how SyberWork handles a change), SyberWork's recorded run as two flows, Attest's
-  findings, the GitHits partnership, the agent projects and contact, inside the shared header and footer.
-  `src/home/home.css` styles it; `src/home/main.js` starts Elan, the Line (`src/visuals/line.js`, rules in
-  `src/visuals/line-sim.js`, tested by `node --test src/visuals/line-sim.test.mjs`) and the phase field as each
-  scrolls near. No framework.
+  makes, the products, the five steps of how SyberWork handles a change, SyberWork's recorded run as two flows,
+  Attest's findings, the GitHits partnership, the agent projects and contact, inside the shared header and footer.
+  `src/home/home.css` styles it. No framework and no script of its own.
 - **Shared stylesheet.** `/syberlabs.css` is `fonts/site.css` followed by `src/styles/` (`tokens`, `base`, `type`,
   `chrome`, `components`). The Midnight theme is defined once, in `tokens.css`. Each static page links it and, where it
   needs one, its own small stylesheet.
@@ -35,13 +33,13 @@ Static pages on Cloudflare Pages, built with Vite. `pnpm install` and `pnpm buil
   carries Open Graph and Twitter card tags pointing at a committed 1200×630 card in `og/`; `node scripts/og-cards.mjs`
   regenerates the cards after a headline, intro or status changes.
 
-`kit/v2/` is SyberLabs Design System v2 "Atlas", the kit product apps vendor (see `kit/v2/README.md`). It is published
-at [syberlabs.io/kit/v2/](https://syberlabs.io/kit/v2/), its canonical public home. The site does not load it.
-
 ## What was cut, and where it went
 
 Git history keeps every cut page; `_redirects` sends each old address to the nearest page that stays.
 
+- **2026-12-07, round 2 of the simplification pass** (SIMPLIFY.md): the homepage's animated canvases (Elan, the Line,
+  the phase field) and the Menu's attractor field, the design kit at `/kit/v2/`, the GitHits dependency snapshots at
+  `/githits/`, and the staff pages Mission Control and What changed with the production probe.
 - **2026-12-05, the focus cuts** (CLAUDE.md, "December 5 cuts"): RISE's product page and demo films (the app keeps
   running at rise.syberlabs.io, and `/projects/rise/` sends readers there), the games hub and its four games (PSYCHO
   SYBER, PSYCHO SYBER: ARENA with its duel relay, SYBER TYCOON, SYBERVERSE), `/elan/`, `/stack/`, the overview page

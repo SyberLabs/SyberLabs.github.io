@@ -9,18 +9,16 @@ body, a live or rejected mark), with Instrument Sans headings, generous whitespa
 site carries no decoration: no video, no generated or Midjourney art, no animated backdrop, no glow, no gradient text
 and no button lift ("December 5 cuts" below). Later that day Mateo found the result "way too plain", and Seth chose
 visuals that show the product: a picture on this site shows what a product does or what it found, drawn from the
-site's own data, and says so where it is an illustration ("Homepage"). Then Mateo asked to keep some of his
-"psychedelic ephemeral vibe", and three of his computed pieces came back as the site's art: Elan beside the homepage's
-heading, the phase field behind the homepage's contact part, and the strange attractors in the open Menu ("The Menu's
-field"). Each is computed in the browser, fetched only when it nears the screen or the Menu opens, and holds still
-with reduced motion. Nothing else is decoration on the company pages. CI fails if a company page carries a `<video>`,
-or a `<canvas>` other than the homepage's three (Elan, the Line and the phase field). Studio pages are exempt ("Studio").
+site's own data, and says so where it is an illustration ("Homepage"). Mateo's three computed pieces (Elan, the
+phase field and the Menu's attractors) and the homepage's animated Line were the site's art from December 5 to 7; they
+were cut on December 7, 2026 by the owner's approval of the simplification pass (SIMPLIFY.md), and the tag
+`archive/animated-visuals-2026-12-07` (or commit `1c19885`) keeps them. Nothing is decoration on the company pages. CI
+fails if a company page carries a `<video>` or a `<canvas>`. Studio pages are exempt ("Studio").
 Since December 2, 2026, by the owner's direction to be "very conscious about use of red", the header's
-`Book a consultation` is outlined in off-white and turns Electric Blue on hover. `kit/v2/README.md` ("Current website
-direction: an AI lab") has an account of the look before November 2026.
+`Book a consultation` is outlined in off-white and turns Electric Blue on hover.
 The theme is defined once, in `src/styles/tokens.css`; pages do not carry their
-own colour blocks. `kit/v2/` is the kit that product apps vendor. It stays
-published at `/kit/v2/` unchanged, and the site does not load it.
+own colour blocks. The design kit `kit/v2/` that product apps vendor was
+unpublished on December 7, 2026 (SIMPLIFY.md); `/kit/*` redirects to the homepage and apps keep their copies.
 
 ## How the site is built
 
@@ -30,8 +28,7 @@ published at `/kit/v2/` unchanged, and the site does not load it.
 - The homepage is plain HTML written at build time (`vite.config.js`) by `src/home/page.js`, styled by
   `src/home/home.css`. No page ships a framework, and the site has no React.
 - `/syberlabs.js` (`src/site/`) is the Menu's keyboard and focus behaviour and a back-to-top button. Every page reads
-  and works without it. There are no scroll-in animations: text is on the page when it loads. The first time the
-  Menu opens it fetches the Menu's field ("The Menu's field").
+  and works without it. There are no scroll-in animations: text is on the page when it loads.
 - Every typeface is served from `/fonts/` (`fonts/README.md`). No page may load a font, stylesheet or script from
   another origin; CI fails if one does, and `/privacy/` tells visitors so.
 - One script is outside this repository: Cloudflare adds its Web Analytics script
@@ -179,17 +176,6 @@ contradicted each other. They did, and this is the reasoning, kept here so the n
   direction. `FOUNDER.open` and `FOUNDER.action` stay in `projects/site-data.js` for his page and are used nowhere
   else.
 
-## The Menu's field
-
-The open Menu carries strange attractors (`src/visuals/attractor.js`, woken by `src/site/nav.js`, styled under "the
-Menu's field" in `src/styles/chrome.css`): a cloud of points that is the name SyberLabs, then pours into Thomas,
-Halvorsen, Aizawa and Lorenz in turn, each computed from its equations by fourth-order Runge-Kutta with the parameters
-its caption prints. It was added on November 26, 2026 ("make the menu also look sick"), cut on December 5 and restored
-the same evening at Mateo's wish. Keep the caption true to the parameters, keep the links first (on a wide screen they
-take the left of the panel), and keep it costless until the Menu opens. Without WebGL, with save-data or without
-JavaScript the Menu is plain; with reduced motion one attractor is drawn still. Git history (before commit `6c127ce`)
-has the longer account of its rules.
-
 ## December 4 cuts
 
 On December 4, 2026 the site was cut to what sells SyberLabs, by Seth's direction: "AGGRESSIVELY DELETE SHIT FROM
@@ -240,8 +226,8 @@ completely from syberlabs.io". It had been the fourth product, in the overview p
   ("December 5 cuts").
 - Kept, because they serve the FLYSPACE app at omni.syberlabs.io, which is deployed from its own repository and is
   not part of this site: the account API's `omni` origin and saved backups (`server/account-api.js`,
-  `server/views/saves.js`, migration 0003), its tile on the signed-in launchpad (`server/views/admin-home.js`), and the
-  production probes of the preview (`server/probes.js`, `scripts/probe.mjs`). Retiring the app itself, and deciding
+  `server/views/saves.js`, migration 0003) and its tile on the signed-in launchpad (`server/views/admin-home.js`). The
+  production probe was cut on December 7, 2026 (SIMPLIFY.md). Retiring the app itself, and deciding
   what happens to backups people saved, is the owner's decision; remove these then.
 - CI fails if a page, card, film or snapshot for FLYSPACE is in `dist/` again, or if a public page names FLYSPACE,
   OmniOS or omni.syberlabs.io.
@@ -269,8 +255,8 @@ old address on.
 - **`/elan/`** and **`/stack/`** are deleted. The GitHits partnership is said on the homepage and the services page.
 - **The research index** lost its two working-paper cards (Grokking Scaling Theory, TOK): it lists the three reports on
   this site.
-- **Decoration** left every page (Elan, the Line, the phase field and the Menu's field came back that evening; see
-  "Homepage" and "The Menu's field"): Elan, the overview's hero clip and its factory, Line and contact canvases, the Menu's
+- **Decoration** left every page (Elan, the Line, the phase field and the Menu's field came back that evening and were cut again on
+  December 7): Elan, the overview's hero clip and its factory, Line and contact canvases, the Menu's
   attractor field, the product sigils (in product rows, the Menu and the product pages), the 404 page's animated plate,
   the factory page's emblem and Midjourney illustration, the artwork beside the consultation form, the chromatic
   wordmark, gradient text on the research pages, and the glow and lift on buttons and badges. The system maps and React
@@ -282,8 +268,8 @@ old address on.
 - Kept: the homepage, the two product pages, `/factory/`, `/services/`, `/consult/`, `/mateo/`, `/privacy/`, the
   research index and its three reports, the 404 page, `/kit/v2/` and the staff pages.
 
-CI fails if a cut page is in `dist/` again, if a page links one, or if a public page carries a video, React or a canvas
-other than the homepage's three. Restoring any of it is the owner's decision.
+CI fails if a cut page is in `dist/` again, if a page links one, or if a company page carries a video, React or a
+canvas. Restoring any of it is the owner's decision.
 
 Later that evening Seth asked for another pass ("aggressively remove and target more of the slop text for aggressive
 deletion on all pages"). It cut: the product pages' second paragraph under the intro (`summary`), one of the two
@@ -416,22 +402,21 @@ material stays out of it.
 
 ## Homepage
 
-Since December 5, 2026 the homepage is the company's front page (`src/home/page.js`, `src/home/home.css`,
-`src/home/main.js`), by Seth's direction to de-slop the site ("December 5 cuts"). The same evening Mateo said it looked
+Since December 5, 2026 the homepage is the company's front page (`src/home/page.js`, `src/home/home.css`), by Seth's direction to de-slop the site ("December 5 cuts"). The same evening Mateo said it looked
 "way too plain", and Seth chose visuals that show the product over the old decoration. It has the shared header and
 footer and, in this order:
 
 - The headline ("Construct possibility."), one line on what SyberLabs is ("SyberLabs is a studio for AI software and
   generative worlds.") and `Book a consultation` as an off-white pill (`sy-btn--light`, the owner's calm action style
   of December 3; no orange in the hero). Until December 6 the heading was Seth's mission line ("Give everyone the power
-  to build what they imagine."), with a description of SyberWork and Attest and an orange button. Beside them on a wide screen (above them on a narrow one) Elan, Mateo's piece (`src/visuals/elan.js`):
-  loose dots dock one by one into a branching figure, which lights, lets go and builds again; a press starts the next
-  form.
+  to build what they imagine."), with a description of SyberWork and Attest and an orange button.
 - Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
   (`projectRow` in `projects/project-template.js`): name, category and headline. The status badges ("Work in
   progress", "Private source · early") are on the product pages, not on the first screen, by the owner's direction
   of December 6.
-- How SyberWork handles a change (`#how`): the Line in its card (below).
+- How SyberWork handles a change (`#how`): the five steps (Propose, Check, Review, Approve, Publish) as a numbered
+  list in the factory page's words, and a link to `/factory/`. Until December 7, 2026 this was the Line, an animated
+  illustration with an `Approve` button; the list is what it showed without JavaScript.
 - Test results (`#proof`): SyberWork's recorded run drawn as two flows, one per proposed change (what the
   model claimed, what SyberWork's checks found, accepted or rejected), read from `run` in `projects/site-data.js` so
   the picture and the product page cannot disagree; then Attest's outdated text from Kane CLI Hack Day (what the docs
@@ -442,34 +427,19 @@ footer and, in this order:
   `projects/site-data.js`. Their repositories are private (`PRIVATE_REPOS`), so the list links none of them.
 - Studio (`#studio`): one line and the three Studio cards (`studioCard`, from `studio` in `projects/site-data.js`),
   linking Games, Fishtanks, Satisfactions and `/studio/` ("Studio").
-- Contact (`#contact`): over the phase field (`src/visuals/phase.js`, WebGL), in which coupled oscillators fall
-  into step and the letters of SyberLabs appear as the strokes that stay a quarter turn out of phase; then the heading
-  "Build what you imagine.", the line "We'll help you ship it.", `Book a consultation` as a line button and the
-  company inbox. Without WebGL the field is hidden.
-
-The Line (`src/visuals/line.js` draws it, `src/visuals/line-sim.js` holds its rules, `src/home/line.js` joins it to the
-words and the button; `src/home/main.js` fetches it when the card scrolls near). A model, drawn as a small network,
-proposes changes. Each goes down a line of stations: Propose, Check, Review, Approve. A change that reaches Approve waits
-there until the visitor presses `Approve`; only then does it turn onto the published line. When three changes are
-waiting the line stops and the model stops proposing. The network is computed: every frame runs a forward pass through
-fixed weights, two of its inputs are the pointer's position, and a press on the network sends a signal down from the
-input unit nearest the press. It was on the overview page from November 25 to December 5, 2026.
+- Contact (`#contact`): the heading "Build what you imagine.", the line "We'll help you ship it.", `Book a
+  consultation` as a line button and the company inbox.
 
 Rules:
 
 - Each product is described by its own data; do not restate a product in the page's own words beyond the opening
   paragraph. Add a product to the page by adding it to `projects` in `projects/site-data.js`.
-- Every picture shows the product or what it found, apart from Mateo's two pieces here (Elan and the phase field) and
-  the Menu's field. Do not add another hero image, decorative canvas, clip or motto.
-- The Line is an illustration, and its card says so. Its changes are invented; the first two follow the recorded run.
-  No timer publishes a change: only the visitor's `Approve` does, and `node --test src/visuals/line-sim.test.mjs` (in
-  CI) checks it. Three colours, and the key says them: blue is the model and its checks, green what passed, was
-  approved or is published, orange what was stopped or returned. The run's flows and Attest's figure use the same
-  colours. With reduced motion the Line is drawn still and its controls still work; without JavaScript its five steps
-  read as a numbered list.
+- Every picture shows the product or what it found. Do not add a hero image, canvas, clip or motto. Three colours:
+  blue is the model and its checks, green what passed, was approved or is published, orange what was stopped or
+  returned; the run's flows and Attest's figure use them.
 - `scripts/qa.mjs` fails the build if the heading, the links to both products, `Book a consultation`, the founder's
-  name or the link to his page is missing outside the Menu. CI also requires the header, the Line, the run's flows,
-  Attest's figure, Elan, the phase field, `#products`, `#partners` and `#contact`.
+  name or the link to his page is missing outside the Menu. CI also requires the header, the five steps, the run's flows,
+  Attest's figure, `#products`, `#partners` and `#contact`.
 
 The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
 each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.
@@ -529,7 +499,7 @@ Install the private MasterMind `tools/githits-usage` package and invoke its `ins
 
 For headless authentication, set `GITHITS_WEBSITE_API_TOKEN` in the environment. The private runtime accepts the legacy `GITHITS_API_TOKEN` only as a transition fallback while distinct repo credentials are issued. Interactive OAuth is handled by the private bridge. Never put a token or usage ledger into this repository. Missing private runtime paths stop the tool; do not restore a direct unaccounted hosted fallback. The product runtime is unchanged.
 
-The installed private runtime shares cached public lookup results across all five repositories. Exact immutable content persists; mixed package, dependency and vulnerability data expires after 24 hours. Invalidation and private cache import are documented in the private package README. Website CI pins the reviewed cache-capable tooling and requires both `GITHITS_WEBSITE_API_TOKEN` and private retention access before live lookups. CI never falls back to the shared org token; without either credential it keeps the existing fixture mode. No usage/cache file goes into public build artifacts.
+The installed private runtime shares cached public lookup results across all five repositories. Exact immutable content persists; mixed package, dependency and vulnerability data expires after 24 hours. Invalidation and private cache import are documented in the private package README. The website's dependency snapshot pipeline was cut on December 7, 2026 (SIMPLIFY.md); only the pull-request dependency policy (`githits-policy.yml`) uses the private tooling in CI. No usage/cache file goes into public build artifacts.
 
 
 ## Version-grounded dependency work

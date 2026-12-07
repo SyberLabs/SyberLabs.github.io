@@ -86,7 +86,7 @@ test('POST /auth/start/github: 303 to GitHub, sealed cookie for 600 s, no D1 acc
   const stub = stubFetch();
   let s;
   try {
-    s = await start(env, { next: '/admin/changes?x=1' });
+    s = await start(env, { next: '/admin/audit?x=1' });
   } finally { stub.restore(); }
   assert.equal(stub.calls.length, 0);
   assert.equal(env.DB.totalChanges(), before);
@@ -102,7 +102,7 @@ test('POST /auth/start/github: 303 to GitHub, sealed cookie for 600 s, no D1 acc
   assert.equal(st.v, 1);
   assert.equal(st.p, 'github');
   assert.equal(st.s, s.loc.searchParams.get('state'));
-  assert.equal(st.r, '/admin/changes?x=1');
+  assert.equal(st.r, '/admin/audit?x=1');
   assert.equal(st.t, NOW);
   assert.equal(st.n, undefined);
   assert.deepEqual(Object.keys(st).sort(), ['cv', 'p', 'r', 's', 't', 'v']);
@@ -205,10 +205,10 @@ test('a junk code makes one failing call, writes nothing, and keeps next', async
 
 test('error=access_denied is e=cancelled with no provider call; any other error is e=provider', async () => {
   const env = makeEnv();
-  const s = await start(env, { next: '/admin/changes' });
+  const s = await start(env, { next: '/admin/audit' });
   const c = await cb(env, { cookie: s.cookie, query: `error=access_denied&state=${s.state}` });
   assert.equal(c.calls.length, 0);
-  assert.deepEqual(Object.fromEntries(loc(c.res).searchParams), { next: '/admin/changes', e: 'cancelled', p: 'github' });
+  assert.deepEqual(Object.fromEntries(loc(c.res).searchParams), { next: '/admin/audit', e: 'cancelled', p: 'github' });
   const o = await cb(env, { cookie: s.cookie, query: `error=server_error&state=${s.state}` });
   assert.equal(loc(o.res).searchParams.get('e'), 'provider');
   assert.equal(loc(o.res).searchParams.get('p'), 'github', 'the sign-in page names the provider from p (RFC-0002 3.4)');
@@ -221,13 +221,13 @@ test('error=access_denied is e=cancelled with no provider call; any other error 
 test('a: a known identity gets a new session, last_login_at and login refreshed, signin.ok audited', async () => {
   const env = makeEnv();
   const u = seedUser(env.DB, { subject: '1001', login: 'old-login', roles: ['role_viewer'] });
-  const s = await start(env, { next: '/admin/changes' });
+  const s = await start(env, { next: '/admin/audit' });
   const { res, calls } = await cb(env, { cookie: s.cookie, state: s.state, user: { login: 'renamed-login' } });
   assert.equal(calls.length, 2, 'token exchange and /user only');
   assert.deepEqual(calls.map(c => `${c.method} ${c.url}`), [
     'POST https://github.com/login/oauth/access_token', 'GET https://api.github.com/user']);
   assert.equal(res.status, 303);
-  assert.equal(res.headers.get('Location'), '/admin/changes');
+  assert.equal(res.headers.get('Location'), '/admin/audit');
   const cookies = res.headers.getSetCookie();
   const session = cookies.find(c => c.startsWith('__Host-sl_session='));
   assertHostCookie(session, '__Host-sl_session', 46800);
@@ -257,7 +257,7 @@ test('a: signing in again deletes the previous cookie\'s session and every expir
   const otherDevice = await seedSession(env.DB, { ...u, now: NOW - HOUR });
   const someoneElse = seedUser(env.DB, { subject: '2002' });
   await seedSession(env.DB, { ...someoneElse, now: NOW - 13 * HOUR }); // expired
-  const s = await start(env, { next: '/admin/changes' });
+  const s = await start(env, { next: '/admin/audit' });
   const { res } = await cb(env, { cookie: `${s.cookie}; __Host-sl_session=${old}`, state: s.state });
   assert.equal(res.status, 303);
   const hashes = env.DB.sqlite.prepare('SELECT id_hash FROM sessions').all().map(r => r.id_hash);
@@ -294,10 +294,10 @@ test('a: a person an admin added by id signs in as themselves; login and display
   db.prepare(`INSERT INTO identities (id, user_id, provider, subject, login, created_at)
     VALUES ('i-added', 'u-added', 'github', '1001', NULL, 1)`).run();
   db.prepare("INSERT INTO user_roles (user_id, role_id, granted_at) VALUES ('u-added', 'role_viewer', 1)").run();
-  const s = await start(env, { next: '/admin/changes' });
+  const s = await start(env, { next: '/admin/audit' });
   const { res } = await cb(env, { cookie: s.cookie, state: s.state, user: { login: 'new-login' } });
   assert.equal(res.status, 303);
-  assert.equal(res.headers.get('Location'), '/admin/changes', 'the sealed path, no welcome=1');
+  assert.equal(res.headers.get('Location'), '/admin/audit', 'the sealed path, no welcome=1');
   const t = tables(env);
   assert.equal(t.users.length, 1);
   assert.equal(t.users[0].display_name, 'new-login');
@@ -308,7 +308,7 @@ test('a: a person an admin added by id signs in as themselves; login and display
 test('b: an identity nobody added gets the 403 page and leaves every table unchanged, audit included', async () => {
   const env = makeEnv();
   seedUser(env.DB, { subject: 'gh-test-someone-else', roles: ['role_admin'] });
-  const s = await start(env, { next: '/admin/changes' });
+  const s = await start(env, { next: '/admin/audit' });
   const before = tables(env);
   const changes = env.DB.totalChanges();
   const { res, calls } = await cb(env, { cookie: s.cookie, state: s.state, user: { login: 'stranger-login' } });
@@ -319,7 +319,7 @@ test('b: an identity nobody added gets the 403 page and leaves every table uncha
   assert.ok(body.includes('@stranger-login'));
   assert.match(body, /Only people SyberLabs has added can sign in/);
   assert.ok(!body.includes(GH_TOKEN));
-  assert.match(body, /name="next" value="\/admin\/changes"/, 'Try another account carries the sealed next');
+  assert.match(body, /name="next" value="\/admin\/audit"/, 'Try another account carries the sealed next');
   const cookies = res.headers.getSetCookie();
   assert.equal(cookies.length, 1);
   assertHostCookie(cookies[0], OAUTH_COOKIE, 0);

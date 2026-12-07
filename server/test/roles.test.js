@@ -22,7 +22,7 @@ test('readers see roles and holders, with no editor; managers get the editor wit
   const admin = await signIn(env.DB, { roles: ['role_admin'] });
   page = await (await call(env, '/admin/roles', { cookie: admin.cookie })).text();
   assert.match(page, /action="\/admin\/roles"/);
-  assert.match(page, /value="site:changes.write"/);
+  assert.match(page, /value="id:audit.read"/);
   assert.doesNotMatch(page, /name="perm" value="id:users.manage"/);
   assert.doesNotMatch(page, /name="perm" value="id:roles.manage"/);
   assert.doesNotMatch(page, /href="\/admin\/roles\?edit=role_admin"/);
@@ -35,34 +35,34 @@ test('create a role, then edit its keys; both are audited', async () => {
   const env = makeEnv();
   const admin = await signIn(env.DB, { roles: ['role_admin'] });
   let res = await call(env, '/admin/roles', { cookie: admin.cookie,
-    form: form([['name', 'analyst'], ['description', 'Reads things'], ['perm', 'site:changes.read'], ['perm', 'id:audit.read']]) });
+    form: form([['name', 'analyst'], ['description', 'Reads things'], ['perm', 'id:audit.read']]) });
   assert.equal(res.status, 303);
   assert.equal(res.headers.get('Location'), '/admin/roles?ok=saved');
   const role = env.DB.sqlite.prepare("SELECT * FROM roles WHERE name = 'analyst'").get();
   assert.equal(role.is_system, 0);
-  assert.deepEqual(keysOf(env.DB, role.id), ['id:audit.read', 'site:changes.read']);
+  assert.deepEqual(keysOf(env.DB, role.id), ['id:audit.read']);
 
   res = await call(env, '/admin/roles', { cookie: admin.cookie,
-    form: form([['id', role.id], ['name', 'analyst-2'], ['perm', 'site:changes.read'], ['perm', 'site:changes.write']]) });
+    form: form([['id', role.id], ['name', 'analyst-2'], ['perm', 'id:users.read']]) });
   assert.equal(res.status, 303);
-  assert.deepEqual(keysOf(env.DB, role.id), ['site:changes.read', 'site:changes.write']);
+  assert.deepEqual(keysOf(env.DB, role.id), ['id:users.read']);
   assert.equal(env.DB.sqlite.prepare('SELECT name FROM roles WHERE id = ?').get(role.id).name, 'analyst-2');
   const audits = env.DB.sqlite.prepare("SELECT action, detail_json FROM audit_events WHERE action LIKE 'role.%' ORDER BY id").all();
   assert.deepEqual(audits.map(a => a.action), ['role.create', 'role.perms']);
   assert.ok(env.DB.sqlite.prepare("SELECT actor_user_id FROM audit_events WHERE action = 'role.create'").get().actor_user_id === admin.userId,
     'who made a role is in the audit log, not on the row');
   const detail = JSON.parse(audits[1].detail_json);
-  assert.deepEqual(detail.added, ['site:changes.write']);
+  assert.deepEqual(detail.added, ['id:users.read']);
   assert.deepEqual(detail.removed, ['id:audit.read']);
 });
 
 test('RFC-0002 2.4: a crafted POST with a privileged key gets 403 and changes no row', async () => {
   const env = makeEnv();
   const admin = await signIn(env.DB, { roles: ['role_admin'] });
-  const role = seedRole(env.DB, ['site:changes.read'], 'helpers');
+  const role = seedRole(env.DB, ['id:audit.read'], 'helpers');
   for (const f of [
     form([['name', 'sneaky'], ['perm', 'id:users.manage']]),
-    form([['id', role], ['name', 'helpers'], ['perm', 'site:changes.read'], ['perm', 'id:roles.manage']]),
+    form([['id', role], ['name', 'helpers'], ['perm', 'id:audit.read'], ['perm', 'id:roles.manage']]),
   ]) {
     const before = env.DB.totalChanges();
     const res = await call(env, '/admin/roles', { cookie: admin.cookie, form: f });
@@ -70,14 +70,14 @@ test('RFC-0002 2.4: a crafted POST with a privileged key gets 403 and changes no
     assert.match(await res.text(), new RegExp(GUARD_COPY.privileged));
     assert.equal(env.DB.totalChanges(), before);
   }
-  assert.deepEqual(keysOf(env.DB, role), ['site:changes.read']);
+  assert.deepEqual(keysOf(env.DB, role), ['id:audit.read']);
 });
 
 test('names are validated (422, values kept) and unknown keys are refused', async () => {
   const env = makeEnv();
   const admin = await signIn(env.DB, { roles: ['role_admin'] });
   for (const name of ['A', 'Ops', 'ops team', '-x', 'viewer', '"><b>']) {
-    const res = await call(env, '/admin/roles', { cookie: admin.cookie, form: { name, perm: 'site:changes.read' } });
+    const res = await call(env, '/admin/roles', { cookie: admin.cookie, form: { name, perm: 'id:audit.read' } });
     assert.equal(res.status, 422, name);
     const page = await res.text();
     assert.match(page, /<title>Fix 1 field · Roles/);

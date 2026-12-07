@@ -62,32 +62,14 @@ const attestFigure = () => `
         <p class="attest-marks"><span>Verdicts</span>${MARKS.map(([k, name]) => `<span class="attest-mark is-${k}">${name}</span>`).join('')}</p>
       </figure>`;
 
-// The Line's five steps, in the factory page's words. Without JavaScript they read as a list; src/home/line.js sets
-// each name beside its station on the canvas.
+// How SyberWork handles a change: the five steps, in the factory page's words.
 const STEPS = [
-  ['propose', 'Propose', 'A model proposes a change and reports its own test result.'],
-  ['check', 'Check', 'SyberWork runs the checks on the files in the change.'],
-  ['review', 'Review', 'A separate reviewer examines the change.'],
-  ['approve', 'Approve', 'A person approves it.'],
-  ['publish', 'Publish', 'The change is published after that approval.'],
+  ['Propose', 'A model proposes a change and reports its own test result.'],
+  ['Check', 'SyberWork runs the checks on the files in the change.'],
+  ['Review', 'A separate reviewer examines the change.'],
+  ['Approve', 'A person approves it.'],
+  ['Publish', 'The change is published after that approval.'],
 ];
-const KEY = [['machine', 'The model and its checks'], ['go', 'Passed, approved or published'], ['stop', 'Stopped or returned']];
-const lineCard = () => `
-        <figure class="home-line" data-line>
-          <div class="home-line__zone" data-line-zone>
-            <canvas class="home-line__canvas" data-visual="line" aria-hidden="true"></canvas>
-            <p class="home-line__model"><b>Model</b> <span class="home-line__tally" data-line-model></span></p>
-            <ol class="home-line__steps" aria-label="How SyberWork handles a change">${STEPS.map(([key, name, what]) => `
-              <li data-step="${key}"><b>${name}</b> <span class="home-line__what">${what}</span> <span class="home-line__tally" data-tally="${key}"></span></li>`).join('')}
-            </ol>
-            <button class="home-line__approve" type="button" data-line-approve hidden>Approve</button>
-          </div>
-          <figcaption>
-            <p class="home-line__state" data-line-state role="status"></p>
-            <ul class="home-line__key" aria-label="What the colours mean">${KEY.map(([kind, what]) => `<li><i class="is-${kind}" aria-hidden="true"></i>${what}</li>`).join('')}</ul>
-            <p class="home-line__note">Simulation with sample changes.</p>
-          </figcaption>
-        </figure>`;
 
 export const renderHome = () => `${header('', '/')}
 <main id="main" class="home">
@@ -97,7 +79,6 @@ export const renderHome = () => `${header('', '/')}
       <p class="home-lede">SyberLabs is a studio for AI software and generative worlds.</p>
       <p class="home-actions"><a class="sy-btn sy-btn--light" href="${CONSULT}">Book a consultation</a></p>
     </div>
-    <canvas class="home-elan" data-visual="elan" role="img" aria-label="Elan: loose dots dock one by one into a branching figure in which each finished strand forks into two. Press it for the next form."></canvas>
   </section>
 
   <section id="products" class="home-part sy-wrap" aria-labelledby="products-title">
@@ -107,7 +88,10 @@ export const renderHome = () => `${header('', '/')}
 
   <section id="how" class="home-part sy-wrap" aria-labelledby="how-title">
     <h2 id="how-title">How SyberWork handles a change</h2>
-    <p>Select Approve to publish a tested change. <a href="/factory/">The six steps in detail</a></p>${lineCard()}
+    <ol class="home-steps">${STEPS.map(([name, what]) => `
+      <li><b>${name}</b> <span>${what}</span></li>`).join('')}
+    </ol>
+    <p><a href="/factory/">The six steps in detail</a></p>
   </section>
 
   <section id="proof" class="home-part sy-wrap" aria-labelledby="proof-title">
@@ -133,7 +117,6 @@ export const renderHome = () => `${header('', '/')}
   </section>
 
   <section id="contact" class="home-contact" aria-labelledby="contact-title">
-    <div class="home-contact__field"><canvas data-visual="field" role="img" aria-label="A field of coupled oscillators falls into step. The letters of SyberLabs appear as the strokes that stay a quarter turn out of phase."></canvas></div>
     <div class="home-contact__copy sy-wrap">
       <h2 id="contact-title">Build what you imagine.</h2>
       <p class="home-contact__lede">We&rsquo;ll help you ship it.</p>

@@ -127,11 +127,6 @@ Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pi
 - [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, founder of SyberLabs. Selected projects, individual credits and résumés for full-time roles in the San Francisco Bay Area.
 - [Privacy](https://syberlabs.io/privacy/): How SyberLabs handles page views, consultation messages, staff accounts and optional app backups.
 
-## Design system
-
-- [Atlas kit v2](https://syberlabs.io/kit/v2/): SyberLabs Design System v2 "Atlas" kit. Files: `syber-atlas.css` (tokens + components), `syber-atmosphere.js` (Plate I engine), `syber-sigil.js` (product sigils), `syber-mark-96.png`, `demo.html`.
-- [Kit README](https://syberlabs.io/kit/v2/README.md): Sections: Current website direction: an AI lab, Vendoring, CSS, JS (ES modules, no dependencies), Rules (accessibility and performance).
-
 ## How we build
 
 - [The factory](https://syberlabs.io/factory/): How SyberWork takes a proposed Git commit through tests, review, approval and publication.

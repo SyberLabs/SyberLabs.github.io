@@ -6,10 +6,10 @@ import { handle } from '../app.js';
 import { brokenDb } from './d1-shim.js';
 import { ORIGIN, SESSION_COOKIE, HOUR, call, makeEnv, seedSession, seedUser, setCookies, signIn, stubFetch } from './helpers.js';
 
-const PATHS = ['/admin/', '/admin', '/admin/changes', '/admin/people', '/admin/roles', '/admin/audit', '/admin/account',
+const PATHS = ['/admin/', '/admin', '/admin/people', '/admin/roles', '/admin/audit', '/admin/account',
   '/admin/nope', '/auth/signin', '/auth/signin?e=expired',
   '/auth/callback/github?code=c&state=s', '/auth/nope'];
-const POSTS = ['/auth/start/github', '/auth/signout', '/admin/changes', '/admin/people/add', '/admin/roles',
+const POSTS = ['/auth/start/github', '/auth/signout', '/admin/people/add', '/admin/roles',
   '/admin/account/signout-everywhere'];
 
 function assertHeaders(res, label) {
@@ -41,9 +41,9 @@ test('case 17: a non-canonical host gets 308 to ORIGIN with the same path and qu
   for (const host of ['https://syberlabs-home.pages.dev', 'https://abc123.syberlabs-home.pages.dev', 'http://syberlabs.io',
     'https://www.syberlabs.io']) {
     for (const method of ['GET', 'POST', 'HEAD']) {
-      const res = await call(env, '/admin/changes?x=1', { host, method, origin: false });
+      const res = await call(env, '/admin/audit?x=1', { host, method, origin: false });
       assert.equal(res.status, 308, `${host} ${method}`);
-      assert.equal(res.headers.get('Location'), `${ORIGIN}/admin/changes?x=1`);
+      assert.equal(res.headers.get('Location'), `${ORIGIN}/admin/audit?x=1`);
     }
   }
 });
@@ -73,7 +73,7 @@ test('case 17: missing config is 503 on every routed path, and so is a D1 throw'
   const realError = console.error;
   console.error = (...a) => errors.push(a.join(' '));
   try {
-    for (const p of ['/admin/', '/admin/changes', '/admin/people']) {
+    for (const p of ['/admin/', '/admin/audit', '/admin/people']) {
       const r = await call(broken, p, { cookie });
       assert.equal(r.status, 503, p);
     }
@@ -110,7 +110,7 @@ test('case 11: a signed-in GET writes zero rows and reads with permissions fresh
   const env = makeEnv();
   const { cookie } = await signIn(env.DB, { roles: ['role_admin'] });
   const before = env.DB.totalChanges();
-  for (const p of ['/admin/', '/admin/changes', '/admin/people', '/admin/roles', '/admin/audit', '/admin/account']) {
+  for (const p of ['/admin/', '/admin/people', '/admin/roles', '/admin/audit', '/admin/account']) {
     const res = await call(env, p, { cookie });
     assert.equal(res.status, 200, p);
   }
@@ -121,7 +121,7 @@ test('case 11: a signed-in GET writes zero rows and reads with permissions fresh
 test('/admin/ renders a portal whose tool cards follow the current permissions', async () => {
   const env = makeEnv();
   const cases = [
-    [['role_admin'], undefined, ['saves', 'account', 'board', 'changes', 'people', 'roles', 'audit']],
+    [['role_admin'], undefined, ['saves', 'account', 'people', 'roles', 'audit']],
     [[], ['id:users.read', 'id:audit.read'], ['saves', 'account', 'people', 'roles', 'audit']],
     [[], ['id:audit.read'], ['saves', 'account', 'audit']],
     [[], [], ['saves', 'account']],
@@ -192,9 +192,9 @@ test('case 11: an expired session redirects with e=expired_session and clears th
   const cookie = `${SESSION_COOKIE}=${token}`;
   const off = await signIn(env.DB, { roles: ['role_admin'], disabled: true });
   const before = env.DB.totalChanges();
-  let res = await call(env, '/admin/changes', { cookie });
+  let res = await call(env, '/admin/audit', { cookie });
   assert.equal(res.status, 303);
-  assert.equal(res.headers.get('Location'), '/auth/signin?next=%2Fadmin%2Fchanges&e=expired_session');
+  assert.equal(res.headers.get('Location'), '/auth/signin?next=%2Fadmin%2Faudit&e=expired_session');
   const cleared = setCookies(res).find(c => c.startsWith(`${SESSION_COOKIE}=`));
   assert.match(cleared, /Max-Age=0/);
   // A disabled user's surviving row authenticates nobody either.
@@ -211,9 +211,9 @@ test('a session that ended 30 min ago, inside the 13 h cookie, gets e=expired_se
   const user = seedUser(env.DB, { roles: ['role_admin'] });
   const token = await seedSession(env.DB, { ...user, now: Date.now() - 12.5 * HOUR });
   const before = env.DB.totalChanges();
-  const res = await call(env, '/admin/changes', { cookie: `${SESSION_COOKIE}=${token}` });
+  const res = await call(env, '/admin/audit', { cookie: `${SESSION_COOKIE}=${token}` });
   assert.equal(res.status, 303);
-  assert.equal(res.headers.get('Location'), '/auth/signin?next=%2Fadmin%2Fchanges&e=expired_session');
+  assert.equal(res.headers.get('Location'), '/auth/signin?next=%2Fadmin%2Faudit&e=expired_session');
   assert.match(setCookies(res).find(c => c.startsWith(`${SESSION_COOKIE}=`)), /Max-Age=0/);
   assert.equal(env.DB.totalChanges(), before);
 });
@@ -245,7 +245,7 @@ test('case 11: no response anywhere sends Clear-Site-Data with cookies', async (
 test('an oversized form is 413, not a crash', async () => {
   const env = makeEnv();
   const { cookie } = await signIn(env.DB, { roles: ['role_admin'] });
-  const res = await call(env, '/admin/changes', { cookie, form: { text: 'x'.repeat(20000) } });
+  const res = await call(env, '/admin/roles', { cookie, form: { text: 'x'.repeat(20000) } });
   assert.equal(res.status, 413);
 });
 

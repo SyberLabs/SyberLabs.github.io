@@ -37,18 +37,17 @@ test('match: params, HEAD as GET, known path with another method, unknown', () =
   assert.deepEqual(match(TABLE, 'GET', '/admin/people/add'), { methods: ['POST'] });
   assert.equal(match(TABLE, 'POST', '/admin/people/invite'), null, 'RFC-0002 R3-4: no invites');
   assert.equal(match(TABLE, 'POST', '/admin/people/identity/remove'), null, 'RFC-0002 Packet 5');
-  assert.deepEqual(match(TABLE, 'POST', '/admin/changes').route.method, 'POST');
+  assert.deepEqual(match(TABLE, 'POST', '/admin/roles').route.method, 'POST');
   assert.equal(match(TABLE, 'GET', '/admin/nope'), null);
   assert.equal(match(TABLE, 'GET', '/auth/callback/'), null);
-  assert.equal(match(TABLE, 'GET', '/admin/changes/'), null);
+  assert.equal(match(TABLE, 'GET', '/admin/roles/'), null);
   assert.equal(match(TABLE, 'GET', '/auth/callback/%E0%A4%A'), null);
 });
 
 test('ownerPage: a signed-out POST returns to the page that owns the form', () => {
   assert.equal(ownerPage(TABLE, '/admin/people/roles/grant'), '/admin/people');
   assert.equal(ownerPage(TABLE, '/admin/account/signout-everywhere'), '/admin/account');
-  assert.equal(ownerPage(TABLE, '/admin/changes'), '/admin/changes');
-  assert.equal(ownerPage(TABLE, '/admin/changes/delete'), '/admin/changes');
+  assert.equal(ownerPage(TABLE, '/admin/roles'), '/admin/roles');
   assert.equal(ownerPage(TABLE, '/admin/peoplex'), '/admin/');
   assert.equal(ownerPage(TABLE, '/admin/whatever'), '/admin/');
 });
@@ -65,7 +64,7 @@ test('case 1: unknown paths are 303 / 404 signed out, 404 signed in, always as H
   assert.equal((await call(env, '/')).status, 404);
 
   const { cookie } = await signIn(env.DB, { roles: ['role_admin'] });
-  for (const p of ['/admin/x', '/admin/changes/', '/api/x', '/auth/nope']) {
+  for (const p of ['/admin/x', '/admin/roles/', '/api/x', '/auth/nope']) {
     res = await call(env, p, { cookie });
     assert.equal(res.status, 404, p);
   }
@@ -102,7 +101,7 @@ test('case 1: other methods, and known paths with the wrong method, are 405', as
   const env = makeEnv();
   const { cookie } = await signIn(env.DB, { roles: ['role_admin'] });
   for (const method of ['PUT', 'DELETE', 'PATCH', 'OPTIONS']) {
-    const res = await call(env, '/admin/changes', { method, cookie });
+    const res = await call(env, '/admin/audit', { method, cookie });
     assert.equal(res.status, 405, method);
   }
   let res = await call(env, '/admin/people/add', { cookie });
@@ -116,11 +115,9 @@ test('case 1: other methods, and known paths with the wrong method, are 405', as
   assert.match(res.headers.get('Content-Type'), /^text\/html/);
 });
 
-test('case 2: signed out, gated pages 303 with an empty body and no entry text', async () => {
+test('case 2: signed out, gated pages 303 with an empty body', async () => {
   const env = makeEnv();
-  env.DB.sqlite.prepare(`INSERT INTO change_entries (id, date, project, state, title, text, href, created_at)
-    VALUES ('c1', '2026-10-01', 'RISE', 'merged', 'Secret entry title', 'Secret entry text', '/x', 1)`).run();
-  for (const p of ['/admin/', '/admin/changes', '/admin/account', '/admin/people', '/admin/audit']) {
+  for (const p of ['/admin/', '/admin/account', '/admin/people', '/admin/audit']) {
     const res = await call(env, p);
     assert.equal(res.status, 303, p);
     assert.equal(res.headers.get('Location'), `/auth/signin?next=${encodeURIComponent(p)}`);
@@ -130,8 +127,8 @@ test('case 2: signed out, gated pages 303 with an empty body and no entry text',
 
 test('signed-out GET keeps its query in next; a signed-out POST returns to the owning page', async () => {
   const env = makeEnv();
-  let res = await call(env, '/admin/changes?edit=abc');
-  assert.equal(res.headers.get('Location'), '/auth/signin?next=%2Fadmin%2Fchanges%3Fedit%3Dabc');
+  let res = await call(env, '/admin/audit?edit=abc');
+  assert.equal(res.headers.get('Location'), '/auth/signin?next=%2Fadmin%2Faudit%3Fedit%3Dabc');
   const before = env.DB.totalChanges();
   res = await call(env, '/admin/people/roles/grant', { form: { user: 'u', role: 'role_admin' } });
   assert.equal(res.status, 303);
@@ -169,7 +166,7 @@ test('case 10: POSTs without our exact Origin, or with Sec-Fetch-Site other than
 
 test('signed in without the route key: 403 page naming the permission', async () => {
   const env = makeEnv();
-  const { cookie } = await signIn(env.DB, { roles: ['role_viewer'] });
+  const { cookie } = await signIn(env.DB, { perms: ['id:audit.read'] });
   let res = await call(env, '/admin/people', { cookie });
   assert.equal(res.status, 403);
   const body = await res.text();
@@ -180,6 +177,6 @@ test('signed in without the route key: 403 page naming the permission', async ()
   assert.equal(res.status, 200);
   const portal = await res.text();
   assert.match(portal, /launchpad\./);
-  assert.match(portal, /href="\/admin\/changes"/);
+  assert.match(portal, /href="\/admin\/audit"/);
   assert.doesNotMatch(portal, /href="\/admin\/people"/);
 });

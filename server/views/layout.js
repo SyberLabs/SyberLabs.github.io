@@ -26,7 +26,7 @@ export function alert(kind, html) {
 export function page(ctx, { title, body, section = '', admin = true, signOut, compactFooter = false }) {
   const user = admin && ctx && ctx.user ? ctx.user : null;
   return `<!doctype html>
-<html lang="en" data-field="calm">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -34,8 +34,8 @@ export function page(ctx, { title, body, section = '', admin = true, signOut, co
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="/favicon-32x32.png?v=prism" type="image/png" sizes="32x32">
   <title>${esc(title)} · SyberLabs staff</title>
-  <link rel="stylesheet" href="/syberlabs.css?v=20261206">
-  <link rel="stylesheet" href="/staff.css?v=20261206">
+  <link rel="stylesheet" href="/syberlabs.css?v=20261207">
+  <link rel="stylesheet" href="/staff.css?v=20261207">
 </head>
 <body${user ? ' class="workspace-app"' : ''}>
 <!--email_off-->

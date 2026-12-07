@@ -20,10 +20,7 @@ const RULES = {
 // Legacy files over a limit, each with the rules it still breaks (the ratchet). Shrink this list; never grow it.
 const RATCHET = {
   'consult/consult.js': ['complexity'],
-  'scripts/githits-snapshot.mjs': ['complexity', 'max-params'],
   'scripts/og-cards.mjs': ['complexity', 'max-lines-per-function', 'no-nested-ternary'],
-  'scripts/probe.mjs': ['complexity', 'max-depth', 'max-lines-per-function', 'max-params', 'no-nested-ternary'],
-  'scripts/probe.test.mjs': ['complexity'],
   'scripts/stamp.mjs': ['max-params', 'no-nested-ternary'],
   'server/account-api.js': ['complexity'],
   'server/app.js': ['complexity', 'max-params'],
@@ -31,14 +28,11 @@ const RATCHET = {
   'server/google.js': ['complexity'],
   'server/http.js': ['complexity'],
   'server/oauth.js': ['complexity', 'max-params'],
-  'server/probes.js': ['complexity'],
   'server/routes.js': ['complexity'],
   'server/test/account-api.test.js': ['complexity', 'max-params'],
   'server/test/google.test.js': ['max-params'],
   'server/test/helpers.js': ['complexity'],
   'server/views/audit.js': ['complexity'],
-  'server/views/board.js': ['complexity', 'max-lines', 'no-nested-ternary'],
-  'server/views/changes.js': ['complexity', 'no-nested-ternary'],
   'server/views/chrome.js': ['complexity', 'no-nested-ternary'],
   'server/views/error.js': ['no-nested-ternary'],
   'server/views/layout.js': ['complexity', 'max-params'],
@@ -46,13 +40,7 @@ const RATCHET = {
   'server/views/roles.js': ['complexity'],
   'server/views/saves.js': ['complexity', 'no-nested-ternary'],
   'server/views/signin.js': ['no-nested-ternary'],
-  'src/home/line.js': ['no-nested-ternary'],
-  'src/site/nav.js': ['complexity', 'max-lines-per-function'],
-  'src/visuals/attractor.js': ['complexity', 'max-lines-per-function', 'max-params'],
-  'src/visuals/elan.js': ['complexity', 'max-depth', 'max-lines-per-function', 'max-params', 'no-nested-ternary', 'no-param-reassign', 'no-var'],
-  'src/visuals/line-sim.js': ['complexity', 'max-lines-per-function', 'no-nested-ternary', 'no-param-reassign'],
-  'src/visuals/line.js': ['complexity', 'max-depth', 'max-lines', 'max-lines-per-function', 'max-params', 'no-nested-ternary', 'no-param-reassign'],
-  'src/visuals/phase.js': ['complexity', 'max-depth', 'max-lines-per-function', 'no-nested-ternary', 'no-param-reassign', 'no-var'],
+  'src/site/nav.js': ['complexity'],
   'workers/consult/consult.js': ['complexity', 'max-params'],
   'workers/consult/consult.test.mjs': ['complexity'],
   // Studio code restored by #301 (games, Fishtanks, the duel relay) after this list was cut; not yet refactored.
@@ -84,7 +72,7 @@ const RATCHET = {
 };
 
 export default [
-  { ignores: ['dist/**', 'node_modules/**', 'deploy/node_modules/**', 'kit/**', '**/vendor/**', '.private-githits/**'] },
+  { ignores: ['dist/**', 'node_modules/**', 'deploy/node_modules/**', '**/vendor/**', '.private-githits/**'] },
   {
     files: ['**/*.js', '**/*.mjs'],
     languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: { ...globals.browser, ...globals.node, ...globals.serviceworker } },

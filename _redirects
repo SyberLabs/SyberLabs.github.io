@@ -22,8 +22,6 @@
 /review / 301
 /review/ / 301
 /review/* / 301
-/kit/v2 /kit/v2/demo.html 301
-/kit/v2/ /kit/v2/demo.html 301
 /mateo /mateo/ 301
 /mateo/proof/* /mateo/ 301
 /mateo/demos/* /mateo/ 301
@@ -95,3 +93,9 @@
 
 # December 6, 2026: Studio (CLAUDE.md, "Studio"). The games, Fishtanks and Satisfactions are back at their own addresses; /studio/ is the index.
 /arcade /studio/ 301
+
+# December 7, 2026: round 2 of the simplification pass (SIMPLIFY.md). The GitHits dependency snapshots are no longer published.
+/githits/* / 301
+# The design kit v2 (kit/v2/) is no longer published; apps that vendor it keep their copies.
+/kit / 301
+/kit/* / 301

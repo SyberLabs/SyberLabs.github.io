@@ -34,8 +34,6 @@ jobs:
         # eslint.config.js holds the complexity and size limits and the per-file ratchet; tsconfig.json checks every
         # file marked // @ts-check (SIMPLIFY.md). Never raise a limit to pass: refactor.
         run: pnpm lint
-      - name: Production probe tests
-        run: node --test scripts/probe.test.mjs
       - name: Staff sign-in tests
         # Quoted glob: `node --test server/` does not find them. The PR pastes the reported pass count.
         run: node --test 'server/test/**/*.test.js'
@@ -50,48 +48,6 @@ jobs:
           node --test workers/duel/room.test.mjs
       - name: Consultation form Worker tests
         run: node --test workers/consult/consult.test.mjs
-      - name: Rules of the homepage's Line
-        # In the Line's card nothing is published without a press on Approve (CLAUDE.md, "Homepage").
-        run: node --test src/visuals/line-sim.test.mjs
-      - name: Refresh dependency panel targets
-        run: |
-          node scripts/githits-snapshot.mjs --targets || echo "githits: keeping committed targets.json"
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-      - name: Select private GitHits accounting
-        id: private-githits
-        if: github.ref == 'refs/heads/main'
-        run: |
-          if [ -n "$GITHITS_USAGE_TOKEN" ] && [ -n "$GITHITS_API_TOKEN" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-          fi
-        env:
-          GITHITS_USAGE_TOKEN: ${{ secrets.GITHITS_USAGE_TOKEN }}
-          GITHITS_API_TOKEN: ${{ secrets.GITHITS_WEBSITE_API_TOKEN }}
-      - name: Check out pinned private accounting
-        if: steps.private-githits.outputs.enabled == 'true'
-        uses: actions/checkout@v4
-        with:
-          repository: SyberLabs/MasterMind
-          ref: 274008ff945cbc69ee0b058bf8b84fb10e34f3a6
-          token: ${{ secrets.GITHITS_USAGE_TOKEN }}
-          path: .private-githits
-          persist-credentials: false
-          sparse-checkout: tools/githits-usage/**
-          sparse-checkout-cone-mode: false
-      - name: Snapshot dependencies with private usage retention
-        if: steps.private-githits.outputs.enabled == 'true'
-        run: node .private-githits/tools/githits-usage/ci-snapshot.mjs "$GITHUB_WORKSPACE"
-        env:
-          GITHITS_USAGE_TOKEN: ${{ secrets.GITHITS_USAGE_TOKEN }}
-          GITHITS_API_TOKEN: ${{ secrets.GITHITS_WEBSITE_API_TOKEN }}
-      - name: Snapshot dependencies without live lookups
-        if: steps.private-githits.outputs.enabled != 'true'
-        run: node scripts/githits-snapshot.mjs
-        env:
-          GITHITS_API_TOKEN: ''
       - name: Prepare public site
         run: |
           pnpm build:site
@@ -99,8 +55,7 @@ jobs:
           test -s dist/syberlabs.css
           test -s dist/syberlabs.js
           grep -Fq '@font-face' dist/syberlabs.css
-          test ! -e dist/.private-githits
-          # The homepage (CLAUDE.md, "Homepage"): the shared header and footer, what SyberLabs makes, the Line, the
+          # The homepage (CLAUDE.md, "Homepage"): the shared header and footer, what SyberLabs makes, the five steps, the
           # products, SyberWork's run and Attest's findings, the GitHits partnership, the research and contact.
           grep -Fq 'class="sy-header' dist/index.html
           grep -Fq 'id="products"' dist/index.html
@@ -109,21 +64,16 @@ jobs:
           grep -Fq 'Book a consultation' dist/index.html
           grep -Fq 'href="/projects/syberwork/"' dist/index.html
           grep -Fq 'href="/projects/attest/"' dist/index.html
-          grep -Fq 'data-visual="line"' dist/index.html
+          grep -Fq 'class="home-steps"' dist/index.html
           grep -Fq 'class="run-flows"' dist/index.html
           grep -Fq 'class="attest-found"' dist/index.html
           grep -Fq 'class="factory-map"' dist/factory/index.html
-          # Pictures show the product or are Mateo's three computed pieces (CLAUDE.md, "SyberLabs website design"): no
-          # video, framework or generated art on any public page, and canvases only on the homepage: Elan, the Line and
-          # the phase field. The Menu's attractor field is added by script when the Menu opens.
+          # Pictures show the product (CLAUDE.md, "SyberLabs website design"): no video, framework, generated art or
+          # canvas on any company page.
           # Studio pages (CLAUDE.md, "Studio") are exempt: they are pieces to play and watch, and carry their own canvas and film.
-          STUDIO='--exclude-dir=kit --exclude-dir=games --exclude-dir=psycho-syber --exclude-dir=tycoon --exclude-dir=syberverse --exclude-dir=fishtanks --exclude-dir=satisfactions'
+          STUDIO='--exclude-dir=games --exclude-dir=psycho-syber --exclude-dir=tycoon --exclude-dir=syberverse --exclude-dir=fishtanks --exclude-dir=satisfactions'
           if grep -rqiE '<video|assets/react-|midjourney' dist --include='*.html' $STUDIO; then echo 'a video, framework or generated art returned'; exit 1; fi
-          if grep -rlE '<canvas' dist --include='*.html' $STUDIO | grep -vxq 'dist/index.html'; then echo 'a canvas on a page other than the homepage'; exit 1; fi
-          if [ "$(grep -oE '<canvas[^>]*>' dist/index.html | grep -vcE 'data-visual="(line|elan|field)"')" != 0 ]; then echo 'an unexpected canvas on the homepage'; exit 1; fi
-          grep -Fq 'data-visual="elan"' dist/index.html
-          grep -Fq 'data-visual="field"' dist/index.html
-          ls dist/assets/attractor-*.js > /dev/null
+          if grep -rqE '<canvas' dist --include='*.html' $STUDIO; then echo 'a canvas on a company page'; exit 1; fi
           # The site names one person: its founder, Mateo Robles, whose page is /mateo/ (CLAUDE.md, "The founder"). His page,
           # his name and the link to his page that every footer carries are required.
           test -s dist/mateo/index.html
@@ -178,7 +128,6 @@ jobs:
             projects/flyspace projects/omnios omni-demo projects/rise rise-demo elan stack overview \
             projects/relay projects/osahr commons projects/commons media duel workers src research/index.html research/sybershoke research/jev-execution; do test ! -e "dist/$cut"; done
           test ! -e dist/og/flyspace.png
-          test ! -e dist/githits/flyspace.json
           if grep -rqiE 'flyspace|omni\.syberlabs\.io|omnios' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js; then echo 'FLYSPACE returned to a public page'; exit 1; fi
           if grep -rqE 'href="/(elan|stack|overview|lacuna|projects/rise|rise-demo|research/sybershoke|research/jev-execution)/' dist --include='*.html'; then echo 'a page links a cut page'; exit 1; fi
           grep -Fxq '/projects/flyspace/* / 301' dist/_redirects
