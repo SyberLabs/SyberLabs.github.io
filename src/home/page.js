@@ -72,15 +72,25 @@ const STEPS = [
   ['Publish', 'The change is published after that approval.'],
 ];
 
-export const renderHome = () => `${header('', '/')}
-<main id="main" class="home">
-  <section class="home-intro sy-wrap" aria-labelledby="home-title">
-    <div class="home-intro__copy">
-      <h1 id="home-title">Construct possibility.</h1>
+// The hero: the gyre with the wordmark, the line, the three ways in and the one action (CLAUDE.md, "Homepage").
+const hero = () => `<section class="home-hero" aria-labelledby="home-title">
+    <picture class="home-hero__art">
+      <source media="(max-width: 600px)" srcset="/hero/gyre-mobile.jpg">
+      <img src="/hero/gyre.jpg" width="1280" height="720" alt="" fetchpriority="high">
+    </picture>
+    <div class="home-hero__copy sy-wrap">
+      <h1 id="home-title"><span class="home-hero__brand" data-text="SyberLabs">SyberLabs</span><span class="home-hero__line">Construct possibility.</span></h1>
+      <ul class="home-triad" aria-label="SyberLabs">
+        <li><a href="#products">Products</a></li><li><a href="/studio/">Studio</a></li><li><a href="/research/">Research</a></li>
+      </ul>
       <p class="home-lede">SyberLabs is a studio for AI software and generative worlds.</p>
       <p class="home-actions"><a class="sy-btn sy-btn--light" href="${CONSULT}">Book a consultation</a></p>
     </div>
-  </section>
+  </section>`;
+
+export const renderHome = () => `${header('', '/')}
+<main id="main" class="home">
+${hero()}
 
   <section id="products" class="home-part sy-wrap" aria-labelledby="products-title">
     <h2 id="products-title">Products</h2>

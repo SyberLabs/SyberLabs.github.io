@@ -117,6 +117,13 @@ jobs:
           if grep -rqF 'home-latest__row' dist --include='*.html' --include='*.js'; then echo 'What changed leaked: row markup in dist/'; exit 1; fi
           if grep -rqF 'Each line links to its evidence' dist --include='*.html' --include='*.js'; then echo 'What changed leaked: section copy in dist/'; exit 1; fi
           if grep -rqF 'Capability engine security close' dist; then echo 'What changed leaked: canary entry'; exit 1; fi
+          # The homepage hero (CLAUDE.md, "Homepage"): the gyre still in the page, the clip laid over it by
+          # src/home/hero.js only. The one moving picture on a company page, by the owner's decision of December 7.
+          grep -Fq 'class="home-hero"' dist/index.html
+          grep -Fq '/hero/gyre.jpg' dist/index.html
+          for f in gyre.jpg gyre-mobile.jpg gyre.mp4 gyre-mobile.mp4; do test -s "dist/hero/$f"; done
+          for f in dist/hero/*.mp4; do test "$(wc -c < "$f")" -le 2000000 || { echo "$f is over 2 MB"; exit 1; }; done
+          if grep -rlF '/hero/gyre' dist --include='*.html' --include='*.js' | grep -vE '^dist/(index\.html|assets/main-[^/]+\.js)$'; then echo 'the hero clip is used outside the homepage'; exit 1; fi
           # Research: /research/ is the Programs page (CLAUDE.md, "Programs"), and the homepage lists the five programs.
           test -s dist/research/index.html
           for slug in manufacturing verification creative-media artificial-life symbiosis; do grep -Fq "id=\"$slug\"" dist/research/index.html; grep -Fq "href=\"/research/#$slug\"" dist/index.html; done
