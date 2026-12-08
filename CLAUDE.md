@@ -413,9 +413,11 @@ footer and, in this order:
   SyberLabs wordmark in chromatic blue (`.home-hero__brand`) over the line "Construct possibility."; then three links,
   Products, Studio and Research (`.home-triad`, after November 15's Factory, Studio and Liminal), the line "SyberLabs is
   a studio for AI software and generative worlds." and `Book a consultation` as an off-white pill (`sy-btn--light`, no
-  orange in the hero). The page loads the still (`hero/gyre.jpg`, `hero/gyre-portrait.jpg` at 600px and narrower,
-  about 150 KB); `src/home/hero.js` lays the looping clip (`hero/gyre.mp4` or `hero/gyre-portrait.mp4`, about 1.5 MB
-  each) over it, and only when the visitor allows motion and has no data saver on. The clip pauses off screen and in a
+  orange in the hero). The hero is a little shorter than the screen on a laptop; on a phone (600px and narrower) it is
+  a banner at the top of the screen, as tall as its words, so the Products part shows below it (the owner's direction
+  of December 7: "the banner is at the top of screen"). The page loads the still (`hero/gyre.jpg`, about 150 KB, or
+  `hero/gyre-mobile.jpg` on a phone, a 3:4 cut of the portrait clip); `src/home/hero.js` lays the looping clip
+  (`hero/gyre.mp4`, about 1.5 MB, or `hero/gyre-mobile.mp4`, about 1.1 MB) over it, and only when the visitor allows motion and has no data saver on. The clip pauses off screen and in a
   hidden tab; on any error or blocked autoplay the still stays. The wordmark's colour and its one sheen are the
   owner's exception to "Do not colour a phrase in a title". CI checks the hero, keeps each clip under 2 MB and fails
   if the clip is used on any other page. From December 6 to 7 the heading was "Construct possibility." alone; until

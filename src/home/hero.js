@@ -1,10 +1,10 @@
 // @ts-check
 // The homepage hero's motion (CLAUDE.md, "Homepage"): lays the looping gyre clip over the still the page loads with.
-// Phones (600px and narrower) get the portrait cut. With reduced motion, data saver, a media error or blocked
+// Phones (600px and narrower) get the 3:4 cut. With reduced motion, data saver, a media error or blocked
 // autoplay, the clip never appears and the still stays. The clip pauses when the hero is off screen or the tab is
 // hidden.
 
-const CLIPS = { wide: '/hero/gyre.mp4', narrow: '/hero/gyre-portrait.mp4' };
+const CLIPS = { wide: '/hero/gyre.mp4', narrow: '/hero/gyre-mobile.mp4' };
 
 /** @returns {boolean} */
 const motionAllowed = () => {

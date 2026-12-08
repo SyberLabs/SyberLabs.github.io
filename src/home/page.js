@@ -75,7 +75,7 @@ const STEPS = [
 // The hero: the gyre with the wordmark, the line, the three ways in and the one action (CLAUDE.md, "Homepage").
 const hero = () => `<section class="home-hero" aria-labelledby="home-title">
     <picture class="home-hero__art">
-      <source media="(max-width: 600px)" srcset="/hero/gyre-portrait.jpg">
+      <source media="(max-width: 600px)" srcset="/hero/gyre-mobile.jpg">
       <img src="/hero/gyre.jpg" width="1280" height="720" alt="" fetchpriority="high">
     </picture>
     <div class="home-hero__copy sy-wrap">
