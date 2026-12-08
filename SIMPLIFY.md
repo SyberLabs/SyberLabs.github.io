@@ -165,3 +165,37 @@ and phone (no page errors).
 
 Outside callers: MasterMind `docs/contracts/board-v1.md` names `server/views/board.js` as the board.v1 consumer;
 SyberLabs/presence links `https://syberlabs.io/kit/v2/`; SyberLabs/commons vendors the kit and cites that URL.
+
+# Round 3 (2026-12-08): structure, not features
+
+Branch `claude/simplify-round3` from `main` at `865575b` (#306). Same count as round 2: code LOC without Studio.
+
+| | `main` before (`865575b`) | After |
+|---|---|---|
+| Code LOC without Studio | 9,545 (round 2 left 9,334; #304-#306 added 211) | 9,537 |
+| Code LOC, everything | 24,211 | 24,203 |
+
+Against round 1's baseline (13,885) the non-Studio code is 9,537: **1.46x. The site cannot reach 2x
+without removing features.** I looked for each kind of structural cut, and found almost nothing left:
+- **Duplicate systems: none.** The public pages have one chrome source (`projects/project-template.js`, applied by
+  `site-chrome.mjs` and `src/home/page.js`). The staff app has one router, one session layer and one view layout.
+  `providers.js` and `views/forbidden.js` re-export to avoid an import cycle or because `server/CONTRACT.md` names them.
+- **One-implementation layers: none worth inlining.** The OAuth clients are two real providers behind one table.
+- **Copy-paste: none to table-ify.** The 185 server tests are already one case per behaviour, with no repeated bodies.
+- **Lint ratchet: still accurate.** Each entry was re-linted without its override, and every listed rule still fires.
+- **Dead weight:** CSS no page, view or script uses. Removed `.sy-nowrap`, `.sy-project-row__intro`,
+  `.sy-project-row__stack`, `.staff-form__row` and the `.staff-change*` rules; the last two are from the cut
+  What changed page. The staff stylesheet tokens moved to `?v=20261208`. `.is-deployed` and `.is-implemented`
+  stay: they style values that `EvidenceState` allows.
+
+What would reach 2x (about 6,940 lines), all features, for the owner:
+
+| Candidate | Lines (code + tests) |
+|---|---|
+| The staff app: `server/` (sign-in, people, roles, audit, saves, account API), `functions/`, `staff.css`, migrations tests | 2,366 + 3,662 tests + 342 CSS + 6 |
+| The consultation form (`consult/`, `workers/consult/`) | 430 |
+
+Verified locally: every step of `cloudflare-pages.yml`'s validate job, except the private GitHits steps. That covers lint and tsc, 185 server
+tests, the header and footer check, PSYCHO SYBER and ARENA, 14 consult Worker tests, `pnpm build:site` with every dist
+check, the staff Function build and `qa.mjs` (24 pages, 0 errors). Every HTML file in `dist/` matches the
+baseline build apart from content-hash tokens. The only CSS changes are the deleted rules.

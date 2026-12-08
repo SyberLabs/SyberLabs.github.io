@@ -171,7 +171,6 @@
 
 /* Forms */
 .staff-form { display: grid; gap: var(--space-4); max-width: 720px; }
-.staff-form__row { display: grid; gap: var(--space-4); }
 .staff-keys { display: grid; gap: var(--space-4); }
 .staff-fieldset { display: grid; gap: var(--space-1); margin: 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--sy-rule); border-radius: var(--sy-r-panel); min-width: 0; }
 .staff-fieldset legend { padding: 0 var(--space-2); }
@@ -188,10 +187,6 @@
 .staff-confirm p { margin: 0; }
 
 @media (min-width: 720px) {
-  .staff-form__row { grid-template-columns: 180px 1fr 200px; }
-  .staff-change { grid-template-columns: 140px 1fr; column-gap: var(--space-6); }
-  .staff-change__state { grid-column: 1; grid-row: 2; }
-  .staff-change__body { grid-column: 2; grid-row: 1 / span 2; }
   .staff-method { grid-template-columns: 120px 1fr auto; align-items: baseline; }
 }
 
