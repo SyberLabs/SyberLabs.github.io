@@ -80,12 +80,10 @@ const hero = () => `<section class="home-hero" aria-labelledby="home-title">
     </picture>
     <div class="home-hero__copy sy-wrap">
       <h1 id="home-title"><span class="home-hero__brand" data-text="SyberLabs">SyberLabs</span><span class="home-hero__line">Construct possibility.</span></h1>
-      <ul class="home-triad" aria-label="SyberLabs">
-        <li><a href="#products">Products</a></li><li><a href="/studio/">Studio</a></li><li><a href="/research/">Research</a></li>
-      </ul>
-      <p class="home-lede">SyberLabs is a studio for AI software and generative worlds.</p>
-      <p class="home-actions"><a class="sy-btn sy-btn--light" href="${CONSULT}">Book a consultation</a></p>
     </div>
+    <nav class="home-hero__foot sy-wrap" aria-label="SyberLabs">
+      <ul class="home-triad"><li><a href="#products">Products</a></li><li><a href="/studio/">Studio</a></li><li><a href="/research/">Research</a></li></ul>
+    </nav>
   </section>`;
 
 export const renderHome = () => `${header('', '/')}

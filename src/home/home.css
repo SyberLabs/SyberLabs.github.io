@@ -15,7 +15,7 @@
 .home-hero__line { display: block; margin-top: 18px; color: var(--sy-vellum); font: 400 clamp(28px, 3.2vw, 48px)/1.12 var(--sy-sans); letter-spacing: -.03em; }
 /* The wordmark in chromatic blue: the element's text is the deep lower edge, ::before the lit upper edge, ::after the
    chrome gradient on top (the owner's November 15 hero, by his direction of December 7). */
-.home-hero__brand { position: relative; display: block; width: max-content; padding: .04em .02em .1em; font: 600 clamp(64px, 8vw, 128px)/.95 var(--sy-sans); letter-spacing: -.045em; color: #01263b; text-shadow: none;
+.home-hero__brand { position: relative; display: block; width: max-content; padding: .04em .02em .1em; font: 600 clamp(72px, 10vw, 156px)/.95 var(--sy-sans); letter-spacing: -.045em; color: #01263b; text-shadow: none;
   filter: drop-shadow(0 4px 3px #00111bd9) drop-shadow(0 16px 30px #000000b3); }
 .home-hero__brand::before, .home-hero__brand::after { content: attr(data-text); position: absolute; inset: 0; padding: inherit; pointer-events: none; }
 .home-hero__brand::before { color: #e3f6ff; transform: translateY(-.05em); }
@@ -24,23 +24,21 @@
     linear-gradient(180deg, #f3fbff 0%, #c4ebff 16%, #5ec2f4 32%, #0297de 45%, #014e78 51%, #0283c4 58%, #3ab4ef 74%, #bde8fc 90%, #effaff 100%);
   -webkit-background-clip: text; background-clip: text; animation: brand-sheen 2.6s cubic-bezier(.3, .6, .2, 1) .6s both; }
 @keyframes brand-sheen { from { background-position: -160% 0, 0 0; } to { background-position: 260% 0, 0 0; } }
-.home-triad { display: flex; flex-wrap: wrap; margin: 22px 0 0; padding: 0 0 0 .2em; list-style: none; }
+/* The three ways in sit at the foot of the hero, like a caption. */
+.home-hero__foot { position: absolute; left: 0; right: 0; bottom: clamp(16px, 3vh, 32px); }
+.home-triad { display: flex; flex-wrap: wrap; margin: 0; padding: 0 0 0 .2em; list-style: none; }
 .home-triad li + li::before { content: ""; display: inline-block; width: 3px; height: 3px; margin: 0 14px 3px; border-radius: 50%; background: var(--sy-cantaloupe); vertical-align: middle; }
 .home-triad a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sy-vellum); text-decoration: none; font: 500 13px/1 var(--sy-mono); letter-spacing: .22em; text-transform: uppercase; }
 .home-triad a:hover { color: var(--sy-electric); }
-.home-hero .home-lede { margin-top: 18px; color: var(--sy-vellum); }
-.home-hero .sy-btn { text-shadow: none; }
 @media (max-width: 600px) {
-  /* On a phone the hero is a banner at the top of the screen, as tall as its words; the 3:4 cut fills it. */
-  .home-hero { align-items: flex-start; min-height: 0; }
+  /* On a phone the hero is a banner at the top of the screen (about two thirds of it); the 3:4 cut fills it. */
+  .home-hero { align-items: center; min-height: 66svh; }
   .home-hero__art img, .home-hero__video { object-position: center top; }
   .home-hero::after { background: linear-gradient(180deg, rgba(2, 7, 10, .5) 0%, rgba(2, 7, 10, .1) 45%, rgba(2, 7, 10, .55) 82%, var(--sy-midnight) 100%); }
-  .home-hero__copy { padding-top: 36px; padding-bottom: 88px; }
-  .home-hero__brand { font-size: clamp(54px, 16vw, 72px); }
+  .home-hero__copy { padding-top: 24px; padding-bottom: 72px; }
+  .home-hero__brand { font-size: clamp(56px, 18vw, 92px); }
   .home-hero__line { margin-top: 10px; font-size: 26px; }
-  .home-triad { margin-top: 10px; }
-  .home-hero .home-lede { margin-top: 10px; font-size: 16px; }
-  .home-hero .home-actions { margin-top: 20px; }
+
   .home-triad a { font-size: 11px; letter-spacing: .18em; }
   .home-triad li + li::before { margin: 0 9px 3px; }
 }

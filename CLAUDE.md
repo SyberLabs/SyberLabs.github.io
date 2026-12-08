@@ -410,12 +410,14 @@ footer and, in this order:
 
 - The hero (`.home-hero`), since December 7, 2026 by the owner's direction ("the blue text with the full size visual
   was the best it's been"): the gyre full bleed behind the heading, as on the November 15 homepage. The heading is the
-  SyberLabs wordmark in chromatic blue (`.home-hero__brand`) over the line "Construct possibility."; then three links,
-  Products, Studio and Research (`.home-triad`, after November 15's Factory, Studio and Liminal), the line "SyberLabs is
-  a studio for AI software and generative worlds." and `Book a consultation` as an off-white pill (`sy-btn--light`, no
-  orange in the hero). The hero is a little shorter than the screen on a laptop; on a phone (600px and narrower) it is
-  a banner at the top of the screen, as tall as its words, so the Products part shows below it (the owner's direction
-  of December 7: "the banner is at the top of screen"). The page loads the still (`hero/gyre.jpg`, about 150 KB, or
+  SyberLabs wordmark in chromatic blue (`.home-hero__brand`, as wide as the screen allows) over the line "Construct
+  possibility.", and nothing else but three small links at the hero's foot, Products, Studio and Research
+  (`.home-triad` in `.home-hero__foot`, after November 15's Factory, Studio and Liminal). The owner asked for "the most
+  premium approach" ("Too much text here"), so the description line and the hero's own `Book a consultation` came out
+  the same day: the header carries `Book a consultation` on every screen, and the products say what SyberLabs makes.
+  Do not add copy or buttons to the hero. The hero is a little shorter than the screen on a laptop; on a phone (600px
+  and narrower) it is a banner over about two thirds of the screen, so the Products part shows below it (the owner's
+  direction of December 7: "the banner is at the top of screen"). The page loads the still (`hero/gyre.jpg`, about 150 KB, or
   `hero/gyre-mobile.jpg` on a phone, a 3:4 cut of the portrait clip); `src/home/hero.js` lays the looping clip
   (`hero/gyre.mp4`, about 1.5 MB, or `hero/gyre-mobile.mp4`, about 1.1 MB) over it, and only when the visitor allows motion and has no data saver on. The clip pauses off screen and in a
   hidden tab; on any error or blocked autoplay the still stays. The wordmark's colour and its one sheen are the
