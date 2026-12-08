@@ -12,8 +12,9 @@ visuals that show the product: a picture on this site shows what a product does 
 site's own data, and says so where it is an illustration ("Homepage"). Mateo's three computed pieces (Elan, the
 phase field and the Menu's attractors) and the homepage's animated Line were the site's art from December 5 to 7; they
 were cut on December 7, 2026 by the owner's approval of the simplification pass (SIMPLIFY.md), and the tag
-`archive/animated-visuals-2026-12-07` (or commit `1c19885`) keeps them. Nothing is decoration on the company pages. CI
-fails if a company page carries a `<video>` or a `<canvas>`. Studio pages are exempt ("Studio").
+`archive/animated-visuals-2026-12-07` (or commit `1c19885`) keeps them. Nothing else is decoration on the company pages.
+CI fails if a company page carries a `<video>` or a `<canvas>`. Studio pages are exempt ("Studio"), and so is the
+homepage's hero, the gyre, by the owner's decision of December 7, 2026 ("Homepage").
 Since December 2, 2026, by the owner's direction to be "very conscious about use of red", the header's
 `Book a consultation` is outlined in off-white and turns Electric Blue on hover.
 The theme is defined once, in `src/styles/tokens.css`; pages do not carry their
@@ -407,10 +408,18 @@ Since December 5, 2026 the homepage is the company's front page (`src/home/page.
 "way too plain", and Seth chose visuals that show the product over the old decoration. It has the shared header and
 footer and, in this order:
 
-- The headline ("Construct possibility."), one line on what SyberLabs is ("SyberLabs is a studio for AI software and
-  generative worlds.") and `Book a consultation` as an off-white pill (`sy-btn--light`, the owner's calm action style
-  of December 3; no orange in the hero). Until December 6 the heading was Seth's mission line ("Give everyone the power
-  to build what they imagine."), with a description of SyberWork and Attest and an orange button.
+- The hero (`.home-hero`), since December 7, 2026 by the owner's direction ("the blue text with the full size visual
+  was the best it's been"): the gyre full bleed behind the heading, as on the November 15 homepage. The heading is the
+  SyberLabs wordmark in chromatic blue (`.home-hero__brand`) over the line "Construct possibility."; then three links,
+  Products, Studio and Research (`.home-triad`, after November 15's Factory, Studio and Liminal), the line "SyberLabs is
+  a studio for AI software and generative worlds." and `Book a consultation` as an off-white pill (`sy-btn--light`, no
+  orange in the hero). The page loads the still (`hero/gyre.jpg`, `hero/gyre-portrait.jpg` at 600px and narrower,
+  about 150 KB); `src/home/hero.js` lays the looping clip (`hero/gyre.mp4` or `hero/gyre-portrait.mp4`, about 1.5 MB
+  each) over it, and only when the visitor allows motion and has no data saver on. The clip pauses off screen and in a
+  hidden tab; on any error or blocked autoplay the still stays. The wordmark's colour and its one sheen are the
+  owner's exception to "Do not colour a phrase in a title". CI checks the hero, keeps each clip under 2 MB and fails
+  if the clip is used on any other page. From December 6 to 7 the heading was "Construct possibility." alone; until
+  December 6 it was Seth's mission line ("Give everyone the power to build what they imagine."), with an orange button.
 - Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
   (`projectRow` in `projects/project-template.js`): name, category and headline. The status badges ("Work in
   progress", "Private source · early") are on the product pages, not on the first screen, by the owner's direction
@@ -436,10 +445,11 @@ Rules:
 
 - Each product is described by its own data; do not restate a product in the page's own words beyond the opening
   paragraph. Add a product to the page by adding it to `projects` in `projects/site-data.js`.
-- Every picture shows the product or what it found. Do not add a hero image, canvas, clip or motto. Three colours:
+- Every picture below the hero shows the product or what it found. The gyre is the page's one piece of art; do not add
+  another image, canvas, clip or motto. Three colours:
   blue is the model and its checks, green what passed, was approved or is published, orange what was stopped or
   returned; the run's flows and Attest's figure use them.
-- `scripts/qa.mjs` fails the build if the heading, the links to both products, `Book a consultation`, the founder's
+- `scripts/qa.mjs` fails the build if the heading (the wordmark and "Construct possibility."), the links to both products, `Book a consultation`, the founder's
   name or the link to his page is missing outside the Menu. CI also requires the header, the five steps, the run's flows,
   Attest's figure, `#products`, `#partners`, `#contact` and a link to each program's row on `/research/`.
 
