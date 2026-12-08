@@ -53,8 +53,6 @@
 .sy-project-row__cat { font: 500 12px/1.4 var(--sy-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--sy-accent); }
 .sy-project-row__body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .sy-project-row__headline { font: 600 19px/1.35 var(--sy-sans); letter-spacing: -.01em; }
-.sy-project-row__intro { font-size: 15.5px; line-height: 1.55; color: var(--sy-mist); max-width: 68ch; }
-.sy-project-row__stack { font: 400 12px/1.6 var(--sy-mono); color: var(--sy-dim); }
 .sy-project-row__arrow { width: 20px; height: 20px; color: var(--sy-mist); transition: transform var(--sy-t-enter) var(--sy-ease), color var(--sy-t-hover); }
 .sy-project-row:hover .sy-project-row__arrow { transform: translateX(4px); color: var(--sy-vellum); }
 @media (max-width: 1000px) {
