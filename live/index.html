@@ -19,268 +19,504 @@
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/v1/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/v1/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/v1/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* Cormorant Garamond and Jost (Fontsource 5.3.1, Latin subset, SIL Open Font License 1.1: /fonts/licenses/) */
+  /* Cormorant Garamond, Jost and JetBrains Mono (Fontsource, Latin subsets, SIL Open Font License 1.1: /fonts/licenses/) */
   @font-face{font-family:'Cormorant Garamond';font-style:normal;font-display:swap;font-weight:300;src:url(/fonts/v1/cormorant-garamond-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   @font-face{font-family:'Cormorant Garamond';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/v1/cormorant-garamond-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-  @font-face{font-family:'Cormorant Garamond';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/v1/cormorant-garamond-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   @font-face{font-family:'Cormorant Garamond';font-style:italic;font-display:swap;font-weight:400;src:url(/fonts/v1/cormorant-garamond-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   @font-face{font-family:'Jost';font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/v1/jost-latin-wght-normal.woff2) format('woff2-variations'),url(/fonts/v1/jost-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:100 800;src:url(/fonts/v1/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
+  /* A lab bench at night, then the sheet that goes with it. The plate owns the first screen; the readouts sit round
+     it like an instrument's; everything after is set like a plate sheet and a rider. */
   :root{
-    --cream:#F7F0DE;--slate:#1a1d24;--night:#121419;
-    --ink:#1a1d24;--ink-soft:#57544c;--rule:rgba(26,29,36,.14);
-    --on-dark:#F7F0DE;--on-dark-soft:rgba(247,240,222,.68);--rule-dark:rgba(247,240,222,.16);
-    --gold:#c8a565;
-    --serif:'Cormorant Garamond','Cormorant',Garamond,'Iowan Old Style',Georgia,serif;
-    --sans:'Jost','Futura','Avenir Next','Century Gothic',ui-sans-serif,system-ui,sans-serif;
+    --cream:#F7F0DE;--slate:#1a1d24;--bench:#121419;
+    --ink:#1a1d24;--ink-2:rgba(26,29,36,.72);--ink-3:rgba(26,29,36,.5);--rule:rgba(26,29,36,.16);--rule-2:rgba(26,29,36,.32);
+    --on:#F7F0DE;--on-2:rgba(247,240,222,.74);--on-3:rgba(247,240,222,.5);--line:rgba(247,240,222,.16);--line-2:rgba(247,240,222,.34);
+    --serif:'Cormorant Garamond',Garamond,'Iowan Old Style',Georgia,serif;
+    --sans:'Jost','Futura','Avenir Next',ui-sans-serif,system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    --gut:clamp(24px,6vw,56px);
     --ease:cubic-bezier(.2,.7,.2,1);
   }
   *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  body{margin:0;background:var(--slate);color:var(--on-dark);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{margin:0;background:var(--slate);color:var(--on);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   img{display:block;max-width:100%;height:auto}
   a{color:inherit}
-  :focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
-  .wrap{width:min(100% - 48px,1080px);margin-inline:auto}
-  .eyebrow{margin:0;font:500 12px/1.4 var(--sans);letter-spacing:.32em;margin-right:-.32em;text-transform:uppercase}
-  h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.01em;margin:0;text-wrap:balance}
-  p{margin:0;text-wrap:pretty}
-  .rule{width:44px;height:1px;border:0;margin:0 auto;background:currentColor;opacity:.4}
+  h1,h2,h3,p,ol,ul,figure{margin:0}
+  :focus-visible{outline:1px solid currentColor;outline-offset:4px}
 
-  /* Hero */
-  .hero{position:relative;text-align:center;padding:calc(28px + env(safe-area-inset-top)) 0 clamp(72px,12vw,128px);overflow:hidden;isolation:isolate}
-  .hero::before{content:"";position:absolute;inset:-20% -40% auto;height:120%;z-index:-1;background:radial-gradient(50% 42% at 50% 46%,rgba(200,165,101,.13),rgba(200,165,101,0) 70%)}
-  .mark{display:inline-block;font:400 15px/1 var(--serif);letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase;text-decoration:none;color:var(--on-dark-soft);padding:12px 4px;transition:color .3s}
-  .mark:hover{color:var(--on-dark)}
-  .hero .eyebrow{color:var(--gold);margin-top:clamp(40px,9vw,88px)}
-  .hero h1{font-size:clamp(46px,10.5vw,104px);line-height:.98;margin:22px auto 0;max-width:11ch}
-  .hero h1 em{font-style:italic;font-weight:400}
-  .lede{font-size:clamp(17px,2.2vw,19px);color:var(--on-dark-soft);max-width:34rem;margin:26px auto 0}
-  .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font:500 15px/1 var(--sans);letter-spacing:.06em;text-decoration:none;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
-  .btn svg{width:18px;height:18px;flex:none}
-  .btn--solid{background:var(--cream);color:var(--slate)}
-  .btn--solid:hover{background:#fff}
-  .btn--line{border:1px solid var(--rule-dark);color:var(--on-dark)}
-  .btn--line:hover{border-color:var(--on-dark)}
-  .btn:active{transform:scale(.98)}
+  /* One label voice everywhere: mono, small, tracked, uppercase. The trailing margin balances the tracking so
+     centred labels sit on the axis. */
+  .lab{font:500 10.5px/1.5 var(--mono);letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase;font-variant-numeric:tabular-nums}
 
-  /* Reel */
-  .reel{position:relative;display:block;width:min(100%,420px);margin:clamp(56px,9vw,88px) auto 0;text-decoration:none;color:var(--on-dark)}
-  .reel__halo{position:absolute;inset:-14%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(232,120,60,.28),rgba(200,165,101,.12) 55%,rgba(200,165,101,0));filter:blur(8px);animation:breathe 7s ease-in-out infinite}
-  .reel__frame{display:block;position:relative;border-radius:22px;overflow:hidden;background:#07080a;box-shadow:0 40px 80px -30px rgba(0,0,0,.75),0 0 0 1px rgba(247,240,222,.08)}
-  .reel__frame img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.2s var(--ease)}
-  .reel:hover .reel__frame img{transform:scale(1.035)}
-  .reel__play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;background:rgba(18,20,25,.42);border:1px solid rgba(247,240,222,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background-color .35s var(--ease),transform .35s var(--ease)}
-  .reel__play svg{width:24px;height:24px;margin-left:4px;fill:var(--cream)}
-  .reel:hover .reel__play{background:rgba(18,20,25,.66);transform:scale(1.06)}
-  .reel__meta{position:absolute;left:0;right:0;bottom:0;padding:56px 22px 20px;background:linear-gradient(rgba(7,8,10,0),rgba(7,8,10,.82));display:flex;justify-content:space-between;align-items:flex-end;gap:12px;text-align:left}
-  .reel__meta b{display:block;font:400 22px/1.1 var(--serif)}
-  .reel__meta small{display:block;font:400 13px/1.4 var(--sans);color:var(--on-dark-soft);margin-top:4px}
-  .reel__meta span{font:500 12px/1 var(--sans);letter-spacing:.18em;color:var(--on-dark-soft);white-space:nowrap}
-  .reel-note{margin-top:20px;font-size:14px;color:var(--on-dark-soft)}
-  .reel-note a{color:var(--on-dark);text-underline-offset:4px;text-decoration-color:rgba(247,240,222,.35)}
-  .reel-note a:hover{text-decoration-color:var(--on-dark)}
+  /* Buttons: square, hairline or solid, mono labels. No pills. */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border:1px solid var(--line-2);border-radius:2px;background:transparent;color:var(--on);font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .25s,color .25s,border-color .25s}
+  .btn:hover{border-color:var(--on)}
+  .btn--solid{background:var(--on);border-color:var(--on);color:var(--slate)}
+  .btn--solid:hover{background:#fff;border-color:#fff}
+  .btn svg{width:15px;height:15px;flex:none}
+  .btn[aria-pressed="true"]{background:rgba(247,240,222,.08);border-color:var(--on)}
+  .btn .dot{width:7px;height:7px;border:1px solid currentColor;flex:none}
+  .btn[aria-pressed="true"] .dot{background:currentColor}
 
-  /* Cream sections */
-  .paper{background:var(--cream);color:var(--ink)}
-  .paper :focus-visible{outline-color:var(--slate)}
-  .section{padding:clamp(80px,12vw,140px) 0;text-align:center}
-  .paper .eyebrow{color:var(--ink-soft)}
-  .section h2{font-size:clamp(38px,6.4vw,64px);line-height:1.04;margin:20px auto 0;max-width:16ch}
-  .section h2 em{font-style:italic;font-weight:400}
-  .intro{max-width:36rem;margin:24px auto 0;color:var(--ink-soft);font-size:18px}
+  /* ---------- The bench ---------- */
+  .bench{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top)) var(--gut) calc(22px + env(safe-area-inset-bottom));background:radial-gradient(120% 70% at 50% 34%,#1e2129 0%,var(--slate) 52%,#16181e 100%);overflow:hidden;text-align:center}
+  .chrome{width:100%;max-width:1080px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .brand{color:var(--on-2);text-decoration:none;white-space:nowrap}
+  .brand b{color:var(--on);font-weight:500}
+  .hits{display:flex;gap:6px}
+  .hits span{--on-v:0;font:500 9px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:5px 6px 4px;border:1px solid var(--line);color:var(--on-3);background:rgba(247,240,222,calc(var(--on-v)*.92))}
+  .hits span.lit{color:var(--slate);border-color:transparent}
 
-  .engines{list-style:none;padding:0;margin:clamp(56px,8vw,88px) auto 0;display:grid;gap:clamp(48px,6vw,40px);max-width:1080px}
-  @media (min-width:880px){.engines{grid-template-columns:repeat(3,1fr)}}
-  .engine{display:flex;flex-direction:column;align-items:center}
-  .engine__art{width:min(100%,320px);aspect-ratio:1;border-radius:20px;overflow:hidden;background:#07080a;box-shadow:0 30px 60px -34px rgba(26,29,36,.7)}
-  .engine__art img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-  .engine:hover .engine__art img{transform:scale(1.04) rotate(1.5deg)}
-  .engine h3{font-size:32px;font-weight:400;margin-top:28px}
-  .engine p{color:var(--ink-soft);max-width:22rem;margin-top:10px;font-size:16px}
+  .rig{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;padding:clamp(22px,4svh,48px) 0 clamp(18px,3svh,36px)}
+  .plate{--s:clamp(220px,min(calc(100vw - 2*var(--gut) - 8px),calc(100svh - 372px)),520px);position:relative;width:var(--s);height:var(--s);background:var(--bench);box-shadow:0 0 0 1px var(--line),0 30px 80px -30px rgba(0,0,0,.8)}
+  .plate canvas,.plate .still{position:absolute;inset:0;width:100%;height:100%}
+  .plate .still{object-fit:cover;opacity:.9}
+  .js .plate .still{display:none}
+  /* Registration marks at the corners and a scale along the top, as on a plate in a paper. */
+  .plate i{position:absolute;width:11px;height:11px;border:0 solid var(--on-2)}
+  .plate i:nth-of-type(1){left:-7px;top:-7px;border-left-width:1px;border-top-width:1px}
+  .plate i:nth-of-type(2){right:-7px;top:-7px;border-right-width:1px;border-top-width:1px}
+  .plate i:nth-of-type(3){left:-7px;bottom:-7px;border-left-width:1px;border-bottom-width:1px}
+  .plate i:nth-of-type(4){right:-7px;bottom:-7px;border-right-width:1px;border-bottom-width:1px}
+  .plate::before{content:"";position:absolute;left:0;right:0;top:-6px;height:4px;background:repeating-linear-gradient(90deg,var(--line-2) 0 1px,transparent 1px calc(var(--s)/8));background-size:calc(100% + 1px) 100%}
+  .note{position:absolute;color:var(--on-3);white-space:nowrap;font-size:9.5px;letter-spacing:.16em;margin:0}
+  .note b{color:var(--on);font-weight:500}
+  .note--tl{left:0;top:-26px}.note--tr{right:-.16em;top:-26px}
+  .note--bl{left:0;bottom:-24px}.note--br{right:-.16em;bottom:-24px}
+  .status{margin-top:40px;color:var(--on-3);font-size:9.5px;letter-spacing:.16em;min-height:15px}
 
-  .divider{border:0;border-top:1px solid var(--rule);margin:0}
+  .copy{width:100%;max-width:640px}
+  h1{font:300 clamp(40px,10.6vw,76px)/.98 var(--serif);letter-spacing:-.012em;text-wrap:balance}
+  h1 em,h2 em{font-style:italic;font-weight:400}
+  .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px auto 0;max-width:440px}
+  .bar .btn{width:100%;padding:0 12px}
 
-  .rates{list-style:none;padding:0;margin:clamp(48px,7vw,72px) auto 0;display:grid;max-width:960px;border-top:1px solid var(--rule)}
-  .rate{padding:36px 12px;border-bottom:1px solid var(--rule)}
-  @media (min-width:880px){
-    .rates{grid-template-columns:repeat(3,1fr);border-top:0}
-    .rate{border-bottom:0;padding:8px 32px}
-    .rate+.rate{border-left:1px solid var(--rule)}
-  }
-  .rate .eyebrow{font-size:11px}
-  .rate__price{display:block;font:300 clamp(40px,5vw,48px)/1.05 var(--serif);margin-top:16px;letter-spacing:-.01em}
-  .rate__price small{display:block;font:400 13px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
-  .rate p{color:var(--ink-soft);margin:14px auto 0;max-width:17rem;font-size:16px}
-  .terms{max-width:34rem;margin:clamp(40px,6vw,56px) auto 0;font-size:15px;color:var(--ink-soft)}
-  .terms strong{color:var(--ink);font-weight:500}
+  /* ---------- The sheet (cream) ---------- */
+  .sheet{background:var(--cream);color:var(--ink);text-align:center}
+  .sheet .lab{color:var(--ink-3)}
+  .sheet :focus-visible{outline-color:var(--ink)}
+  .block{padding:clamp(72px,12vw,128px) var(--gut);max-width:1120px;margin:0 auto}
+  .block + .block{border-top:1px solid var(--rule)}
+  .stand{font:300 clamp(25px,6.4vw,38px)/1.28 var(--serif);max-width:24em;margin:0 auto;text-wrap:balance}
+  .stand + .lab{margin-top:28px}
+  h2{font:300 clamp(36px,8.8vw,60px)/1.02 var(--serif);letter-spacing:-.01em;margin:18px auto 0;max-width:13em;text-wrap:balance}
+  .intro{color:var(--ink-2);max-width:30em;margin:22px auto 0;text-wrap:balance}
 
-  /* Close */
-  .close{text-align:center;padding:clamp(88px,13vw,150px) 0 calc(56px + env(safe-area-inset-bottom));position:relative;isolation:isolate;overflow:hidden}
-  .close::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(40% 50% at 50% 30%,rgba(200,165,101,.1),rgba(200,165,101,0) 70%)}
-  .close .eyebrow{color:var(--gold)}
-  .close h2{font-size:clamp(42px,7.5vw,76px);line-height:1;margin:22px auto 0;max-width:12ch}
-  .close h2 em{font-style:italic;font-weight:400}
-  .close .lede{margin-top:24px}
-  .close .ctas{margin-top:40px}
-  .elsewhere{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;margin-top:32px;font-size:15px}
-  .elsewhere a{color:var(--on-dark-soft);text-decoration:none;border-bottom:1px solid var(--rule-dark);padding-bottom:3px;transition:color .3s,border-color .3s}
-  .elsewhere a:hover{color:var(--on-dark);border-color:var(--on-dark)}
-  .foot{margin-top:clamp(72px,10vw,112px);padding-top:28px;border-top:1px solid var(--rule-dark);font-size:13px;color:var(--on-dark-soft);letter-spacing:.04em}
+  /* Plates: each engine as a numbered plate with what it listens to, lit like the bench's indicators. */
+  .plates{list-style:none;padding:0;display:grid;gap:clamp(64px,10vw,56px) clamp(28px,4vw,48px);margin:clamp(56px,9vw,88px) auto 0;max-width:1040px}
+  @media (min-width:900px){.plates{grid-template-columns:repeat(3,1fr)}}
+  .pl figure{position:relative;width:min(100%,300px);margin:0 auto;aspect-ratio:1;background:#07080a;box-shadow:0 0 0 1px var(--rule-2)}
+  .pl figure img{width:100%;height:100%;object-fit:cover}
+  .pl figure::before,.pl figure::after{content:"";position:absolute;width:9px;height:9px;border:0 solid var(--ink)}
+  .pl figure::before{left:-6px;top:-6px;border-left-width:1px;border-top-width:1px}
+  .pl figure::after{right:-6px;bottom:-6px;border-right-width:1px;border-bottom-width:1px}
+  .pl .lab{display:block;margin-top:26px}
+  .pl h3{font:400 clamp(30px,7.6vw,34px)/1.1 var(--serif);margin-top:6px}
+  .pl p{color:var(--ink-2);max-width:20em;margin:10px auto 0;font-size:16px;text-wrap:pretty}
+  .ears{display:flex;justify-content:center;gap:5px;margin-top:18px}
+  .ears span{font:500 8.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:5px 5px 4px;border:1px solid var(--rule);color:var(--ink-3)}
+  .ears .y{background:var(--ink);border-color:var(--ink);color:var(--cream)}
 
-  /* Floating booking button on phones, shown once the hero's buttons have scrolled away */
-  .float{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:10;transform:translate(-50%,140%);opacity:0;transition:transform .5s var(--ease),opacity .5s var(--ease);box-shadow:0 18px 40px -12px rgba(0,0,0,.6);white-space:nowrap}
-  .float.on{transform:translate(-50%,0);opacity:1}
-  @media (min-width:880px){.float{display:none}}
+  /* The reel: a figure, not a hero. */
+  .reel{display:block;position:relative;width:min(100%,320px);margin:clamp(44px,7vw,64px) auto 0;text-decoration:none;color:var(--cream);box-shadow:0 0 0 1px var(--rule-2)}
+  .reel img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .reel .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;display:grid;place-items:center;border:1px solid rgba(247,240,222,.7);background:rgba(18,20,25,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background-color .3s}
+  .reel:hover .play{background:rgba(18,20,25,.7)}
+  .reel .play svg{width:18px;height:18px;margin-left:3px;fill:var(--cream)}
+  .reel-cap{display:flex;justify-content:space-between;gap:12px;width:min(100%,320px);margin:14px auto 0;color:var(--ink-3);font-size:9.5px;letter-spacing:.14em}
+  .reel-sub{width:min(100%,320px);margin:8px auto 0;padding-top:8px;border-top:1px solid var(--rule);text-align:left;color:var(--ink-2);font-size:15px}
+  .reel-sub a{white-space:nowrap;color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--rule-2)}
 
-  /* Narrow phones: tighter tracking on small capitals, and full-width buttons in one column */
-  @media (max-width:520px){
-    .eyebrow{letter-spacing:.22em;margin-right:-.22em}
-    .ctas{flex-direction:column;align-items:center}
-    .ctas .btn{width:min(100%,320px)}
-    .float{width:auto}
-  }
+  /* The rate sheet and rider. */
+  .rates{list-style:none;padding:0;margin:clamp(48px,8vw,72px) auto 0;max-width:720px;text-align:left;border-top:1px solid var(--ink)}
+  .rate{display:grid;grid-template-columns:1fr auto;column-gap:18px;row-gap:6px;padding:22px 0 28px;border-bottom:1px solid var(--rule)}
+  .rate .lab{color:var(--ink-3)}
+  .rate .lab + .lab{text-align:right}
+  .rate h3{font:400 clamp(27px,6.6vw,32px)/1.1 var(--serif);align-self:end}
+  .price{font:300 clamp(34px,8.6vw,44px)/1 var(--serif);text-align:right;align-self:end;white-space:nowrap;font-variant-numeric:lining-nums}
+  .rate p{grid-column:1/-1;color:var(--ink-2);font-size:16px;max-width:34em;margin-top:6px;text-wrap:pretty}
+  .rider{list-style:none;counter-reset:t;padding:0;margin:44px auto 0;max-width:720px;text-align:left}
+  .rider li{counter-increment:t;display:grid;grid-template-columns:52px 1fr;gap:10px;padding:12px 0;border-bottom:1px dotted var(--rule-2);font-size:15.5px;color:var(--ink-2)}
+  .rider li::before{content:"T." counter(t,decimal-leading-zero);font:500 10px/2.3 var(--mono);letter-spacing:.14em;color:var(--ink-3)}
+  .rider strong{font-weight:500;color:var(--ink)}
+  .rider-head{max-width:720px;margin:44px auto 0;text-align:left;color:var(--ink-3)}
+  .rider-head + .rider{margin-top:10px;border-top:1px solid var(--ink)}
 
-  /* The page arrives once, on load */
-  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  @keyframes breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
-  .hero .mark,.hero .eyebrow,.hero h1,.hero .lede,.hero .ctas,.reel{animation:rise 1s var(--ease) both}
-  .hero .eyebrow{animation-delay:.08s}.hero h1{animation-delay:.16s}.hero .lede{animation-delay:.28s}.hero .ctas{animation-delay:.38s}.reel{animation-delay:.5s}
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *,*::before,*::after{animation:none!important;transition:none!important}
-  }
+  /* ---------- The close ---------- */
+  .close{padding:clamp(80px,14vw,140px) var(--gut) calc(40px + env(safe-area-inset-bottom));text-align:center;background:var(--slate)}
+  .close .lab{color:var(--on-3)}
+  .close h2{color:var(--on)}
+  .close .intro{color:var(--on-2)}
+  .close .btn{margin-top:34px;min-width:min(100%,300px)}
+  .elsewhere{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;margin-top:30px}
+  .elsewhere a{color:var(--on-2);text-decoration:none;border-bottom:1px solid var(--line)}
+  .elsewhere a:hover{color:var(--on);border-color:var(--on)}
+  .foot{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:var(--on-3);display:flex;justify-content:space-between;gap:12px;max-width:1080px;margin-left:auto;margin-right:auto}
+
+  /* Floating booking bar on phones, once the bench's buttons have scrolled away. */
+  .float{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;display:flex;gap:6px;transform:translate(-50%,calc(100% + 40px));transition:transform .45s var(--ease);padding:6px;background:rgba(18,20,25,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px var(--line),0 18px 40px -16px rgba(0,0,0,.6)}
+  .float.on{transform:translate(-50%,0)}
+  .float .btn{min-height:44px;padding:0 16px;font-size:10.5px}
+  @media (min-width:900px){.float{display:none}}
+
+  @media (prefers-reduced-motion:reduce){.float,.btn{transition:none}}
 </style>
 </head>
 <body>
+<script>document.documentElement.className='js'</script>
 
-<header class="hero">
-  <div class="wrap">
-    <a class="mark" href="https://syberlabs.io/">SyberLabs</a>
-    <p class="eyebrow">Live visuals for festivals and clubs</p>
-    <h1>Visuals that <em>listen</em> to the set.</h1>
-    <p class="lede">SyberLabs builds live audio-reactive visuals. Our engines hear the DJ's set and draw it in real time, with no loops and no two sets alike.</p>
-    <div class="ctas" id="hero-ctas">
-      <a class="btn btn--solid" href="https://ig.me/m/syberlabs" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" stroke="none"/></svg>
-        Book a night
-      </a>
-      <a class="btn btn--line" href="#reel">Watch the reel</a>
+<header class="bench" id="bench">
+  <div class="chrome">
+    <a class="brand lab" href="https://syberlabs.io/"><b>SyberLabs</b> &middot; Live</a>
+    <div class="hits" aria-hidden="true"><span id="h-kick">Kick</span><span id="h-snare">Snare</span><span id="h-hat">Hats</span></div>
+  </div>
+
+  <div class="rig">
+    <div class="plate" id="plate">
+      <img class="still" src="/live/cymatica-640.webp" width="640" height="640" alt="">
+      <canvas id="sand" role="img" aria-label="A plate of sand that redraws its figure to a built-in beat, in real time, in your browser"></canvas>
+      <i></i><i></i><i></i><i></i>
+      <p class="note note--tl lab" aria-hidden="true">Fig. 1 &middot; <b>Live plate</b></p>
+      <p class="note note--tr lab" aria-hidden="true"><b>120</b> BPM</p>
+      <p class="note note--bl lab" aria-hidden="true">Mode <b id="mode">(2,5)</b></p>
+      <p class="note note--br lab" aria-hidden="true"><b id="pitch">A2</b> <span id="hz">110.0 Hz</span></p>
     </div>
+    <p class="status lab" id="status" aria-live="polite">Drawn in your browser &middot; sound is off</p>
+  </div>
 
-    <a class="reel" id="reel" href="https://www.instagram.com/reel/DgqvyrCumuW/" target="_blank" rel="noopener" aria-label="Watch the 30-second reel on Instagram: Plutonian Core, Cymatica and Kaleidos on one track">
-      <span class="reel__halo" aria-hidden="true"></span>
-      <span class="reel__frame">
-        <img src="/live/reel-800.webp" srcset="/live/reel-480.webp 480w,/live/reel-800.webp 800w" sizes="(min-width:480px) 420px,calc(100vw - 48px)" width="800" height="1000" alt="A frame from the reel: Plutonian Core, a burning red core inside a crown of golden rays" fetchpriority="high">
-        <span class="reel__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-        <span class="reel__meta" aria-hidden="true">
-          <span><b>Three engines, one track</b><small>Swapping live in one continuous mix</small></span>
-          <span>0:30</span>
-        </span>
-      </span>
-    </a>
-    <p class="reel-note">Sound on. <a href="https://www.instagram.com/reel/DgqvyrCumuW/" target="_blank" rel="noopener">Watch on Instagram</a></p>
+  <div class="copy">
+    <h1>Visuals that <em>listen</em> to the set.</h1>
+    <div class="bar" id="bench-ctas">
+      <button class="btn" type="button" data-sound aria-pressed="false"><span class="dot" aria-hidden="true"></span><span data-label>Sound on</span></button>
+      <a class="btn btn--solid" href="https://ig.me/m/syberlabs" target="_blank" rel="noopener">Book a night</a>
+    </div>
   </div>
 </header>
 
-<main class="paper">
-  <section class="section" aria-labelledby="engines-title">
-    <div class="wrap">
-      <p class="eyebrow">The engines</p>
-      <h2 id="engines-title">Nothing is pre-rendered. <em>The music draws it.</em></h2>
-      <p class="intro">Each engine hears the kick, the snare, the notes and the key as they happen and turns them into light on the spot. What fills the screen belongs to that set, in that room, on that night.</p>
-      <ul class="engines">
-        <li class="engine">
-          <div class="engine__art"><img src="/live/plutonian-core-640.webp" srcset="/live/plutonian-core-360.webp 360w,/live/plutonian-core-640.webp 640w" sizes="(min-width:880px) 320px,min(100vw - 48px,320px)" width="640" height="640" loading="lazy" decoding="async" alt="Plutonian Core: a golden star at the centre of a ring of rays"></div>
-          <h3>Plutonian Core</h3>
-          <p>A burning core inside a crown of rays. The kick punches the core and the snare fires the rays.</p>
-        </li>
-        <li class="engine">
-          <div class="engine__art"><img src="/live/cymatica-640.webp" srcset="/live/cymatica-360.webp 360w,/live/cymatica-640.webp 640w" sizes="(min-width:880px) 320px,min(100vw - 48px,320px)" width="640" height="640" loading="lazy" decoding="async" alt="Cymatica: a square sound figure of white and pink light crossed by two diagonals"></div>
-          <h3>Cymatica</h3>
-          <p>A plate of light that rings like sand on a speaker. Each note sets a new figure, and the key sets the colour.</p>
-        </li>
-        <li class="engine">
-          <div class="engine__art"><img src="/live/kaleidos-640.webp" srcset="/live/kaleidos-360.webp 360w,/live/kaleidos-640.webp 640w" sizes="(min-width:880px) 320px,min(100vw - 48px,320px)" width="640" height="640" loading="lazy" decoding="async" alt="Kaleidos: a six-fold mandala of fine pale threads around a green core"></div>
-          <h3>Kaleidos</h3>
-          <p>A drifting figure mirrored up to sixteen ways. The notes bend it and the kick turns it.</p>
-        </li>
-      </ul>
-    </div>
+<main class="sheet">
+  <section class="block" aria-labelledby="engines-title">
+    <p class="stand">SyberLabs builds live audio-reactive visuals. Our engines hear the DJ's set and draw it in real time, with no loops and no two sets alike.</p>
+    <p class="lab">The engines &middot; 03</p>
+    <h2 id="engines-title">Nothing is pre-rendered. <em>The music draws it.</em></h2>
+    <p class="intro">Each engine hears the kick, the snare, the notes and the key as they happen and turns them into light on the spot. What fills the screen belongs to that set, in that room, on that night.</p>
+    <ol class="plates">
+      <li class="pl">
+        <figure><img src="/live/plutonian-core-640.webp" srcset="/live/plutonian-core-360.webp 360w,/live/plutonian-core-640.webp 640w" sizes="(min-width:900px) 300px,min(100vw - 48px,300px)" width="640" height="640" loading="lazy" decoding="async" alt="Plutonian Core: a golden star at the centre of a ring of rays"></figure>
+        <span class="lab">Pl. 01</span>
+        <h3>Plutonian Core</h3>
+        <p>A burning core inside a crown of rays. The kick punches the core and the snare fires the rays.</p>
+        <div class="ears" aria-label="Listens to the kick, the snare and the notes"><span class="y">Kick</span><span class="y">Snare</span><span>Hats</span><span class="y">Notes</span><span>Key</span></div>
+      </li>
+      <li class="pl">
+        <figure><img src="/live/cymatica-640.webp" srcset="/live/cymatica-360.webp 360w,/live/cymatica-640.webp 640w" sizes="(min-width:900px) 300px,min(100vw - 48px,300px)" width="640" height="640" loading="lazy" decoding="async" alt="Cymatica: a square sound figure of white and pink light crossed by two diagonals"></figure>
+        <span class="lab">Pl. 02</span>
+        <h3>Cymatica</h3>
+        <p>A plate of light that rings like sand on a speaker. Each note sets a new figure, and the key sets the colour.</p>
+        <div class="ears" aria-label="Listens to the kick, the snare, the notes and the key"><span class="y">Kick</span><span class="y">Snare</span><span>Hats</span><span class="y">Notes</span><span class="y">Key</span></div>
+      </li>
+      <li class="pl">
+        <figure><img src="/live/kaleidos-640.webp" srcset="/live/kaleidos-360.webp 360w,/live/kaleidos-640.webp 640w" sizes="(min-width:900px) 300px,min(100vw - 48px,300px)" width="640" height="640" loading="lazy" decoding="async" alt="Kaleidos: a six-fold mandala of fine pale threads around a green core"></figure>
+        <span class="lab">Pl. 03</span>
+        <h3>Kaleidos</h3>
+        <p>A drifting figure mirrored up to sixteen ways. The notes bend it and the kick turns it.</p>
+        <div class="ears" aria-label="Listens to the kick, the snare, the hats and the notes"><span class="y">Kick</span><span class="y">Snare</span><span class="y">Hats</span><span class="y">Notes</span><span>Key</span></div>
+      </li>
+    </ol>
+
+    <a class="reel" id="reel" href="https://www.instagram.com/reel/DgqvyrCumuW/" target="_blank" rel="noopener" aria-label="Watch the 30-second reel on Instagram: Plutonian Core, Cymatica and Kaleidos on one track">
+      <img src="/live/reel-800.webp" srcset="/live/reel-480.webp 480w,/live/reel-800.webp 800w" sizes="(min-width:400px) 320px,calc(100vw - 48px)" width="800" height="1000" loading="lazy" decoding="async" alt="A frame from the reel: Plutonian Core, a burning red core inside a crown of golden rays">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+    </a>
+    <p class="reel-cap lab"><span>Fig. 2 &middot; Three engines, one track</span><span>0:30</span></p>
+    <p class="reel-sub">Swapping live in one continuous mix. <a href="https://www.instagram.com/reel/DgqvyrCumuW/" target="_blank" rel="noopener">Sound on. Watch on Instagram</a></p>
   </section>
 
-  <hr class="divider">
-
-  <section class="section" aria-labelledby="rates-title">
-    <div class="wrap">
-      <p class="eyebrow">Booking</p>
-      <h2 id="rates-title">Start with a <em>founding night.</em></h2>
-      <p class="intro">We're booking our first venues now. Your first night is on us, so you can see it with your own crowd before you pay a thing.</p>
-      <ul class="rates">
-        <li class="rate">
-          <p class="eyebrow">Founding night</p>
-          <span class="rate__price"><small>Your first night</small>Free</span>
-          <p>For our first five Bay Area venues. In return, we film and post the night, you credit us on the flyer, and you give us a line about it if you liked it.</p>
-        </li>
-        <li class="rate">
-          <p class="eyebrow">Club night</p>
-          <span class="rate__price"><small>From</small>$450</span>
-          <p>A full night of up to six hours, built around your DJs. Rebook within 60 days of your founding night and the second night is $300.</p>
-        </li>
-        <li class="rate">
-          <p class="eyebrow">Festival stage</p>
-          <span class="rate__price"><small>From</small>$1,200</span>
-          <p>A stage day of up to ten hours, from the first set to the last.</p>
-        </li>
-      </ul>
-      <p class="terms">These are starting points, and every night is quoted for its room. A 50% deposit holds a paid date. You provide the screen or projector and an audio feed from the mixer. Bay Area travel is included, and travel further out is quoted. <strong>Every booking includes your permission for us to film the night and post it, with credit to you and your DJs.</strong></p>
-    </div>
+  <section class="block" aria-labelledby="rates-title">
+    <p class="lab">Booking</p>
+    <h2 id="rates-title">Start with a <em>founding night.</em></h2>
+    <p class="intro">We're booking our first venues now. Your first night is on us, so you can see it with your own crowd before you pay a thing.</p>
+    <ol class="rates">
+      <li class="rate">
+        <span class="lab">01</span><span class="lab">Your first night</span>
+        <h3>Founding night</h3>
+        <span class="price">Free</span>
+        <p>For our first five Bay Area venues. In return, we film and post the night, you credit us on the flyer, and you give us a line about it if you liked it.</p>
+      </li>
+      <li class="rate">
+        <span class="lab">02</span><span class="lab">From</span>
+        <h3>Club night</h3>
+        <span class="price">$450</span>
+        <p>A full night of up to six hours, built around your DJs. Rebook within 60 days of your founding night and the second night is $300.</p>
+      </li>
+      <li class="rate">
+        <span class="lab">03</span><span class="lab">From</span>
+        <h3>Festival stage</h3>
+        <span class="price">$1,200</span>
+        <p>A stage day of up to ten hours, from the first set to the last.</p>
+      </li>
+    </ol>
+    <p class="rider-head lab">Terms</p>
+    <ol class="rider">
+      <li>These are starting points, and every night is quoted for its room.</li>
+      <li>A 50% deposit holds a paid date.</li>
+      <li>You provide the screen or projector and an audio feed from the mixer.</li>
+      <li>Bay Area travel is included, and travel further out is quoted.</li>
+      <li><strong>Every booking includes your permission for us to film the night and post it, with credit to you and your DJs.</strong></li>
+    </ol>
   </section>
 </main>
 
 <footer class="close" aria-labelledby="close-title">
-  <div class="wrap">
-    <p class="eyebrow">Book SyberLabs</p>
-    <h2 id="close-title">Tell us about <em>your night.</em></h2>
-    <p class="lede">Send us the date, the venue and the stage on Instagram, and we'll shape the visuals around it.</p>
-    <div class="ctas" id="close-ctas">
-      <a class="btn btn--solid" href="https://ig.me/m/syberlabs" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" stroke="none"/></svg>
-        DM @syberlabs
-      </a>
-    </div>
-    <p class="elsewhere">
-      <a href="https://www.instagram.com/syberlabs/" target="_blank" rel="noopener">@syberlabs on Instagram</a>
-      <a href="https://syberlabs.io/">syberlabs.io</a>
-    </p>
-    <p class="foot">SyberLabs &middot; Live visuals &middot; &copy; 2026</p>
-  </div>
+  <p class="lab">Book SyberLabs</p>
+  <h2 id="close-title">Tell us about <em>your night.</em></h2>
+  <p class="intro">Send us the date, the venue and the stage on Instagram, and we'll shape the visuals around it.</p>
+  <a class="btn btn--solid" id="close-cta" href="https://ig.me/m/syberlabs" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".7" fill="currentColor" stroke="none"/></svg>
+    DM @syberlabs
+  </a>
+  <p class="elsewhere"><a href="https://www.instagram.com/syberlabs/" target="_blank" rel="noopener">@syberlabs on Instagram</a><a href="https://syberlabs.io/">syberlabs.io</a></p>
+  <p class="foot lab"><span>SyberLabs &middot; Live visuals</span><span>&copy; 2026</span></p>
 </footer>
 
-<a class="btn btn--solid float" id="float" href="https://ig.me/m/syberlabs" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" stroke="none"/></svg>
-  Book a night
-</a>
+<div class="float" id="float" aria-hidden="true">
+  <button class="btn" type="button" data-sound aria-pressed="false" tabindex="-1"><span class="dot" aria-hidden="true"></span><span data-label>Sound on</span></button>
+  <a class="btn btn--solid" href="https://ig.me/m/syberlabs" target="_blank" rel="noopener" tabindex="-1">Book a night</a>
+</div>
 
 <script>
-  // The floating button shows on phones only while neither row of booking buttons is in view.
-  (function () {
-    var f = document.getElementById('float');
-    if (!f || !('IntersectionObserver' in window)) return;
-    var seen = { 'hero-ctas': true, 'close-ctas': false };
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting || e.boundingClientRect.top > 0 && e.target.id === 'hero-ctas'; });
-      var on = !seen['hero-ctas'] && !seen['close-ctas'];
-      f.classList.toggle('on', on);
-      f.setAttribute('aria-hidden', on ? 'false' : 'true');
-      f.tabIndex = on ? 0 : -1;
+/* The live plate. A Chladni plate drawn in the page: sand gathers on the lines of a square plate that is set ringing,
+   and every bass note picks the plate's mode. A small groove is written here too (kick, snare, hats, bass, pad), and
+   the plate keeps its time whether the sound is on or not. Kick throws the sand off its lines, snare sends it running
+   along them, and the key tints it. Nothing is loaded from elsewhere. */
+(function () {
+  'use strict';
+  var cv = document.getElementById('sand');
+  var ctx = cv && cv.getContext && cv.getContext('2d', { alpha: false });
+  if (!ctx) { document.documentElement.className = ''; return; }
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var elMode = $('mode'), elPitch = $('pitch'), elHz = $('hz'), elStatus = $('status');
+  var hitEl = { kick: $('h-kick'), snare: $('h-snare'), hat: $('h-hat') };
+  var env = { kick: 0, snare: 0, hat: 0 };
+
+  /* ---- The groove: 120 BPM, 4 bars of 16 steps, A minor: Am, F, C, G. ---- */
+  var BPM = 120, STEP = 60 / BPM / 4;
+  var ROOTS = [45, 41, 48, 43];
+  var CHORDS = [[57, 60, 64], [53, 57, 60], [60, 64, 67], [55, 59, 62]];
+  var NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+  // One mode per pitch class: low, broad figures for the roots this groove uses, finer ones elsewhere.
+  var MODES = [[3, 5, 1], [2, 7, 1], [1, 4, -1], [4, 7, 1], [2, 5, -1], [1, 6, 1], [3, 7, -1], [3, 4, 1], [2, 9, 1], [2, 5, 1], [5, 6, -1], [4, 9, 1]];
+  var FIFTHS = [0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5];
+  var mtof = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
+
+  var ac = null, out = null, noise = null, sound = false;
+  var step = 0, nextT = 0, queue = [];
+  var clock = function () { return sound ? ac.currentTime : performance.now() / 1000; };
+  var latency = function () { return sound ? (ac.outputLatency || ac.baseLatency || 0) : 0; };
+
+  function schedule(s, t) {
+    var bar = (s >> 4) & 3, i = s & 15;
+    if (i % 4 === 0) { queue.push({ t: t, k: 'kick' }); if (sound) kick(t); }
+    if (i === 4 || i === 12) { queue.push({ t: t, k: 'snare' }); if (sound) snare(t); }
+    if (i % 4 === 2) { queue.push({ t: t, k: 'hat' }); if (sound) hat(t, 0.11); }
+    else if (i % 2 === 1 && sound) hat(t, 0.035);
+    if (i === 0 || i === 3 || i === 6 || i === 8 || i === 10 || i === 14) {
+      var m = ROOTS[bar] + (i === 6 || i === 14 ? 12 : 0);
+      queue.push({ t: t, k: 'note', m: m });
+      if (sound) bass(t, m);
+    }
+    if (i === 0 && sound) pad(t, CHORDS[bar]);
+  }
+  function tick() {
+    var now = clock();
+    if (nextT < now - 0.25) nextT = now + 0.02;
+    while (nextT < now + 0.12) { schedule(step, nextT); step = (step + 1) & 63; nextT += STEP; }
+  }
+
+  /* ---- Voices (Web Audio, all made here). ---- */
+  function voice(t, dur) { var g = ac.createGain(); g.connect(out); return g; }
+  function kick(t) {
+    var o = ac.createOscillator(), g = voice(t);
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(44, t + 0.13);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.95, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+    o.connect(g); o.start(t); o.stop(t + 0.45);
+  }
+  function burst(t, type, f, q, gain, dur) {
+    var s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = voice(t);
+    s.buffer = noise; b.type = type; b.frequency.value = f; b.Q.value = q;
+    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(b); b.connect(g); s.start(t); s.stop(t + dur + 0.02);
+  }
+  function snare(t) {
+    burst(t, 'bandpass', 1900, 0.8, 0.42, 0.2);
+    var o = ac.createOscillator(), g = voice(t); o.type = 'triangle'; o.frequency.setValueAtTime(200, t); o.frequency.exponentialRampToValueAtTime(140, t + 0.08);
+    g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12); o.connect(g); o.start(t); o.stop(t + 0.14);
+  }
+  function hat(t, v) { burst(t, 'highpass', 7600, 0.7, v, 0.05); }
+  function bass(t, m) {
+    var o = ac.createOscillator(), f = ac.createBiquadFilter(), g = voice(t);
+    o.type = 'sawtooth'; o.frequency.value = mtof(m); f.type = 'lowpass'; f.Q.value = 7;
+    f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(220, t + 0.2);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.26, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+    o.connect(f); f.connect(g); o.start(t); o.stop(t + 0.26);
+  }
+  function pad(t, notes) {
+    var bar = STEP * 16, f = ac.createBiquadFilter(), g = voice(t);
+    f.type = 'lowpass'; f.frequency.value = 1100; f.Q.value = 0.5; f.connect(g);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.05, t + 0.35); g.gain.linearRampToValueAtTime(0.0001, t + bar);
+    notes.forEach(function (n, j) {
+      [-6, 6].forEach(function (d) { var o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mtof(n); o.detune.value = d + j; o.connect(f); o.start(t); o.stop(t + bar + 0.05); });
     });
-    io.observe(document.getElementById('hero-ctas'));
-    io.observe(document.getElementById('close-ctas'));
-  })();
+  }
+  function startAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    if (!ac) {
+      ac = new AC();
+      var comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(ac.destination);
+      out = ac.createGain(); out.gain.value = 0.7; out.connect(comp);
+      noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+      var d = noise.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ac.state !== 'running') ac.resume();
+    return true;
+  }
+
+  /* ---- The plate. ---- */
+  var W = 0, H = 0, DPR = 1, N = 0, px, py, sz = 1;
+  var mode = [2, 5, 1], tint = [247, 240, 222];
+  function size() {
+    var r = cv.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(r.width * DPR)); H = Math.max(1, Math.round(r.height * DPR));
+    cv.width = W; cv.height = H;
+    sz = Math.max(1, 1.15 * DPR);
+    var want = Math.round(Math.min(5200, Math.max(1600, r.width * r.width / 34)));
+    if (!px || want > px.length) { var nx = new Float32Array(want), ny = new Float32Array(want); for (var i = 0; i < want; i++) { nx[i] = px && i < px.length ? px[i] : Math.random(); ny[i] = py && i < py.length ? py[i] : Math.random(); } px = nx; py = ny; }
+    N = want;
+    ctx.fillStyle = '#121419'; ctx.fillRect(0, 0, W, H);
+  }
+  var PI = Math.PI;
+  function stepSand(jit, slide) {
+    var n = mode[0] * PI, m = mode[1] * PI, s = mode[2];
+    for (var i = 0; i < N; i++) {
+      var x = px[i], y = py[i];
+      var cnx = Math.cos(n * x), cmy = Math.cos(m * y), cmx = Math.cos(m * x), cny = Math.cos(n * y);
+      var snx = Math.sin(n * x), smy = Math.sin(m * y), smx = Math.sin(m * x), sny = Math.sin(n * y);
+      var f = cnx * cmy - s * cmx * cny;
+      var gx = -n * snx * cmy + s * m * smx * cny;
+      var gy = -m * cnx * smy + s * n * cmx * sny;
+      var g = Math.sqrt(gx * gx + gy * gy) + 1e-4;
+      var a = jit * (0.12 + Math.abs(f));
+      x += (Math.random() - 0.5) * a - 0.0032 * f * gx / g - slide * gy / g;
+      y += (Math.random() - 0.5) * a - 0.0032 * f * gy / g + slide * gx / g;
+      if (x < 0 || x > 1 || y < 0 || y > 1) { x = Math.random(); y = Math.random(); }
+      px[i] = x; py[i] = y;
+    }
+  }
+  function draw(trail) {
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = trail ? 'rgba(18,20,25,.34)' : '#121419';
+    ctx.fillRect(0, 0, W, H);
+    var lift = 0.62 + 0.38 * env.kick;
+    ctx.fillStyle = 'rgba(' + tint[0] + ',' + tint[1] + ',' + tint[2] + ',' + lift.toFixed(3) + ')';
+    for (var i = 0; i < N; i++) ctx.fillRect(px[i] * W, py[i] * H, sz, sz);
+  }
+  function settle(k) { for (var j = 0; j < k; j++) stepSand(0.02 * (1 - j / k) + 0.002, 0); }
+
+  function setNote(m) {
+    var pc = m % 12, md = MODES[pc];
+    elPitch.textContent = NAMES[pc] + (Math.floor(m / 12) - 1);
+    elHz.textContent = mtof(m).toFixed(1) + ' Hz';
+    if (md[0] !== mode[0] || md[1] !== mode[1] || md[2] !== mode[2]) {
+      mode = md; elMode.textContent = '(' + md[0] + ',' + md[1] + ')';
+      var h = FIFTHS[pc] * 30 / 360, rgb = hsl(h, 0.42, 0.86); tint = rgb;
+      if (reduce) { settle(220); draw(false); }
+    }
+  }
+  function hsl(h, s, l) {
+    var q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+    var c = function (t) { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 0.5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+    // Mix toward the page's cream so the tint stays a tint.
+    return [c(h + 1 / 3), c(h), c(h - 1 / 3)].map(function (v, i) { return Math.round(v * 255 * 0.55 + [247, 240, 222][i] * 0.45); });
+  }
+
+  /* ---- The loop: runs only while the bench is on screen and the tab is visible. ---- */
+  var seen = true, last = 0, slow = 0, frames = 0, raf = 0;
+  function frame(ts) {
+    raf = 0;
+    if (!seen || document.hidden) return;
+    var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016; last = ts;
+    if (!sound) tick();
+    var vis = clock() - latency();
+    // Play what is due. Events that went stale while the plate was off screen are dropped, and only the latest note
+    // among them counts, so coming back never replays a backlog.
+    var note = -1;
+    while (queue.length && queue[0].t <= vis) {
+      var e = queue.shift();
+      if (e.k === 'note') note = e.m; else if (e.t > vis - 0.2) env[e.k] = 1;
+    }
+    if (note >= 0) setNote(note);
+    if (!reduce) {
+      stepSand(0.006 + 0.07 * env.kick * env.kick, 0.0045 * env.snare);
+      stepSand(0.006 + 0.03 * env.kick, 0.0025 * env.snare);
+      draw(true);
+    }
+    for (var k in env) { hitEl[k].style.setProperty('--on-v', env[k].toFixed(2)); hitEl[k].classList.toggle('lit', env[k] > 0.35); env[k] *= Math.pow(k === 'hat' ? 0.0005 : 0.004, dt); }
+    // If the phone cannot keep up, use less sand.
+    frames++; if (dt > 0.024) slow++;
+    if (frames === 90) { if (slow > 45 && N > 1200) N = Math.round(N * 0.72); frames = 0; slow = 0; }
+    raf = requestAnimationFrame(frame);
+  }
+  function go() { if (!raf && seen && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  /* ---- Sound buttons (the bench's and the floating bar's). ---- */
+  var btns = [].slice.call(document.querySelectorAll('[data-sound]'));
+  function setSound(on) {
+    if (on && !startAudio()) return;
+    if (!on && ac) ac.suspend();
+    sound = on; queue.length = 0; nextT = clock() + 0.05;
+    btns.forEach(function (b) {
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var l = b.querySelector('[data-label]'); if (l) l.textContent = on ? 'Sound off' : 'Sound on'; else b.setAttribute('aria-label', on ? 'Sound off' : 'Sound on');
+    });
+    elStatus.innerHTML = on ? 'Live in your browser &middot; each bass note sets its figure' : 'Drawn in your browser &middot; sound is off';
+    go();
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { setSound(!sound); }); });
+  setInterval(function () { if (sound) tick(); }, 25);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { if (sound) setSound(false); } else go(); });
+
+  if ('ResizeObserver' in window) new ResizeObserver(function () { size(); if (reduce) { settle(220); draw(false); } }).observe(cv);
+  window.addEventListener('resize', size);
+  size(); settle(reduce ? 260 : 90); draw(false);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; go(); }).observe($('plate'));
+  go();
+})();
+
+/* The floating bar shows on phones only while neither the bench's buttons nor the closing button is in view. */
+(function () {
+  var f = document.getElementById('float');
+  if (!f || !('IntersectionObserver' in window)) return;
+  var vis = { 'bench-ctas': true, 'close-cta': false };
+  function update() {
+    var on = !vis['bench-ctas'] && !vis['close-cta'];
+    f.classList.toggle('on', on); f.setAttribute('aria-hidden', on ? 'false' : 'true');
+    [].forEach.call(f.querySelectorAll('a,button'), function (x) { x.tabIndex = on ? 0 : -1; });
+  }
+  var io = new IntersectionObserver(function (es) {
+    // The bench's buttons count as in view while they are still below the fold, so the bar waits until they have passed.
+    es.forEach(function (e) { vis[e.target.id] = e.isIntersecting || (e.target.id === 'bench-ctas' && e.boundingClientRect.top > 0); });
+    update();
+  });
+  io.observe(document.getElementById('bench-ctas'));
+  io.observe(document.getElementById('close-cta'));
+})();
 </script>
 </body>
 </html>
