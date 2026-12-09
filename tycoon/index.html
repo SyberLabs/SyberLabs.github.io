@@ -425,7 +425,7 @@ function trayScroll(){const el=$('#cards');if(!el||el._ts)return;el._ts=1;el.add
  el.addEventListener('click',e=>{if(el._sup&&performance.now()-el._sup<300){e.stopPropagation();e.preventDefault()}},true)}
 const ORDER=['box','workshop','silicon','drill','reactor','archive','tuner','snack','sigil','rnd','dream','compiler','monolith','tower','syber','witness','anchor','hive','redteam','jobfac','lacuna','peptide','bunker','hole','greenhouse','scriptorium','readroom','governor','radionics','rebay','megalith','hammock','chronostat'];
 /* ---------- v17: the Third Mind's Clearance levels ---------- */
-const CLEAR=[null,{n:'Founding',g:0,sys:'Earning Insight, keeping Coherence up, petting your co-founder'},{n:'Subspace',g:5,sys:'Info-Pu flowing from drills to reactors; hackathons'},{n:'Swarm',g:15,sys:'The agent swarm, its safety setting and the biscuit Co-op'},{n:'Rabbit Holes',g:25,sys:'Rabbit holes, Lacuna missions, Demo Day and the rival'},{n:'Acceleration',g:40,sys:'The finale begins'},{n:'Fracture',g:65,sys:'The bunker and the push to 100% Reality'}];
+const CLEAR=[null,{n:'Founding',g:0,sys:'Earning Insight, keeping Coherence up, petting your co-founder'},{n:'Subspace',g:3,sys:'Info-Pu flowing from drills to reactors; hackathons'},{n:'Swarm',g:15,sys:'The agent swarm, its safety setting and the biscuit Co-op'},{n:'Rabbit Holes',g:25,sys:'Rabbit holes, Lacuna missions, Demo Day and the rival'},{n:'Acceleration',g:40,sys:'The finale begins'},{n:'Fracture',g:65,sys:'The bunker and the push to 100% Reality'}];
 const CLEAR_OF={drill:2,reactor:2,archive:2,sigil:2,monolith:2,hive:3,redteam:3,rnd:3,compiler:3,tower:3,hole:4,jobfac:4,lacuna:4,greenhouse:4,scriptorium:4,readroom:4,governor:4,radionics:4,rebay:4,megalith:4,syber:5,witness:5,peptide:5,hammock:5,anchor:6,chronostat:6,bunker:6};
 function clOf(k){return CLEAR_OF[k]||1}
 function CL(){return S.clear||1}
@@ -457,7 +457,8 @@ const JOB={workshop:'+1.2 Insight/s',silicon:'+1 Insight/s',drill:'+1.2 Info-Pu/
  hive:'6 drones',hole:'Dig blueprints',lacuna:'Artifact hunts',peptide:'Buffs + side fx',bunker:'Finale shelter',scriptorium:'Memos x1.5'};
 const DEEPK=['greenhouse','scriptorium','readroom','governor','radionics','rebay','megalith'];
 function capOf(k){if(DEEPK.includes(k))return 1;return {peptide:1,bunker:1,jobfac:1,lacuna:1,hive:2,redteam:2,anchor:1,hole:(typeof RH!=='undefined'?RH.max:null)}[k]??null}
-function cardHidden(k){if(!DEPT_OF[k])return true;const lr=lockReason(k);if(!lr)return false;const c=capOf(k);return !(c!=null&&count(k)>=c)}
+function opening(){if(!S||MODE.daily||S.over)return false;const ob=(S.flags&&S.flags.ob)||0;return ob<OB.length&&CL()===1&&S.time<240}
+function cardHidden(k){if(!DEPT_OF[k])return true;if(opening()){const ob=S.flags.ob||0,d=DEPT_OF[k];if(d==='ventures'||(d==='steady'&&ob<3)||(d==='reality'&&ob<4))return true}const lr=lockReason(k);if(!lr)return false;const c=capOf(k);return !(c!=null&&count(k)>=c)}
 let trayTab='earn';
 function visKeys(){return ORDER.filter(k=>!cardHidden(k))}
 function seenMap(){S.flags=S.flags||{};return S.flags.seen||(S.flags.seen={})}
@@ -1261,7 +1262,7 @@ function director(){const comfort=(S.coh/100+(100-S.par)/100+S.fav/100)/3,rich=S
  if(S.stats.pets>=5&&!S.flags.boif){S.flags.boif=1;queue('boif1',15)}
  if(comfort<.36&&S.time>S.aidCD&&dayNum()>=2){S.aidCD=S.time+260;queue('aid',4)}
  if(S.tension>.78&&S.time>S.boredCD&&dayNum()>=2){S.boredCD=S.time+320;queue('bored',8)}
- if(!S.ev&&S.time>=S.evNext)startEvent(pickEvent());
+ if(!S.ev&&S.time>=S.evNext&&!opening())startEvent(pickEvent());
  if(S.ev){const E=EVENTS[S.ev.k];if(E.tick)E.tick();if(S.time>=S.ev.until){if(E.end)E.end();S.ev=null;S.evNext=S.time+rand(70,110)*(1.25-S.tension*.5)}}}
 function queue(id,delay){if(S.queue.some(q=>q.id===id))return;S.queue.push({id,at:S.time+delay});S.queue.sort((a,b)=>a.at-b.at)}
 const EVENTS={
@@ -1310,7 +1311,7 @@ function step(dt){
  S.acc+=dt;while(S.acc>=1){S.acc-=1;econ();if(S.over)return}
  updBoi(dt);updAgents(dt);updBugs(dt);finStep(dt);swarmStep(dt);jfStep(dt);lacStep(dt);
  for(const f of S.fl)f.life-=dt/Math.max(1,S.speed);S.fl=S.fl.filter(f=>f.life>0);
- if(!modal&&S.pendingDraft&&S.time>=(S.charterAt||0)&&(S.pendingDraft!=='charter'||(S.flags&&S.flags.ob>=OB.length)||S.time>=(S.charterAt||0)+150)){const k=S.pendingDraft;S.pendingDraft=null;showDraft(k)}else{const q=S.queue[0];if(q&&S.time>=q.at&&S.time-S.lastMemo>(q.id==='rlhb'?0:8)){S.queue.shift();fileMemo(q.id)}else if(S.time>=S.memoNext){S.memoNext=S.time+rand(34,46)*(1.15-S.tension*.3)*(dc('recall')?.75:1);fileMemo()}}
+ if(!modal&&S.pendingDraft&&S.time>=(S.charterAt||0)&&(S.pendingDraft!=='charter'||(S.flags&&S.flags.ob>=OB.length)||S.time>=(S.charterAt||0)+150)){const k=S.pendingDraft;S.pendingDraft=null;showDraft(k)}else{const q=S.queue[0];if(q&&S.time>=q.at&&S.time-S.lastMemo>(q.id==='rlhb'?0:8)){S.queue.shift();fileMemo(q.id)}else if(S.time>=S.memoNext&&!opening()){S.memoNext=S.time+rand(34,46)*(1.15-S.tension*.3)*(dc('recall')?.75:1);fileMemo()}}
 }
 function pickMood(){const w=[[1,'regal'],[1+S.tension,'chaotic'],[1,'sleepy'],[S.fav>60?1.6:.6,'affectionate'],[S.par>45?2.2:0,'suspicious']];S.mood=wpick(w);toast(`Boi's mood: ${MOODS[S.mood][0]}. ${MOODS[S.mood][1]}`,'or')}
 function newDay(d){
@@ -1411,10 +1412,13 @@ const OB=[
  {done:()=>count('dream')>=1,g:()=>({t:'Build a Dream Unit next to the Meat Desk: Reality, the reason you are here',k:'dream',tile:goalTile('dream',meatB(),1)||goalTile('dream',meatB(),3)})}];
 function curGoal(){const a=A(),t=a.threats.find(x=>x.sev>=1);
  if(t&&running&&!S.over){const rs=advise(),r=rs.find(r=>r.th===t.k&&r.btn!=='OK')||rs[0];if(r)return{t:r.t,adv:r,warn:1}}
- S.flags=S.flags||{};let ob=S.flags.ob||0;while(ob<OB.length&&OB[ob].done())ob++;S.flags.ob=ob;
+ S.flags=S.flags||{};let ob=S.flags.ob||0;const ob0=ob;while(ob<OB.length&&OB[ob].done())ob++;S.flags.ob=ob;if(ob>ob0&&running&&S.time<240&&!MODE.daily){const paid=S.flags.obPay||0;if(ob>paid){const n=ob-paid;S.flags.obPay=ob;S.real=Math.min(100,S.real+.4*n);toast(`The elves log it: +${(.4*n).toFixed(1)}% Reality. Goals pay in Reality.`,'gr')}}
  if(ob<OB.length&&!MODE.daily)return OB[ob].g();
  if(clearReady())return{t:`Clearance ${CL()+1} is ready: raise the Third Mind`,clear:1};
- const d=S.dirs.find(x=>!x.done);if(d)return{t:pt(dirText(d)),prog:dirProgTxt(d),rew:pt(rewTxt(d.rew)),k:d.t==='build'?d.a:null,dir:1};
+ const d=S.dirs.find(x=>!x.done);if(d&&d.t==='build')return{t:pt(dirText(d)),prog:dirProgTxt(d),rew:pt(rewTxt(d.rew)),k:d.a,dir:1};
+ if(CL()<6){const N=CLEAR[CL()+1],rk=['dream','archive','rnd','compiler','syber','witness','anchor'].filter(k=>!lockReason(k)&&!cardHidden(k)).sort((a,b)=>costOf(a)-costOf(b))[0];
+  if(S.real<N.g)return{t:`Clearance ${CL()+1} opens at ${N.g}% Reality (now ${S.real.toFixed(1)}%)${rk?': build a '+pt(DEF[rk].n):''}`,k:rk||null}}
+ if(d)return{t:pt(dirText(d)),prog:dirProgTxt(d),rew:pt(rewTxt(d.rew)),dir:1};
  return{t:'Raise Reality: build in the REALITY tab',tab:'reality'}}
 function readyOf(b){if(b.off>S.time)return null;if(b.k==='lacuna'&&typeof lacReady==='function'&&lacReady())return{t:'SWEEP READY',c:'#ffd36b'};if(b.k==='hole'&&!b.topic)return{t:'PICK A TOPIC',c:'#b9a6ff'};if(b.k==='jobfac'&&S.jobs&&S.jobs.offer)return{t:'OFFER',c:'#5dff9a'};return null}
 function hudTrim(){{const bc=$('#bClear'),t=`◬ ${CL()}`;if(bc.textContent!==t)bc.textContent=t;bc.classList.toggle('rdy',clearReady())}const pu=count('drill')+count('reactor')>0||S.pu>=1,bp=count('dream')>0||S.bp>=1;$('#rPu').hidden=!pu;$('#rBp').hidden=!bp;$('#rLp').hidden=true;const ll=$('#labLp'),lt=S.lp>=1?String(Math.floor(S.lp)):'';if(ll.textContent!==lt)ll.textContent=lt;
@@ -3029,7 +3033,7 @@ function frame(ts){const rdt=Math.min(.05,(ts-last)/1000);last=ts;now=ts/1000;tr
  musicTick();camTick();render();if(card)drawPreview();hudT+=rdt;if(hudT>.12){hudT=0;hudUpdate()}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 window.__bed=a=>bedAct(a);window.__syber={NB_POS,place,randomEmpty,cam,META,COMBOS,DECREES,spawnBug,squash,showDraft,checkCombos,checkAch,startGrab,dropGrab,slap,get grab(){return grab},get S(){return S},costOf,iso,endGame,step,econ,tryPlace,startGame,showMemo,pet,nap,count,canPlace,bAt,upgrade,buyLore,expand,startEvent,openPanel,closePanel,save,load,LORE,genDir};
-Object.assign(window.__syber,{clearUp,clearReady,openClearCard,CL,CLEAR,FIN,F:()=>S.fin,sedate,collapseEcho,blink,takeItem,extinguish,setThr,dropItem,spawnEcho,finTick,finTap,skyPos,shuffle2,fileMemo,openNotice,openCab,closeCab,cabUnread,buyBiscuits,useVial,VIALS,bkBeans,bkBrag,bkSell,bkForever,bkClockTxt,bkSecurity,bkSeal,bkCost,bkSealed,setTopic,rhDoor,holes,drinkTinct,RHT,hkSim,hkFinish,HKG:()=>HKG,ddStart,ddEnd,hnStart,hnEnd,hkStart,hkEnd,rvTick,RV_POS,GADGETS,jfTick,jfOffer,startJob,endJob,lacLaunch,lacReady,lacResolve,openBed,bedAct,hives,setSafety,recallHack,apologize,startHack,swarmTick,SAFE,swRiskHr,comfort,advise,advExec,A,openAdvice,advTick,nestUp,nestUpCost,nests,lowestNest,wantDone,giveTreat,wantTick});
+Object.assign(window.__syber,{opening,curGoal,OB,goalTap,clearUp,clearReady,openClearCard,CL,CLEAR,FIN,F:()=>S.fin,sedate,collapseEcho,blink,takeItem,extinguish,setThr,dropItem,spawnEcho,finTick,finTap,skyPos,shuffle2,fileMemo,openNotice,openCab,closeCab,cabUnread,buyBiscuits,useVial,VIALS,bkBeans,bkBrag,bkSell,bkForever,bkClockTxt,bkSecurity,bkSeal,bkCost,bkSealed,setTopic,rhDoor,holes,drinkTinct,RHT,hkSim,hkFinish,HKG:()=>HKG,ddStart,ddEnd,hnStart,hnEnd,hkStart,hkEnd,rvTick,RV_POS,GADGETS,jfTick,jfOffer,startJob,endJob,lacLaunch,lacReady,lacResolve,openBed,bedAct,hives,setSafety,recallHack,apologize,startHack,swarmTick,SAFE,swRiskHr,comfort,advise,advExec,A,openAdvice,advTick,nestUp,nestUpCost,nests,lowestNest,wantDone,giveTreat,wantTick});
 }
 </script>
 </body>

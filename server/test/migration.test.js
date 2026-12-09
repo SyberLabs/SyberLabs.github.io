@@ -9,8 +9,9 @@ const DAY = 86400 * 1000;
 const raw = db => db.sqlite;
 
 // 0001 is applied to production D1 and is never edited; every change after it is a new numbered file.
-test('migrations apply in order: accounts, staff admission, private saves, then the Mission Control key', () => {
-  assert.deepEqual(MIGRATION_FILES, ['0001_accounts.sql', '0002_add_person.sql', '0003_account_saves.sql', '0004_board.sql']);
+test('migrations apply in order: accounts, staff admission, private saves, the Mission Control key, then its retirement', () => {
+  assert.deepEqual(MIGRATION_FILES, ['0001_accounts.sql', '0002_add_person.sql', '0003_account_saves.sql', '0004_board.sql',
+    '0005_retire_board_and_changes.sql']);
 });
 
 test('the schema applies (0001 then 0002) with foreign keys on, and every table and view exists', async () => {
@@ -51,13 +52,13 @@ test('catalogue (case 18): after every migration, CATALOGUE matches the permissi
   }
 });
 
-test('catalogue (case 18): admin holds every key; viewer holds only site:changes.read', async () => {
+test('catalogue (case 18): admin holds every key; viewer holds none since 0005', async () => {
   const db = freshDb();
   const missing = await db.prepare(`SELECT key FROM permissions WHERE key NOT IN
     (SELECT permission_key FROM role_permissions WHERE role_id = 'role_admin')`).all();
   assert.deepEqual(missing.results, []);
   const viewer = await db.prepare("SELECT permission_key FROM role_permissions WHERE role_id = 'role_viewer'").all();
-  assert.deepEqual(viewer.results, [{ permission_key: 'site:changes.read' }]);
+  assert.deepEqual(viewer.results, []);
   assert.deepEqual(await db.prepare("SELECT name, is_system FROM roles WHERE id = 'role_admin'").first(), { name: 'admin', is_system: 1 });
   assert.equal(await db.prepare("SELECT is_system FROM roles WHERE id = 'role_viewer'").first('is_system'), 0);
 });
@@ -99,7 +100,7 @@ test('0002 triggers: the admin role row is fixed, and grants change by delete an
   await assert.rejects(db.prepare("UPDATE roles SET name = 'root' WHERE id = 'role_admin'").run(), /system role/);
   await assert.rejects(db.prepare("UPDATE roles SET description = 'x' WHERE id = 'role_admin'").run(), /system role/);
   assert.equal((await db.prepare("UPDATE roles SET description = 'x' WHERE id = 'role_viewer'").run()).meta.changes, 1);
-  await assert.rejects(db.prepare("UPDATE role_permissions SET permission_key = 'id:audit.read' WHERE role_id = 'role_viewer'").run(),
+  await assert.rejects(db.prepare("UPDATE role_permissions SET permission_key = 'id:audit.read' WHERE role_id = 'role_admin'").run(),
     /delete and insert/);
   // The role editor's own UPDATE skips the system row, so it never fires the trigger.
   assert.equal((await db.prepare("UPDATE roles SET name = ?, description = ? WHERE id = ? AND is_system = 0")
@@ -126,7 +127,7 @@ test('0004 on a database shaped like production: adds the Mission Control key to
   const after = snapshot();
   const isBoard = key => key === 'site:board.read';
   assert.deepEqual(after.permissions.filter(p => isBoard(p.key)),
-    [{ key: 'site:board.read', description: CATALOGUE['site:board.read'].label, privileged: 0 }]);
+    [{ key: 'site:board.read', description: 'See Mission Control: the board and telemetry', privileged: 0 }]);
   assert.deepEqual(after.role_permissions.filter(rp => isBoard(rp.permission_key)), [{ role_id: 'role_admin', permission_key: 'site:board.read' }]);
   // Those two rows are the whole change.
   assert.deepEqual({ ...after, permissions: after.permissions.filter(p => !isBoard(p.key)),
@@ -138,6 +139,26 @@ test('0004 on a database shaped like production: adds the Mission Control key to
   // A second run is refused whole, because the key exists, and changes nothing.
   assert.throws(() => migrate(db, ['0004_board.sql']), /UNIQUE/);
   assert.deepEqual(snapshot(), after);
+});
+
+// 0005 on a database shaped like production: the three retired keys and their grants go, every other row stays
+// (change_entries included), and admin's every-key trigger is back.
+test('0005 retires the Mission Control and What changed keys and keeps every other row', async () => {
+  const db = freshDb({ upTo: 4 });
+  seedUser(db, { roles: ['role_admin'], login: 'founder-a' });
+  seedUser(db, { roles: ['role_viewer'], perms: ['site:changes.write', 'id:audit.read'], login: 'viewer-a' });
+  raw(db).prepare(`INSERT INTO change_entries (id, date, project, state, title, text, href, created_at)
+    VALUES ('c1', '2026-10-08', 'RISE', 'merged', 'Entry', '', '/', 1)`).run();
+  const RETIRED = ['site:board.read', 'site:changes.read', 'site:changes.write'];
+  const snapshot = () => Object.fromEntries(['users', 'user_roles', 'roles', 'role_permissions', 'permissions', 'change_entries']
+    .map(t => [t, raw(db).prepare(`SELECT * FROM ${t} ORDER BY 1, 2`).all().map(r => ({ ...r }))]));
+  const before = snapshot();
+  migrate(db, ['0005_retire_board_and_changes.sql']);
+  const after = snapshot();
+  assert.deepEqual(after, { ...before, permissions: before.permissions.filter(p => !RETIRED.includes(p.key)),
+    role_permissions: before.role_permissions.filter(rp => !RETIRED.includes(rp.permission_key)) });
+  assert.equal(after.change_entries.length, 1);
+  await assert.rejects(db.prepare("DELETE FROM role_permissions WHERE role_id = 'role_admin'").run(), /every key/);
 });
 
 test('permission keys and role names are constrained', async () => {
@@ -159,7 +180,7 @@ test('privileged keys sit only on admin, and admin keeps every key (RFC-0002 2.4
   }
   await db.prepare("INSERT INTO role_permissions VALUES ('r-ops', 'id:users.read')").run();
   await assert.rejects(db.prepare("DELETE FROM role_permissions WHERE role_id = 'role_admin'").run(), /every key/);
-  assert.equal(await db.prepare("SELECT count(*) AS n FROM role_permissions WHERE role_id = 'role_admin'").first('n'), 7);
+  assert.equal(await db.prepare("SELECT count(*) AS n FROM role_permissions WHERE role_id = 'role_admin'").first('n'), 4);
   assert.equal((await db.prepare("DELETE FROM role_permissions WHERE role_id = 'r-ops'").run()).meta.changes, 1);
 });
 
@@ -243,7 +264,7 @@ test('no speculative columns: what nothing reads or writes is not in the schema 
 test('the per-request read (RFC-0002 8.1) resolves a live session and its keys in one query', async () => {
   const db = freshDb();
   const now = Date.now();
-  const u = seedUser(db, { roles: ['role_viewer'], perms: ['site:changes.read', 'id:audit.read'] });
+  const u = seedUser(db, { roles: ['role_viewer'], perms: ['id:users.read', 'id:audit.read'] });
   raw(db).prepare('INSERT INTO sessions (id_hash, user_id, identity_id, created_at, expires_at) VALUES (?, ?, ?, ?, ?)')
     .run('h1', u.userId, u.identityId, now, now + 1000);
   const q = `SELECT s.user_id, s.identity_id, s.created_at, s.expires_at,
@@ -257,7 +278,7 @@ test('the per-request read (RFC-0002 8.1) resolves a live session and its keys i
   JOIN identities i ON i.id = s.identity_id AND i.user_id = s.user_id
  WHERE s.id_hash = ?1 AND s.expires_at > ?2`;
   const row = await db.prepare(q).bind('h1', now).first();
-  assert.deepEqual(JSON.parse(row.perms).sort(), ['id:audit.read', 'site:changes.read']);
+  assert.deepEqual(JSON.parse(row.perms).sort(), ['id:audit.read', 'id:users.read']);
   assert.equal(await db.prepare(q).bind('h1', now + 1000).first(), null);
   // Removing the sign-in method ends its sessions (FK cascade).
   await db.prepare('DELETE FROM identities WHERE id = ?').bind(u.identityId).run();

@@ -2,33 +2,34 @@
 
 ## SyberLabs website design
 
-The direction is the Midnight theme: Midnight Black `#02070A` surfaces, off-white
-text, Electric Blue `#0297DE` for light, links and focus, and Cantaloupe Orange
-`#FC734D` used a little (solid action buttons, live signals), with Instrument
-Sans headings, generous whitespace and sparse actions. Since November 25, 2026
-the homepage is one small visual, Elan, and since December 1 the name, one line,
-two links and Menu stand under it, with the founder's sentence since December 2 ("Homepage" below),
-and the overview page at `/overview/` carries the first screen, Factory, Studio,
-Lacuna and contact ("Overview page" below). `kit/v2/README.md` ("Current website
-direction: an AI lab") has an account of the look before that date; read it
-before changing the look.
+The direction is the Midnight theme, kept plain: Midnight Black `#02070A` surfaces, off-white text, Electric Blue
+`#0297DE` for links and focus, and Cantaloupe Orange `#FC734D` used a little (the one solid action button in a page's
+body, a live or rejected mark), with Instrument Sans headings, generous whitespace and sparse actions. Since December 5,
+2026, by Seth's direction ("ultra aggressive de sloppification of all public syberlabs.io pages and the look too"), the
+site carries no decoration: no video, no generated or Midjourney art, no animated backdrop, no glow, no gradient text
+and no button lift ("December 5 cuts" below). Later that day Mateo found the result "way too plain", and Seth chose
+visuals that show the product: a picture on this site shows what a product does or what it found, drawn from the
+site's own data, and says so where it is an illustration ("Homepage"). Mateo's three computed pieces (Elan, the
+phase field and the Menu's attractors) and the homepage's animated Line were the site's art from December 5 to 7; they
+were cut on December 7, 2026 by the owner's approval of the simplification pass (SIMPLIFY.md), and the tag
+`archive/animated-visuals-2026-12-07` (or commit `1c19885`) keeps them. Nothing else is decoration on the company pages.
+CI fails if a company page carries a `<video>` or a `<canvas>`. Studio pages are exempt ("Studio"), and so is the
+homepage's hero, the gyre, by the owner's decision of December 7, 2026 ("Homepage").
+Since December 2, 2026, by the owner's direction to be "very conscious about use of red", the header's
+`Book a consultation` is outlined in off-white and turns Electric Blue on hover.
 The theme is defined once, in `src/styles/tokens.css`; pages do not carry their
-own colour blocks. `kit/v2/` is the kit that product apps vendor. It stays
-published at `/kit/v2/` unchanged, and the site does not load it.
+own colour blocks. The design kit `kit/v2/` that product apps vendor was
+unpublished on December 7, 2026 (SIMPLIFY.md); `/kit/*` redirects to the homepage and apps keep their copies.
 
 ## How the site is built
 
 - `/syberlabs.css`, the stylesheet every page links, is `fonts/site.css` then `src/styles/` in this order: `tokens`,
   `base`, `type`, `chrome` (header, Menu, breadcrumbs, footer), `components` (`vite.config.js`). A page's own
   stylesheet holds only what that page alone needs.
-- The homepage and the overview page are plain HTML written at build time (`RENDERED` in `vite.config.js`): the
-  homepage by `src/home/page.js`, styled by `src/home/home.css`, with `src/home/main.js` mounting Elan; the overview
-  page by `src/overview/page.js`, styled by `src/overview/overview.css`, with `src/overview/main.js` starting the hero
-  clip and fetching each canvas visual in `src/visuals/` when it scrolls near. No page ships a framework except the
-  two system maps, which fetch React when their section nears the viewport.
+- The homepage is plain HTML written at build time (`vite.config.js`) by `src/home/page.js`, styled by
+  `src/home/home.css`. No page ships a framework, and the site has no React.
 - `/syberlabs.js` (`src/site/`) is the Menu's keyboard and focus behaviour and a back-to-top button. Every page reads
-  and works without it. There are no scroll-in animations: text is on the page when it loads. The first time the
-  Menu opens it fetches the Menu's field ("The Menu's field" below).
+  and works without it. There are no scroll-in animations: text is on the page when it loads.
 - Every typeface is served from `/fonts/` (`fonts/README.md`). No page may load a font, stylesheet or script from
   another origin; CI fails if one does, and `/privacy/` tells visitors so.
 - One script is outside this repository: Cloudflare adds its Web Analytics script
@@ -38,22 +39,21 @@ published at `/kit/v2/` unchanged, and the site does not load it.
   December 1, 2026 `/privacy/` said the site had no analytics; a check of the live site that day found the script on
   every public page tried. `/privacy/` ("Analytics") now says what the script is and what Cloudflare's documentation
   says it sends and keeps. Keep that section true, and remove it if the setting is turned off. While the setting is
-  on, no public page may say that a page contacts nothing or sends nothing: name the actor ("the game contacts
-  nothing", "Waves sends nothing"). The staff pages' content security policy blocks the script, so sign-in and admin
+  on, no public page may say that a page contacts nothing or sends nothing: name the actor ("the form sends the
+  fields above and nothing else"). The staff pages' content security policy blocks the script, so sign-in and admin
   pages are not reported.
 - Write links to local stylesheets and scripts without a `?v=` token. `scripts/stamp.mjs` adds each file's content
-  hash to its links in `dist/` at the end of the build. It leaves the game's own files (they share a token set by
-  hand, see PSYCHO SYBER) and the Lacuna pages as they are. Two links are outside its reach: the staff pages' links to
+  hash to its links in `dist/` at the end of the build. Two links are outside its reach: the staff pages' links to
   `/syberlabs.css` and `/staff.css` in `server/views/layout.js`. Change their token by hand (and the test that names
   it) when either file changes.
 - One title style: `main h1` in `src/styles/type.css`. A page sets its title's measure and margins, never its font.
   Do not colour a phrase in a title: on this site Electric Blue means a link.
 - Mono is for data (coordinates, hashes, commit references, status labels). Nothing is set below 12px.
 
-The site is a company site: it sells SyberLabs' four products (SyberWork, Attest,
-RISE, FLYSPACE) and its consulting and design partnerships. Keep `Book a
-consultation` as the one conversion action (header, services, the overview page's
-contact part, and the homepage, which has no header and carries it under its line) and
+The site has two parts ("Studio" below). The company pages sell SyberLabs' two products (SyberWork and Attest)
+and its consulting and design partnerships. Studio holds the work made to be played and watched. Keep `Book a
+consultation`, which opens the consultation form ("The consultation form" below), as the one conversion action (header,
+the homepage, services and the factory page) and
 the single company inbox in `projects/site-data.js` (`EMAIL`). The site speaks
 as SyberLabs and names one person: its founder, Mateo Robles ("The founder"
 below). Do not name any other individual, anyone's employer or a phone number on
@@ -62,6 +62,34 @@ page (CI fails on each). Keep copy as real HTML. Preserve menu, privacy and acco
 on mobile and desktop. Verify the rendered result at laptop and mobile widths. Do
 not invent product proof, customers, prices, response times or availability. Use
 plain punctuation without em dashes in new public copy.
+
+## The consultation form
+
+Since December 2, 2026 `Book a consultation` opens a form at `/consult/`, by the owner's direction: "book a
+consultation shouldn't open mailto but open up a nice stylized form that they can complete in site and have it
+actually route it instantly to the support mail", "security first". Until then it opened an email with the subject
+"AI consultation". `CONSULT` in `projects/site-data.js` is `/consult/`, and the products' `Discuss a pilot` is
+`CONSULT_PILOT` (`/consult/?topic=pilot`, which chooses that topic).
+
+- The page is `consult/index.html` (`consult.css`, `consult.js`), with the shared header and footer; the confirmation
+  is `consult/sent/index.html` (`noindex`). Fields: name, email, company (optional), what it is about (five topics)
+  and what you are building. The Send button is the page's one orange. The owner's artwork stood beside the form until
+  December 5, 2026 ("December 5 cuts").
+- The page works without JavaScript: the form posts to `/consult/send`. With it, `consult.js` checks the fields in
+  the page, sends in the background and keeps everything typed when a send fails, with a link that opens the message
+  in the visitor's email app.
+- `/consult/send` is a Worker of its own, `workers/consult/` (`syberlabs-consult`), beside the Pages project and apart
+  from the staff sign-in. Its README lists the order of its checks: POST only, the site's origin,
+  a urlencoded body of at most 16 KiB, an empty hidden field, five messages a minute per IP address, then each field,
+  with line breaks refused in single-line fields. It sends one plain-text email to the company inbox through
+  Cloudflare's `send_email` binding, which is locked to that one address, with the visitor as `Reply-To`.
+- It stores nothing and writes no log. `/privacy/` ("Consultation form") says what is sent, to whom, and that the site
+  keeps no copy. A change to what is sent, kept or counted changes the Worker, the page and `/privacy/` together.
+- No CAPTCHA: Turnstile loads a script from another origin, which the site does not allow. Adding it is the owner's
+  decision.
+- It works only once Email Routing is on for `syberlabs.io` and the inbox is a verified destination address
+  (`workers/consult/README.md`). `.github/workflows/consult-form.yml` deploys it; CI runs
+  `node --test workers/consult/consult.test.mjs`.
 
 ## The founder
 
@@ -72,22 +100,38 @@ from November 5 to December 2 the site named nobody, so a hiring manager who fol
 the work was his. `/mateo/` had returned 301 to the homepage in that time.
 
 - His page is `/mateo/` (`mateo/index.html`, `mateo/mateo.css`, `mateo/mateo.js`, his photograph at three sizes and
-  his three résumés in `mateo/resumes/`). It has the shared header and footer (`scripts/site-chrome.mjs`), is in
+  his five résumés in `mateo/resumes/`). It has the shared header and footer (`scripts/site-chrome.mjs`), is in
   `sitemap.xml`, and has a link preview with his photograph (`og/mateo.png`, the `mateo` entry in
-  `scripts/og-cards.mjs`).
+  `scripts/og-cards.mjs`; render it with `OG_PLAYWRIGHT` and `OG_CHROME` set, and give the page's `og:image` and
+  `twitter:image` a new `?v=`).
+- Since December 4, 2026 the page is laid out for a hiring manager who skims, by the owner's direction to revamp it
+  ("not useful or informative or interesting" lines out). It opens as a staff profile: his photograph, his name,
+  "Founder of SyberLabs", one sentence on what he does (`.founder-lede`), the line that says he is open to roles and
+  the ways to reach him. Then three facts at a glance (`.founder-proof`), each linking to the part that shows it,
+  then four facts (education, coursework, tools, his role at SyberLabs). The hackathon placing stays out of the first
+  screen, by the owner's direction ("not as a huge card right next to my name"): it is one line in PorchLight's entry. The page's `<meta name="description">`,
+  its link preview and the `description` in its structured data say the same in short: change them together.
+- The Work part ("Projects") has six entries, strongest proof first: PorchLight, RISE Composer, SyberWork, Attest,
+  GitHits and Engines. Each is a tag, the name, what it is, its links, then his part as two bullets (since December 5,
+  2026; three or four before) and,
+  where there is one, a "Checked by" line. RISE's entry links the app itself (its product page was cut on December 5,
+  2026) and carries a still (`mateo/work/rise-composer.webp`), and Engines four
+  of its plates (`mateo/work/`, cropped from the plates in sykosyber/engines). Lines that state nothing a reader can
+  use ("No placing is recorded", the on-screen-marker example) were taken off on that day; the GitHits entry keeps
+  its two limits (stand-in, "GitHits has not reviewed or endorsed this page.", C-056, C-057).
+- Roles is one card per group with one line of evidence and its résumé. The Method part (three practices) was cut on
+  December 5, 2026: each practice repeated a project's credits.
 - `FOUNDER` in `projects/site-data.js` holds his name, his title and the page's address. From it come the header's
-  `Founder` item, the line above the bar in every shared footer ("Founded by Mateo Robles. Open to full-time roles
-  in the San Francisco Bay Area. Interview Mateo", which his own page leaves out), the first entry of the Menu's
-  Company group, the link in the overview page's contact part and the sentence on the homepage. The homepage's
-  organization data names him as `founder`. The footer's line is in `/syberlabs.css`: when it changes, change the
+  `Founder` item, the line above the bar in every shared footer ("Founded by Mateo Robles.", his name linking to his
+  page; his own page leaves the line out, and the homepage carries it as every page does) and an entry in the Menu's
+  Company group (note: "Founder. Credits for his projects"). The homepage's organization data names him as `founder`. The footer's line is in `/syberlabs.css`: when it changes, change the
   staff pages' token too ("How the site is built").
-- The Roles part has one card for each group of roles (`#ai-automation`, `#qa`, `#solutions`, `#support`), so an
-  application can link to the group it is for. Each card has three facts from `truth/roles.md` ("Evidence map") and
-  the one-page résumé for that group. The résumés are copies of the ones on his own site, built in
+- The Roles section starts with Mateo’s August 2026 systems engineering résumé and the archived October 2026
+  software and product engineering résumé. The other four role cards link to three PDFs from his own site, built in
   SyberLabs/mateo-career on October 27, 2026; replace all three together when they are rebuilt there. They say
   "Co-founder", as the career files do.
 - The page prints: saved as a PDF from the browser it is black on white, without the header, footer and buttons, and
-  with each link's address beside it.
+  with each link's address beside it. It is three pages on Letter (the RISE still is left off paper); check the count after a change to the page.
 - Every sentence about him comes from the private repository SyberLabs/mateo-career (`truth/claims.md`: rows marked
   `keep`, and the plain-English text of rows marked `rewrite`; `truth/projects.md`; `truth/roles.md`) or from his own
   published site, https://syberlabs.space/mateo-site/, which is built from the same files. Do not add a claim about
@@ -106,41 +150,170 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   browser can copy (`/privacy/`, "Email", says so). That address, his LinkedIn and GitHub profiles and his own site
   appear on `/mateo/` and on no other page: CI fails if they do. No phone number appears anywhere. `Book a consultation` stays the company's one conversion action on every other page.
 - The page is written in the third person, as SyberLabs, and follows Wording.
-- When he has taken a role, change the homepage's sentence, the Menu's note (`FOUNDER.open`), the line and the Roles
-  part on his page and the link preview's line, and keep his name and the credits.
+- When he has taken a role, change the line and the Roles part on his page and the link preview's line, and keep his
+  name and the credits. No other page says he is looking.
 
-## The Menu's field
+### Where the job search is said, and why
 
-Since November 26, 2026 the open Menu carries a visual, by the owner's direction ("make the menu also look sick", "crazy
-attractor SyberLabs"): a cloud of points that is the name SyberLabs and then a strange attractor
-(`src/visuals/attractor.js`, woken by `src/site/nav.js`, styled under "the Menu's field" in `src/styles/chrome.css`).
-It is on every page that has the Menu, the homepage included.
+Since December 3, 2026 his job search is said on `/mateo/` and nowhere else, by the owner's decision. From December 2
+to 3 the homepage, every shared footer and the Menu also said "open to full-time roles" and `Interview Mateo`. The
+owner saw the homepage put `Book a consultation` and `Interview Mateo` one line apart and asked whether they
+contradicted each other. They did, and this is the reasoning, kept here so the next agent does not undo it:
 
-- The Menu opens on the name, made of the points. After three quarters of a second the name lets go and the points
-  pour into an attractor, a different one each time the Menu opens: Thomas, Halvorsen, Aizawa, Lorenz. Left alone,
-  the cloud stays seven seconds in an attractor and pours into the next, round and round (`DWELL`). The owner asked
-  for the cycle on November 26. It waits while the pointer is on a group of links, which holds that group's
-  attractor, and while the name is shown.
-- Each attractor is computed in the browser from its equations by fourth-order Runge-Kutta, with the parameters the
-  caption under it prints (`FORMS`). Keep the caption true: a change to a parameter changes its `text`. The caption
-  also gives the number of points (84,000, or 42,000 on a small screen). Do not replace a computed form with a
-  stored picture or an invented curve.
-- In the band on a narrow screen the caption is two centred lines, the name and the count, 16px under the form, with
-  about 40px clear before the first heading. The owner saw it sit on the heading on his phone and asked for the
-  spacing; keep that air when the band changes. The parameters are shown on wide screens only.
-- It answers the visitor. The pointer turns the attractor. Each of the Menu's four groups has its own attractor,
-  shown when the pointer or the keyboard reaches the group. Pointing at "SyberLabs / Site map" in the Menu's head
-  gathers the name again, and a tap on it does so for two seconds. A press on empty ground shows the next attractor.
-- The links come first. On a screen 1100px wide or more they take the left 55% of the panel in two columns and the
-  form stands at the right. Narrower, the form has a band above the links and dims as they scroll over it. Nothing in
-  the field takes a press meant for a link (`pointer-events: none`), and the Menu's markup is unchanged: the canvas
-  and the caption are added by the script and hidden from screen readers.
-- It costs nothing until asked for. The script (about 9 kB) is fetched the first time the Menu opens, it draws only
-  while the Menu is open, and the attractors are computed while the name is held and then in idle time. It is not
-  fetched for a visitor who has asked to save data. Without WebGL or without JavaScript the Menu is as it was, in
-  three columns. With reduced motion one attractor is drawn still and a change of form is immediate.
-- Its colours are the theme's: Electric Blue points, lighter where the flow passes, and about one point in fifty in
-  Cantaloupe.
+- The two lines ask the same visitor for opposite things. `Book a consultation` asks them to hire SyberLabs.
+  `Interview Mateo`, with "open to full-time roles", tells them its founder wants a job elsewhere. A prospective
+  client reads the second as a sign the company may not last; a hiring manager reads the first as a consultancy he
+  is running. Each weakens the other, and the footer repeated the pair on every page.
+- Each message has its own audience, so each gets its own page. The company's pages (homepage, products,
+  services, footer, Menu) sell SyberLabs and carry `Book a consultation`. `/mateo/` sells him: the staff profile, the
+  credits, the résumés and `Interview Mateo`. The company's pages keep his name as attribution, "Founded by Mateo
+  Robles", with the name linking to his page, because the point of December 2 still stands: someone who follows his
+  LinkedIn to syberlabs.io must be able to tell the work is his. Attribution is a fact about the company; a job
+  search is a message to another audience.
+- Hiring traffic is sent to `/mateo/` directly: the owner is to point his LinkedIn at `https://syberlabs.io/mateo/`
+  rather than the homepage. That link does more for interviews than any line on the homepage.
+- The trade-off, accepted: a recruiter who lands on the homepage sees his linked name and nothing about roles.
+- Do not put "open to roles", `Interview Mateo` or a hiring pitch back on a company page without the owner's
+  direction. `FOUNDER.open` and `FOUNDER.action` stay in `projects/site-data.js` for his page and are used nowhere
+  else.
+
+## December 4 cuts
+
+On December 4, 2026 the site was cut to what sells SyberLabs, by Seth's direction: "AGGRESSIVELY DELETE SHIT FROM
+SYBERLABS.IO FOLLOWING ELON PRINCIPLES GOAL IS TO GROW SYBERLABS.IO AS MUCH AS POSSIBLE AND LOOK LIKE A LEGIT
+BUSINESSS". The test for each page or part: does a prospective client, partner or hiring manager need it to decide?
+What failed it was deleted, and its address redirects (`_redirects`, "December 4, 2026" block). Git history keeps all
+of it, so any cut can be restored.
+
+- `/vertical/` (a 20-slide briefing on the intelligence explosion, outside the four products) goes to `/research/`.
+- `/approach/` goes to `/overview/`: it restated `/factory/` and the services page.
+- `/kev/`, `/jev/` and `/plus/` go to `/projects/rise/`: three status pages for one product's AI options and an
+  unlaunched paid tier. The RISE page keeps its own evidence rows.
+- `/satisfactions/` and `/fishtanks/` go to `/games/`: two toys with no product behind them (Fishtanks was 29 MB).
+- The header is Products, Research, Services, Founder. Factory, Lacuna and Games left it. The Menu lists the games hub
+  once in place of five game and toy entries, lists Driftbench and the research index under Research, and dropped
+  Subscriber account (the footer dropped it too).
+- The overview page lost its Lacuna part, its Lacuna and Games rows, the four pieces that move to sound and the notes
+  on PSYCHO SYBER and VERTICAL.
+- The research index lost its RISE status pages, its Lacuna section and four paper cards. It counts what is left.
+- `/research/decision-arena/` goes to `/research/`: a draft report whose only results were baselines with no model in
+  them. Its export script and CI check went with it.
+- `/lacuna/` and everything under it go to the homepage: the Lacuna Atlas, its share pages and the Paracas bundles
+  dataset, with the fonts only they used. Seth stopped the Lacuna work on December 3, and an atlas of mysteries does
+  not sell an AI lab. `lacunainstitute.org` and `lacunainstitute.com` still forward to `/lacuna/`, so they land on the
+  homepage. The Atlas's sources stay in `src/lacuna/`, unpublished, because PSYCHO SYBER's marks are checked against
+  them. The game keeps THE RECORD stage and its marks, as plain names with no links.
+- Twelve RISE demo files that no page linked (old cuts of the film, about 80 MB) were deleted; their addresses go to
+  `/rise-demo/`.
+- Kept: the homepage as it stands, the four products, `/factory/`, `/stack/`, `/services/`, `/consult/`, `/mateo/`,
+  `/privacy/`, the research reports, the games hub and the four games, and `/elan/`.
+
+CI fails if a cut page is in `dist/` again. Restoring one is the owner's decision. Several of the pages kept that day
+were cut on December 5 ("December 5 cuts"), and the redirects that pointed at them now point at the homepage or at
+rise.syberlabs.io.
+
+## FLYSPACE sunset
+
+On December 5, 2026 FLYSPACE (formerly OmniOS) was taken off the site, by Seth's direction: "sunset flyspace
+completely from syberlabs.io". It had been the fourth product, in the overview page's Studio beside RISE.
+
+- Deleted: `/projects/flyspace/` and its entry in `projects/site-data.js`, the Menu's entry, its film (`omni-demo/`),
+  its link preview (`og/flyspace.png`), its system map (`src/system-maps/systems/omnios.jsx` and its outcomes), its
+  GitHits dependency snapshot and target, and its line in `sitemap.xml`, `llms.txt` and the meta descriptions.
+- `/projects/flyspace/`, `/projects/omnios/`, `/flyspace`, `/omni`, `/omnios` and `/omni-demo/*` redirect to the
+  homepage (`_redirects`; to `/overview/` until the overview page was merged into the homepage the same day). Until that day the short addresses forwarded to the preview at omni.syberlabs.io; no
+  public page points there now.
+- PSYCHO SYBER briefly kept its third stage without the product's name; the game left the site the same day
+  ("December 5 cuts").
+- Kept, because they serve the FLYSPACE app at omni.syberlabs.io, which is deployed from its own repository and is
+  not part of this site: the account API's `omni` origin and saved backups (`server/account-api.js`,
+  `server/views/saves.js`, migration 0003) and its tile on the signed-in launchpad (`server/views/admin-home.js`). The
+  production probe was cut on December 7, 2026 (SIMPLIFY.md). Retiring the app itself, and deciding
+  what happens to backups people saved, is the owner's decision; remove these then.
+- CI fails if a page, card, film or snapshot for FLYSPACE is in `dist/` again, or if a public page names FLYSPACE,
+  OmniOS or omni.syberlabs.io.
+
+## December 5 cuts
+
+On December 5, 2026, after FLYSPACE, the site was cut to its core and stripped of decoration, by Seth's direction:
+"sunset other projects according to first principles too we want to focus syberlabs on simplicity with more depth and
+less slop", then "ultra aggressive de sloppification of all public syberlabs.io pages and the look too". He chose each
+cut from a proposed list. The test: does a prospective client, partner or hiring manager need it to decide whether to
+buy software that checks AI's work? Git history keeps everything; `_redirects` ("December 5, 2026" block) sends each
+old address on.
+
+- **RISE** is no longer a SyberLabs product on this site. `/projects/rise/`, `/rise-demo/` and their films, card and
+  dependency snapshot are deleted, and both addresses redirect to the app at rise.syberlabs.io, which keeps running from
+  its own repository. The founder's page keeps RISE Composer as a credit, linking the app. The research notes that
+  name RISE as their subject (Sybershoke) keep doing so: it is a fact about the experiment.
+- **The games** left the site: the games hub, PSYCHO SYBER, PSYCHO SYBER: ARENA, SYBER TYCOON and its film, and
+  SYBERVERSE, about 40 MB, with their fonts, cards, tests and CI steps. The duel relay's source (`workers/duel/`) and
+  its workflow are deleted. The deployed Worker `syberlabs-duel` on `syberlabs.io/duel/*` is not removed by this
+  repository: undeploying it on Cloudflare is the owner's step. `src/lacuna/`, kept only to check the game's marks, is
+  deleted too.
+- **The overview page** was merged into the homepage ("Homepage"); `/overview/` redirects to `/`, and every
+  `/overview/#products` link is `/#products`.
+- **`/elan/`** and **`/stack/`** are deleted. The GitHits partnership is said on the homepage and the services page.
+- **The research index** lost its two working-paper cards (Grokking Scaling Theory, TOK): it lists the three reports on
+  this site.
+- **Decoration** left every page (Elan, the Line, the phase field and the Menu's field came back that evening and were cut again on
+  December 7): Elan, the overview's hero clip and its factory, Line and contact canvases, the Menu's
+  attractor field, the product sigils (in product rows, the Menu and the product pages), the 404 page's animated plate,
+  the factory page's emblem and Midjourney illustration, the artwork beside the consultation form, the chromatic
+  wordmark, gradient text on the research pages, and the glow and lift on buttons and badges. The system maps and React
+  went with the last page that mounted one.
+- **"Construct possibility."** left with these cuts. The owner brought it back as the homepage's headline on
+  December 6 ("Studio").
+- The Menu lists Products (SyberWork, Attest, the factory), Research (the index, Driftbench) and Company (services, the
+  founder, email, privacy).
+- Kept: the homepage, the two product pages, `/factory/`, `/services/`, `/consult/`, `/mateo/`, `/privacy/`, the
+  research index and its three reports, the 404 page, `/kit/v2/` and the staff pages.
+
+CI fails if a cut page is in `dist/` again, if a page links one, or if a company page carries a video, React or a
+canvas. Restoring any of it is the owner's decision.
+
+Later that evening Seth asked for another pass ("aggressively remove and target more of the slop text for aggressive
+deletion on all pages"). It cut: the product pages' second paragraph under the intro (`summary`), one of the two
+"Why" paragraphs on each, two of SyberWork's six "How it is built" items (the core and app split, the rule compiler);
+the factory page's note on evolutionary search, its "Metrics for each work item" entry and a repeated GitHits line;
+the services page's repeated privacy sentences and an eyebrow over its own heading; the research index's kicker,
+counter, contents sidebar, section label and provenance section; and the homepage's restatement of the hero above the
+Line.
+
+A third pass the same evening ("MORE DE SLOPPIFICATION NOW") cut: the homepage product rows' intro and technology line
+(each row is the name, category, headline and status; the product page carries the rest); the research index's
+Status, Establishes and Does-not-establish rows and its legend (each card is the claim, date and source; the report
+carries the rest); on the reports, the numbered section labels, the numbers in the contents, the byline under the
+hero, Sybershoke's changelog section ("What revision 2 adds") and the plans sections ("Next steps") of Sybershoke and
+GrokCell Execution. Driftbench keeps its agenda ("Driftbench").
+
+A fourth pass ("ULTRA AGGGRESSIVE DE SLOPPIFICATION PASS ON ALL PAGES 10x more aggressive than all prior passes") cut:
+the product pages' Why and How-it-is-built sections and the Other products block (a product page is the hero, the
+recorded run where there is one, Use, Evidence and Facts); on the factory page the "What the record contains" and
+"SyberWork is built with SyberWork" sections, with each of the six steps down to one or two sentences; the services
+page's "What to put in the first message"; and on the reports everything but results, limits and sources: the
+derivation sections of all three, Sybershoke's method, decision-path model and red-team sections, Driftbench's
+abstract, first task and grader sections (its agenda stays), and GrokCell Execution's contract and durability
+sections. The founder's page and `/privacy/` were left as they are: the first needs Mateo's sign-off ("The
+founder"), the second says what the site does with data.
+
+A fifth pass ("more AGGRESSIVE FULL DE SLOP") rewrote `/privacy/` tighter with every fact kept (what is collected,
+where, for how long, by whom, the cookies and their lifetimes; only the note about the page's own December 1 correction
+left), shortened SyberWork's recorded-run caption, and cut GrokCell Execution's abstract and Sybershoke's "One bug is
+invisible to the combined campaign" finding. The founder's page is still as it was.
+
+A sixth pass, chosen by Seth from a proposed list plus "more aggression": the research index and two of its three
+reports, Sybershoke and GrokCell Execution, were cut (`/research/`, `/research/sybershoke/` and
+`/research/jev-execution/` redirect to `/research/driftbench/`); Driftbench lost its two tables and its planted-defect
+section; and the founder's page lost its Method part and kept two bullets of credit per project, every remaining word
+his approved wording.
+
+A seventh pass ("MORE"), after Seth's own pass that evening (pull request 297, which introduced the agent projects
+and cut Driftbench's agenda): SyberWork's Use section (the Build Thread guide its third button links to says the same)
+and its timing measurements; the Status row in both product pages' Facts (the hero's badge says it); the boilerplate
+after each page's `Reflects` line; the note over Attest's Use steps (the Technology fact says it); the homepage's
+Research list (the header's Research link goes to Driftbench) and the two counts under the recorded run (the product
+page prints the full output); and Driftbench's contents sidebar, series label and related-work line.
 
 ## Wording
 
@@ -153,11 +326,11 @@ the answer is nothing, delete it.
   From November 18 to November 25, 2026 the homepage's headline was the one
   exception: the owner chose "Take no machine at its word." (after the Royal
   Society's motto, "Nullius in verba": take nobody's word for it). It left the
-  site when the homepage became one visual. Since December 2, 2026 the owner's
-  headline "Construct possibility." is the one exception: it is the line under
-  the name on the homepage, the homepage's `<title>` and the line under the
-  wordmark on the overview page. The meta descriptions still say what SyberLabs
-  makes. Do not add any other motto.
+  site when the homepage became one visual. From December 2 to December 5,
+  2026 the owner's headline "Construct possibility." was the one exception; it
+  left with the December 5 cuts and came back on December 6, by the owner's
+  decision, with the line "Build what you imagine." over the homepage's contact
+  part and the Studio page's. Those two lines are the site's exceptions now.
 - Name the actor. SyberWork runs the checks, a person approves, the client
   logs the call. Never use the word "host" in public copy (`scripts/qa.mjs`
   fails the build on it): write SyberWork, the application or the machine.
@@ -191,439 +364,182 @@ Product pages and research pages point a reader at their evidence. A link the re
   the same day. Check with a request that is not signed in to GitHub: a signed-in member sees the page either way,
   which is how these went unseen.
 - The list records which repositories are private. It does not decide which should be: that is the owner's decision.
+  Since December 5, 2026 the only private repository a public page names is attest (RISE and grokcell-execution left
+  with the pages that named them).
+
+## Driftbench
+
+Since December 2, 2026 the site carries a research note on Driftbench at `/research/driftbench/`
+(`research/driftbench/index.html`, `report.css`), by the owner's direction: "start implementing it aggressively now and
+deploy on syberlabs.io prominently as we go". Driftbench turns a disagreement between a project's documentation and
+its program into a task for an AI coding agent, graded by fixed rules on top of Attest's verdict rules. The code is in
+the private repository SyberLabs/attest (`driftbench/`, pull requests 81 and 82). Revision 2, the same day, added the
+task factory and its 24 tasks, by the owner's direction to keep going.
+
+- It is research in progress. From December 5 to 7, 2026 it was the site's one research page; since December 7 it is
+  one item of the computational verification program on `/research/` ("Programs") and keeps its place in the Menu's
+  Research group. It is in `sitemap.xml` with a link preview
+  (`og/driftbench.png`). It is not a product. The founder's page does not
+  mention it: every sentence there comes from his
+  career files ("The founder").
+- Every number on the page comes from a run recorded in the Attest repository: the gate's table (`python -m driftbench
+  selfcheck counter-cli` and `selfcheck --all`), the factory's table (`driftbench/seeds/report.json`), the count of tests
+  and the count of planted defects. The Menu's note repeats the count of tasks. Change a number only from a new run,
+  and change the page's revision and date with it.
+- The page says "No AI agent has attempted a task.", and CI fails if that sentence leaves the page. Take it out on the
+  day an agent's attempt is recorded, and say which agent and what it earned.
+- SyberLabs/attest is private (`PRIVATE_REPOS`), so the page names the pull request as text with the sentence in
+  `PRIVATE_NOTE` and links to nothing under it. When the repository is made public, link the code and the pull request.
+- Since December 5, 2026 the page has no gate table and no factory table, and no section on the planted defects: it
+  states the results in words, and the tables are in the Attest repository's records.
 
 ## Lacuna Institute
 
-Since November 16, 2026 Lacuna Institute is part of SyberLabs: its research institute, beside the four products. Its
-pages are the `lacuna/` directory, published as it is at `/lacuna/`: the Lacuna Atlas (`lacuna/index.html`), one share
-page per Atlas site (`lacuna/sites/<slug>/`) and the Paracas bundles dataset (`lacuna/research/paracas-bundles/`).
-`lacunainstitute.org` and `lacunainstitute.com` are short addresses for the section: one redirect rule in each
-Cloudflare zone sends them to `https://syberlabs.io/lacuna/`, path for path (`src/lacuna/README.md` has the rule), and
-`lacunainstitute.org` stays the institute's email domain. Canonical
-and Open Graph addresses on Lacuna pages are the `syberlabs.io/lacuna/` ones. The share cards and the dataset's
-"How to cite" line keep `lacunainstitute.org`.
-
-- Anything that lists what SyberLabs does (the Menu in `projects/site-data.js`, `llms.txt`, the research index, a demo
-  or a game) includes Lacuna Institute next to the products.
-- The Atlas page and the share pages are generated. Edit `src/lacuna/atlas/sites.js` or `page.tpl.html`, then run
-  `python3 src/lacuna/atlas/build.py` and `python3 src/lacuna/atlas/share.py --pages` (`src/lacuna/atlas/README.md`).
-  The build fails if `lacuna/index.html` is stale. The dataset page is plain HTML, edited by hand.
-- Lacuna pages keep their own look (near-black ground, bone text, ember accent; Cormorant Garamond, Marcellus and IBM
-  Plex Mono, served from `/fonts/lacuna.css`) and their own voice. The Midnight theme, the shared header and footer and the "no slogans" rule stop at
-  `lacuna/`. The banned word in Wording, the ban on third-party scripts and the personal-name guard apply there too.
-  Each Lacuna page links to the homepage with "Part of SyberLabs".
-- Lacuna copy states only what a source shows. Quote sources as written, label speculation as speculation, and make no
-  claim about a living person, a dealer or an auction house beyond what a cited public record states. Scholars are named
-  where their published work, or a quotation they approved, is cited.
-- Lacuna pages publish `contact@lacunainstitute.org`. Every other page keeps the one company inbox.
-- Visitors get no forms (`/privacy/`), so "Get new findings" is an email link. CI fails if a form appears in `lacuna/`.
-- This repository is public. Unpublished Lacuna material (case notes, screening results, drafts, runbooks) stays out of it.
-
-## PSYCHO SYBER
-
-Since November 16, 2026 the site carries a game at `/psycho-syber/` (`psycho-syber/`): a side-scrolling stealth game
-with two forms, changed with Shift. Since November 17 it has six stages: one for each product, one for Lacuna
-Institute, and THE REAL BATTLE, which has no exit. Since November 18 it also has THE ANOMALOUS SYSTEM, a scene
-outside the six that is started from its own button on the title. The Menu, the games hub (`/games/`, which the
-header's `Games` item has linked since December 2), the game's link in the overview page's first screen and one note in
-its Studio part link to it.
-
-- The story is fiction and the page says so under "What is real". It is set in an invented ancient Paracas. State
-  nothing about the Paracas culture or about any Atlas site beyond a quotation from the Lacuna pages. No real person,
-  dealer, auction house, museum or company appears in the game: invented names only.
-- The one exception is the command ship, a hidden scene (`SHIP` in `levels.js`): three hooded figures named Martian
-  Mat (founder), Seth (lead engineer) and Ezel (creative director). They appear by those names only: no surname, no
-  employer, no likeness, nothing else about them. Apart from the founder's page ("The founder"), this is the site's one exception to "do not name individuals",
-  and the name guard in CI still applies. The page says a hidden scene exists and does not say how to reach it.
-- The villain is the Patron: an invented Visitor in gold who owns the Works, the sale and the machine. The machine is
-  the Thousand Eyes. Neither is modelled on a real person, company or product, and neither carries the symbols of a
-  real group or of a conspiracy theory. Keep both that way.
-- Each of the first five stages can be finished without the jaguar's form, and a scripted run named `id:weaver`
-  proves it. A new obstacle for the jaguar ships with the weaver's way round it.
-- THE REAL BATTLE cannot be won: the stage ends at the machine's verdict or when health runs out, and the ending
-  follows. The ending covers the page and changes the tab's title for a few seconds; Enter or Escape skips it, and
-  reduced motion gets the text without the animation. It reads the device's clock and shows it. It sends nothing.
-- The jaguar's side borrows from ancient American traditions (the were-jaguar, the nagual, Tepeyollotl, the Maya
-  night sun, Chavín). "What the jaguar borrows" on the page gives each idea one or two sourced sentences, in our own
-  words, with a link to an encyclopedia, a university page or Smarthistory. Add nothing there without a source, and
-  do not cite a museum, a dealer or an auction house. Stage 2 is MACHU PICCHU; the page says it is far later than Paracas.
-- The fifth stage, THE RECORD, stands for Lacuna Institute. The player reads the record of each lot, finds the gaps
-  and delivers that evidence before a timer runs out. Nothing is taken and no one is fought in that stage.
-- The 21 marks spread over the first five stages are the 21 Atlas sites, each once, and each links to
-  `/lacuna/#<id>`. `ATLAS` in `psycho-syber/game/levels.js` must match `src/lacuna/atlas/sites.js`;
-  `node psycho-syber/test/run.mjs` fails if not. In the last stage each mark found is a dark lens and delays the
-  verdict by one second.
-- THE ANOMALOUS SYSTEM (`ANOMALY` in `levels.js`) is a scene outside the six, like the command ship, and it is
-  on the title from the start. It is set inside the Thousand Eyes, drawn as an operating system, and it does not
-  change `psycho-syber.stage`. Its rules are behind `def.anomaly` in `sim.js`: every change of form leaves a copy
-  (no wait of 8 seconds), a copy corrupts the metal it touches, corruption spreads through metal tiles that touch
-  (a body), corrupt metal takes the cord and the claws, a gate or an eye goes dark when its whole body is corrupt,
-  a cursor deletes copies before it comes for the player, and a scan line cleans what it passes. The six stages
-  must play exactly as before: `node psycho-syber/test/run.mjs` printed the same lines for them before and after
-  the scene was added. Keep it so.
-- The scene has one scripted run, `anomaly`, and CI plays it. It cannot have a `weaver` run, because a copy is
-  left by changing form. THE REAL BATTLE still cannot be won: the scene ends with the machine restoring itself
-  from a copy, and its card shows the share of the metal that was corrupt at the exit.
-- While the scene is on, the HUD's letters split and letters in the scene's name and in the tab's title turn into
-  figures as that share rises. Reduced motion keeps the name and the title as they are, and `endRot()` in `main.js`
-  puts the title back. The site's header, menu and footer are never changed by the game.
-- The scene's operating system is invented and the page says so. `psycho-syber/README.md` records what its
-  structure was drawn from. The page names no outside project: naming one needs its author's agreement and the
-  owner's exception to the invented-names rule above.
-- The rules of play are `psycho-syber/game/sim.js`, which has no DOM. Every stage with an exit has scripted runs in
-  `psycho-syber/test/scripts.mjs` that play it to the exit, and CI runs them. A change to a stage or to the physics
-  ships with a passing run. `psycho-syber/README.md` lists the files and the map characters.
-- The page's copy follows Wording. Lines inside the game (stage intros, hints, messages) are its fiction and its
-  instructions: keep them plain, and the banned word stays banned there too.
-- Every import between the game's modules, and the page's links to `psycho-syber.css` and `game/main.js`, carry one
-  `?v=` token. Give all of them one new token whenever any game file changes: without it a returning browser pairs a
-  new module with an old one it still has cached. `node psycho-syber/test/run.mjs` fails if the tokens differ.
-- On a touch device the game shows a stick and three buttons, and while a stage is on the stage covers the whole
-  screen, the header included. On a phone held upright the stage is drawn sideways along the long edge, by the
-  owner's direction that the picture be as large as the phone allows; Pause has `Play upright`. The title is in
-  the page with the header, and Pause has a button back to it: keep menu, privacy and account access one tap from
-  Pause. A hint that names a key gets its touch wording in
-  `TOUCH_WORDS` in `levels.js`; `node psycho-syber/test/run.mjs` fails if a hint still names a key once it is put for touch.
-- A hint is about the form the player is in. Write it with `by(weaver, jaguar)` in `levels.js`, or as a function of
-  the game where what to do next depends on what has happened. A line must not tell one form to do what only the
-  other can, and `run.mjs` fails if a hint has no line for a form. `psycho-syber/README.md` ("What a second tester
-  said was fun") has the reasons for this bullet and the next two.
-- The double: the form left at a change stands 5 seconds, at most once every 8, and a warden within 240 px with a
-  clear line to it turns to it and neither sees the player nor fires while it stands. The game draws the line from
-  the warden to the double. Stage 1's second segment teaches it (a warden on a beam, a standing stone out of its
-  sight), and it comes before the cord, the glass and the tunnels. Keep the change of form the first thing the game
-  teaches after walking.
-- In the jaguar's look the picture moves and the jaguar's own footing does not: the dark edge on the jaguar, the
-  white edge on the tops near it, and the still area around the player in `post.js`. Draw such marks in black and
-  white only, which the drift of colour cannot tint.
-- THE ANOMALOUS SYSTEM opens with a panel of metal that is corrupted and climbed before the system wakes (`wake` in
-  the def). Do not put a timer or a hunter ahead of the first use of a scene's rule.
-- The game has music, by the owner's direction, and he asked that it be dark, ancient and psychedelic and not
-  joyful: slow, a held ground note with a fifth and no third, a minor pentatonic tune, no major chords and no dance
-  beat. Keep every voice loud enough between 300 Hz and 2 kHz for a phone's speaker; `psycho-syber/README.md` says
-  how to measure it. The page describes the game's sounds and makes no claim about any people's music.
-- The story lines can be spoken by a narrator: an old man's voice, low and slow. `psycho-syber/test/voice.mjs` makes
-  the recordings with ElevenLabs and reads the key from the environment. Never put the key in a file, a commit or a
-  workflow log, and publish recordings only from a paid plan and a voice whose terms allow it. The script also writes
-  the page's paragraph that says the voice is synthetic; `node psycho-syber/test/run.mjs` fails if recordings and that
-  paragraph are not there together, or if a line has changed since it was recorded. Choose the voice by its sound
-  and, if wanted, a regional accent named plainly (Peruvian Spanish, say). Never ask the service for the voice of a
-  people ("Native American", "Incan"): the page makes no claim about any people. `psycho-syber/README.md`
-  ("The narrator") has the rest.
-- The game loads no third-party script, has no form and sends nothing. The only requests it makes are for its own
-  files on this site: its modules and, when there are recordings, the narrator's lines in `psycho-syber/voice/`.
-  Music and effects are synthesised in the browser. Progress, the Atlas marks found, the story pace, the command ship's gift and the best share in THE ANOMALOUS SYSTEM are `localStorage` keys that
-  begin `psycho-syber.`. `psycho-syber/test/` and `psycho-syber/README.md` are not published.
-
-## PSYCHO SYBER: ARENA
-
-Since November 19, 2026 the site carries a second game at `/psycho-syber/arena/` (`psycho-syber/arena/`): a
-first-person arena in 3D with the same two forms, Psycho and Syber, changed with Q. It has three modes: Waves, for one
-player, the Duel, for two players in two browsers, and the Brawl, for two to six. The owner chose its name, its place
-under `/psycho-syber/` and its first two modes on that day, and asked for the third on December 2, 2026 ("users can
-create a session and send links to their friends to join the same lobby and play against each other"). "The game" on the game's page links to it. The header, the Menu, the homepage, the
-overview page and that game's title do not: one more button on the title pushes its words off a phone's screen.
-
-- It is a separate game. PSYCHO SYBER's rules about stages, scripted runs, the Atlas marks, music and the narrator do
-  not apply to it. What the two share: invented names only, Wording for the page's copy, plain lines inside the game,
-  the banned word, no form, and no script, stylesheet or font from another origin.
-- The forms are Psycho and Syber and the merged form is Psycho Syber. Use no other spelling of the game's name or of
-  a form's name anywhere in `psycho-syber/arena/` or `workers/duel/`: `node psycho-syber/test/arena.mjs` runs CI's
-  name guard on both.
-- An earlier build, made outside this repository, had a story mode and a codex of research theses. The owner left
-  both off the site: its copy states facts a reader can check. Do not add either without the owner's direction.
-- The files are `index.html`, `arena.css`, `game.js` (one classic script) and `vendor/three.min.js`, which is
-  three.js r160 as npm publishes it, with its licence beside it. The test checks the library's hash: replace the
-  file whole or not at all. Write the page's links without a `?v=` token: `scripts/stamp.mjs` stamps
-  all of them, where on the first game's page it stamps only the links to the site's shared files.
-- The Duel and the Brawl go through a relay of ours, `workers/duel/`: a Cloudflare Worker named `syberlabs-duel` on the
-  route `syberlabs.io/duel/*`, with one Durable Object per room (a duel or a brawl). Each browser opens one WebSocket to it; the two browsers
-  never connect to each other. This is the second design. The first (November 19) was a direct WebRTC link with no
-  server, opened by an invite link and a reply link; on November 20 the owner found that his network refused it and
-  asked for a design that plays on any network. Do not bring back a direct link, a STUN or TURN server, or a
-  third-party broker without the owner's direction.
-- The game talks to syberlabs.io only. The script builds the relay's address from the page's own origin and names no
-  other; `window.__arenaRelay` is read only on a page served from `localhost` or `127.0.0.1`, for the browser test.
-  The relay is not part of the Pages project: `dist/` holds none of it, and a preview copy of the site has no duel.
-- The game contacts nothing until the visitor presses `Start a duel`, `Open a lobby` or `Join`, and the page says it
-  in those words (Cloudflare's script, above, reports the page view like on any page). Opening a duel's link
-  (`#j=CODE`) or a brawl's (`#b=CODE`) only shows its code. Keep it so.
-- The relay keeps what decides a duel: the countdown, both players' health, the rounds and the score. Each browser
-  still reports its own hits; the relay counts them only in a live round and caps one hit and one second of hits
-  (`LIMITS` in `workers/duel/room.js`). It does not check aim, and the page says so. Do not move a decision about
-  health, a round or the score back into the browser.
-- The Brawl is a room with six seats and a lobby (`workers/duel/brawl.js`; the game's block "brawl: two to six
-  players"). Every player joins with one code or link, any of them starts a match once two are in, and a player who
-  joins while a match is on enters it. The relay keeps the clock, each player's health, form and knockouts, who is in
-  play, and the list of blocks broken in the match, which it sends to a player who joins late. A knockout scores for
-  the player whose hit took the other's health to zero; the first to eight wins, or the most after six minutes, and
-  a shared first place is a tie. The page states each of these numbers and `arena.mjs` fails if the page, the game
-  and the relay disagree on them.
-- In a brawl forms are locked, as in a duel: the relay gives each seat a form, and a knocked-out player comes back
-  three seconds later in the other. Do not let a player change form in a brawl without the owner's direction: a
-  change of form damages everyone within reach with no aim, and it has not been tuned against players
-  (`psycho-syber/README.md`, "The brawl", has this and the other decisions).
-- A brawl has no names and no chat: players are Player 1 to Player 6, in the order they joined, and the page says so.
-  Do not add a name field, a chat or any other text one visitor types for another to read.
-- The relay stores nothing and writes no log: no `console`, no storage, no database, no observability in its
-  config. It takes requests only with the site's origin (`ORIGINS` in its `wrangler.toml`), and counts new duels
-  and joins per network address for a minute with Cloudflare's rate limiter. "What is sent" and "What is sent in a brawl" on the page and "Game
-  duels and brawls" on `/privacy/` say all of this. A change to what is sent, kept or counted changes the relay, the page and
-  `/privacy/` in the same commit; `arena.mjs` fails if the three disagree on the points it can read.
-- A room's code is six characters from 32 that leave out I, O, 0 and 1. A duel waits ten minutes for its second
-  player, a brawl's lobby is closed after ten minutes with no match on, and any room lives 45 minutes at most. A
-  dropped connection keeps its seat for twelve seconds, and the page takes it back with the token its welcome
-  carried. After that a duel ends, and a brawl frees the seat and goes on; with one player left its match stops and
-  the lobby stays open.
-- A duel does not pause, because one browser cannot stop the other's game. In a duel the panel says the duel goes on,
-  that the player stands still and can be hit, and that the next round closes it. Never show "Paused." over a duel.
-  A brawl is the same, in its own words.
-- Waves sends nothing. The best score and the aim speed are `localStorage` keys that begin `psycho-syber.arena.`.
-- While a game is on, the stage covers the whole screen, the header included (`run` on `#ar-stage`). Pause and the
-  end panels have `Leave the game`, which brings the page back: keep menu, privacy and account access one tap
-  from Pause.
-- The page says what has not been tested. Keep those lines true: when people have played a duel or a brawl through
-  the relay on Cloudflare, on a phone or in another browser, change the line that says they have not.
-- On December 2, 2026 the relay had never been published: every run of the Duel relay workflow had failed, the last
-  two because the Cloudflare token could not edit Workers scripts, and `syberlabs.io/duel/new` returned the site's
-  404 page. Neither the Duel nor the Brawl starts on the live site until a run of that workflow succeeds
-  (`workers/duel/README.md`, "Deploying"). Remove this bullet when one has.
-- CI runs `node psycho-syber/test/arena.mjs` (the page holds every element the script looks up; the rules above;
-  the game and the relay agree on version, codes, refusals and the brawl's numbers), `node --test
-  workers/duel/room.test.mjs` and `node --test workers/duel/brawl.test.mjs` (the rules of a duel and of a brawl, with
-  a clock the test moves), and bundles the relay. `psycho-syber/test/arena-browser.mjs` plays a wave at a desktop and
-  a phone width, and a brawl and a duel through the real Worker under `wrangler dev`; CI has no browser, so run it
-  by hand after a change to `game.js` or `workers/duel/` and put what it printed in the pull request.
-- The relay is deployed by `.github/workflows/duel-relay.yml`, not by the Pages workflow, so a relay that cannot
-  deploy never holds back the site. `workers/duel/README.md` has the messages, the limits and how to deploy.
-- The page's first section names the four products and Lacuna Institute. With reduced motion the picture behind the
-  title holds still.
+From November 16 to December 4, 2026 Lacuna Institute was SyberLabs' research institute and its pages were published at
+`/lacuna/`. They were cut on December 4 ("December 4 cuts"); `/lacuna/` and `/lacuna/*` redirect to the homepage, and
+git history keeps the pages and, since December 5, their sources (`src/lacuna/`). The Cloudflare rules that send
+`lacunainstitute.org` and `lacunainstitute.com` to `/lacuna/` are unchanged. CI fails if `dist/lacuna` exists or any
+page links `/lacuna/`. Publishing Lacuna again is the owner's decision. This repository is public: unpublished Lacuna
+material stays out of it.
 
 ## Homepage
 
-Since November 25, 2026 the homepage is one small visual, by the owner's direction: "minimize the SyberLabs.io page to
-be a single small visual". Its markup is `src/home/page.js`, its script `src/home/main.js` and its styles
-`src/home/home.css`. Since November 26 a press on the visual opens it full screen ("Elan, full screen" below).
+Since December 5, 2026 the homepage is the company's front page (`src/home/page.js`, `src/home/home.css`), by Seth's direction to de-slop the site ("December 5 cuts"). The same evening Mateo said it looked
+"way too plain", and Seth chose visuals that show the product over the old decoration. It has the shared header and
+footer and, in this order:
 
-Since December 1, 2026 the page also says whose it is, what SyberLabs makes and what to do next. Until then its name
-was out of sight and its one link was the word Menu at 13px: a first visitor saw a cloud of dots, and the site's one
-conversion action was behind Menu and a choice among its 18 links. An audit of the site on that day found this to be
-its most serious fault, since the homepage is the address people are given. The visual stays; three things stand
-under it.
+- The hero (`.home-hero`), since December 7, 2026 by the owner's direction ("the blue text with the full size visual
+  was the best it's been"): the gyre full bleed behind the heading, as on the November 15 homepage. The heading is the
+  SyberLabs wordmark in chromatic blue (`.home-hero__brand`, as wide as the screen allows) over the line "Construct
+  possibility.", and nothing else but three small links at the hero's foot, Products, Studio and Research
+  (`.home-triad` in `.home-hero__foot`, after November 15's Factory, Studio and Liminal). The owner asked for "the most
+  premium approach" ("Too much text here"), so the description line and the hero's own `Book a consultation` came out
+  the same day: the header carries `Book a consultation` on every screen, and the products say what SyberLabs makes.
+  Do not add copy or buttons to the hero. The hero is a little shorter than the screen on a laptop; on a phone (600px
+  and narrower) it is a banner over about two thirds of the screen, so the Products part shows below it (the owner's
+  direction of December 7: "the banner is at the top of screen"). The page loads the still (`hero/gyre.jpg`, about 150 KB, or
+  `hero/gyre-mobile.jpg` on a phone, a 3:4 cut of the portrait clip); `src/home/hero.js` lays the looping clip
+  (`hero/gyre.mp4`, about 1.5 MB, or `hero/gyre-mobile.mp4`, about 1.1 MB) over it, and only when the visitor allows motion and has no data saver on. The clip pauses off screen and in a
+  hidden tab; on any error or blocked autoplay the still stays. The wordmark's colour and its one sheen are the
+  owner's exception to "Do not colour a phrase in a title". CI checks the hero, keeps each clip under 2 MB and fails
+  if the clip is used on any other page. From December 6 to 7 the heading was "Construct possibility." alone; until
+  December 6 it was Seth's mission line ("Give everyone the power to build what they imagine."), with an orange button.
+- Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
+  (`projectRow` in `projects/project-template.js`): name, category and headline. The status badges ("Work in
+  progress", "Private source · early") are on the product pages, not on the first screen, by the owner's direction
+  of December 6.
+- How SyberWork handles a change (`#how`): the five steps (Propose, Check, Review, Approve, Publish) as a numbered
+  list in the factory page's words, and a link to `/factory/`. Until December 7, 2026 this was the Line, an animated
+  illustration with an `Approve` button; the list is what it showed without JavaScript.
+- Test results (`#proof`): SyberWork's recorded run drawn as two flows, one per proposed change (what the
+  model claimed, what SyberWork's checks found, accepted or rejected), read from `run` in `projects/site-data.js` so
+  the picture and the product page cannot disagree; then Attest's outdated text from Kane CLI Hack Day (what the docs
+  said, what the product shows) and its five marks, every word from Attest's intro and evidence rows; then the GitHits
+  design partnership (`#partners`) in one line. Its limits (a local API fixture, live impact unmeasured) are on the
+  services page, not the homepage, since December 6.
+- Programs (`#programs`): the five programs ("Programs"), each its name, linking to its row on `/research/`, and its
+  line, from `programs` in `projects/programs.js`. Text only. Until December 7, 2026 this part was Agent projects
+  (Syber, Bus and Botforce); they are internal and no longer named ("Programs").
+- Studio (`#studio`): one line and the three Studio cards (`studioCard`, from `studio` in `projects/site-data.js`),
+  linking Games, Fishtanks, Satisfactions and `/studio/` ("Studio").
+- Contact (`#contact`): the heading "Build what you imagine.", the line "We'll help you ship it.", `Book a
+  consultation` as a line button and the company inbox.
 
-- The visual is Elan (`src/visuals/elan.js`): loose dots dock one by one into a branching figure in which each finished
-  strand forks into two; the figure lights, lets go and builds again in the next of four forms. It is drawn small,
-  in a square of at most 460px and at most 44% of the screen's height (34% on a screen 480px wide or less, 25% on a
-  screen under 480px tall), at one scale (`fill: 0.62`, `zoom: false`), so the drifting dots stay inside the canvas, nothing is cut at an edge and the
-  words under it stay on the first screen. With reduced motion the finished figure is drawn still. The canvas is a
-  link (`.home-view`) to `/elan/`, so a press opens the full view; `press: false` keeps the visual from also
-  answering it.
-- The canvas is drawn at up to three pixels for each CSS pixel and never fewer than two (`maxDpr`, `minDpr`). Elan
-  lowers that only when drawing takes over 10ms or frames come more than 40ms apart, and it draws the canvas again in
-  the same frame whenever it resizes it. Before November 26 a browser running at 30 frames a second was taken for a
-  slow device and each change left one cleared frame, which the owner saw as flicker on a phone. Keep both rules.
-- Under the visual, in this order: the name, "SyberLabs", as the page's `<h1>` in the site's title face at a smaller
-  size; the line "Construct possibility." ("Wording"), which is also the `<title>` and the line on the overview page;
-  and two links, `Book a consultation` (`workWithUs` in `projects/site-data.js`, the page's one solid button) and
-  `See what we make`, which goes to `/overview/`. On a phone the two links stack at one width.
-- Under the two links, since December 2, one sentence and one text link ("The founder" above): "Founded by Mateo
-  Robles, who is open to full-time roles in the Bay Area." and `Interview Mateo`, which goes to `/mateo/`. On a wide
-  screen they share a row. On a screen 480px wide or less the sentence is "Founded by Mateo Robles." and the link
-  stands under it. The link has a 44px target at every size.
-- Menu is under them: the same `<details class="sy-menu">` and site map every other page has in its header (`menu()`
-  in `projects/project-template.js`), drawn here as the word alone. It opens and closes without JavaScript. It is how
-  a visitor reaches each product, the research, privacy and the account route, so keep it at every width.
-- All of it fits one screen without scrolling at 1440 by 900, 1280 by 720, 390 by 664, 320 by 568 and 844 by 390.
-  Check those sizes after a change to the page, and keep the name, the line, both links and the founder's link on
-  the first screen.
-- The page has no header and no footer, and it says each thing once. Do not add another line, another link, a
-  product list or a second visual: the overview page carries those. Do not take the name, the line, either link or
-  the founder's sentence and link away: `scripts/qa.mjs` fails the build if one is missing from the markup above
-  Menu.
-- When scripts are off nothing draws the visual, so it is left out and the words stand alone.
-- Elan is on the homepage and on `/elan/` only. The overview page does not draw it, and CI fails if it returns there.
+Rules:
 
-### Elan, full screen
+- Each product is described by its own data; do not restate a product in the page's own words beyond the opening
+  paragraph. Add a product to the page by adding it to `projects` in `projects/site-data.js`.
+- Every picture below the hero shows the product or what it found. The gyre is the page's one piece of art; do not add
+  another image, canvas, clip or motto. Three colours:
+  blue is the model and its checks, green what passed, was approved or is published, orange what was stopped or
+  returned; the run's flows and Attest's figure use them.
+- `scripts/qa.mjs` fails the build if the heading (the wordmark and "Construct possibility."), the links to both products, `Book a consultation`, the founder's
+  name or the link to his page is missing outside the Menu. CI also requires the header, the five steps, the run's flows,
+  Attest's figure, `#products`, `#partners`, `#contact` and a link to each program's row on `/research/`.
 
-`/elan/` (`elan/index.html`, `src/elan/main.js`, `src/elan/elan.css`) is Elan over the whole screen. The owner asked
-for it on November 26, 2026: the small canvas suits the homepage, and the full-size view "had a different effect".
-That effect is the view's own motion, which the homepage leaves out: it starts close on the seed and draws back as
-the figure grows (`zoom`, on unless `zoom: false`).
+The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
+each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.
 
-- The page is the canvas and a way back, and nothing else: no header, footer, Menu or copy. Its name, "Elan", is an
-  `<h1>` out of sight, shown when scripts are off.
-- A press on the figure lets it go and starts the next form. The close mark in the corner and Esc go to the
-  homepage. The mark has a 44px target and stays clear of a phone's notch (`env(safe-area-inset-*)`).
-- It is a page, and not the browser's fullscreen mode: a page has an address, and that mode has not been offered
-  for page elements by Safari on an iPhone.
-- It is reached from the homepage's visual. The Menu does not list it: the Menu is the directory of what SyberLabs
-  makes. It is in `sitemap.xml`.
-- CI requires the canvas and the way back on the page and fails if a header, a footer or React appears there.
+From November 25 to December 5, 2026 the homepage was a threshold: Elan (a canvas of dots that built a branching
+figure), the name, "Construct possibility." and the word Enter, leading to an overview page at `/overview/` with a hero
+clip, a factory canvas, the Line and the product rows. Git history keeps both; restoring either is the owner's decision.
 
-## Satisfactions
+## Programs
 
-Since December 1, 2026 the site carries Satisfactions at `/satisfactions/` (`satisfactions/index.html`), by the owner's
-direction: fifteen tactile scenes with synthesised sound, in three rounds, with a tray index and Watch mode. It is one
-standalone file with no external assets and no requests, published byte for byte as it was handed over
-(`scripts/assemble-dist.sh` copies it; `stamp.mjs` finds no local link in it to change). It fills the screen and
-carries no header, footer or Menu of the site. Edit the piece at its source and replace the file whole. The Menu lists
-it under Company, after PSYCHO SYBER, and it is in `sitemap.xml`. CI requires the page and the Menu's link to it.
+Since December 7, 2026 `/research/` is the Programs page, by the owner's direction: SyberLabs' five areas of research
+and product work, as research and product focuses ("What about adding these 5 to the site as research and product
+focuses?"). The reason, kept here so the next agent does not cut the page by the company-page test: the programs are
+why one lab makes both SyberWork and Studio, and a buyer trusts a lab more when its research agenda is in view. The
+page replaced the redirect from `/research/` to Driftbench, and the header's Research link goes to it.
 
-## SYBER TYCOON
+- The five, in this order (what a visitor can open first): autonomous software manufacturing, computational
+  verification, creative computational media, artificial life and adaptive computation, human-computer symbiosis.
+  `programs` in `projects/programs.js` holds each one's name, line, picture and items; `renderPrograms` writes the page
+  into `research/index.html` (the `<!-- programs:body -->` marker) at build time (`scripts/prerender.mjs`, and
+  `vite.config.js` in `pnpm dev`), and `homePrograms` writes the homepage's Programs part. `research/research.css`
+  styles the page.
+- Each program lists only what a signed-out visitor can open, each with a link and one line: the site's own pages,
+  rise.syberlabs.io and public repositories (OSAHR_Cell and dynamic-circulator were checked public on December 7,
+  2026). Internal work is not named anywhere on the public site, by the owner's direction of December 7 ("cut the
+  names out of the repos some are internal like mastermind and process compiler"): the first version of the page
+  listed internal names under each program, and they came off the same day. CI fails if a public page names one of
+  the internal projects in its list. Do not name FLYSPACE or OmniOS here ("FLYSPACE sunset"). Each item's line is a
+  fact from that item's own page, repository README or the site's data.
+- Each program's picture is a still of SyberLabs' own work in that program, in `research/img/`: the Line (from the
+  homepage before December 7), SyberWork's recorded run with Attest's findings, Turritopsis, Elan (from its full-screen
+  page before December 5) and RISE. They are images, not canvases, and each has alt text that says what it shows. No
+  generated or stock picture goes on this page.
+- The two program lines that state a mission (creative media and symbiosis) are the owner's wording, kept short; the
+  rest of the page follows Wording.
 
-Since December 1, 2026 the site carries SYBER TYCOON at `/tycoon/` (`tycoon/index.html`), by the owner's direction: an
-isometric tycoon game about running an AI lab, with machine elves, an agent swarm and a cat named Boi. Like
-Satisfactions it is one standalone file with no outside requests, published as it is (`scripts/assemble-dist.sh` copies
-`tycoon/`), and it fills the screen with no header, footer or Menu of the site. Its two typefaces, Silkscreen and
-Chakra Petch (SIL Open Font License 1.1), are embedded in the file as data URLs, so it asks no other site for a font.
-Progress is saved in `localStorage` on the device; the game sends nothing. Edit the game at its source and replace the
-file whole.
+## Studio
 
-- The game's copy names no real person: the player is "you". It falls under the site's name guard like every page.
-- Its orientation film is at `/tycoon/orientation/` (`tycoon/orientation/`): a page with the shared header and footer,
-  the film (`syber-tycoon-orientation.mp4`, 720 by 1280, about 16 MB, under Cloudflare Pages' 25 MiB limit per file) and
-  its poster. The page says the film predates the bunker, the Biohacker Lab and the notice cabinet; keep that line true
-  when the film is remade.
-- The game's start screen links to the film only when it is served from syberlabs.io or localhost, so a copy elsewhere
-  shows no dead link.
-- The Menu lists the game under Company, after Satisfactions, and both pages are in `sitemap.xml`. CI requires the
-  game, the film page, the film, its poster, the Menu's link to the game and the game's link to the film.
+Since December 6, 2026 the site has a second part, Studio, by the owner's direction: the games, Fishtanks and
+Satisfactions came back ("i want to bring games back and fishtanks and satisfactions... the website should be a place
+where not everything has to be on the home page necessarily but a place where we can try to bring the many sides of
+syberlabs to the people"). The reason, kept here so the next agent does not cut them again by the company-page test:
+they are the landing pages for SyberLabs' social media. Someone who follows a clip of a satisfying scene or a game must
+land on that piece and be playing at once; the company homepage is a dead end for them. The company pages are judged
+by "does a client, partner or hiring manager need it?"; Studio pages are judged by whether they are finished, premium
+work that someone would share.
 
-## Games hub
-
-Since December 2, 2026 `/games/` (`games/index.html`, `games/games.css`, `games/img/`) is the one page that lists every
-SyberLabs game, by the owner's direction ("introduce this syberlabs.io/games as the canon hub"). It is called Escaped
-Specimens: the games are experiments that got out of the lab, catalogued like specimens. The owner chose that direction
-from four on December 2, asked for the games' plain titles on its cards, and asked that it take the look of the SyberZoo
-Parade. The header's `Games` item and the Menu (under Company, before PSYCHO SYBER) link here, and `/game` redirects here.
-
-- Its look is its own and lives in `games/games.css`: the SyberZoo night (`#0b1220` ground, `#111a2b` and `#172238`
-  panels, `#24324d` lines), drum-major brass `#f1b75b` for actions and counts, signal blue `#84d6ff` for labels, IBM
-  Plex Mono for labels and the visitor's system fonts for text. Two display faces, by the owner's direction on December
-  2 ("only syberzoo at bottom and top pixelated and in between high fidelity"): Silkscreen, the pixel face, only at the
-  top (the recording's labels and the pause button) and the bottom (the SyberZoo panel and the curator's count), and
-  IM Fell English, an inked serif from the Escaped Specimens direction, for the title and everything between. All
-  three faces are served from `/fonts/v1/`. The page does not link `/syberlabs.css` and has no shared header, footer or Menu. Its top link,
-  "Part of SyberLabs", goes to the homepage, and its footer links the homepage, the overview page and `/privacy/`.
-- Its voice is playful, by the owner's direction ("a somewhat independent more humorous offshoot of syberlabs"), so,
-  as at Lacuna, the "no slogans" rule stops at `games/`. Every count, status, genre and platform it states is still a
-  fact: three games play on the site now and five are in development. When a game goes live, move its card from In
-  quarantine to At large with a link, and change the counts in the header line, the squares under it and both section
-  headings. The banned word, the name guard, the ban on third-party requests, no forms and no em dashes apply here.
-- At large lists the games published on this site, each with a link. In quarantine lists games in development, with
-  no link: their builds are in the private repository SyberLabs/games, and nothing here says when one will open.
-- The top of the page plays Stampede, the SyberZoo Parade's opening, by the owner's direction on December 2 ("i dont
-  want a still as banner i wanted the full sequence"). It is one 29.5-second loop recorded from the Parade frame by
-  frame under a stepped clock (`tools/parade/record.py` in SyberLabs/games): `games/media/stampede-v1.mp4` (1600 by
-  640) and, for screens 640px wide and narrower, `stampede-square-v2.mp4` (1080 by 1080), for which the Parade lays the
-  scene out again. The square cut is recorded on a 640px stage and scaled down: the Parade draws its cast at a fixed
-  size, and the first cut, on a 480px stage, piled the herd onto the title on a phone (the owner, December 2: "the
-  density of the dinosaurs is a bit too high"). Both cuts have the same 24 dinosaurs. Each is H.264 at CRF 30, about
-  3 MB; the posters are `games/img/stampede.webp` and `stampede-square-v2.webp`. `games/games.js` adds the clip over the poster only when motion is allowed and the visitor
-  has not asked to save data, plays it only while it is on screen, and has a pause button in its corner. The clip carries no caption and
-  no browser buttons over it, by the owner's direction on December 2 ("remove this caption and just make it clean"). Without it, with reduced
-  motion and before the clip plays, the poster shows the finished title. When the Parade's opening changes, record it
-  again and give the files a new version in their names.
-- The pictures in `games/img/` are stills captured from each game's own build (Astrogunner's is its own sprites on one of
-  its backdrops). Replace a still when a game's look changes. `og/games.png` is the Parade still cut to 1200 by 630.
-- CI requires the page, its stylesheet and script, the poster and both cuts, the Silkscreen and IM Fell files and the
-  Menu's link to it.
-
-### SyberZoo Parade
-
-From December 2, 2026 the site carried SyberZoo Parade at `/parade/`: a choreography sandbox in which the SyberZoo
-creatures and thirty dinosaur species, grown in the browser by the SyberZoo engine, march in routines edited beat by
-beat, opening on the SyberLabs title sequence Stampede. The same day the owner chose to keep it as an internal tool
-("keep it as an internal tool maybe remove the parade endpoint"). It is no longer published: the built file is in
-SyberLabs/games under `tools/parade/`, built from the SyberZoo sources outside this repository. `/parade`, `/parade/`
-and `/parade/*` redirect to `/games/`, which shows two stills of it. Do not publish it again without the owner's
-direction; CI fails if `dist/parade` exists.
-
-## Overview page
-
-`/overview/` (`src/overview/page.js`, `src/overview/main.js`, `src/overview/overview.css`) is the homepage as it was
-at commit `ff2ae68` (November 18, 2026, before the AI-lab redesign), restored on November 25 by the owner's direction
-with two changes: the Line stands in a card in Factory, and Elan's product marks are gone (a product row is marked by
-its number). `Products` in the header, the breadcrumb on product pages and every link that used to point at
-`/#products` or `/#partners` point here. It has a first screen and four parts:
-
-- First screen: the Gyre clip (`src/overview/media.js`; the clips are in `media/demos/`) under the SyberLabs wordmark
-  in chromatic blue, the line "Construct possibility.", three rows naming Factory, Studio and Lacuna, and the link
-  to the games (`PSYCHO SYBER`, `Play the game`), which opens the games hub at `/games/`. It has no buttons.
-- Factory (`#factory`): a full-height canvas, a machine that copies a strand piece by piece
-  (`src/visuals/factory.js`), then a block (`#products`) with the Line's card, SyberWork and Attest, SyberWork's
-  recorded run as a table read from `run` in `projects/site-data.js`, and the GitHits design partnership
-  (`#partners`).
-- Studio (`#studio`): RISE and FLYSPACE, the four pieces that move to sound, and the game.
-- Lacuna (`#lacuna`): a full-height globe (`src/visuals/atlas.js`) that marks the Atlas's sites, names each in turn
-  and can be turned by dragging it or with the arrow keys (`src/overview/globe.js`), then Lacuna Institute's two
-  works. Its data (`src/visuals/atlas-data.js`) is generated from the Atlas's site list by
-  `node scripts/lacuna-home.mjs`; the build fails when it is stale.
-- Contact (`#contact`): the field in which the letters of SyberLabs appear (`src/visuals/phase.js`), one sentence and
-  `Book a consultation`, and beside them the owner's artwork (`media/home/contact.jpg`, restored December 2, 2026).
-  From 900px wide the copy sits on the left and the artwork on the right; narrower, the artwork follows the links.
-  Nothing is drawn over the artwork.
-
-The Line (`src/visuals/line.js` draws it, `src/visuals/line-sim.js` holds its rules, `src/overview/line.js` joins it
-to the words and the button). A model, drawn as a small network, proposes changes. Each goes down a line of stations:
-Propose, Check, Review, Approve. A change that reaches Approve waits there until the visitor presses `Approve`; only
-then does it turn onto the published line. When three changes are waiting the line stops and the model stops
-proposing. The network is computed: every frame runs a forward pass through fixed weights, two of its inputs are the
-pointer's position, pointing at a unit shows its activation, and a press on the network sends a signal down from the
-input unit nearest the press. A published change keeps its id on the published line.
-
-Rules for the overview page:
-
-- The Line's card holds the picture, its station names, `Approve`, one line of state, the key to its colours and the
-  sentence that says it is an illustration. The owner asked for the visual alone: no headline and no action go in
-  the card.
-- Three colours in the Line, and the key under it says them. Blue is the model and its checks. Green
-  (`--sy-success`) is what passed, was approved or is published: the tick on a change, the Approve dock, the
-  `Approve` button and the marks on the published line. Orange is what was stopped or returned. The owner asked for
-  the green button on November 25; before that Approve was orange. The recorded run's Accepted and Rejected marks
-  and the machine's Approve label follow the same coding. `Book a consultation` stays the page's one solid button,
-  in orange.
-- The Line is an illustration, and the card says so. Its changes are invented; the first two follow the recorded
-  run. No timer publishes a change: only the visitor's `Approve` moves one past Approve, and
-  `node --test src/visuals/line-sim.test.mjs` checks it. Do not add an automatic approval, and do not present the
-  Line's counts as figures about SyberWork.
-- Keep the network computed. Do not replace the forward pass with a drawn animation.
-- With reduced motion the Line and the globe are drawn still and their controls still work, and the hero keeps its
-  poster. Without JavaScript the five steps read as a numbered list (`@media (scripting: none)` in `overview.css`).
-- Each product is described once, by its `headline` in `projects/site-data.js`. The workflow keeps RISE Plus off this
-  page and off the homepage.
-- One piece runs at a time, and only after a press (or a mouse resting on a tile). Nothing on the page plays sound
-  or loads a piece by itself. The pieces in `media/home/pieces/` are copies of the audio-reactive pieces with their
-  own controls hidden; they are marked `noindex`.
-- The game's link stays in the first screen at every width: the owner asked that nobody miss it.
-
-Earlier directions that changed. They are listed so they can be restored on request:
-
-- From November 5 to December 2, 2026 the site named nobody: the pull request that rebuilt it as a company site
-  removed the `/mateo/` hiring page, and CI failed on the founder's name anywhere. Before November 5 the site was
-  led by that hiring page, with a résumé, a narrated film and `Interview Mateo` in the header. "The founder" has
-  what stands now: his name, one page and the company site around it.
-- From November 25 to December 1, 2026 the homepage was Elan and the word Menu and nothing else (last at commit
-  `ce74853`): no name in sight, no line and no action. Reverting the pull request that added them restores it.
-- From November 18 to November 25, 2026 the homepage read as an AI lab's (last at commit `38f5ed2`,
-  `src/home/parts/`): the headline "Take no machine at its word." with the Line beside it in the first screen, the
-  recorded run with its output and `Replay the run`, the four products in one part with `Evidence` under each row,
-  a Research part listing three reports beside a smaller globe, and a light that followed the pointer. Of these the
-  Line is on the overview page; the rest left the site.
-- Each product row carried a mark, one form of Elan's branching rule (`sigil` in `src/visuals/elan.js`, removed).
-- The overview page's hero carried no paragraph (November 15).
-- The page had a part named Liminal, with two full-height visuals (Resonance and Emergence). Resonance is the ground
-  of the contact part. Emergence is Elan, now the homepage's visual.
-- The first piece started by itself when the row scrolled into view. A piece now waits for a press.
-- The headline was once "High fidelity systems", which the owner found good but vague.
-
-CI requires `data-visual="elan"` on the homepage and fails if a header, a footer or `class="home-hero"` appears there.
-Its quality sweep (`scripts/qa.mjs`) fails if the homepage's name, line, `Book a consultation` or link to the overview
-page is missing.
-On the overview page it requires `class="home-hero"`, `data-visual="line"`, `id="products"`, `id="partners"`,
-`id="contact"` and `id="lacuna"`, and fails if Elan appears. It fails the build if the founder's own address, profiles or site appear outside `/mateo/`, so neither page's
-media may link to personal sites. It also fails if either page loads React, and it runs the Line's rules
-(`src/visuals/line-sim.test.mjs`).
+- Structure: the header is Products, Studio, Research, Founder (Services moved to the Menu and the footer). `/studio/`
+  (`studio/index.html`, `studio/studio.css`, with the shared header and footer) is the index: the three cards and
+  "Build what you imagine." The homepage carries the same cards in its Studio strip. The Menu has a Studio group.
+  `studio` in `projects/site-data.js` is the list; the cards on `/studio/` are written out in its markup, so change
+  both together. Card pictures are in `studio/`.
+- The wings, each at its own address, each keeping its own look: `/games/` (Escaped Specimens, the games hub) with
+  `/psycho-syber/`, `/psycho-syber/arena/`, `/tycoon/` and `/syberverse/`; `/fishtanks/` with Elan, Turritopsis,
+  Strata and The Generative Principle; `/satisfactions/`. They were restored from git history: the games from the
+  commit before the December 5 cuts (`366deff`, which already had FLYSPACE out of PSYCHO SYBER and no links to
+  Lacuna), Fishtanks and Satisfactions from `71c85da`. Links to pages cut on December 4 and 5 were pointed at their
+  current homes (the homepage, rise.syberlabs.io). The duel relay's source (`workers/duel/`) and its workflow came
+  back with ARENA, and `/privacy/` again says what a duel sends ("Game duels") and what Studio pages keep on the
+  device ("Studio pages").
+- Rules: Studio pages may carry canvases, video and sound, and are exempt from the company pages' decoration checks
+  in CI. They keep the site's privacy rule: no font, script or stylesheet from another origin. Keep each page's link
+  preview (`og:image`) working: these pages are shared more than any other. Keep the weight on the page that uses it
+  (Fishtanks' film loads only on `/fishtanks/`); the homepage loads only the three card pictures, lazily.
+- Studio pages do not carry `Book a consultation` or product pitches in their own design; the shared header (where a
+  page has it) is the only bridge back.
+- ARENA: the Brawl (December 2, 2026, by the owner's request: "users can create a session and send links to their
+  friends to join the same lobby and play against each other"). Two to six players join one code or link (`#b=CODE`)
+  and fight all against all through the Duel's relay (`workers/duel/brawl.js`; one Durable Object class serves both
+  kinds of room). The game contacts nothing until `Open a lobby` or `Join` is pressed. A brawl sends what a duel
+  sends (position, shots, reported hits, broken blocks) to every other player in the lobby; the relay keeps, in
+  memory and only while the lobby is open, the clock, each player's health, form and knockouts, and the blocks
+  broken in the match, which it sends to a player who joins late, and it stores and logs nothing. A player who joins
+  while a match is on enters it. Forms are locked: the relay gives each seat a form and a knocked-out player comes
+  back in the other; do not let a player change form in a brawl without the owner's direction. No names and no chat:
+  players are Player 1 to Player 6; do not add a name field, a chat or any text one visitor types for another. A
+  change to what a brawl sends or keeps changes the relay, the game page ("What is sent in a brawl") and `/privacy/`
+  ("Game duels and brawls") together. The relay has been live since December 3, 2026, and
+  `.github/workflows/duel-relay.yml` runs on every push to `main` that changes `workers/duel/` and deploys it through
+  the `production` environment; no person has played a brawl yet, and the page says so. CI runs
+  `node psycho-syber/test/arena.mjs` (the page, the game and the relay agree on the brawl's numbers),
+  `node --test workers/duel/room.test.mjs` and `node --test workers/duel/brawl.test.mjs`;
+  `psycho-syber/test/arena-browser.mjs` plays a brawl, a duel and a sniper duel through the real Worker under
+  `wrangler dev`, by hand, as CI has no browser.
 
 ## Public dependency lookup (GitHits)
 
@@ -645,7 +561,7 @@ Install the private MasterMind `tools/githits-usage` package and invoke its `ins
 
 For headless authentication, set `GITHITS_WEBSITE_API_TOKEN` in the environment. The private runtime accepts the legacy `GITHITS_API_TOKEN` only as a transition fallback while distinct repo credentials are issued. Interactive OAuth is handled by the private bridge. Never put a token or usage ledger into this repository. Missing private runtime paths stop the tool; do not restore a direct unaccounted hosted fallback. The product runtime is unchanged.
 
-The installed private runtime shares cached public lookup results across all five repositories. Exact immutable content persists; mixed package, dependency and vulnerability data expires after 24 hours. Invalidation and private cache import are documented in the private package README. Website CI pins the reviewed cache-capable tooling and requires both `GITHITS_WEBSITE_API_TOKEN` and private retention access before live lookups. CI never falls back to the shared org token; without either credential it keeps the existing fixture mode. No usage/cache file goes into public build artifacts.
+The installed private runtime shares cached public lookup results across all five repositories. Exact immutable content persists; mixed package, dependency and vulnerability data expires after 24 hours. Invalidation and private cache import are documented in the private package README. The website's dependency snapshot pipeline was cut on December 7, 2026 (SIMPLIFY.md); only the pull-request dependency policy (`githits-policy.yml`) uses the private tooling in CI. No usage/cache file goes into public build artifacts.
 
 
 ## Version-grounded dependency work

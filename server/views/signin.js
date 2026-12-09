@@ -63,10 +63,9 @@ export function signinBody(opts) {
   <div class="staff-signin__card">
   ${head('Staff', 'Sign in.')}
   ${alertHtml}
-  <p class="staff-signin__intro">Access your SyberLabs workspace.</p>
   ${buttons}
   <p class="sy-small staff-signin__access">Only people SyberLabs has added can sign in.</p>
-  <p class="sy-small staff-signin__note">Signing in sets a cookie on syberlabs.io and nothing on our other sites. <a href="/privacy/#staff">Privacy</a></p>
+  <p class="sy-small staff-signin__note">Sign-in cookies stay on syberlabs.io. <a href="/privacy/#staff">Privacy</a></p>
   </div>
   <p class="staff-signin__help">Need help with access? ${contact('Contact SyberLabs')}</p>
   </section>`;

@@ -178,7 +178,7 @@ function machu() {
   return m.done();
 }
 
-// ------------------------------------------------------------------ 3 · THE LINES (FLYSPACE)
+// ------------------------------------------------------------------ 3 · THE LINES
 // The desert floor, 150 x 24. Each gate is fed by a source somewhere else, and the jaguar sees the line between
 // them. A source with no line is watched: checking it raises the alarm.
 function lines() {
@@ -319,7 +319,7 @@ function ship() {
   m.box(0, 13, 31, 16, 'M').box(0, 0, 0, 12, 'M').box(31, 0, 31, 12, 'M');
   m.put(3, 12, '@').hint(5, 11, 'The command ship. Walk up to each of the three.');
   m.put(11, 12, 'H', { name: 'Martian Mat', role: 'founder', lines: ['You found | the command ship.', 'Nothing leaves this deck | until a person approves it.', 'That is SyberWork.'] });
-  m.put(16, 12, 'H', { name: 'Seth', role: 'lead engineer', lines: ['I run every step | before I trust it.', 'Attest does that | to your docs.', 'FLYSPACE shows | which sources | fed an answer.'] });
+  m.put(16, 12, 'H', { name: 'Seth', role: 'lead engineer', lines: ['I run every step | before I trust it.', 'Attest does that | to your docs.'] });
   m.put(21, 12, 'H', { name: 'Ezel', role: 'creative director', lines: ['RISE shows you words | at the pace you set.', 'Lacuna keeps the Atlas | of what is missing.', 'Take a fifth life | down with you.'] });
   m.put(28, 12, 'X');
   return m.done();
@@ -432,14 +432,14 @@ export const STAGES = [
     ],
   },
   {
-    id: 'machu', name: 'MACHU PICCHU', project: 'RISE', href: '/projects/rise/',
+    id: 'machu', name: 'MACHU PICCHU', project: 'RISE', href: 'https://rise.syberlabs.io/',
     line: 'Shows text at a pace you set, with sound and moving visuals.',
     intro: ['The road climbs | to Machu Picchu.', 'The Visitors\' words | burn in the ruins.', 'One word lights | at a time.', 'Climb | at the pace you set.'],
     bg: 'ruins', persona: 'syber', order: 'up', words: { text: 'WORDS RISE AT THE PACE YOU SET', beat: 0.9 }, ...machu(),
   },
   {
-    id: 'lines', name: 'THE LINES', project: 'FLYSPACE', href: '/projects/flyspace/',
-    line: 'Shows which data sources fed each AI answer.',
+    id: 'lines', name: 'THE LINES', project: 'SyberLabs', href: '',
+    line: 'Each gate is fed by a source out of sight.',
     intro: ['Lines cut | the desert floor.', 'Each gate drinks | from a source | out of sight.', 'Find which one. | Cut it.'],
     bg: 'desert', persona: 'syber', ...lines(),
   },
@@ -450,13 +450,13 @@ export const STAGES = [
     bg: 'works', persona: 'syber', ...works(),
   },
   {
-    id: 'record', name: 'THE RECORD', project: 'Lacuna Institute', href: '/lacuna/',
+    id: 'record', name: 'THE RECORD', project: 'Lacuna Institute', href: '',
     line: 'An atlas of places where the historical record goes quiet.',
     intro: ['The Patron sells | what the Visitors took.', 'The viewing is open.', 'Each lot | carries a record.', 'Find every gap | before the sale closes.'],
     bg: 'vault', persona: 'syber', timer: 240, needs: 'evidence', ...record(),
   },
   {
-    id: 'real', name: 'THE REAL BATTLE', project: 'SyberLabs', href: '/overview/#products',
+    id: 'real', name: 'THE REAL BATTLE', project: 'SyberLabs', href: '/#products',
     line: 'Makes software for checking AI\'s work.',
     intro: ['The Patron owns | the Works, | the sale, | the machine.', 'Its name | is the Thousand Eyes.', 'It holds every camera | and every record.', 'It saw you coming.'],   // what it says in the room is in render.js
     bg: 'eyes', persona: 'syber', real: true, ...real(),

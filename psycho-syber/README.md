@@ -285,8 +285,8 @@ repository carried no license file on November 18, 2026. The page does not name 
 ## ARENA
 
 PSYCHO SYBER: ARENA is a second game, published at `/psycho-syber/arena/` since November 19, 2026: a first-person
-arena in 3D with three modes: Waves, the Duel and, since December 2, the Brawl. Its rules for the site are in `CLAUDE.md`
-under "PSYCHO SYBER: ARENA".
+arena in 3D with three modes: Waves, the Duel (since December 3 also in a second kind, the sniper duel) and, since
+December 2, the Brawl. Its rules for the site are in `CLAUDE.md` under "PSYCHO SYBER: ARENA".
 It shares nothing with the game above but the two forms' names and this folder.
 
 | File | What it does |
@@ -296,7 +296,7 @@ It shares nothing with the game above but the two forms' names and this folder.
 | `arena/vendor/three.min.js`, `three.LICENSE.txt` | three.js r160, `build/three.min.js` from the npm package `three@0.160.0`, unchanged. It prints one deprecation notice to the console when it loads |
 | `../workers/duel/` | The relay for the duel and the brawl: a Cloudflare Worker and a Durable Object. Its own `README.md` has the messages, the limits and how to deploy |
 | `test/arena.mjs` | Runs in CI, in Node: the page's ids, the page's rules, that the game and the relay agree, the library's hash |
-| `test/arena-browser.mjs` | Run by hand: a wave at a desktop and a phone width, and a brawl and a duel through the relay under `wrangler dev` |
+| `test/arena-browser.mjs` | Run by hand: a wave and the grapple's limits at a desktop and a phone width, and a brawl, a duel and a sniper duel through the relay under `wrangler dev` |
 
 `game.js` was built outside this repository and ported. The port took out a story mode and its codex, renamed the
 forms, put every element id under `ar-` and scoped the styles to `#ar-stage`.
@@ -347,6 +347,20 @@ Decisions, and why:
 Not checked by anyone's hands: whether eight knockouts and six minutes are the right length, whether the start
 farthest from the others is fair with five rivals, and how the arena reads once most of it is rubble.
 
+### The sniper duel and the grapple's limits
+
+Both date from December 3, 2026, after the owner's first duels through the relay.
+
+The sniper duel is a second kind of room in the same relay (`/duel/new/sniper`). Both players fire one rifle
+(`SNIPER` and `fireSniper` in `game.js`): 1.6 seconds between shots, a shot from the hip strays by up to 0.035
+radians and a scoped shot does not, the scope sets the view to 26 degrees and slows the walk and the aim, and a
+shot that meets a block breaks it. The page reports only the rifle's hits (`netHitOut`), and the relay ends the
+round on the first one. The forms keep their movement, so Psycho still rams and Syber still blinks and grapples.
+
+The grapple held the arena's edge like any block. The edge is an unseen wall about 90 units high, so Syber could
+hold it far above the map and chain one hold into the next without landing. `SKY` and `fireGrapple` now refuse a hold above 32 units (the height the map's own blocks can reach), end
+an edge hold after 1.5 seconds and allow one per time off the ground. Blocks, the floor and enemies hold as before.
+
 ### Running the browser checks
 
     pnpm build:site
@@ -364,9 +378,9 @@ knocked-out player comes back and its twelve seconds of grace run in real time.
 
 ### Not yet done
 
-- People have not played a duel or a brawl through the relay on Cloudflare, on a phone, or in Firefox or Safari.
-- The relay had never been published when the brawl was written: every run of the Duel relay workflow had failed on
-  the token's permissions (`workers/duel/README.md`, "Deploying").
+- No person has played a brawl or a sniper duel, and there is no record of a duel or a brawl on a phone or in Firefox
+  or Safari.
+- The sniper duel's numbers and the grapple's three limits are first guesses; nobody has played with them.
 - The page has no social card of its own; it uses the game's.
 - The header, the Menu, the homepage and `llms.txt` do not list the page.
 - The picture's colours (rose for Psycho, teal for Syber) are the earlier build's, not the first game's.

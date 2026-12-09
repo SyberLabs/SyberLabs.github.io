@@ -16,10 +16,10 @@ A room is a duel, for two players, or a brawl, for two to six. The rules for it 
 
 ## What it keeps
 
-In memory, while at least one player is connected: the two seats, a token for each, the round, each player's
-health, the score and a few timers. A brawl keeps six seats, each with a token, health, a form and two counts
-(knockouts made, times knocked out), the match clock, and the indexes of the blocks broken in the match, 20,000 at
-most, for a player who joins late. Nothing else. It has no storage, database or log, and it reads no cookie. The
+In memory, while at least one player is connected: the two seats, a token for each, the kind of duel, the round,
+each player's health, the score and a few timers. A brawl keeps six seats, each with a token, health, a form and two
+counts (knockouts made, times knocked out), the match clock, and the indexes of the blocks broken in the match,
+20,000 at most, for a player who joins late. Nothing else. It has no storage, database or log, and it reads no cookie. The
 Durable Object class is declared SQLite-backed because the free plan requires that; the code never touches storage.
 One class serves both kinds of room, so the brawl needed no new class and no migration.
 
@@ -29,11 +29,12 @@ together (6), and for joins (30), at each Cloudflare location. The Worker passes
 ## Addresses
 
     GET /duel/new             WebSocket   open a duel and take its first seat
+    GET /duel/new/sniper      WebSocket   the same, for a sniper duel
     GET /duel/brawl           WebSocket   open a brawl and take its first seat
     GET /duel/join/CODE       WebSocket   take a free seat in the room with that code, duel or brawl
     GET /duel/join/CODE?t=…   WebSocket   take a seat back with the token from its welcome
 
-Anything else is 404. A request that is not a WebSocket is 426. A request whose `Origin` is not in `ORIGINS` is 403.
+Each takes `?v=N`, the number of the page's version of the game (`PAGE_V`); a duel's room reads it on a join, and a brawl's does not. Anything else is 404. A request that is not a WebSocket is 426. A request whose `Origin` is not in `ORIGINS` is 403.
 Every other refusal is a message, `["e", why]`, on a socket that is then closed, because a browser cannot read the
 status of a refused WebSocket.
 
@@ -44,7 +45,7 @@ Every message is a JSON array. The first item names it.
 | From the game | Carries | What the room does |
 |---|---|---|
 | `s` | 18 numbers: a counter, position, velocity, aim, what the body is doing, the grapple's anchor, the last arc shot | Passes it to the other seat during a round, if every item is a finite number, with the counter replaced by the room's own |
-| `h` | Damage, and a push in x, y, z | In a live round only: caps the damage, takes it from the other seat's health, tells both with `H`, and ends the round at zero |
+| `h` | Damage, and a push in x, y, z | In a live round only: caps the damage, takes it from the other seat's health, tells both with `H`, and ends the round at zero. In a sniper duel any hit takes all of it |
 | `k` | Indexes of broken blocks, 300 at most | Passes it on during a round, up to 300 blocks a second |
 | `b`, `r` | A blast to draw; a rocket to draw | Passes it on, up to 15 a second |
 | `x` | Rematch | Starts a new duel when the last is over and both players are there |
@@ -53,7 +54,7 @@ Every message is a JSON array. The first item names it.
 
 | From the room | Carries |
 |---|---|
-| `w` | Welcome: version, seat (0 started the duel), the code, the seat's token, and 1 if this is a return |
+| `w` | Welcome: version, seat (0 started the duel), the code, the seat's token, 1 if this is a return, and the kind of duel (`duel` or `sniper`) |
 | `n` | The second player has joined |
 | `R` | A round starts: its number, seat 0's form, the score, the length of the countdown |
 | `G` | The round is live |
@@ -62,7 +63,7 @@ Every message is a JSON array. The first item names it.
 | `S` | After a return: round, seat 0's form, the score, the phase, both players' health |
 | `a` | The other player's connection dropped (0) or came back (1) |
 | `q` | The other player left; the room is closed |
-| `e` | A refusal: `none`, `full`, `busy`, `wait` or `long` |
+| `e` | A refusal: `none`, `full`, `busy`, `wait`, `long`, or `old` (a sniper duel, and a page from before there was one) |
 | `p` | Every five seconds, so the page can tell a dead connection |
 
 ## A brawl's messages
@@ -105,7 +106,10 @@ blasts or rockets a second, 90 messages a second,
 ten minutes of waiting for a second player, 45 minutes for a room, twelve seconds of grace for a dropped connection,
 twenty seconds of silence before a connection counts as dropped.
 
-The caps limit a player who alters the game; they do not stop one. The room does not check aim or movement.
+A duel is played to five rounds and a sniper duel to seven (`WINS`).
+
+The caps limit a player who alters the game; they do not stop one. The room does not check aim or movement, and
+in a sniper duel one reported hit ends a round, so there a player who alters the game can win every round.
 
 What a brawl costs: the free plan counts one request for every 20 messages a room receives. A player in a brawl
 sends 20 positions a second, so a full lobby of six receives 120 messages a second, which is counted as about
@@ -143,8 +147,8 @@ Duel and Start a duel: a code appears. If the page says the duel server did not 
 
 On December 2, 2026 the relay had never been published: all three runs of the workflow had failed, the last two at
 "Publish the relay" with "No access to the specified resource" from the Workers scripts API, and
-`https://syberlabs.io/duel/new` returned the site's 404 page. Until a run of the workflow succeeds, neither the Duel
-nor the Brawl can start on the live site.
+`https://syberlabs.io/duel/new` returned the site's 404 page. The first run that succeeded was on December 3, 2026, and since then the relay
+answers at that address.
 
 To take the relay down: delete the Worker `syberlabs-duel` in the Cloudflare dashboard. The game then says the duel
 server did not answer, and Waves is unaffected.

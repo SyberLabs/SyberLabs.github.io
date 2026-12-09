@@ -2,8 +2,7 @@
 // and Add person (20), which replaced invites (RFC-0002 R3-4).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sha256Hex } from '../crypto.js';
-import { call, makeEnv, seedSession, signIn, stubFetch } from './helpers.js';
+import { call, makeEnv, seedRole, seedSession, signIn, stubFetch } from './helpers.js';
 
 const q = (db, sql, ...a) => db.sqlite.prepare(sql).get(...a);
 const roles = (db, userId) => db.sqlite.prepare('SELECT role_id FROM user_roles WHERE user_id = ? ORDER BY role_id').all(userId).map(r => r.role_id);
@@ -12,7 +11,7 @@ test('people page: one list item per person (no table); readers get no actions; 
   const env = makeEnv();
   const admin = await signIn(env.DB, { roles: ['role_admin'], login: 'boss' });
   const reader = await signIn(env.DB, { perms: ['id:users.read'], login: '<b>reader</b>' });
-  let res = await call(env, '/admin/people', { cookie: reader.cookie });
+  const res = await call(env, '/admin/people', { cookie: reader.cookie });
   assert.equal(res.status, 200);
   let page = await res.text();
   assert.match(page, /boss/);
@@ -74,31 +73,33 @@ test('case 21: granting admin needs the confirm page, which names the acting ide
 test('granting a non-privileged role confirms first too, with no admin warning', async () => {
   const env = makeEnv();
   const admin = await signIn(env.DB, { roles: ['role_admin'] });
+  const reader = seedRole(env.DB, ['id:audit.read'], 'reader');
   const target = await signIn(env.DB, { roles: [] });
   const before = env.DB.totalChanges();
-  let res = await call(env, '/admin/people/roles/grant', { cookie: admin.cookie, form: { user: target.userId, role: 'role_viewer' } });
+  let res = await call(env, '/admin/people/roles/grant', { cookie: admin.cookie, form: { user: target.userId, role: reader } });
   assert.equal(res.status, 200);
   const ask = await res.text();
-  assert.match(ask, /are granting <strong>viewer<\/strong> to @test-user/);
+  assert.match(ask, /are granting <strong>reader<\/strong> to @test-user/);
   assert.doesNotMatch(ask, /Admin can add people/);
   assert.equal(env.DB.totalChanges(), before);
-  res = await call(env, '/admin/people/roles/grant', { cookie: admin.cookie, form: { user: target.userId, role: 'role_viewer', confirm: '1' } });
+  res = await call(env, '/admin/people/roles/grant', { cookie: admin.cookie, form: { user: target.userId, role: reader, confirm: '1' } });
   assert.equal(res.status, 303);
-  assert.deepEqual(roles(env.DB, target.userId), ['role_viewer']);
-  assert.equal((await call(env, '/admin/changes', { cookie: target.cookie })).status, 200);
+  assert.deepEqual(roles(env.DB, target.userId), [reader]);
+  assert.equal((await call(env, '/admin/audit', { cookie: target.cookie })).status, 200);
 });
 
 test('case 13: a revoked role gives 403 on the target\'s next request', async () => {
   const env = makeEnv();
   const admin = await signIn(env.DB, { roles: ['role_admin'] });
-  const target = await signIn(env.DB, { roles: ['role_viewer'] });
-  assert.equal((await call(env, '/admin/changes', { cookie: target.cookie })).status, 200);
-  let res = await call(env, '/admin/people/roles/revoke', { cookie: admin.cookie, form: { user: target.userId, role: 'role_viewer' } });
+  const reader = seedRole(env.DB, ['id:audit.read'], 'reader');
+  const target = await signIn(env.DB, { roles: [reader] });
+  assert.equal((await call(env, '/admin/audit', { cookie: target.cookie })).status, 200);
+  let res = await call(env, '/admin/people/roles/revoke', { cookie: admin.cookie, form: { user: target.userId, role: reader } });
   assert.equal(res.status, 200, 'the confirm page first');
-  assert.equal((await call(env, '/admin/changes', { cookie: target.cookie })).status, 200);
-  res = await call(env, '/admin/people/roles/revoke', { cookie: admin.cookie, form: { user: target.userId, role: 'role_viewer', confirm: '1' } });
+  assert.equal((await call(env, '/admin/audit', { cookie: target.cookie })).status, 200);
+  res = await call(env, '/admin/people/roles/revoke', { cookie: admin.cookie, form: { user: target.userId, role: reader, confirm: '1' } });
   assert.equal(res.status, 303);
-  assert.equal((await call(env, '/admin/changes', { cookie: target.cookie })).status, 403);
+  assert.equal((await call(env, '/admin/audit', { cookie: target.cookie })).status, 403);
   assert.equal(q(env.DB, "SELECT count(*) AS n FROM audit_events WHERE action = 'role.revoke'").n, 1);
 });
 

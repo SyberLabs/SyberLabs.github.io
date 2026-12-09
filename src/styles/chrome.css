@@ -16,12 +16,13 @@
 .sy-nav ul { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
 .sy-nav ul a { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--sy-mist); text-decoration: none; font-size: 15px; transition: color var(--sy-t-hover) var(--sy-ease); }
 .sy-nav ul a:hover, .sy-nav ul a[aria-current="page"] { color: var(--sy-vellum); text-decoration: none; }
-.sy-nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: var(--sy-electric); box-shadow: 0 0 8px var(--sy-electric); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--sy-t-enter) var(--sy-ease); }
+.sy-nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: var(--sy-electric); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--sy-t-enter) var(--sy-ease); }
 .sy-nav ul a:hover::after, .sy-nav ul a[aria-current]::after { transform: scaleX(1); }
 .sy-nav ul a .sy-icon { width: 12px; height: 12px; margin-left: 4px; color: var(--sy-dim); }
-.sy-nav ul a.sy-nav__cta { white-space: nowrap; min-height: 36px; padding: 0 16px; border-radius: var(--sy-r-pill); background: var(--sy-cantaloupe); color: var(--sy-midnight); font-weight: 600; font-size: 14px; }
+/* The header's one action is outlined: the page's own solid button, lower down, is the one orange on the screen. */
+.sy-nav ul a.sy-nav__cta { white-space: nowrap; min-height: 36px; padding: 0 16px; border: 1px solid rgba(241, 246, 249, .42); border-radius: var(--sy-r-pill); background: rgba(2, 7, 10, .4); color: var(--sy-vellum); font-weight: 500; font-size: 14px; }
 .sy-nav ul a.sy-nav__cta::after { display: none; }
-.sy-nav ul a.sy-nav__cta:hover { color: var(--sy-midnight); background: var(--sy-cantaloupe-hi); }
+.sy-nav ul a.sy-nav__cta:hover { color: #fff; border-color: var(--sy-electric); background: rgba(2, 151, 222, .16); }
 
 /* ---------- Menu: <details class="sy-menu">, so it opens and closes without JavaScript ---------- */
 .sy-menu { display: block; position: relative; margin-left: 24px; }
@@ -30,26 +31,31 @@
 .sy-menu summary .sy-icon { width: 18px; height: 18px; }
 .sy-menu[open] summary { border-color: var(--sy-ice); background: rgba(2, 151, 222, .1); }
 
-.sy-atlas { position: fixed; inset: 0; z-index: 90; display: grid; place-items: stretch; }
+/* The site map is always set flush left, whatever the page around it does (the homepage centres its own words). */
+.sy-atlas { position: fixed; inset: 0; z-index: 90; display: grid; place-items: stretch; text-align: left; }
 .sy-atlas__backdrop { position: absolute; inset: 0; background: rgba(2, 7, 10, .8); -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3); }
 .sy-atlas__panel { position: relative; display: flex; flex-direction: column; gap: 32px; width: 100%; max-width: var(--sy-max); margin: 0 auto; padding: 24px var(--sy-gutter) 32px; overflow: auto; overscroll-behavior: contain; background: rgba(2, 7, 10, .96); }
 .sy-atlas__head { display: flex; align-items: center; justify-content: space-between; min-height: var(--sy-header-h); border-bottom: 1px solid var(--sy-rule); }
 .sy-atlas__close { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--sy-rule-2); background: rgba(2, 7, 10, .6); color: var(--sy-vellum); cursor: pointer; }
 .sy-atlas__close:hover { border-color: var(--sy-ice); }
-.sy-atlas__groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-.sy-atlas__title { margin: 0 0 12px; font: 400 18px/1 var(--sy-sans); color: var(--sy-vellum); }
+/* The groups pack into columns with no gaps: Company, the longest, takes a column of its own, and the short groups stack
+   in the others, so no group waits for a taller neighbour to end (until December 3, 2026 they sat in grid rows and
+   Company started below a band of empty space). On one column they keep their order. */
+.sy-atlas__groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; align-content: start; gap: 36px 40px; }
+.sy-atlas__group[aria-labelledby="atlas-products"] { grid-column: 1; grid-row: 1; }
+.sy-atlas__group[aria-labelledby="atlas-research"] { grid-column: 2; grid-row: 1; }
+.sy-atlas__group[aria-labelledby="atlas-account"] { grid-column: 2; grid-row: 2; }
+.sy-atlas__group[aria-labelledby="atlas-company"] { grid-column: 3; grid-row: 1 / span 2; }
+.sy-atlas__title { margin: 0 0 10px; font: 500 12px/1 var(--sy-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--sy-dim); }
 .sy-atlas__group ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sy-rule); }
-.sy-atlas__group li a { --sy-accent: var(--sy-ice); display: grid; grid-template-columns: 28px minmax(0, 1fr); grid-template-areas: "s l" "s n"; column-gap: 12px; align-items: center; min-height: 56px; padding: 10px 6px; border-bottom: 1px solid var(--sy-rule); color: var(--sy-vellum); text-decoration: none; border-radius: 6px; transition: background var(--sy-t-hover), padding var(--sy-t-enter) var(--sy-ease); }
+.sy-atlas__group li a { --sy-accent: var(--sy-ice); display: grid; grid-template-columns: 28px minmax(0, 1fr); grid-template-areas: "s l" "s n"; column-gap: 12px; row-gap: 2px; align-items: start; min-height: 0; padding: 12px 6px; border-bottom: 1px solid var(--sy-rule); color: var(--sy-vellum); text-decoration: none; border-radius: 6px; transition: background var(--sy-t-hover), padding var(--sy-t-enter) var(--sy-ease); }
 .sy-atlas__group li a:hover, .sy-atlas__group li a:focus-visible { background: rgba(2, 151, 222, .08); padding-left: 10px; text-decoration: none; }
 .sy-atlas__group li a[aria-current="page"] .sy-atlas__label { color: var(--sy-ice); }
 /* you are here: the one warm dot in the map */
-.sy-atlas__group li a[aria-current="page"] .sy-atlas__dot { background: var(--sy-cantaloupe); box-shadow: 0 0 12px var(--sy-cantaloupe); opacity: 1; }
-.sy-atlas__sigil { grid-area: s; width: 28px; height: 28px; }
-.sy-atlas__dot { grid-area: s; width: 8px; height: 8px; margin-left: 10px; border-radius: 50%; background: var(--sy-accent); box-shadow: 0 0 12px var(--sy-accent); opacity: .7; }
+.sy-atlas__group li a[aria-current="page"] .sy-atlas__dot { background: var(--sy-cantaloupe); opacity: 1; }
+.sy-atlas__dot { grid-area: s; width: 8px; height: 8px; margin: 7px 0 0 10px; border-radius: 50%; background: var(--sy-accent); opacity: .7; }
 .sy-atlas__label { grid-area: l; display: inline-flex; align-items: center; gap: 6px; font: 500 16px/1.3 var(--sy-sans); }
-.sy-atlas__note { grid-area: n; font: 400 12.5px/1.4 var(--sy-mono); color: var(--sy-dim); overflow-wrap: anywhere; }
-.sy-atlas__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin: auto 0 0; padding-top: 16px; border-top: 1px solid var(--sy-rule); font: 400 13px/1.6 var(--sy-mono); color: var(--sy-dim); }
-.sy-atlas__foot a { color: var(--sy-mist); }
+.sy-atlas__note { grid-area: n; font: 400 13.5px/1.45 var(--sy-sans); color: var(--sy-mist); text-wrap: pretty; }
 .sy-atlas kbd { display: inline-block; min-width: 20px; padding: 0 5px; border: 1px solid var(--sy-rule-2); border-radius: 4px; font: inherit; color: var(--sy-vellum); text-align: center; }
 html.sy-atlas-open, html.sy-atlas-open body { overflow: hidden; }
 /* backdrop-filter would make the header the containing block of the fixed map, so it comes off while the map is open */
@@ -58,7 +64,7 @@ html.sy-atlas-open, html.sy-atlas-open body { overflow: hidden; }
    closes it, and the panel starts below the header row. The close button and the key hints need src/site/nav.js. */
 html:not(.sy-js) .sy-menu[open] > summary { position: relative; z-index: 91; }
 html:not(.sy-js) .sy-menu[open] .sy-atlas__panel { padding-top: var(--sy-header-h); }
-html:not(.sy-js) .sy-atlas__close, html:not(.sy-js) .sy-atlas__foot > span { display: none; }
+html:not(.sy-js) .sy-atlas__close { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .sy-menu[open] .sy-atlas__backdrop { animation: sy-fade 240ms var(--sy-ease) both; }
   .sy-menu[open] .sy-atlas__panel { animation: sy-rise 420ms var(--sy-ease) both; }
@@ -84,37 +90,11 @@ html:not(.sy-js) .sy-atlas__close, html:not(.sy-js) .sy-atlas__foot > span { dis
 .sy-footer nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sy-mist); text-decoration: none; font-size: 13.5px; }
 .sy-footer nav a:hover, .sy-footer nav a[aria-current="page"] { color: var(--sy-vellum); text-decoration: none; }
 .sy-footer__copy { font: 500 12px/1 var(--sy-mono); letter-spacing: .12em; color: var(--sy-dim); }
-/* The founder's line, above the bar on every page but his own. */
-.sy-footer__founder { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; width: 100%; max-width: calc(var(--sy-max) - 2 * var(--sy-gutter)); margin: 0 0 20px; color: var(--sy-body); font: 400 15px/1.5 var(--sy-sans); }
-.sy-footer__founder span:first-child { color: var(--sy-vellum); font-weight: 500; }
-.sy-footer__founder a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--sy-electric-hi); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--sy-electric-hi) 45%, transparent); text-underline-offset: 4px; white-space: nowrap; }
-.sy-footer__founder a:hover { color: var(--sy-vellum); text-decoration-color: currentColor; }
-
-/* ---------- the Menu's field (src/visuals/attractor.js, woken by src/site/nav.js) ----------
-   A canvas behind the Menu's links: a cloud of points that is the name SyberLabs, then a strange attractor. These
-   rules apply only once the field is running (.sy-menu--live); without it the Menu is as it is above. On a wide
-   screen the links take the left of the panel and the form stands at the right. On a narrower one the form has a
-   band above the links (--sy-stage) and dims as they scroll over it. --sy-fx, --sy-fy and --sy-fr are the form's
-   centre and radius, which the script sets, and the caption stands under it. */
-.sy-atlas__field { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
-.sy-menu--live .sy-atlas__backdrop { background: rgba(2, 7, 10, .95); }
-.sy-menu--live .sy-atlas__panel { background: none; }
-.sy-menu--live .sy-atlas__head .sy-eyebrow { cursor: default; padding: 12px 0; }
-.sy-atlas__plate { position: absolute; left: var(--sy-fx, 50%); top: calc(var(--sy-fy, 50%) + var(--sy-fr, 0px) + 14px); display: grid; justify-items: center; gap: 3px; margin: 0; transform: translateX(-50%); color: var(--sy-dim); font: 400 12px/1.5 var(--sy-mono); white-space: nowrap; pointer-events: none; opacity: var(--sy-fade, 1); }
-.sy-atlas__plate b { color: var(--sy-mist); font-weight: 500; letter-spacing: .16em; text-transform: uppercase; margin-right: -.16em; }
-.sy-atlas__plate span { letter-spacing: .04em; }
-@media (min-width: 1100px) {
-  .sy-menu--live .sy-atlas__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 40px; width: 55%; }
-  .sy-menu--live .sy-atlas__label { font-size: 18px; letter-spacing: -.01em; }
-}
-/* In the band the caption is two centred lines, the name and the count, with air above and below: the form, 16px,
-   the caption, then the first heading well clear of it. The parameters are left to wide screens, where there is room. */
-@media (max-width: 1099.98px) {
-  .sy-menu--live .sy-atlas__groups { margin-top: calc(var(--sy-stage, 0px) + 8px); }
-  .sy-atlas__plate { top: calc(var(--sy-fy, 50%) + var(--sy-fr, 0px) + 16px); gap: 4px; }
-  .sy-atlas__plate .sy-atlas__params { display: none; }
-}
-@media (prefers-reduced-motion: no-preference) { .sy-menu[open] .sy-atlas__field { animation: sy-fade 700ms var(--sy-ease) both; } }
+/* The founder's line: attribution only, his name linking to his page. The company's pages do not carry his job search
+   ("The founder" in CLAUDE.md); his page does. */
+.sy-footer__founder { width: 100%; max-width: calc(var(--sy-max) - 2 * var(--sy-gutter)); margin: 0 0 20px; color: var(--sy-mist); font: 400 14px/1.5 var(--sy-sans); }
+.sy-footer__founder a { display: inline-block; padding: 12px 0; margin: -12px 0; color: var(--sy-vellum); text-decoration: underline; text-decoration-color: rgba(241, 246, 249, .3); text-underline-offset: 4px; }
+.sy-footer__founder a:hover { text-decoration-color: currentColor; }
 
 /* ---------- back to top (added by src/site/site.js on pages longer than two screens) ---------- */
 .sy-totop { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40; display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--sy-rule-2); background: rgba(2, 7, 10, .8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--sy-vellum); opacity: 0; transform: translateY(12px) scale(.9); pointer-events: none; transition: opacity var(--sy-t-enter), transform var(--sy-t-enter) var(--sy-ease), border-color var(--sy-t-hover); }
@@ -122,14 +102,20 @@ html:not(.sy-js) .sy-atlas__close, html:not(.sy-js) .sy-atlas__foot > span { dis
 .sy-totop:hover { border-color: var(--sy-ice); text-decoration: none; }
 
 /* ---------- narrower screens ---------- */
-@media (max-width: 1100px) { .sy-atlas__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; } }
+@media (max-width: 1100px) {
+  .sy-atlas__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+  .sy-atlas__group[aria-labelledby="atlas-research"] { grid-column: 1; grid-row: 2; }
+  .sy-atlas__group[aria-labelledby="atlas-account"] { grid-column: 1; grid-row: 3; }
+  .sy-atlas__group[aria-labelledby="atlas-company"] { grid-column: 2; grid-row: 1 / span 3; }
+}
 @media (max-width: 1140px) { .sy-nav li:not(.sy-nav__cta-item) { display: none; } }
 @media (max-width: 640px) {
   .sy-menu summary { padding: 0 12px; }
   .sy-menu summary > span { display: none; }
-  .sy-atlas__groups { grid-template-columns: 1fr; gap: 20px; }
+  .sy-atlas__groups { grid-template-columns: 1fr; gap: 24px; }
+  .sy-atlas__group[aria-labelledby] { grid-column: auto; grid-row: auto; }
   .sy-atlas__panel { padding-top: 12px; gap: 20px; }
-  .sy-atlas__group li a { min-height: 52px; }
+  .sy-atlas__group li a { padding: 11px 4px; }
   .sy-footer__bar { justify-content: center; text-align: center; }
   .sy-footer__founder { justify-content: center; text-align: center; }
   .sy-footer__bar .sy-lockup { width: 100%; justify-content: center; }

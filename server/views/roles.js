@@ -86,53 +86,63 @@ export const rolesPage = ctx => renderRoles(ctx);
 
 const refuse = (ctx, copy) => renderRoles(ctx, { status: 403, notice: alert('danger', esc(copy)) });
 
-export async function saveRole(ctx) {
-  const { env, form, now, user } = ctx;
-  const db = env.DB;
-  const id = (form.get('id') || '').trim();
-  const name = (form.get('name') || '').trim();
-  const description = (form.get('description') || '').trim();
-  const wanted = [...new Set(form.getAll('perm'))];
-  const values = { name, description, perms: wanted };
-
-  const existing = id ? await db.prepare('SELECT id, name, is_system FROM roles WHERE id = ?').bind(id).first() : null;
+// A response for a save that may not go on at all, or null. Custom roles take non-privileged keys only (RFC-0002 2.4).
+function refusal(ctx, { id, existing, wanted }) {
   if (id && !existing) return renderRoles(ctx, { status: 404, notice: alert('warning', 'That role no longer exists.') });
   if (existing && existing.is_system === 1) return refuse(ctx, GUARD_COPY.system);
   if (wanted.some(k => !(k in CATALOGUE))) return renderRoles(ctx, { status: 400, notice: alert('danger', 'That permission does not exist.') });
-  if (wanted.some(k => CATALOGUE[k].privileged)) return refuse(ctx, GUARD_COPY.privileged); // RFC-0002 2.4
+  if (wanted.some(k => CATALOGUE[k].privileged)) return refuse(ctx, GUARD_COPY.privileged);
+  return null;
+}
 
-  const errors = {};
-  if (!NAME.test(name)) errors.name = NAME_COPY;
-  if (description.length > 200) errors.description = 'Descriptions are up to 200 characters.';
-  if (!errors.name) {
-    const clash = await db.prepare('SELECT id FROM roles WHERE name = ? AND id <> ?').bind(name, id).first();
-    if (clash) errors.name = `There is already a role called ${name}.`;
-  }
-  if (Object.keys(errors).length) return renderRoles(ctx, { status: 422, values, errors, editId: id || undefined });
+async function nameError(db, { id, name }) {
+  if (!NAME.test(name)) return NAME_COPY;
+  const clash = await db.prepare('SELECT id FROM roles WHERE name = ? AND id <> ?').bind(name, id).first();
+  return clash ? `There is already a role called ${name}.` : null;
+}
 
-  const before = existing ? (await db.prepare('SELECT permission_key FROM role_permissions WHERE role_id = ?').bind(id).all())
+async function fieldErrors(db, role) {
+  const name = await nameError(db, role);
+  return { ...(name && { name }), ...(role.description.length > 200 && { description: 'Descriptions are up to 200 characters.' }) };
+}
+
+// The role's row, its key changes and the audit row, as one batch.
+async function roleWrites(ctx, { existing, name, description, wanted }) {
+  const { env: { DB: db }, now, user } = ctx;
+  const roleId = existing ? existing.id : `role_${newId().slice(0, 16)}`;
+  const before = existing ? (await db.prepare('SELECT permission_key FROM role_permissions WHERE role_id = ?').bind(roleId).all())
     .results.map(r => r.permission_key) : [];
   const added = wanted.filter(k => !before.includes(k));
   const removed = before.filter(k => !wanted.includes(k));
+  return [
+    existing
+      ? db.prepare('UPDATE roles SET name = ?, description = ? WHERE id = ? AND is_system = 0').bind(name, description, roleId)
+      : db.prepare('INSERT INTO roles (id, name, description, is_system, created_at) VALUES (?, ?, ?, 0, ?)').bind(roleId, name, description, now),
+    ...removed.map(key => removeRolePermStmt(db, { roleId, key })),
+    ...added.map(k => db.prepare('INSERT INTO role_permissions (role_id, permission_key) VALUES (?, ?)').bind(roleId, k)),
+    auditStmt(db, {
+      at: now, actor: user.id, action: existing ? 'role.perms' : 'role.create', targetType: 'role', targetId: roleId,
+      request: ctx.request, detail: { name, added, removed },
+    }),
+  ];
+}
 
-  const roleId = existing ? existing.id : `role_${newId().slice(0, 16)}`;
-  const stmts = existing
-    ? [db.prepare('UPDATE roles SET name = ?, description = ? WHERE id = ? AND is_system = 0').bind(name, description, roleId)]
-    : [db.prepare('INSERT INTO roles (id, name, description, is_system, created_at) VALUES (?, ?, ?, 0, ?)')
-      .bind(roleId, name, description, now)];
-  for (const k of removed) stmts.push(removeRolePermStmt(db, { roleId, key: k }));
-  for (const k of added) stmts.push(db.prepare('INSERT INTO role_permissions (role_id, permission_key) VALUES (?, ?)').bind(roleId, k));
-  stmts.push(auditStmt(db, {
-    at: now, actor: user.id, action: existing ? 'role.perms' : 'role.create', targetType: 'role', targetId: roleId,
-    request: ctx.request, detail: { name, added, removed },
-  }));
+export async function saveRole(ctx) {
+  const { env: { DB: db }, form } = ctx;
+  const id = (form.get('id') || '').trim();
+  const role = { id, name: (form.get('name') || '').trim(), description: (form.get('description') || '').trim(), wanted: [...new Set(form.getAll('perm'))] };
+  const existing = id ? await db.prepare('SELECT id, name, is_system FROM roles WHERE id = ?').bind(id).first() : null;
+  const refused = refusal(ctx, { ...role, existing });
+  if (refused) return refused;
+  const invalid = errors => renderRoles(ctx, { status: 422, values: { name: role.name, description: role.description, perms: role.wanted }, errors, editId: id || undefined });
+  const errors = await fieldErrors(db, role);
+  if (Object.keys(errors).length) return invalid(errors);
   try {
-    await db.batch(stmts);
+    await db.batch(await roleWrites(ctx, { ...role, existing }));
   } catch (err) {
     // A name taken between the check above and this write: the same 422, never the 503 (RFC-0002 3.4).
     if (!/UNIQUE/.test(String(err && err.message))) throw err;
-    errors.name = `There is already a role called ${name}.`;
-    return renderRoles(ctx, { status: 422, values, errors, editId: id || undefined });
+    return invalid({ name: `There is already a role called ${role.name}.` });
   }
   return redirect('/admin/roles?ok=saved');
 }

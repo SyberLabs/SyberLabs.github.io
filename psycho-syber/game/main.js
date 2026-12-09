@@ -1,11 +1,11 @@
 // PSYCHO SYBER: the page's game loop. sim.js decides what happens, render.js draws it twice (one look per form),
 // post.js puts it on screen, audio.js plays it. This file wires them to the keyboard, the mouse and the page.
-import { STAGES, ATLAS, SHIP, ANOMALY, TOLD, forTouch } from './levels.js?v=20261125a';
-import { VOICE } from './voice.js?v=20261125a';
-import { newGame, step, T, verdictAt, corrupted, bodiesTurned, hintText } from './sim.js?v=20261125a';
-import { VW, VH, buildTiles, drawFrame, makeFx, feed, stepFx } from './render.js?v=20261125a';
-import { makePost } from './post.js?v=20261125a';
-import { makeAudio } from './audio.js?v=20261125a';
+import { STAGES, ATLAS, SHIP, ANOMALY, TOLD, forTouch } from './levels.js?v=20261205a';
+import { VOICE } from './voice.js?v=20261205a';
+import { newGame, step, T, verdictAt, corrupted, bodiesTurned, hintText } from './sim.js?v=20261205a';
+import { VW, VH, buildTiles, drawFrame, makeFx, feed, stepFx } from './render.js?v=20261205a';
+import { makePost } from './post.js?v=20261205a';
+import { makeAudio } from './audio.js?v=20261205a';
 
 const $ = id => document.getElementById(id);
 const stage = $('ps-stage'), view = $('ps-view'), hud = $('ps-hud'), hintEl = $('ps-hint'), rsvpEl = $('ps-rsvp'), toastEl = $('ps-toast'), wakeEl = $('ps-wake'), wakeWord = $('ps-wake-word');
@@ -209,8 +209,8 @@ function clear() {
   const d = STAGES[si];
   st.replaceChildren(stat('Time', clock(g.time)), stat('Threads', `${g.threads} of ${g.threadsTotal}`), stat('Falls', String(g.deaths)), stat('Atlas marks', `${atlas.size} of ${ATLAS.length}`), ...(d.timer ? [stat('Evidence', `${g.evidence} of ${g.evidenceTotal}`), stat('Sale time left', clock(g.sale))] : []));
   const at = $('ps-card-atlas'), lacuna = d.id === 'record'; at.hidden = !lacuna;
-  if (lacuna) at.replaceChildren(...ATLAS.map(a => { const li = el('li', undefined, atlas.has(a.id) ? 'is-found' : ''), link = el('a', a.name); link.href = `/lacuna/#${a.id}`; link.target = '_blank'; link.rel = 'noopener'; li.append(link); return li; }));
-  const more = $('ps-card-link'); more.hidden = false; more.href = d.href; more.textContent = lacuna ? 'Open the Lacuna Atlas' : `About ${d.project}`;
+  if (lacuna) at.replaceChildren(...ATLAS.map(a => el('li', a.name, atlas.has(a.id) ? 'is-found' : '')));
+  const more = $('ps-card-link'); more.hidden = !d.href; if (d.href) { more.href = d.href; more.textContent = `About ${d.project}`; }
   $('ps-card-go').textContent = lastStage ? 'See the ending' : `Next: ${STAGES[si + 1].name}`;
   cardAt = performance.now(); go(lastStage ? realEnd : () => begin(si + 1));
   show('card'); $('ps-card-go').focus({ preventScroll: true });
@@ -461,7 +461,7 @@ function drain() {
     else if (e.k === 'lured' && !g.L.def.anomaly && (said.lured = (said.lured || 0) + 1) <= 3) toast('The warden turned to your double. It is watching that, and not you.');
     else if (e.k === 'idle' && (said.idle = (said.idle || 0) + 1) <= 3) toast('That copy touches no metal. Stand against metal and change form.');
     else if (e.k === 'hack' && e.what === 'pacer') toast(e.slow ? 'Pace set to slow. Every word stays lit longer.' : 'Pace set to fast.');
-    else if (e.k === 'mark') { atlas.add(e.id); saveAtlas(); toast(`Atlas mark ${atlas.size} of ${ATLAS.length}: ${e.name}. Its entry is in the Lacuna Atlas.`); }
+    else if (e.k === 'mark') { atlas.add(e.id); saveAtlas(); toast(`Atlas mark ${atlas.size} of ${ATLAS.length}: ${e.name}.`); }
     else if (e.k === 'talk') say(e);
     else if (e.k === 'abduct') abduct();
     else if (e.k === 'smash') toast('The source is broken, and the alarm is up.');

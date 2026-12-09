@@ -1,0 +1,83 @@
+// Lint rules that keep agent-written code from regrowing (SIMPLIFY.md). Never raise a threshold to pass: refactor.
+// A file that still breaks a rule is listed in RATCHET below with the rules it breaks; take it off when fixed.
+import globals from 'globals';
+
+const RULES = {
+  complexity: ['error', 8],
+  'max-depth': ['error', 3],
+  'max-lines-per-function': ['error', { max: 50, skipBlankLines: true, skipComments: true }],
+  'max-lines': ['error', 300],
+  'max-params': ['error', 3],
+  'no-nested-ternary': 'error',
+  'no-else-return': 'error',
+  'prefer-const': 'error',
+  'no-param-reassign': 'error',
+  'no-unused-vars': ['error', { caughtErrors: 'none' }],
+  'no-var': 'error',
+  eqeqeq: ['error', 'smart'],
+};
+
+// Legacy files over a limit, each with the rules it still breaks (the ratchet). Shrink this list; never grow it.
+const RATCHET = {
+  'consult/consult.js': ['complexity'],
+  'scripts/og-cards.mjs': ['complexity', 'max-lines-per-function', 'no-nested-ternary'],
+  'scripts/stamp.mjs': ['max-params', 'no-nested-ternary'],
+  'server/account-api.js': ['complexity'],
+  'server/app.js': ['complexity', 'max-params'],
+  'server/github.js': ['complexity'],
+  'server/google.js': ['complexity'],
+  'server/http.js': ['complexity'],
+  'server/oauth.js': ['complexity', 'max-params'],
+  'server/routes.js': ['complexity'],
+  'server/test/account-api.test.js': ['complexity', 'max-params'],
+  'server/test/google.test.js': ['max-params'],
+  'server/test/helpers.js': ['complexity'],
+  'server/views/audit.js': ['complexity'],
+  'server/views/chrome.js': ['complexity', 'no-nested-ternary'],
+  'server/views/error.js': ['no-nested-ternary'],
+  'server/views/layout.js': ['complexity', 'max-params'],
+  'server/views/people.js': ['complexity', 'max-lines', 'max-params', 'no-nested-ternary'],
+  'server/views/roles.js': ['complexity'],
+  'server/views/saves.js': ['complexity', 'no-nested-ternary'],
+  'server/views/signin.js': ['no-nested-ternary'],
+  'src/site/nav.js': ['complexity'],
+  'workers/consult/consult.js': ['complexity', 'max-params'],
+  'workers/consult/consult.test.mjs': ['complexity'],
+  // Studio code restored by #301 (games, Fishtanks, the duel relay) after this list was cut; not yet refactored.
+  'fishtanks/strata/core.js': ['complexity', 'max-lines', 'max-params', 'no-nested-ternary', 'no-param-reassign', 'no-unused-vars'],
+  'fishtanks/strata/fauna-a.js': ['complexity', 'max-depth', 'max-lines', 'max-lines-per-function', 'max-params', 'no-nested-ternary', 'no-param-reassign', 'no-unused-vars'],
+  'fishtanks/strata/fauna-b.js': ['complexity', 'max-depth', 'max-lines', 'max-lines-per-function', 'max-params', 'no-nested-ternary', 'no-param-reassign', 'no-unused-vars', 'prefer-const'],
+  'fishtanks/strata/fauna-c.js': ['complexity', 'max-lines', 'max-lines-per-function', 'max-params', 'no-nested-ternary', 'no-param-reassign', 'no-unused-vars'],
+  'fishtanks/strata/fauna-d.js': ['complexity', 'max-depth', 'max-lines', 'max-lines-per-function', 'max-params', 'no-nested-ternary', 'no-param-reassign', 'no-unused-vars', 'prefer-const'],
+  'fishtanks/strata/life.js': ['complexity', 'max-depth', 'max-lines', 'max-lines-per-function', 'max-params', 'no-nested-ternary', 'no-param-reassign', 'no-unused-vars'],
+  'fishtanks/strata/sound.js': ['complexity', 'max-lines', 'max-lines-per-function', 'max-params', 'no-nested-ternary', 'no-param-reassign', 'no-unused-vars'],
+  'fishtanks/strata/strata.js': ['complexity', 'max-depth', 'max-lines', 'max-lines-per-function', 'max-params', 'no-nested-ternary', 'no-param-reassign', 'no-unused-vars', 'prefer-const'],
+  'fishtanks/strata/vessel.js': ['complexity', 'max-depth', 'max-lines', 'max-lines-per-function', 'max-params', 'no-nested-ternary', 'no-param-reassign', 'no-unused-vars'],
+  'psycho-syber/arena/game.js': ['complexity', 'max-depth', 'max-lines', 'max-lines-per-function', 'max-params', 'no-nested-ternary', 'no-param-reassign', 'no-unused-vars', 'prefer-const'],
+  'psycho-syber/game/audio.js': ['complexity', 'max-depth', 'max-lines-per-function', 'max-params', 'no-unused-vars', 'prefer-const'],
+  'psycho-syber/game/font.js': ['max-depth', 'max-params', 'no-param-reassign'],
+  'psycho-syber/game/levels.js': ['max-lines', 'max-params', 'no-nested-ternary', 'no-param-reassign'],
+  'psycho-syber/game/main.js': ['complexity', 'max-lines', 'max-params', 'no-nested-ternary', 'prefer-const'],
+  'psycho-syber/game/render.js': ['complexity', 'max-depth', 'max-lines', 'max-lines-per-function', 'max-params', 'no-nested-ternary', 'no-param-reassign', 'no-unused-vars'],
+  'psycho-syber/game/sim.js': ['complexity', 'max-depth', 'max-lines', 'max-lines-per-function', 'max-params', 'no-nested-ternary', 'no-unused-vars', 'prefer-const'],
+  'psycho-syber/test/arena-browser.mjs': ['complexity', 'max-depth', 'max-lines', 'max-lines-per-function'],
+  'psycho-syber/test/bot.mjs': ['complexity', 'no-nested-ternary', 'prefer-const'],
+  'psycho-syber/test/browser.mjs': ['complexity', 'max-lines', 'max-lines-per-function', 'max-params', 'no-unused-vars'],
+  'psycho-syber/test/probe.mjs': ['no-unused-vars', 'prefer-const'],
+  'psycho-syber/test/run.mjs': ['max-depth', 'max-lines', 'max-params', 'no-nested-ternary'],
+  'psycho-syber/test/scripts.mjs': ['no-unused-vars'],
+  'psycho-syber/test/voice.mjs': ['complexity', 'max-depth', 'max-lines-per-function'],
+  'workers/duel/index.js': ['complexity'],
+  'workers/duel/room.js': ['complexity', 'no-nested-ternary'],
+};
+
+export default [
+  { ignores: ['dist/**', 'node_modules/**', 'deploy/node_modules/**', '**/vendor/**', '.private-githits/**'] },
+  {
+    files: ['**/*.js', '**/*.mjs'],
+    languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: { ...globals.browser, ...globals.node, ...globals.serviceworker } },
+    rules: RULES,
+  },
+  { files: ['**/*.test.js', '**/*.test.mjs', 'server/test/**'], rules: { 'max-lines': 'off', 'max-lines-per-function': 'off' } },
+  ...Object.entries(RATCHET).map(([file, off]) => ({ files: [file], rules: Object.fromEntries(off.map(rule => [rule, 'off'])) })),
+];

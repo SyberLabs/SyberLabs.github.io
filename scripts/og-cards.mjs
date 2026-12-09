@@ -1,6 +1,6 @@
 // Renders a 1200x630 social-preview card for every page into og/<slug>.png: the SyberLabs lockup,
 // the page's eyebrow, headline and one line of description, the status badge for projects, and a
-// de Jong sigil (kit/v2/syber-sigil.js) seeded by the page in its accent colour. The project cards
+// de Jong sigil (scripts/vendor/syber-sigil.js, from the retired kit/v2) seeded by the page in its accent colour. The project cards
 // read projects/site-data.js, so a changed headline or status only needs `node scripts/og-cards.mjs`
 // and a bump of the `?v=` on the og:image URLs. The PNGs are committed: they are the published assets.
 //
@@ -11,7 +11,7 @@
 // would otherwise exceed 200 KB.
 //
 //   node scripts/og-cards.mjs            all cards
-//   node scripts/og-cards.mjs flyspace kev  only those slugs
+//   node scripts/og-cards.mjs home mateo  only those slugs
 //
 // Playwright is resolved from OG_PLAYWRIGHT (a directory holding node_modules/playwright) or the
 // scratchpad install used when the cards were first made; Chromium from OG_CHROME. Where Playwright's
@@ -34,52 +34,40 @@ const LIMIT = 200 * 1024;
 const { projects } = await import(pathToFileURL(resolve(root, 'projects/site-data.js')).href);
 
 // The site's Midnight theme (src/styles/): Electric Blue for every sigil, Cantaloupe for live signals.
-const ICE = '#0297de', RESEARCH = '#4cc0f5', RISE = '#0297de';
+const ICE = '#0297de', RESEARCH = '#4cc0f5';
 const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // One entry per page. `seed` names the sigil (projects use their slug, so the card carries the same
 // mark as the page); `line` is the single sentence under the headline.
 const pages = [
   { slug: 'home', path: '/', eyebrow: 'SyberLabs', headline: 'Construct possibility.',
-    line: 'SyberWork, Attest, RISE and FLYSPACE, plus AI consulting, custom builds and design\u00a0partnerships.', seed: 'syberlabs', accent: ICE },
+    line: 'A studio for AI software and generative worlds.', seed: 'syberlabs', accent: ICE },
   // The founder's card carries his photograph in the plate in place of a sigil (`photo`, with its caption in `name`).
   { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Founder', headline: 'Mateo Robles',
-    line: 'He directs AI coding agents to build software and checks their work before it ships. Open to full-time roles in the San\u00a0Francisco Bay\u00a0Area.', seed: 'mateo', accent: ICE,
+    line: 'Projects, credits and résumés for full-time roles in the San Francisco Bay Area.', seed: 'mateo', accent: ICE,
     photo: 'mateo/mateo-robles-640.webp', name: 'Founder of SyberLabs' },
-  { slug: 'factory', path: '/factory/', eyebrow: 'SyberLabs · The factory', headline: 'How SyberWork handles a code change.',
-    line: 'An AI agent proposes a commit. SyberWork runs every check on it, twenty-one rules and a person approve it, and each step is logged in a signed\u00a0record.', seed: 'syberwork', accent: ICE },
+  { slug: 'factory', path: '/factory/', eyebrow: 'SyberLabs · The factory', headline: 'How SyberWork checks a change',
+    line: 'Follow one Git commit through tests, review and approval.', seed: 'syberwork', accent: ICE },
   ...projects.map(p => ({
     slug: p.slug, path: `/projects/${p.slug}/`, eyebrow: `Project ${p.number} · ${p.category}`, headline: p.headline,
     // the whole intro when it fits four lines, otherwise its first sentence
     line: p.intro.length > 200 ? p.intro.replace(/\.\s[\s\S]*$/, '.') : p.intro, seed: p.slug, accent: p.accent, badge: p.status, name: p.name,
   })),
-  { slug: 'jev-execution', path: '/research/jev-execution/', eyebrow: 'Research · Technical report · September 2026', headline: 'What runs after an AI model chooses.',
-    line: 'GrokCell Execution: a Python and SQLite prototype that enforces permissions and budgets after a model’s choice, with crash-recovery tests.', seed: 'jev-execution', accent: RESEARCH },
-  { slug: 'sybershoke', path: '/research/sybershoke/', eyebrow: 'Research · Research note · Revision 2', headline: 'Fault-injection tests for multi-agent systems.',
-    line: 'Sybershoke: deterministic shock tests for multi-agent systems, with predictions written first and limits stated.', seed: 'sybershoke', accent: RESEARCH },
-  { slug: 'kev', path: '/kev/', eyebrow: 'RISE · Reader-owned AI', headline: 'RISE runs AI on the reader’s own connection.',
-    line: 'The RISE server calls no model. Jev runs on the reader’s OpenRouter account, Kev-4B on the reader’s own machine.', seed: 'kev', accent: RISE },
-  { slug: 'jev', path: '/jev/', eyebrow: 'RISE · AI integration · Case study', headline: 'Typed AI decisions, validated by code.',
-    line: 'A historical case study of the Jev integration in RISE. That integration path was retired in September 2026.', seed: 'jev', accent: RISE },
-  { slug: 'approach', path: '/approach/', eyebrow: 'SyberLabs · Approach', headline: 'Our approach: observe, design, verify.',
-    line: 'Establish what a system knows, design what a person can do with it, and verify that they can review and change the result.', seed: 'approach', accent: ICE },
-  { slug: 'stack', path: '/stack/', eyebrow: 'SyberLabs · How we build', headline: 'How our coding agents look up dependencies.',
-    line: 'Our coding agents read open-source dependencies at the exact version a project uses, through GitHits.', seed: 'stack', accent: ICE },
-  { slug: 'services', path: '/services/', eyebrow: 'SyberLabs · Consulting and partnerships', headline: 'Consulting, custom builds and design partnerships.',
-    line: 'We work out what AI agents should automate, then build it with SyberWork: checks on every change, a signed record and human\u00a0approval.', seed: 'services', accent: ICE },
-  { slug: 'rise-demo', path: '/rise-demo/', eyebrow: 'Product demo · Audiovisual reader', headline: 'RISE demo film and interactive sample.',
-    line: 'A 62-second film edited from RISE screen recordings, and a sample you can run in the browser.', seed: 'rise', accent: RISE },
-  { slug: 'plus', path: '/plus/', eyebrow: 'RISE Plus · Coming soon', headline: 'Your own reading, read aloud.',
-    line: 'An ElevenLabs voice for text you bring. Planned: $8.99 a month for 60,000 characters of narration. Reading without it stays free.', seed: 'plus', accent: RISE },
-  { slug: 'research', path: '/research/', eyebrow: 'SyberLabs · Research', headline: 'Reports, notes and working papers.',
-    line: 'Each card states the claim, the evidence state it has reached, what it does not establish, and its\u00a0source.', seed: 'research', accent: RESEARCH },
-  { slug: 'privacy', path: '/privacy/', eyebrow: 'SyberLabs · Privacy', headline: 'What this site does with your data.',
-    line: 'A static site with no accounts, forms or cookies. Page views are counted by Cloudflare.', seed: 'privacy', accent: ICE },
+  { slug: 'research', path: '/research/', eyebrow: 'SyberLabs · Research', headline: 'Programs',
+    line: 'Software manufacturing, verification, creative media, artificial life, symbiosis.', seed: 'programs', accent: ICE },
+  { slug: 'studio', path: '/studio/', eyebrow: 'SyberLabs · Studio', headline: 'Studio',
+    line: 'Games, generative tanks and tactile pieces. They run in your browser.', seed: 'studio', accent: ICE },
+  { slug: 'driftbench', path: '/research/driftbench/', eyebrow: 'Research · Revision 2', headline: 'Driftbench',
+    line: '25 documentation repair tasks. Every reference fix passed and every scripted cheat failed.', seed: 'driftbench', accent: RESEARCH },
+  { slug: 'services', path: '/services/', eyebrow: 'SyberLabs · Consulting and partnerships', headline: 'Work with SyberLabs',
+    line: 'Consulting, custom builds and design partnerships.', seed: 'services', accent: ICE },
+  { slug: 'privacy', path: '/privacy/', eyebrow: 'SyberLabs · Privacy', headline: 'Privacy',
+    line: 'Page views, consultation messages, staff accounts and app backups.', seed: 'privacy', accent: ICE },
 ];
 
 const logo = `data:image/png;base64,${(await readFile(resolve(root, 'syber-logo-96.png'))).toString('base64')}`;
 // The sigil module, with its exports hoisted onto window so an inline module script can draw with it.
-const sigil = (await readFile(resolve(root, 'kit/v2/syber-sigil.js'), 'utf8')).replace(/^export /gm, '') + '\nwindow.__sigil = { params, draw };';
+const sigil = (await readFile(resolve(root, 'scripts/vendor/syber-sigil.js'), 'utf8')).replace(/^export /gm, '') + '\nwindow.__sigil = { params, draw };';
 
 const DOT = { live: '#fc734d', early: ICE, research: '#7fcff5', wip: '#fc734d' };
 
@@ -116,8 +104,8 @@ body { position: relative; color: var(--vellum); font: 400 17px/1.6 var(--sans);
 .ring::after { content: ""; position: absolute; inset: 20px; border-radius: 50%; border: 1px dashed var(--rule); }
 canvas { position: absolute; inset: 0; width: 440px; height: 440px; display: block; }
 .plate-cap { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
-/* a photograph in the plate: it fills the frame, and its caption stands on a shade so it reads over the picture */
-.plate--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* a photograph in the plate: it fills the frame without its colour, as on the founder's page, and its caption stands on a shade so it reads over the picture */
+.plate--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06); }
 .plate--photo::before { z-index: 1; background: linear-gradient(to top, rgba(2,7,10,.86), #0000 30%); }
 .plate--photo .plate-cap { z-index: 2; color: var(--vellum); }
 </style></head><body>

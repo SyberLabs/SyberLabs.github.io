@@ -1,5 +1,6 @@
+// @ts-check
 // One header and footer for every static page, generated from projects/project-template.js (the same source
-// as the project pages; the overview page gets the same markup at build time, from src/overview/page.js).
+// as the project pages; the homepage gets the same markup at build time, from src/home/page.js).
 // `node scripts/site-chrome.mjs` rewrites the chrome in place after a navigation change.
 // `node scripts/site-chrome.mjs --check` changes nothing and fails if any page is out of date (run in CI).
 // The route determines each page's current nav item (aria-current); the skip-link target is preserved. The Menu (the
@@ -9,15 +10,16 @@ import { pathToFileURL } from 'node:url';
 import { header, footer } from '../projects/project-template.js';
 import { nav } from '../projects/site-data.js';
 
-const pages = ['404.html', 'mateo/index.html', 'approach/index.html', 'factory/index.html', 'stack/index.html', 'jev/index.html', 'kev/index.html', 'privacy/index.html',
-  'rise-demo/index.html', 'services/index.html', 'plus/index.html', 'research/index.html', 'research/jev-execution/index.html', 'research/sybershoke/index.html',
-  'research/decision-arena/index.html',
-  'projects/rise/index.html', 'psycho-syber/index.html', 'psycho-syber/arena/index.html', 'tycoon/orientation/index.html'];
+const pages = ['404.html', 'mateo/index.html', 'factory/index.html', 'privacy/index.html',
+  'services/index.html',
+  'research/index.html', 'research/driftbench/index.html', 'studio/index.html', 'psycho-syber/index.html', 'psycho-syber/arena/index.html', 'tycoon/orientation/index.html',
+  'consult/index.html', 'consult/sent/index.html'];
 
-const HEADER = /<a class="sy-skip" href="#(\w+)">Skip to content<\/a>\s*(?:<div class="sy-field-host"[\s\S]*?<\/div>\s*)?<header class="sy-header[\s\S]*?<\/header>(?:\s*<script type="module" src="\/syberlabs\.js(?:\?[^\"]*)?"><\/script>)?/;
+const HEADER = /<a class="sy-skip" href="#(\w+)">Skip to content<\/a>\s*<header class="sy-header[\s\S]*?<\/header>(?:\s*<script type="module" src="\/syberlabs\.js(?:\?[^\"]*)?"><\/script>)?/;
 const FOOTER = /<footer class="sy-footer[\s\S]*?<\/footer>/;
 
-export function applyChrome(html, file) {
+/** @param {string} html @param {string} file */
+function applyChrome(html, file) {
   const head = HEADER.exec(html);
   if (!head || !FOOTER.test(html)) throw new Error(`site-chrome: ${file} needs a skip link, header and footer`);
   const self = file.endsWith('/index.html') ? `/${file.slice(0, -'index.html'.length)}` : `/${file}`;
@@ -27,7 +29,7 @@ export function applyChrome(html, file) {
     && (self === item.href || self.startsWith(item.href)))?.id
     || (self.startsWith('/projects/') ? 'products' : '');
   return html
-    .replace(HEADER, () => header(current, { here: self }).replace('href="#main"', `href="#${head[1]}"`))
+    .replace(HEADER, () => header(current, self).replace('href="#main"', `href="#${head[1]}"`))
     .replace(FOOTER, () => footer(self));
 }
 

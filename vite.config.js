@@ -1,71 +1,62 @@
+// @ts-check
+// The build makes /index.html (the homepage, whose markup src/home/page.js writes in at build time and in
+// `pnpm dev`), /syberlabs.css (fonts/site.css then src/styles/, in the order below) and /syberlabs.js
+// (src/site/boot.js). The last two are emitted unhashed because hand-written pages link them by name;
+// scripts/stamp.mjs adds content hashes to those links in dist/.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { defineConfig, transformWithEsbuild } from 'vite';
+import { defineConfig, normalizePath, transformWithEsbuild } from 'vite';
 
-// What this build makes:
-//   /index.html     the homepage: one visual and Menu. Its markup is src/home/page.js, written into index.html here,
-//                   at build time and in `pnpm dev`, so the page is complete without JavaScript. Its script is
-//                   src/home/main.js.
-//   /overview/      the overview page, made the same way from src/overview/page.js and src/overview/main.js.
-//   /elan/          Elan, full screen. Its markup is elan/index.html as it is; its script is src/elan/main.js.
-//   /syberlabs.css  the stylesheet every page links: fonts/site.css, then src/styles/ in the order below.
-//   /syberlabs.js   the script every static page loads (src/site/boot.js): the Menu and a back-to-top button.
-//   /system-map.js  a small loader on the RISE and FLYSPACE pages (src/system-map-embed.js). It fetches React and
-//                   the maps (src/system-map-mount.jsx) only when an Inspect section nears the viewport.
-// The three are emitted unhashed, because hand-written pages link them by name; scripts/stamp.mjs then adds each
-// file's content hash to those links in dist/, so a changed file is never served from a browser's cache.
+/** @param {string} path */
 const file = path => fileURLToPath(new URL(path, import.meta.url));
 const SHARED_CSS = ['./fonts/site.css', './src/styles/tokens.css', './src/styles/base.css', './src/styles/type.css', './src/styles/chrome.css', './src/styles/components.css'];
 const sharedCss = () => SHARED_CSS.map(path => readFileSync(file(path), 'utf8')).join('\n');
+const HOME = normalizePath(file('./index.html'));
+const MARKER = '<!-- home:body -->';
 
-function shared() {
+/** @returns {import('vite').Plugin} */
+function site() {
+  /** @type {import('vite').ViteDevServer | undefined} */
+  let server;
+  /** @param {string} path */
+  const load = path => (server ? server.ssrLoadModule(path) : import(new URL(`.${path}`, import.meta.url).href));
+  /** @param {string} html @param {string} path */
+  const devPage = async (html, path) => {
+    if (path.endsWith('/research/index.html')) return (await load('/projects/programs.js')).programsHtml(html);
+    const slug = /\/projects\/([\w-]+)\/index\.html$/.exec(path)?.[1];
+    if (!slug) return html;
+    const [{ projects }, { productHtml }] = await Promise.all([load('/projects/site-data.js'), load('/scripts/prerender.mjs')]);
+    const p = projects.find((/** @type {{ slug: string }} */ item) => item.slug === slug);
+    return p ? productHtml(html, p) : html;
+  };
   return {
-    name: 'syberlabs-shared',
-    configureServer(server) {
-      server.middlewares.use('/syberlabs.css', (_req, res) => {
+    name: 'syberlabs-site',
+    configureServer(s) {
+      server = s;
+      s.middlewares.use('/syberlabs.css', (_req, res) => {
         res.setHeader('Content-Type', 'text/css; charset=utf-8');
         res.end(sharedCss());
       });
-      // In dev, /syberlabs.js and /system-map.js are the source modules themselves (Vite transforms them on the fly).
-      server.middlewares.use('/syberlabs.js', (_req, res) => {
+      s.middlewares.use('/syberlabs.js', (_req, res) => {
         res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
         res.end(`import '/src/site/boot.js';`);
-      });
-      server.middlewares.use('/system-map.js', (_req, res) => {
-        res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
-        res.end(`import '/src/system-map-embed.js';`);
       });
     },
     async generateBundle() {
       const { code } = await transformWithEsbuild(sharedCss(), 'syberlabs.css', { loader: 'css', minify: true, legalComments: 'none' });
       this.emitFile({ type: 'asset', fileName: 'syberlabs.css', source: code });
     },
-  };
-}
-
-// The two pages whose markup is written at build time: the file, the marker it carries, and the module and export
-// that render what replaces the marker.
-const RENDERED = [
-  { html: file('./index.html'), marker: '<!-- home:body -->', module: '/src/home/page.js', render: 'renderHome' },
-  { html: file('./overview/index.html'), marker: '<!-- overview:body -->', module: '/src/overview/page.js', render: 'renderOverview' },
-];
-
-function homepage() {
-  let server;
-  return {
-    name: 'syberlabs-home',
-    configureServer(s) { server = s; },
     transformIndexHtml: {
-      // post: Vite has already found the page's script and stylesheet, and leaves the markup added here alone
-      // (its images and clips are served from media/, which scripts/assemble-dist.sh copies as it is).
+      // post: Vite has already found the page's stylesheet and leaves the markup added here alone.
       order: 'post',
       async handler(html, ctx) {
-        // `pnpm dev` also serves the hand-written pages through here; only these two have a marker.
-        const page = RENDERED.find(p => p.html === ctx.filename);
-        if (!page) return html;
-        if (!html.includes(page.marker)) throw new Error(`${ctx.path} has no ${page.marker} marker`);
-        const rendered = server ? await server.ssrLoadModule(page.module) : await import(new URL(`.${page.module}`, import.meta.url).href);
-        return html.replace(page.marker, rendered[page.render]());
+        const path = normalizePath(ctx.filename);
+        if (path === HOME) {
+          if (!html.includes(MARKER)) throw new Error(`index.html has no ${MARKER} marker`);
+          return html.replace(MARKER, (await load('/src/home/page.js')).renderHome());
+        }
+        // In `pnpm dev` only: the build writes product pages and /research/ with scripts/prerender.mjs.
+        return server ? devPage(html, path) : html;
       },
     },
   };
@@ -74,14 +65,12 @@ function homepage() {
 export default defineConfig({
   base: '/',
   publicDir: false,
-  plugins: [shared(), homepage()],
+  plugins: [site()],
   build: {
     rollupOptions: {
-      input: { main: file('./index.html'), overview: file('./overview/index.html'), elan: file('./elan/index.html'), syberlabs: file('./src/site/boot.js'), systemmap: file('./src/system-map-embed.js') },
+      input: { main: file('./index.html'), syberlabs: file('./src/site/boot.js') },
       output: {
-        entryFileNames: chunk => chunk.name === 'syberlabs' ? 'syberlabs.js' : chunk.name === 'systemmap' ? 'system-map.js' : 'assets/[name]-[hash].js',
-        // React in its own chunk: only the system maps use it
-        manualChunks: id => (/node_modules\/(react|react-dom|scheduler)\//.test(id) ? 'react' : undefined),
+        entryFileNames: chunk => (chunk.name === 'syberlabs' ? 'syberlabs.js' : 'assets/[name]-[hash].js'),
       },
     },
   },

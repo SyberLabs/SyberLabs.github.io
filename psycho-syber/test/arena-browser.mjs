@@ -1,15 +1,16 @@
 // ARENA in a browser: serves the built site (dist/) with the game's live files laid over it, opens
 // /psycho-syber/arena/ in headless Chromium, plays a wave, a two-browser duel and a brawl among four, and takes screenshots.
 // Run by hand after `pnpm build:site` (CI has no browser):
-//   PW_REQUIRE_FROM=/opt/npm-tools/package.json PW_EXECUTABLE=/usr/bin/google-chrome node psycho-syber/test/arena-browser.mjs <outDir> [waves|phone|brawl|duel|all]
-// The duel and the brawl run between separate browser contexts on one machine, through the real relay Worker (workers/duel/)
+//   PW_REQUIRE_FROM=/opt/npm-tools/package.json PW_EXECUTABLE=/usr/bin/google-chrome node psycho-syber/test/arena-browser.mjs <outDir> [waves|phone|brawl|duel|sniper|all]
+// The brawl, the duel and the sniper duel run between separate browser contexts on one machine, through the real relay Worker (workers/duel/)
 // started here with `wrangler dev` (run `npm ci --prefix deploy` once), or one already running at ARENA_RELAY.
 // Exit code 1 if any check fails.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
-import { mkdirSync, existsSync, statSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, existsSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, extname, resolve } from 'node:path';
 const require = createRequire(process.env.PW_REQUIRE_FROM || import.meta.url);
 const { chromium } = require('playwright');
@@ -69,6 +70,26 @@ async function waves(tag, ctxOpts) {
   s = await state(page);
   check(`${tag}: enemies die, the score rises and a wave is cleared`, s.score > 0 && (s.wave >= 2 || s.state === 'pick'), JSON.stringify(s));
   if (s.state === 'pick') { await page.screenshot({ path: join(out, `arena-${tag}-pick.png`) }); await page.click('#ar-picks .pick'); await page.waitForFunction(() => __arena.G.state === 'play'); }
+  // Syber's grapple and the arena's edge: the unseen wall holds, but not above the rooftops, not for long, and once per time off the ground
+  const edge = await page.evaluate(() => {
+    const A = __arena, P = A.P, In = A.In, { GW, GD, BS } = A.dims, clear = z => { for (let y = 9; y <= 11; y++) for (let x = 6; x < GW; x++) if (A.vox[x + GW * (z + GD * y)]) return false; return true; };
+    let z = -1; for (let k = 4; k < GD - 4 && z < 0; k++) if (clear(k)) z = k;
+    if (z < 0) return { z };
+    if (P.form !== 1) { P.swapCd = 0; A.swapForm(); }
+    const at = (x, y) => { P.pos.set(x, y, z * BS + 1); P.vel.set(0, 0, 0); P.yaw = -Math.PI / 2; P.pitch = 0; P.gCd = 0; P.grapple = null; P.onGround = false; P.inv = 99; A.enemies.forEach(e => { e.dead = true; }); };
+    const run = s => { for (let t = 0; t < s; t += 1 / 60) { P.hp = 100; A.update(1 / 60); } };
+    const r = { z, top: A.SKY.top };
+    at(GW * BS - 6, A.SKY.top + 6); P.skyUsed = false; A.fireGrapple(); r.high = !!P.grapple;
+    at(16, 20); P.skyUsed = false; In.mAlt = true; A.fireGrapple(); r.low = !!P.grapple && P.grapple.life === A.SKY.hold;
+    run(A.SKY.hold - 0.15); r.held = !!P.grapple; run(0.3); r.letGo = !P.grapple && P.pos.x < GW * BS - 6; r.at = [Math.round(P.pos.x), Math.round(P.pos.y)];
+    In.mAlt = false; P.gCd = 0; P.pitch = 0; A.fireGrapple(); r.second = !!P.grapple;
+    P.grapple = null; for (let t = 0; t < 8 && !P.onGround; t += 0.1) run(0.1); r.landed = P.onGround && !P.skyUsed;
+    at(GW * BS - 20, 20); A.fireGrapple(); r.again = !!P.grapple; P.grapple = null;
+    at(GW * BS / 2, 12); P.pitch = -1.4; P.skyUsed = true; A.fireGrapple(); r.floor = !!P.grapple && !(P.grapple.life > 0); P.grapple = null; P.inv = 0;
+    return r;
+  });
+  check(`${tag}: the grapple holds the arena's edge below the rooftops, lets go after its time, and holds it once per time off the ground`, edge.z >= 0 && !edge.high && edge.low && edge.held && edge.letGo && !edge.second && edge.landed && edge.again && edge.floor, JSON.stringify(edge));
+  await page.evaluate(() => __arena.startRun('wave')); await page.waitForFunction(() => __arena.G.state === 'play');
   await page.evaluate(() => __arena.pause());
   await page.screenshot({ path: join(out, `arena-${tag}-pause.png`) });
   s = await state(page);
@@ -91,7 +112,7 @@ let relay = process.env.ARENA_RELAY || '', worker = null;
 async function startRelay() {
   if (relay) return;
   const port = 8700 + Math.floor(Math.random() * 200);
-  worker = spawn(resolve('deploy/node_modules/.bin/wrangler'), ['dev', '--config', 'workers/duel/wrangler.toml', '--port', String(port), '--ip', '127.0.0.1', '--var', 'ORIGINS:' + BASE], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
+  worker = spawn(resolve('deploy/node_modules/.bin/wrangler'), ['dev', '--config', 'workers/duel/wrangler.toml', '--port', String(port), '--ip', '127.0.0.1', '--persist-to', mkdtempSync(join(tmpdir(), 'arena-relay-')), '--var', 'ORIGINS:' + BASE], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
   await new Promise((done, fail) => { const t = setTimeout(() => fail(new Error('wrangler dev did not start; run `npm ci --prefix deploy` first')), 90000); const on = d => { if (String(d).includes('Ready on')) { clearTimeout(t); done(); } }; worker.stdout.on('data', on); worker.stderr.on('data', on); worker.on('exit', () => fail(new Error('wrangler dev stopped'))); });
   relay = `ws://127.0.0.1:${port}`;
 }
@@ -374,11 +395,82 @@ async function brawl() {
 
 if (which === 'all' || which === 'waves') await waves('desktop', {});
 if (which === 'all' || which === 'phone') await waves('phone', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
-// the brawl runs before the duel, whose last check uses up the relay's allowance of new rooms for a minute
-if (which === 'all' || which === 'brawl' || which === 'duel') {
-  await startRelay();
-  try { if (which !== 'duel') await brawl(); if (which !== 'brawl') await duel(); } finally { if (worker) worker.kill(); }
+// The sniper duel: the same relay, another kind of room. One scoped shot ends a round; nothing else hurts.
+async function sniper() {
+  const tag = 'sniper duel';
+  const a = await player();
+  await a.click('#ar-goduel'); await a.click('#ar-duel-make-sniper');
+  if (!await until(a, () => /^[A-HJ-NP-Z2-9]{6}$/.test(document.getElementById('ar-duel-code').textContent))) { check(`${tag}: the relay opens a sniper duel`, false, await a.textContent('#ar-duel-status')); await a.context().close(); return; }
+  const link = await a.inputValue('#ar-duel-invite'), kindLine = await a.textContent('#ar-duel-kind');
+  await a.screenshot({ path: join(out, 'arena-sniper-code.png') });
+  const b = await player({}, link); await b.click('#ar-duel-accept');
+  await Promise.all([a, b].map(p => until(p, () => __arena.G.mode === 'duel' && __arena.G.state === 'play', 30000)));
+  const kinds = await Promise.all([a, b].map(p => p.evaluate(() => ({ kind: __arena.D.kind, third: document.getElementById('ar-cdsn').textContent, obj: document.getElementById('ar-obj').textContent }))));
+  check(`${tag}: both browsers are in a sniper duel, and the page says so`, /sniper/.test(kindLine) && kinds.every(k => k.kind === 'sniper' && k.third === 'RIFLE'), JSON.stringify([kindLine, kinds]));
+  const advance = s => Promise.all([a, b].map(p => step(p, s)));
+  const live = async () => { await Promise.all([a, b].map(p => until(p, () => __arena.D.phase === 'live' || __arena.G.state === 'duelend', 15000))); await advance(0.3); await sleep(250); await advance(0.2); };
+  const stand = async () => {   // the first player stands a few steps from the second, in the open, facing them
+    const at = await b.evaluate(() => ({ x: __arena.P.pos.x, y: __arena.P.pos.y, z: __arena.P.pos.z }));
+    await a.evaluate(p => { const A = __arena; A.P.pos.set(p.x + 5, p.y, p.z); A.P.vel.set(0, 0, 0); }, at);
+    await advance(0.2); await sleep(300); await advance(0.3);
+    await a.evaluate(() => { const A = __arena, r = A.D.rival, P = A.P, dx = r.pos.x - P.pos.x, dy = r.pos.y + 0.9 - (P.pos.y + 1.5), dz = r.pos.z - P.pos.z; P.yaw = Math.atan2(-dx, -dz); P.pitch = Math.atan2(dy, Math.hypot(dx, dz)); P.vel.set(0, 0, 0); });
+  };
+  await live(); await stand();
+  // everything but the rifle: a rocket or an arc shot at the rival, by hand, changes nothing
+  await a.evaluate(() => { const A = __arena; if (A.P.form === 0) A.fireRocket(); else A.fireArc(); });
+  await step(a, 0.8); await sleep(300); await step(b, 0.2);
+  let sb = await dstate(b);
+  check(`${tag}: a rocket or an arc shot does not hurt`, sb.hp === 100 && sb.phase === 'live', JSON.stringify(sb));
+  await stand();
+  const scoped = await a.evaluate(() => { const A = __arena; A.setScope(true); A.update(1 / 60); A.update(1 / 60); return { scope: A.P.scope, cls: document.getElementById('ar-stage').classList.contains('scope') }; });
+  await step(a, 0.5);
+  const fov = await a.evaluate(() => __arena.camera.fov);
+  await a.screenshot({ path: join(out, 'arena-sniper-scope.png') });
+  check(`${tag}: the scope narrows the view`, scoped.scope && scoped.cls && fov < 40, JSON.stringify({ scoped, fov }));
+  await stand(); await a.evaluate(() => { __arena.P.snipeCd = 0; __arena.fireSniper(); });
+  await Promise.all([a, b].map(p => until(p, () => __arena.D.phase === 'end', 8000)));
+  let sa = await dstate(a); sb = await dstate(b);
+  check(`${tag}: one scoped shot ends the round, and the relay gives both browsers the score`, sa.phase === 'end' && sb.phase === 'end' && sa.score === '1:0' && sb.score === '1:0' && sb.hp === 0, JSON.stringify([sa.score, sb.score, sa.phase, sb.phase, sb.hp]));
+  await advance(0.2);
+  check(`${tag}: the scope is put away when the round ends`, await a.evaluate(() => !__arena.P.scope && !document.getElementById('ar-stage').classList.contains('scope')));
+  await live();
+  const reload = await a.evaluate(() => { const A = __arena; A.P.snipeCd = 0; A.P.pitch = 1.4; A.fireSniper(); return A.P.snipeCd; });
+  check(`${tag}: the rifle takes 1.6 seconds between shots, and the forms have traded`, Math.abs(reload - 1.6) < 0.01 && (await a.evaluate(() => __arena.P.form)) === 1, String(reload));
+  // the second player takes this round and the first takes the rest: seven rounds end it
+  const shoot = async (p, q) => {
+    const at = await q.evaluate(() => ({ x: __arena.P.pos.x, y: __arena.P.pos.y, z: __arena.P.pos.z }));
+    await p.evaluate(o => { const A = __arena; A.P.pos.set(o.x + 5, o.y, o.z); A.P.vel.set(0, 0, 0); }, at);
+    await advance(0.2); await sleep(300); await advance(0.3);
+    await p.evaluate(() => { const A = __arena, r = A.D.rival, P = A.P, dx = r.pos.x - P.pos.x, dy = r.pos.y + 0.9 - (P.pos.y + 1.5), dz = r.pos.z - P.pos.z; P.yaw = Math.atan2(-dx, -dz); P.pitch = Math.atan2(dy, Math.hypot(dx, dz)); P.vel.set(0, 0, 0); A.setScope(true); A.P.snipeCd = 0; A.fireSniper(); });
+    await Promise.all([a, b].map(x => until(x, () => __arena.D.phase === 'end' || __arena.G.state === 'duelend', 8000)));
+  };
+  await shoot(b, a);
+  sa = await dstate(a);
+  check(`${tag}: the second player's shot takes a round`, sa.score === '1:1', sa.score);
+  for (let round = 3; round <= 9; round++) {
+    await advance(0.2); await sleep(200);
+    if (await a.evaluate(() => __arena.G.state === 'duelend' || __arena.D.over)) break;
+    await live(); if (await a.evaluate(() => __arena.D.over)) break;
+    await shoot(a, b);
+  }
+  for (let i = 0; i < 8 && !(await a.evaluate(() => __arena.G.state === 'duelend')); i++) { await advance(1); await sleep(150); }
+  await Promise.all([a, b].map(p => until(p, () => __arena.G.state === 'duelend', 20000)));
+  sa = await dstate(a); sb = await dstate(b);
+  const heads = await Promise.all([a, b].map(p => p.evaluate(() => document.getElementById('ar-eyebrow').textContent.replace(/\s+/g, ' '))));
+  check(`${tag}: it ends at seven rounds with the same score in both browsers, and the card says what was played`, sa.state === 'duelend' && sb.state === 'duelend' && sa.score === '7:1' && sb.score === '7:1' && heads.every(h => /Sniper duel · First to VII/.test(h)), JSON.stringify([sa.score, sb.score, sa.state, sb.state, heads[0].slice(0, 80)]));
+  await a.screenshot({ path: join(out, 'arena-sniper-end.png') });
+  await b.click('#ar-de-again');
+  await Promise.all([a, b].map(p => until(p, () => __arena.G.state === 'play' && __arena.D.round === 1, 20000)));
+  check(`${tag}: a rematch is a sniper duel again`, (await Promise.all([a, b].map(p => p.evaluate(() => __arena.D.kind)))).join() === 'sniper,sniper');
+  check(`${tag}: no errors in either page`, a.errors.length + b.errors.length === 0, [...a.errors, ...b.errors].join(' | '));
+  await a.evaluate(() => __arena.pause()); await a.click('#ar-quit');
+  await until(b, () => __arena.G.state === 'duel' && /left the duel/.test(document.getElementById('ar-duel-status').textContent), 6000);
+  check(`${tag}: after it, the page is back to Waves' labels`, await a.evaluate(() => { __arena.startRun('wave'); return document.getElementById('ar-cdsn').textContent === 'SWAP' && __arena.D.kind === 'duel'; }));
+  await a.context().close(); await b.context().close();
 }
+
+// each run gets a relay of its own: a run can end by using up the minute's allowance of new rooms
+for (const [name, run] of [['brawl', brawl], ['duel', duel], ['sniper', sniper]]) if (which === 'all' || which === name) { if (worker) relay = ''; await startRelay(); try { await run(); } finally { if (worker) worker.kill(); } }
 check('the page asked nothing of any other site', outside.length === 0, [...new Set(outside)].join(' '));
 await browser.close(); server.close();
 console.log(failed ? `${failed} check(s) failed` : 'all checks passed');

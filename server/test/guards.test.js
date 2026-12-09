@@ -33,7 +33,7 @@ test('case 19: no custom role can hold a manage key, so every manager is an admi
   await refused(env, GUARD_COPY.privileged, () => call(env, '/admin/roles', { cookie: admin.cookie,
     form: { name: 'ops', perm: 'id:users.manage' } }));
   // A role holder without id:users.manage is refused at the route, before any guard.
-  const reader = await signIn(env.DB, { perms: ['id:users.read', 'site:changes.read'] });
+  const reader = await signIn(env.DB, { perms: ['id:users.read', 'id:audit.read'] });
   await refused(env, null, () => call(env, '/admin/people/roles/grant', { cookie: reader.cookie,
     form: { user: reader.userId, role: 'role_admin', confirm: '1' } }));
   assert.deepEqual(roles(env.DB, reader.userId).includes('role_admin'), false);
@@ -83,12 +83,12 @@ test('case 20: admin cannot lose id:roles.manage or its name, and roles have no 
   const env = makeEnv();
   const admin = await signIn(env.DB, { roles: ['role_admin'] });
   await refused(env, GUARD_COPY.system, () => call(env, '/admin/roles', { cookie: admin.cookie,
-    form: { id: 'role_admin', name: 'admin', perm: 'site:changes.read' } }));
+    form: { id: 'role_admin', name: 'admin', perm: 'id:audit.read' } }));
   await refused(env, GUARD_COPY.system, () => call(env, '/admin/roles', { cookie: admin.cookie,
     form: { id: 'role_admin', name: 'boss' } }));
   const [r] = await env.DB.batch([removeRolePermStmt(env.DB, { roleId: 'role_admin', key: 'id:roles.manage' })]);
   assert.equal(r.meta.changes, 0);
-  assert.equal(env.DB.sqlite.prepare("SELECT count(*) AS n FROM role_permissions WHERE role_id = 'role_admin'").get().n, 7);
+  assert.equal(env.DB.sqlite.prepare("SELECT count(*) AS n FROM role_permissions WHERE role_id = 'role_admin'").get().n, 4);
   assert.equal(env.DB.sqlite.prepare("SELECT name FROM roles WHERE id = 'role_admin'").get().name, 'admin');
   assert.equal(match(TABLE, 'POST', '/admin/roles/delete'), null);
   assert.equal((await call(env, '/admin/roles/delete', { cookie: admin.cookie, form: { id: 'role_admin' } })).status, 404);

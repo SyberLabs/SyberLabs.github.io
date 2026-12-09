@@ -18,7 +18,9 @@ let failed = 0;
   if (bare.length || tokens.size !== 1) { failed++; console.log(`FAIL: game modules must share one ?v= token (found ${[...tokens].join(', ') || 'none'}${bare.length ? '; unversioned imports in ' + bare.join(', ') : ''})`); }
   else console.log(`version: every game import carries ?v=${[...tokens][0]}`);
 }
-{ // the 21 marks carry the ids and names of the Lacuna Atlas
+// The 21 marks carry the ids and names of the Lacuna Atlas. Its source (src/lacuna/) left the repository on December 5,
+// 2026; the check runs again if it returns.
+if (existsSync(new URL('../../src/lacuna/atlas/sites.js', import.meta.url))) {
   const src = readFileSync(new URL('../../src/lacuna/atlas/sites.js', import.meta.url), 'utf8');
   const real = [...src.matchAll(/\bid: "([^"]+)", slug: "[^"]+", name: "([^"]+)"/g)].map(m => m[1] + '|' + m[2]), mine = ATLAS.map(a => a.id + '|' + a.name);
   if (real.length !== 21 || real.join('\n') !== mine.join('\n')) { failed++; console.log('FAIL: ATLAS in levels.js differs from src/lacuna/atlas/sites.js\n  ' + real.filter(r => !mine.includes(r)).concat(mine.filter(r => !real.includes(r))).join('\n  ')); }
