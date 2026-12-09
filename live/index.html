@@ -70,7 +70,7 @@
   /* Reel */
   .reel{position:relative;display:block;width:min(100%,420px);margin:clamp(56px,9vw,88px) auto 0;text-decoration:none;color:var(--on-dark)}
   .reel__halo{position:absolute;inset:-14%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(232,120,60,.28),rgba(200,165,101,.12) 55%,rgba(200,165,101,0));filter:blur(8px);animation:breathe 7s ease-in-out infinite}
-  .reel__frame{position:relative;border-radius:22px;overflow:hidden;background:#07080a;box-shadow:0 40px 80px -30px rgba(0,0,0,.75),0 0 0 1px rgba(247,240,222,.08)}
+  .reel__frame{display:block;position:relative;border-radius:22px;overflow:hidden;background:#07080a;box-shadow:0 40px 80px -30px rgba(0,0,0,.75),0 0 0 1px rgba(247,240,222,.08)}
   .reel__frame img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.2s var(--ease)}
   .reel:hover .reel__frame img{transform:scale(1.035)}
   .reel__play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;background:rgba(18,20,25,.42);border:1px solid rgba(247,240,222,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background-color .35s var(--ease),transform .35s var(--ease)}
