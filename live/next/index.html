@@ -454,11 +454,14 @@
     var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016; last = ts;
     if (!sound) tick();
     var vis = clock() - latency();
+    // Play what is due. Events that went stale while the plate was off screen are dropped, and only the latest note
+    // among them counts, so coming back never replays a backlog.
+    var note = -1;
     while (queue.length && queue[0].t <= vis) {
       var e = queue.shift();
-      if (e.k === 'note') setNote(e.m); else env[e.k] = 1;
+      if (e.k === 'note') note = e.m; else if (e.t > vis - 0.2) env[e.k] = 1;
     }
-    if (queue.length > 400) queue.splice(0, queue.length - 400);
+    if (note >= 0) setNote(note);
     if (!reduce) {
       stepSand(0.006 + 0.07 * env.kick * env.kick, 0.0045 * env.snare);
       stepSand(0.006 + 0.03 * env.kick, 0.0025 * env.snare);
@@ -501,17 +504,18 @@
   var f = document.getElementById('float');
   if (!f || !('IntersectionObserver' in window)) return;
   var vis = { 'bench-ctas': true, 'close-cta': false };
-  new IntersectionObserver(function (es) {
-    es.forEach(function (e) { vis[e.target.id] = e.isIntersecting || (e.target.id === 'bench-ctas' && e.boundingClientRect.top > 0); });
+  function update() {
     var on = !vis['bench-ctas'] && !vis['close-cta'];
     f.classList.toggle('on', on); f.setAttribute('aria-hidden', on ? 'false' : 'true');
     [].forEach.call(f.querySelectorAll('a,button'), function (x) { x.tabIndex = on ? 0 : -1; });
-  }).observe(document.getElementById('bench-ctas'));
-  document.getElementById('float') && (function (io) { io.observe(document.getElementById('close-cta')); })(new IntersectionObserver(function (es) {
-    es.forEach(function (e) { vis['close-cta'] = e.isIntersecting; });
-    var on = !vis['bench-ctas'] && !vis['close-cta'];
-    f.classList.toggle('on', on); f.setAttribute('aria-hidden', on ? 'false' : 'true');
-  }));
+  }
+  var io = new IntersectionObserver(function (es) {
+    // The bench's buttons count as in view while they are still below the fold, so the bar waits until they have passed.
+    es.forEach(function (e) { vis[e.target.id] = e.isIntersecting || (e.target.id === 'bench-ctas' && e.boundingClientRect.top > 0); });
+    update();
+  });
+  io.observe(document.getElementById('bench-ctas'));
+  io.observe(document.getElementById('close-cta'));
 })();
 </script>
 </body>
