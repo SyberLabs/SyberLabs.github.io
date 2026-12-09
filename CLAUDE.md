@@ -524,8 +524,13 @@ work that someone would share.
   promoters who arrive from the Instagram bio or a DM: what SyberLabs' live visuals are, the 30-second reel (a poster
   made from the reel's own frames that opens it on Instagram, since an Instagram embed loads another origin's script),
   the three engines in one line each, the owner's indicative rates and the film-and-post term, and booking by DM to
-  @syberlabs. Its own look: Cormorant Garamond and Jost (`/fonts/v1/`), cream `#F7F0DE` and slate `#1a1d24`. No
-  canvas or video, so it needs no Studio exclusion in CI. The rates are the owner's: change them only on his word.
+  @syberlabs. Its own look, from the engines' "lab bench at night": the first screen is a live plate, a Chladni sand
+  figure drawn on a canvas to a small groove written in the page (Web Audio, sound off until the visitor turns it on),
+  with instrument readouts round it (mode, note and Hz, BPM, kick/snare/hats lights) in JetBrains Mono; then a cream
+  sheet set as numbered plates and a rate sheet with numbered terms. Cormorant Garamond, Jost and JetBrains Mono
+  (`/fonts/v1/`), cream `#F7F0DE`, slate `#1a1d24`, bench `#121419`; square hairline buttons, no gold, no pills. The
+  plate is original to this page, not an engine's source (the engines stay private); the canvas puts `live` in CI's
+  Studio exclusions. The rates are the owner's: change them only on his word.
 - Studio pages do not carry `Book a consultation` or product pitches in their own design; the shared header (where a
   page has it) is the only bridge back.
 
