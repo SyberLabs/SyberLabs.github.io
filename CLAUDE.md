@@ -520,6 +520,12 @@ work that someone would share.
   in CI. They keep the site's privacy rule: no font, script or stylesheet from another origin. Keep each page's link
   preview (`og:image`) working: these pages are shared more than any other. Keep the weight on the page that uses it
   (Fishtanks' film loads only on `/fishtanks/`); the homepage loads only the three card pictures, lazily.
+- `/live/` (December 9, 2026, from Muse's Notion task for the owner) is the landing page for festival and club
+  promoters who arrive from the Instagram bio or a DM: what SyberLabs' live visuals are, the 30-second reel (a poster
+  made from the reel's own frames that opens it on Instagram, since an Instagram embed loads another origin's script),
+  the three engines in one line each, the owner's indicative rates and the film-and-post term, and booking by DM to
+  @syberlabs. Its own look: Cormorant Garamond and Jost (`/fonts/v1/`), cream `#F7F0DE` and slate `#1a1d24`. No
+  canvas or video, so it needs no Studio exclusion in CI. The rates are the owner's: change them only on his word.
 - Studio pages do not carry `Book a consultation` or product pitches in their own design; the shared header (where a
   page has it) is the only bridge back.
 
