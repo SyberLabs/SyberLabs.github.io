@@ -286,7 +286,7 @@ repository carried no license file on November 18, 2026. The page does not name 
 
 PSYCHO SYBER: ARENA is a second game, published at `/psycho-syber/arena/` since November 19, 2026: a first-person
 arena in 3D with three modes: Waves, the Duel (since December 3 also in a second kind, the sniper duel) and, since
-December 2, the Brawl. Its rules for the site are in `CLAUDE.md` under "PSYCHO SYBER: ARENA".
+December 2, the Brawl. Its rules for the site are in `CLAUDE.md` under "Studio", in the bullet "ARENA: the Brawl".
 It shares nothing with the game above but the two forms' names and this folder.
 
 | File | What it does |

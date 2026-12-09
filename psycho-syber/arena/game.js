@@ -1391,8 +1391,9 @@ $('sens').addEventListener('input', e => { G.sens = +e.target.value; try { local
 // keeps what decides the duel: the countdown, health, rounds and the score. A duel has a six-character code; the
 // first player gets it from the relay and the second joins with it. Messages are JSON arrays (workers/duel/README.md).
 // NET_V is the relay's protocol and PAGE_V is what this page understands: the relay lets only a page that says 3
-// or more into a sniper duel, so a tab still running an older script is told to reload and not handed a rifle it lacks.
-const NET_V = 2, PAGE_V = 3, WINS = { duel: 5, sniper: 7 }, PVP = { ROCKET: 0.5, SLAM: 0.42, RAM: 0.53, ARC: 0.45, JUGGLE: 0.45, CHAIN: 0.45, 'ZIP KICK': 0.55, SNIPER: 1 };
+// or more into a sniper duel, so a tab still running an older script is told to reload and not handed a rifle it lacks,
+// and only a page that says 4 or more into a brawl, which a page from before the brawl would take for a duel.
+const NET_V = 2, PAGE_V = 4, WINS = { duel: 5, sniper: 7 }, PVP = { ROCKET: 0.5, SLAM: 0.42, RAM: 0.53, ARC: 0.45, JUGGLE: 0.45, CHAIN: 0.45, 'ZIP KICK': 0.55, SNIPER: 1 };
 // The relay is a path of this site. A copy of the page served from this machine may name another, for the tests.
 const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const relay = () => (LOCAL && typeof window.__arenaRelay === 'string' ? window.__arenaRelay : location.origin.replace(/^http/, 'ws')) + '/duel/';

@@ -12,6 +12,9 @@
 import { V, HP, LIMITS } from './room.js';
 
 export const SEATS = 6, KO = 8;         // seats in a room, and the knockouts that win a match
+// What a page must say it understands (its ?v=) to enter a brawl. A page from before the brawl says 3 and would take
+// a brawl's code for a duel's, so it is told to reload; game.js has the same number as its PAGE_V.
+export const PAGE_V = 4;
 export const BRAWL = {
   matchMs: 6 * 60e3,                    // a match ends here if nobody has reached KO
   countMs: 3000,                        // the countdown before a match
@@ -21,8 +24,26 @@ export const BRAWL = {
 };
 
 const num = v => typeof v === 'number' && Number.isFinite(v);
-const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const clamp = (v, a, b) => { if (v < a) return a; return v > b ? b : v; };
 const r2 = v => Math.round(v * 100) / 100;
+
+// a message's text as an array whose first item is a string, or null if it is not one
+function parse(text) {
+  if (typeof text !== 'string' || text.length > LIMITS.msgLen) return null;
+  let m; try { m = JSON.parse(text); } catch (e) { return null; }
+  return Array.isArray(m) && typeof m[0] === 'string' ? m : null;
+}
+// What the room does with each kind of message from a player. A Map, so that a name like 'constructor' finds nothing.
+// 'p' and anything unknown are not here: counted, otherwise ignored.
+const ON = new Map([
+  ['s', (b, i, m) => b.pos(i, m)],
+  ['h', (b, i, m) => b.hit(i, m)],
+  ['k', (b, i, m) => b.blocks(i, m)],
+  ['b', (b, i, m) => b.blast(i, m)],
+  ['r', (b, i, m) => b.rocket(i, m)],
+  ['g', b => b.start()],
+  ['q', (b, i) => b.free(i)],
+]);
 
 export class Brawl {
   // io: { now() -> ms, later(ms, fn) -> cancel(), token() -> string }
@@ -53,9 +74,13 @@ export class Brawl {
   roster() { this.all(['L', this.bits(() => true), this.bits(s => !s.conn)]); }
   // where the brawl stands, for a player who has just come in or come back
   state(i) {
-    const left = this.phase === 'live' ? Math.max(0, this.endsAt - this.io.now()) : this.phase === 'count' ? BRAWL.matchMs : 0;
-    this.send(i, ['S', this.phase, left, this.bits(s => s.form === 1), this.bits(s => s.alive), ...this.col('ko'), ...this.col('out'), ...this.col('hp')]);
+    this.send(i, ['S', this.phase, this.left(), this.bits(s => s.form === 1), this.bits(s => s.alive), ...this.col('ko'), ...this.col('out'), ...this.col('hp')]);
     const list = [...this.broken]; for (let k = 0; k < list.length; k += LIMITS.blocks) this.send(i, ['k', ...list.slice(k, k + LIMITS.blocks)]);
+  }
+  // the milliseconds a match has left: all of it during the countdown, none outside a match
+  left() {
+    if (this.phase === 'live') return Math.max(0, this.endsAt - this.io.now());
+    return this.phase === 'count' ? BRAWL.matchMs : 0;
   }
 
   sit(i, conn) {
@@ -75,21 +100,24 @@ export class Brawl {
     this.code = code; this.phase = 'wait'; this.opened = this.since = this.io.now(); this.sit(0, conn); this.roster(); return true;
   }
   // another player, at any time while a seat is free, or a player coming back with the token their welcome carried
-  join(conn, token) {
+  join(conn, token, pageV) {
     if (!this.open) return this.refuse(conn, 'none', 4404);
-    if (token) {
-      const i = this.seats.findIndex(s => s && s.token === token);
-      if (i < 0) return this.refuse(conn, 'none', 4404);
-      const s = this.seats[i], old = s.conn;
-      if (s.gone) { s.gone(); s.gone = null; }
-      s.conn = conn; s.seen = this.io.now(); if (old && old !== conn) old.close(4000, 'replaced');
-      this.send(i, ['w', V, i, this.code, s.token, 1, 1]); this.roster(); this.state(i); this.others(i, ['a', i, 1]);
-      return;
-    }
+    // a page whose script is older than the brawl would play this code as a duel: tell it to reload, as a duel does
+    if (!(pageV >= PAGE_V)) return this.refuse(conn, 'old', 4426);
+    if (token) return this.rejoin(conn, token);
     const i = this.seats.indexOf(null);
     if (i < 0) return this.refuse(conn, 'full', 4409);
     this.sit(i, conn); this.roster(); this.state(i);
     if (this.inMatch) this.enter(i);
+  }
+  // a player coming back to their seat, on a new connection that replaces the old one if it is still open
+  rejoin(conn, token) {
+    const i = this.seats.findIndex(s => s && s.token === token);
+    if (i < 0) return this.refuse(conn, 'none', 4404);
+    const s = this.seats[i], old = s.conn;
+    if (s.gone) { s.gone(); s.gone = null; }
+    s.conn = conn; s.seen = this.io.now(); if (old && old !== conn) old.close(4000, 'replaced');
+    this.send(i, ['w', V, i, this.code, s.token, 1, 1]); this.roster(); this.state(i); this.others(i, ['a', i, 1]);
   }
 
   // any player, from the lobby or after a match, once two are connected
@@ -119,41 +147,59 @@ export class Brawl {
 
   message(conn, text) {
     const i = this.seatOf(conn); if (i < 0) return;
-    const s = this.seats[i], t = this.io.now(), dt = Math.max(0, t - s.at) / 1000; s.at = t; s.seen = t;
+    const s = this.seats[i]; this.meter(s);
+    if (s.msgs < 0) return this.drop(i, 4429, 'too many messages');
+    const m = parse(text); if (!m) return this.drop(i, 4400, 'bad message');
+    const on = ON.get(m[0]); if (on) on(this, i, m);
+  }
+  // a message has come from seat s: refill its rations for the time since its last one, and spend one message
+  meter(s) {
+    const t = this.io.now(), dt = Math.max(0, t - s.at) / 1000; s.at = t; s.seen = t;
     s.msgs = Math.min(LIMITS.msgBurst, s.msgs + dt * LIMITS.msgPerSec) - 1;
     s.dmg = Math.min(LIMITS.dmgBurst, s.dmg + dt * LIMITS.dmgPerSec);
     s.blocks = Math.min(LIMITS.blocksBurst, s.blocks + dt * LIMITS.blocksPerSec); s.fx = Math.min(LIMITS.fxBurst, s.fx + dt * LIMITS.fxPerSec);
-    if (s.msgs < 0) return this.drop(i, 4429, 'too many messages');
-    if (typeof text !== 'string' || text.length > LIMITS.msgLen) return this.drop(i, 4400, 'bad message');
-    let m; try { m = JSON.parse(text); } catch (e) { return this.drop(i, 4400, 'bad message'); }
-    if (!Array.isArray(m) || typeof m[0] !== 'string') return this.drop(i, 4400, 'bad message');
-    const k = m[0], inMatch = this.inMatch, playing = inMatch && s.alive;
-    // positions: sent on with the sender's seat and the room's own number, as in a duel
-    if (k === 's') { if (playing && m.length === 19 && m.slice(1).every(v => num(v) && Math.abs(v) < 1e6)) { m[1] = ++s.sent; m.splice(1, 0, i); this.others(i, m); } }
-    else if (k === 'h') this.hit(i, m);
-    // Broken blocks are rationed as in a duel, and remembered so that a late joiner can be told of them. A player
-    // who has just been knocked out may still have a rocket in the air, so blocks and blasts do not ask who is in play.
-    else if (k === 'k') {
-      if (inMatch && m.length > 1 && m.length <= LIMITS.blocks + 1 && m.length - 1 <= s.blocks && m.slice(1).every(v => Number.isInteger(v) && v >= 0 && v < 65536)) {
-        s.blocks -= m.length - 1; for (let n = 1; n < m.length && this.broken.size < BRAWL.broken; n++) this.broken.add(m[n]); this.others(i, m);
-      }
+  }
+  // positions: sent on with the sender's seat and the room's own number, as in a duel, from a player in play
+  pos(i, m) {
+    const s = this.seats[i];
+    if (this.inMatch && s.alive && m.length === 19 && m.slice(1).every(v => num(v) && Math.abs(v) < 1e6)) { m[1] = ++s.sent; m.splice(1, 0, i); this.others(i, m); }
+  }
+  // Broken blocks are rationed as in a duel, and remembered so that a late joiner can be told of them. A player
+  // who has just been knocked out may still have a rocket in the air, so blocks and blasts do not ask who is in play.
+  blocks(i, m) {
+    const s = this.seats[i];
+    if (this.inMatch && m.length > 1 && m.length <= LIMITS.blocks + 1 && m.length - 1 <= s.blocks && m.slice(1).every(v => Number.isInteger(v) && v >= 0 && v < 65536)) {
+      s.blocks -= m.length - 1; for (let n = 1; n < m.length && this.broken.size < BRAWL.broken; n++) this.broken.add(m[n]); this.others(i, m);
     }
-    else if (k === 'b') { if (inMatch && s.fx >= 1 && m.length === 6 && m.slice(1).every(num)) { s.fx--; this.others(i, ['b', m[1], m[2], m[3], clamp(m[4], 1, 16), m[5] ? 1 : 0]); } }
-    else if (k === 'r') { if (this.phase === 'live' && s.alive && s.fx >= 1 && m.length === 7 && m.slice(1).every(num)) { s.fx--; this.others(i, m); } }
-    else if (k === 'g') this.start();
-    else if (k === 'q') this.free(i);
-    // 'p' and anything unknown: counted, otherwise ignored
+  }
+  blast(i, m) {
+    const s = this.seats[i];
+    if (this.inMatch && s.fx >= 1 && m.length === 6 && m.slice(1).every(num)) { s.fx--; this.others(i, ['b', m[1], m[2], m[3], clamp(m[4], 1, 16), m[5] ? 1 : 0]); }
+  }
+  rocket(i, m) {
+    const s = this.seats[i];
+    if (this.phase === 'live' && s.alive && s.fx >= 1 && m.length === 7 && m.slice(1).every(num)) { s.fx--; this.others(i, m); }
   }
   // ['h', seat, damage, push x, y, z]: only in a live match, on another player who is in play and past their guard.
   // The sender may have been knocked out a moment ago: a rocket already in the air still counts.
   hit(i, m) {
     if (this.phase !== 'live' || m.length !== 6 || !m.slice(1).every(num)) return;
-    const s = this.seats[i], j = m[1], v = Number.isInteger(j) && j >= 0 && j < SEATS && j !== i ? this.seats[j] : null;
-    if (!v || !v.alive || this.io.now() < v.guard) return;
+    const s = this.seats[i], j = m[1], v = this.victim(i, j); if (!v) return;
     const d = r2(Math.min(clamp(m[2], 0, LIMITS.hit), s.dmg)); if (!(d > 0)) return;
     s.dmg -= d; v.hp = r2(Math.max(0, v.hp - d));
     this.all(['H', j, v.hp, d, clamp(m[3], -30, 30), clamp(m[4], -30, 30), clamp(m[5], -30, 30), i]);
     if (v.hp > 0) return;
+    this.knockout(i, j, v);
+  }
+  // the seat a hit from seat i names, if it is another seat, in play and past its guard; otherwise null
+  victim(i, j) {
+    const v = Number.isInteger(j) && j >= 0 && j < SEATS && j !== i ? this.seats[j] : null;
+    if (!v || !v.alive || this.io.now() < v.guard) return null;
+    return v;
+  }
+  // seat i has knocked out seat j (whose seat is v): score it, and end the match or bring the player back
+  knockout(i, j, v) {
+    const s = this.seats[i];
     v.alive = false; v.out++; s.ko++; this.all(['K', j, i, s.ko, v.out, BRAWL.backMs]);
     if (s.ko >= KO) return this.finish();
     // the knocked-out player comes back in the other form
@@ -184,6 +230,10 @@ export class Brawl {
     if (t - this.opened > LIMITS.roomMs) return this.end('long');
     // ten minutes with no match on, before the first or after the last, and the lobby is closed
     if ((this.phase === 'wait' || this.phase === 'over') && t - this.since > LIMITS.waitMs) return this.end('wait');
+    this.ping(t);
+  }
+  // keep each connection warm, and drop one that has said nothing for too long
+  ping(t) {
     for (let i = 0; i < SEATS; i++) {
       const s = this.seats[i]; if (!s || !s.conn) continue;
       if (t - s.seen > LIMITS.silentMs) this.drop(i, 4408, 'silent'); else this.send(i, ['p']);

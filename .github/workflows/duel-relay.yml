@@ -1,7 +1,7 @@
 name: Duel relay
 
 # Deploys workers/duel/, the relay for PSYCHO SYBER: ARENA's duel and brawl, as the Worker `syberlabs-duel` on
-# syberlabs.io/duel/* (CLAUDE.md, "PSYCHO SYBER: ARENA"; workers/duel/README.md). It is a workflow of its own so
+# syberlabs.io/duel/* (CLAUDE.md, "Studio", the bullet "ARENA: the Brawl"; workers/duel/README.md). It is a workflow of its own so
 # that a relay that cannot deploy never holds back the site: the Pages workflow does not wait for it.
 #
 # The deploy job needs a token that may edit Workers scripts and Workers routes on the syberlabs.io zone. The

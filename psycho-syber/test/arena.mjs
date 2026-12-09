@@ -52,9 +52,10 @@ const relayDir = new URL('../../workers/duel/', import.meta.url), relay = name =
 }
 
 { // 3. the game and the relay
-  const room = await import(new URL('room.js', relayDir)), toml = relay('wrangler.toml'), worker = relay('index.js');
+  const room = await import(new URL('room.js', relayDir)), brawl = await import(new URL('brawl.js', relayDir)), toml = relay('wrangler.toml'), worker = relay('index.js');
   const nums = (game.match(/const NET_V = (\d+), PAGE_V = (\d+), WINS = \{ duel: (\d+), sniper: (\d+) \}/) || []).slice(1).map(Number);
-  rule('the game and the relay speak the same versions and play each kind of duel to the same number of rounds', nums.join() === [room.V, room.PAGE_V, room.WINS.duel, room.WINS.sniper].join(), `${nums} ${[room.V, room.PAGE_V, room.WINS.duel, room.WINS.sniper]}`);
+  // the page says the brawl's version, which is above the sniper duel's: a page from before the brawl said that one
+  rule('the game and the relay speak the same versions and play each kind of duel to the same number of rounds', nums.join() === [room.V, brawl.PAGE_V, room.WINS.duel, room.WINS.sniper].join() && brawl.PAGE_V > room.PAGE_V, `${nums} ${[room.V, brawl.PAGE_V, room.WINS.duel, room.WINS.sniper]} ${room.PAGE_V}`);
   rule('the page gives the sniper duel\'s numbers as the relay and the game have them', room.WINS.sniper === 7 && html.includes('It is played to seven rounds') && html.includes('a sniper duel to seven.</p>') && /const SNIPER = \{ reload: 1\.6,/.test(game) && html.includes('fires once every 1.6 seconds'));
   rule('the page gives the limits on the grapple\'s hold of the arena\'s edge as the game has them', game.includes('const SKY = { top: GH * BS, hold: 1.5 };') && html.includes('for a second and a half at most') && html.includes('once before you next touch the ground'));
   const CODE = '[A-HJ-NP-Z2-9]{6}';
@@ -64,9 +65,9 @@ const relayDir = new URL('../../workers/duel/', import.meta.url), relay = name =
   const kept = (worker + relay('room.js') + relay('brawl.js')).match(/console\.|\.storage\b|\.put\(|caches\.|\bKV\b|\[\[(d1_databases|kv_namespaces|r2_buckets)\]\]/g), stores = toml.match(/\[\[(d1_databases|kv_namespaces|r2_buckets|queues|analytics_engine_datasets)|\[observability\]|logpush/g);
   rule('the relay writes no log and has no storage', !kept && !stores, String(kept) + ' ' + String(stores));
   // the brawl: the same relay, six seats, and the numbers the page gives a reader
-  const brawl = await import(new URL('brawl.js', relayDir)), seats = +(game.match(/const SEATS = (\d+), KO = (\d+)/) || [])[1], ko = +(game.match(/const SEATS = (\d+), KO = (\d+)/) || [])[2];
+  const seats = +(game.match(/const SEATS = (\d+), KO = (\d+)/) || [])[1], ko = +(game.match(/const SEATS = (\d+), KO = (\d+)/) || [])[2];
   rule('the game and the relay agree on a brawl: six seats, the knockouts that win, and a link that carries the code', seats === brawl.SEATS && ko === brawl.KO && seats === 6 && game.includes('#B=(' + CODE + ')$') && worker.includes('|(brawl)|join') && game.includes("duelOpen('brawl')"), `${seats} ${brawl.SEATS} ${ko} ${brawl.KO}`);
-  rule('every refusal a brawl can send has words in the game', (game.match(/const SAIDB = \{[\s\S]*?\n\};/) || [''])[0].match(/\b(none|full|busy|wait|long): '/g)?.length === 5);
+  rule('every refusal a brawl can send has words in the game', (game.match(/const SAIDB = \{[\s\S]*?\n\};/) || [''])[0].match(/\b(none|full|busy|wait|long|old): '/g)?.length === 6);
   const words = n => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n];
   rule('the page gives the brawl\'s numbers as the relay has them', html.includes(`Two to ${words(brawl.SEATS)} players`) && html.includes(`make ${words(brawl.KO)} knockouts`) && html.includes(`after ${words(brawl.BRAWL.matchMs / 60e3)} minutes`) && brawl.BRAWL.backMs === 3000 && html.includes('comes back three seconds later') && brawl.BRAWL.guardMs === 1500 && html.includes('cannot be hit for a second and a half') && game.includes('now - D.lastSend > 49') && html.includes('20 times a second'),
     `${brawl.SEATS} ${brawl.KO} ${brawl.BRAWL.matchMs}`);

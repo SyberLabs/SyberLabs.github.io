@@ -2,8 +2,8 @@
 //   node --test workers/duel/brawl.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { V, HP, LIMITS } from './room.js';
-import { Brawl, BRAWL, SEATS, KO } from './brawl.js';
+import { V, HP, LIMITS, PAGE_V as DUEL_PAGE_V } from './room.js';
+import { Brawl, BRAWL, SEATS, KO, PAGE_V } from './brawl.js';
 
 function world() {
   let t = 1e6, n = 0; const timers = [];
@@ -16,7 +16,7 @@ function world() {
 // n players in a lobby; seat 0 opened it
 function lobby(n) {
   const w = world(), c = [];
-  for (let i = 0; i < n; i++) { c.push(w.conn()); if (i) w.room.join(c[i], ''); else w.room.create(c[0], 'ABCDEF'); }
+  for (let i = 0; i < n; i++) { c.push(w.conn()); if (i) w.room.join(c[i], '', PAGE_V); else w.room.create(c[0], 'ABCDEF'); }
   return { ...w, c };
 }
 // n players in a live match, past the guard that follows the start
@@ -31,7 +31,7 @@ test('the first player opens a lobby; others join it with the code and nothing s
   assert.deepEqual(a.got[0].slice(0, 4), ['w', V, 0, 'ABCDEF']); assert.match(a.got[0][4], /^[0-9a-f]{24}$/); assert.equal(a.got[0][6], 1, 'the welcome says this is a brawl');
   assert.deepEqual(a.last('L'), ['L', 0b1, 0]);
   assert.equal(w.room.create(w.conn(), 'ABCDEF'), false, 'a room in use is not opened again');
-  w.room.join(b, ''); w.room.join(c, '');
+  w.room.join(b, '', PAGE_V); w.room.join(c, '', PAGE_V);
   assert.deepEqual(b.got[0].slice(0, 4), ['w', V, 1, 'ABCDEF']); assert.deepEqual(c.got[0].slice(0, 4), ['w', V, 2, 'ABCDEF']);
   assert.deepEqual(a.last('L'), ['L', 0b111, 0]); assert.deepEqual(c.last('L'), a.last('L'));
   assert.equal(c.last('S')[1], 'wait', 'a player who joins is told where the brawl stands');
@@ -40,7 +40,7 @@ test('the first player opens a lobby; others join it with the code and nothing s
 
 test('a match needs two players, and any of them may start it', () => {
   const w = lobby(1); w.say(w.c[0], ['g']); assert.equal(w.room.phase, 'wait');
-  const b = w.conn(); w.room.join(b, ''); w.say(b, ['g']);
+  const b = w.conn(); w.room.join(b, '', PAGE_V); w.say(b, ['g']);
   assert.equal(w.room.phase, 'count');
   assert.deepEqual(b.last('R'), ['R', BRAWL.countMs, BRAWL.matchMs, 0b01, 0b11], 'seat 0 has the second form in the first match, seat 1 the first');
   assert.deepEqual(w.c[0].last('R'), b.last('R'));
@@ -49,11 +49,23 @@ test('a match needs two players, and any of them may start it', () => {
 });
 
 test('a room has six seats; a seventh player and a code nobody opened are refused with a message', () => {
-  const w = lobby(SEATS), x = w.conn(); w.room.join(x, '');
+  const w = lobby(SEATS), x = w.conn(); w.room.join(x, '', PAGE_V);
   assert.deepEqual(x.got, [['e', 'full', 1]]); assert.equal(x.closed[0], 4409);
   assert.deepEqual(w.c[5].got[0].slice(0, 4), ['w', V, 5, 'ABCDEF']);
-  const e = world(), y = e.conn(); e.room.join(y, ''); assert.deepEqual(y.got, [['e', 'none', 1]]); assert.equal(y.closed[0], 4404);
-  const z = w.conn(); w.room.join(z, 'f'.repeat(24)); assert.deepEqual(z.got, [['e', 'none', 1]], 'a token that is not a seat\'s');
+  const e = world(), y = e.conn(); e.room.join(y, '', PAGE_V); assert.deepEqual(y.got, [['e', 'none', 1]]); assert.equal(y.closed[0], 4404);
+  const z = w.conn(); w.room.join(z, 'f'.repeat(24), PAGE_V); assert.deepEqual(z.got, [['e', 'none', 1]], 'a token that is not a seat\'s');
+});
+
+test('a page from before the brawl is sent to reload, whether it takes a seat or comes back to one', () => {
+  assert.ok(PAGE_V > DUEL_PAGE_V, 'a page from before the brawl says the sniper duel\'s version, and that is not enough');
+  const w = lobby(2), token = w.c[1].got[0][4];
+  for (const v of [undefined, 0, DUEL_PAGE_V]) { const old = w.conn(); w.room.join(old, '', v); assert.deepEqual(old.got, [['e', 'old', 1]], String(v)); assert.equal(old.closed[0], 4426); }
+  assert.equal(w.room.seated, 2, 'the older pages took no seat');
+  w.room.leave(w.c[1]);
+  const stale = w.conn(); w.room.join(stale, token, DUEL_PAGE_V); assert.deepEqual(stale.got, [['e', 'old', 1]], 'coming back needs the newer page too');
+  assert.equal(w.room.seats[1].conn, null, 'and the seat is still held');
+  const back = w.conn(); w.room.join(back, token, PAGE_V); assert.deepEqual(back.got[0], ['w', V, 1, 'ABCDEF', token, 1, 1]);
+  const e = world(), y = e.conn(); e.room.join(y, '', 0); assert.deepEqual(y.got, [['e', 'none', 1]], 'a code nobody opened is none, whatever the page says');
 });
 
 test('positions go to every other player, with the sender\'s seat and the room\'s own number', () => {
@@ -125,7 +137,7 @@ test('a match ends on the clock: the most knockouts wins, and a shared first pla
 test('a player who joins late is told the score, the broken blocks and the forms, and enters the match', () => {
   const w = live(2); knock(w, 0, 1);
   w.say(w.c[0], ['k', 3, 4, 5]); w.say(w.c[1], ['k', 5, 9]);
-  const c = w.conn(); w.room.join(c, '');
+  const c = w.conn(); w.room.join(c, '', PAGE_V);
   assert.deepEqual(c.got[0].slice(0, 4), ['w', V, 2, 'ABCDEF']);
   const S = c.last('S'); assert.equal(S[1], 'live'); assert.ok(S[2] > 0 && S[2] < BRAWL.matchMs);
   assert.deepEqual(S.slice(5, 11), [1, 0, 0, 0, 0, 0]); assert.deepEqual(S.slice(11, 17), [0, 1, 0, 0, 0, 0]);
@@ -146,7 +158,7 @@ test('a dropped connection keeps its seat for twelve seconds and comes back to t
   const w = live(3), token = w.c[1].got[0][4]; knock(w, 0, 2);
   w.room.leave(w.c[1]); assert.deepEqual(w.c[0].last('a'), ['a', 1, 0]);
   w.pass(LIMITS.graceMs - 2000);
-  const again = w.conn(); w.room.join(again, token);
+  const again = w.conn(); w.room.join(again, token, PAGE_V);
   assert.deepEqual(again.got[0], ['w', V, 1, 'ABCDEF', token, 1, 1]); assert.equal(again.last('S')[1], 'live'); assert.deepEqual(again.last('S').slice(5, 8), [1, 0, 0]);
   assert.deepEqual(w.c[0].last('a'), ['a', 1, 1]);
   w.pass(LIMITS.graceMs); assert.ok(w.room.seats[1], 'the seat was not freed after the player came back');
@@ -158,14 +170,14 @@ test('a player who does not come back loses the seat; with one player left the m
   assert.equal(w.room.seats[2], null); assert.deepEqual(w.c[0].last('L'), ['L', 0b011, 0]); assert.equal(w.room.phase, 'live', 'two are left: the match goes on');
   w.say(w.c[1], ['q']); assert.ok(w.c[1].closed);
   assert.equal(w.room.phase, 'wait'); assert.equal(w.c[0].count('W'), 1); assert.deepEqual(w.c[0].last('L'), ['L', 0b001, 0]);
-  const c = w.conn(); w.room.join(c, ''); assert.deepEqual(c.got[0].slice(0, 4), ['w', V, 1, 'ABCDEF'], 'the code still lets a player in, to the first free seat');
+  const c = w.conn(); w.room.join(c, '', PAGE_V); assert.deepEqual(c.got[0].slice(0, 4), ['w', V, 1, 'ABCDEF'], 'the code still lets a player in, to the first free seat');
   w.say(c, ['g']); assert.equal(w.room.phase, 'count');
 });
 
 test('when the last player leaves, the room is gone', () => {
   const w = lobby(2); w.say(w.c[0], ['q']); assert.equal(w.room.open, true);
   w.say(w.c[1], ['q']); assert.equal(w.room.open, false);
-  const x = w.conn(); w.room.join(x, ''); assert.deepEqual(x.got, [['e', 'none', 1]]);
+  const x = w.conn(); w.room.join(x, '', PAGE_V); assert.deepEqual(x.got, [['e', 'none', 1]]);
   const v = lobby(1); v.room.leave(v.c[0]); assert.equal(v.room.open, true, 'a dropped connection is given time'); v.pass(LIMITS.graceMs); assert.equal(v.room.open, false);
 });
 

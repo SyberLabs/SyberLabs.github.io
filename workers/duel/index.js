@@ -62,11 +62,16 @@ export class DuelRoom {
     this.duel = new Room(io); this.brawl = new Brawl(io);
   }
   get room() { return this.brawl.open ? this.brawl : this.duel; }
+  // a new room is of the kind asked for; a join goes to whichever room is open
+  roomFor(kind) {
+    if (kind === 'brawl') return this.brawl;
+    return kind === 'new' ? this.duel : this.room;
+  }
   async fetch(request) {
     const url = new URL(request.url), [, kind, code] = url.pathname.split('/');
     const fresh = kind === 'new' || kind === 'brawl';
     if (fresh && this.room.open) return new Response('in use', { status: 409 });
-    const room = kind === 'brawl' ? this.brawl : kind === 'new' ? this.duel : this.room;
+    const room = this.roomFor(kind);
     const pair = new WebSocketPair(), client = pair[0], server = pair[1];
     server.accept();
     const conn = { send: s => { try { server.send(s); } catch (e) { } }, close: (c, why) => { try { server.close(c, why); } catch (e) { } } };

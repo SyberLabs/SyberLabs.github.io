@@ -2,8 +2,8 @@
 
 `syberlabs-duel` is a Cloudflare Worker on the route `syberlabs.io/duel/*`, with one Durable Object per room. It is
 the server side of the Duel and, since December 2, 2026, of the Brawl in PSYCHO SYBER: ARENA (`psycho-syber/arena/`).
-A room is a duel, for two players, or a brawl, for two to six. The rules for it are in `CLAUDE.md`,
-"PSYCHO SYBER: ARENA".
+A room is a duel, for two players, or a brawl, for two to six. The rules for it are in `CLAUDE.md`, under
+"Studio", in the bullet "ARENA: the Brawl".
 
 | File | What it does |
 |---|---|
@@ -34,7 +34,7 @@ together (6), and for joins (30), at each Cloudflare location. The Worker passes
     GET /duel/join/CODE       WebSocket   take a free seat in the room with that code, duel or brawl
     GET /duel/join/CODE?t=…   WebSocket   take a seat back with the token from its welcome
 
-Each takes `?v=N`, the number of the page's version of the game (`PAGE_V`); a duel's room reads it on a join, and a brawl's does not. Anything else is 404. A request that is not a WebSocket is 426. A request whose `Origin` is not in `ORIGINS` is 403.
+Each takes `?v=N`, the number of the page's version of the game (`PAGE_V`); the room reads it on a join. A sniper duel needs 3 (`PAGE_V` in `room.js`) and a brawl 4 (`PAGE_V` in `brawl.js`), because a page from before the brawl would take a brawl's code for a duel's. Anything else is 404. A request that is not a WebSocket is 426. A request whose `Origin` is not in `ORIGINS` is 403.
 Every other refusal is a message, `["e", why]`, on a socket that is then closed, because a browser cannot read the
 status of a refused WebSocket.
 
@@ -69,7 +69,8 @@ Every message is a JSON array. The first item names it.
 ## A brawl's messages
 
 A brawl's welcome has a seventh item, 1, and that is how the page knows which kind of room a code belongs to. Its
-refusals carry the same 1 as a third item. `k`, `b`, `r`, `q` and `p` are as in a duel, passed to every other player.
+refusals carry the same 1 as a third item; a page older than `PAGE_V` in `brawl.js` is refused with `old`, on a first
+join and on a return. `k`, `b`, `r`, `q` and `p` are as in a duel, passed to every other player.
 
 | From the game | Carries | What the room does |
 |---|---|---|
