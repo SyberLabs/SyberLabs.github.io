@@ -1,7 +1,7 @@
 name: Duel relay
 
-# Deploys workers/duel/, the relay for PSYCHO SYBER: ARENA's duel, as the Worker `syberlabs-duel` on
-# syberlabs.io/duel/* (CLAUDE.md, "PSYCHO SYBER: ARENA"; workers/duel/README.md). It is a workflow of its own so
+# Deploys workers/duel/, the relay for PSYCHO SYBER: ARENA's duel and brawl, as the Worker `syberlabs-duel` on
+# syberlabs.io/duel/* (CLAUDE.md, "Studio", the bullet "ARENA: the Brawl"; workers/duel/README.md). It is a workflow of its own so
 # that a relay that cannot deploy never holds back the site: the Pages workflow does not wait for it.
 #
 # The deploy job needs a token that may edit Workers scripts and Workers routes on the syberlabs.io zone. The
@@ -34,8 +34,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Test the room's rules
-        run: node --test workers/duel/room.test.mjs
+      - name: Test the rooms' rules
+        run: |
+          node --test workers/duel/room.test.mjs
+          node --test workers/duel/brawl.test.mjs
       - name: Bundle the relay
         # No Cloudflare token in this job. The bundle made here is the one the deploy job ships (--no-bundle),
         # by the same lockfile-pinned wrangler (RFC-0002 D12). The output path is absolute: wrangler reads a

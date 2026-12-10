@@ -1,8 +1,8 @@
 // ARENA in a browser: serves the built site (dist/) with the game's live files laid over it, opens
-// /psycho-syber/arena/ in headless Chromium, plays a wave and a two-browser duel, and takes screenshots.
+// /psycho-syber/arena/ in headless Chromium, plays a wave, a two-browser duel and a brawl among four, and takes screenshots.
 // Run by hand after `pnpm build:site` (CI has no browser):
-//   PW_REQUIRE_FROM=/opt/npm-tools/package.json PW_EXECUTABLE=/usr/bin/google-chrome node psycho-syber/test/arena-browser.mjs <outDir> [waves|phone|duel|sniper|all]
-// The duel runs between separate browser contexts on one machine, through the real relay Worker (workers/duel/)
+//   PW_REQUIRE_FROM=/opt/npm-tools/package.json PW_EXECUTABLE=/usr/bin/google-chrome node psycho-syber/test/arena-browser.mjs <outDir> [waves|phone|brawl|duel|sniper|all]
+// The brawl, the duel and the sniper duel run between separate browser contexts on one machine, through the real relay Worker (workers/duel/)
 // started here with `wrangler dev` (run `npm ci --prefix deploy` once), or one already running at ARENA_RELAY.
 // Exit code 1 if any check fails.
 import { createRequire } from 'node:module';
@@ -236,6 +236,163 @@ async function duel() {
   check(`${tag}: the relay stops one address from opening duels without end`, flood[0] === 'w' && flood.includes('busy') && flood.lastIndexOf('w') < flood.indexOf('busy'), flood.join(' '));
 }
 
+// The brawl goes through the same relay: three pages in one lobby, a fourth that joins while a match is on, and a
+// match played to its end. One page is Psycho from the start and does the knocking out.
+async function brawl() {
+  const tag = 'brawl';
+  const bstate = page => page.evaluate(() => { const A = __arena, B = A.B; return { state: A.G.state, mode: A.G.mode, kind: A.D.kind, seat: A.D.seat, form: A.P.form, phase: B.phase, mask: B.mask, ko: B.ko.join(''), out: B.out.join(''), dead: B.dead, hp: A.P.hp, rivals: B.rv.filter(r => r && r.rival && !r.rival.dead).length, open: !!A.D.ws && A.D.ws.readyState === 1, run: document.getElementById('ar-stage').classList.contains('run'), said: document.getElementById('ar-brawl-status').textContent }; });
+  const roster = page => page.evaluate(() => [...document.querySelectorAll('#ar-brawl-roster li')].map(li => li.textContent));
+  const a = await player();
+  await a.click('#ar-gobrawl');
+  check(`${tag}: nothing is connected until a button is pressed`, await a.evaluate(() => !__arena.D.ws));
+  await a.click('#ar-brawl-make');
+  await until(a, () => /^[A-HJ-NP-Z2-9]{6}$/.test(document.getElementById('ar-brawl-code').textContent) && document.querySelectorAll('#ar-brawl-roster li').length === 1);
+  const code = await a.textContent('#ar-brawl-code'), link = await a.inputValue('#ar-brawl-invite');
+  // (the relay lets one address open six rooms a minute, and `wrangler dev` remembers the count between runs: a run
+  // started within a minute of a duel run's last check is refused here, and the page's words say so)
+  check(`${tag}: Open a lobby shows a six-character code and a link that carries it`, /^[A-HJ-NP-Z2-9]{6}$/.test(code) && link === URL_ARENA + '#b=' + code, `${code} ${link} ${await a.textContent('#ar-brawl-status')}`);
+  check(`${tag}: one player is listed and cannot start a match alone`, (await roster(a)).join('|') === 'Player 1 (you)' && await a.isDisabled('#ar-brawl-go'), (await roster(a)).join('|'));
+
+  const b = await player({}, link);
+  const got = await b.evaluate(() => ({ state: __arena.G.state, got: !document.getElementById('ar-brawl-got').hidden, code: document.getElementById('ar-brawl-got-code').textContent, ws: !!__arena.D.ws }));
+  check(`${tag}: opening the link shows the code and connects nothing until Join is pressed`, got.state === 'brawl' && got.got && got.code === code && !got.ws, JSON.stringify(got));
+  await b.click('#ar-brawl-accept');
+  // the third player types the code into the Duel panel: the relay says the room is a brawl and the page shows its lobby
+  const c = await player();
+  await c.click('#ar-goduel'); await c.fill('#ar-duel-in', code.toLowerCase()); await c.click('#ar-duel-answer');
+  await Promise.all([a, b, c].map(p => until(p, () => __arena.B.mask === 7 && document.querySelectorAll('#ar-brawl-roster li').length === 3)));
+  let s = await Promise.all([a, b, c].map(bstate));
+  check(`${tag}: three players are in one lobby, in seats 0, 1 and 2, and each page lists them`, s.every((x, i) => x.state === 'brawl' && x.kind === 'brawl' && x.seat === i && x.mask === 7) && (await roster(c)).join('|') === 'Player 1|Player 2|Player 3 (you)' && !(await a.isDisabled('#ar-brawl-go')), JSON.stringify(s.map(x => [x.state, x.kind, x.seat, x.mask])));
+  check(`${tag}: the address bar no longer holds the code`, !(await b.evaluate(() => location.hash)));
+  await a.screenshot({ path: join(out, 'arena-brawl-lobby.png') });
+
+  // any player starts the match; the relay runs the countdown in real time and the pages are also stepped by hand
+  await b.click('#ar-brawl-go');
+  const all = [a, b, c], advance = async (pages, sec) => { for (const p of pages) await step(p, sec); };
+  await Promise.all(all.map(p => until(p, () => __arena.G.mode === 'brawl' && __arena.G.state === 'play', 30000)));
+  await Promise.all(all.map(p => until(p, () => __arena.B.phase === 'live', 15000)));
+  for (let i = 0; i < 4; i++) { await advance(all, 0.3); await sleep(200); }
+  s = await Promise.all(all.map(bstate));
+  check(`${tag}: any player starts the match; all three are in it, with the forms the relay gave and two rivals each`, s.every(x => x.state === 'play' && x.mode === 'brawl' && x.phase === 'live' && x.rivals === 2 && x.hp === 100) && s.map(x => x.form).join('') === '101', JSON.stringify(s.map(x => [x.state, x.phase, x.form, x.rivals])));
+  const spots = await Promise.all(all.map(p => p.evaluate(() => Math.round(__arena.P.pos.x) + ',' + Math.round(__arena.P.pos.z))));
+  check(`${tag}: each player starts at a place of their own`, new Set(spots).size === 3, spots.join(' '));
+  await a.screenshot({ path: join(out, 'arena-brawl-live.png') });
+
+  // a brawl does not pause either
+  const before = await c.evaluate(() => { __arena.pause(); return __arena.D.seq; });
+  await sleep(1500);
+  const held = await c.evaluate(() => ({ state: __arena.G.state, seq: __arena.D.seq, text: document.getElementById('ar-pause-lede').textContent, restart: document.getElementById('ar-restart').hidden, back: document.getElementById('ar-resume').textContent }));
+  check(`${tag}: the panel in a brawl says the brawl goes on, and it does`, held.state === 'pause' && held.seq > before && /brawl does not pause/.test(held.text) && held.restart && held.back === 'Back to the brawl', JSON.stringify({ ...held, before }));
+  await c.click('#ar-resume');
+
+  // the Psycho player stands next to another and fires at their feet until the relay calls a knockout
+  const knockOut = async (hunter, prey, seat) => {
+    for (let i = 0; i < 60 && !(await prey.evaluate(() => !__arena.B.dead && __arena.B.phase === 'live' && __arena.G.state === 'play')); i++) { if (await prey.evaluate(() => __arena.B.phase !== 'live')) return 'over'; await step(prey, 0.2); await sleep(150); }
+    const at = await prey.evaluate(() => ({ x: __arena.P.pos.x, y: __arena.P.pos.y, z: __arena.P.pos.z }));
+    const was = await hunter.evaluate(([p, k]) => { const A = __arena; A.P.pos.set(p.x + 3, p.y, p.z); A.P.vel.set(0, 0, 0); return A.B.out[k]; }, [at, seat]);
+    for (let i = 0; i < 90; i++) {
+      await step(prey, 0.1); await sleep(70);
+      const st = await hunter.evaluate(([k, n]) => { const A = __arena, B = A.B; if (B.phase !== 'live') return 'over'; if (B.out[k] > n) return 'out'; const rv = B.rv[k], r = rv && rv.rival; if (!r || r.dead) return 'wait'; const P = A.P, dx = r.pos.x - P.pos.x, dy = r.pos.y + 0.2 - (P.pos.y + 1.5), dz = r.pos.z - P.pos.z; P.yaw = Math.atan2(-dx, -dz); P.pitch = Math.atan2(dy, Math.hypot(dx, dz)); P.vel.set(0, 0, 0); A.fireRocket(); return 'fire'; }, [seat, was]);
+      if (st === 'out' || st === 'over') return st;
+      await step(hunter, 0.4); await sleep(70);
+    }
+    return 'timeout';
+  };
+  // The player is back three seconds after the knockout, and a page hears of it a moment after the relay calls it,
+  // so each page notes what it saw while the test was looking elsewhere: that it was out, and the fewest rivals it drew.
+  await Promise.all(all.map(p => p.evaluate(() => { const seen = window.__seen = { out: false, hp: -1, least: 9 }; setInterval(() => { const A = __arena, B = A.B; if (B.dead && !seen.out) { seen.out = true; seen.hp = A.P.hp; } seen.least = Math.min(seen.least, B.rv.filter(r => r && r.rival && !r.rival.dead).length); }, 25); })));
+  const formC = await c.evaluate(() => __arena.P.form), first = await knockOut(b, c, 2);
+  await Promise.all(all.map(p => until(p, () => __arena.B.out[2] === 1, 4000))); await sleep(120);
+  s = await Promise.all(all.map(bstate)); const seen = await Promise.all(all.map(p => p.evaluate(() => window.__seen)));
+  check(`${tag}: the relay calls the knockout: one for the player who made it, on every page, and the other is out of play`, first === 'out' && s.every(x => x.ko === '010000' && x.out === '001000') && seen[2].out && seen[2].hp === 0 && seen[0].least === 1 && seen[1].least === 1 && !seen[0].out, JSON.stringify([first, ...s.map(x => [x.ko, x.out]), seen]));
+  await c.screenshot({ path: join(out, 'arena-brawl-out.png') });
+  const backIn = await until(c, () => !__arena.B.dead, 8000);
+  for (let i = 0; i < 4; i++) { await advance(all, 0.3); await sleep(200); }
+  s = await Promise.all(all.map(bstate));
+  check(`${tag}: three seconds later the player is back in the other form, with full health, and the others see them`, backIn && s[2].form === 1 - formC && s[2].hp === 100 && s[0].rivals === 2 && s[1].rivals === 2, JSON.stringify(s.map(x => [x.form, x.hp, x.rivals, x.dead])));
+
+  // a fourth player opens the link while the match is on, after one player has broken five blocks of the ziggurat
+  await b.evaluate(() => { for (let i = 0; i < 5; i++) { const k = __arena.blk[i * 7]; __arena.destroyBlock(k.x, k.y, k.z, false); } });
+  await advance([b], 0.2); await sleep(300); await advance([a, c], 0.3);
+  const d = await player({}, link); await d.click('#ar-brawl-accept');
+  const inPlay = await until(d, () => __arena.G.mode === 'brawl' && __arena.G.state === 'play' && !__arena.B.dead, 20000);
+  for (let i = 0; i < 5; i++) { await advance([a, b, c, d], 0.3); await sleep(200); }
+  const sd = await bstate(d), blocks = await Promise.all([a, d].map(p => p.evaluate(() => { let n = 0; for (let i = 0; i < __arena.vox.length; i++) n += __arena.vox[i]; return { now: n, built: __arena.blk.length }; })));
+  s = await Promise.all(all.map(bstate));
+  check(`${tag}: a player who joins late enters the match with the score so far and three rivals`, inPlay && sd.seat === 3 && sd.phase === 'live' && sd.ko === '010000' && sd.out === '001000' && sd.rivals === 3 && s.every(x => x.mask === 15 && x.rivals === 3), JSON.stringify([sd, s.map(x => [x.mask, x.rivals])]));
+  check(`${tag}: and sees the blocks already broken`, blocks[0].now < blocks[0].built && blocks[1].now === blocks[0].now, JSON.stringify(blocks));
+  const apart = await Promise.all([a, b, c, d].map(p => p.evaluate(() => [__arena.P.pos.x, __arena.P.pos.z])));
+  check(`${tag}: and starts away from the other three`, apart.slice(0, 3).every(q => Math.hypot(q[0] - apart[3][0], q[1] - apart[3][1]) > 6), JSON.stringify(apart.map(q => q.map(Math.round))));
+  await d.screenshot({ path: join(out, 'arena-brawl-four.png') });
+
+  // a connection that drops comes back to the same seat; a player who leaves frees theirs and the others play on
+  await a.evaluate(() => __arena.D.ws.close());
+  const back = await until(a, () => !!__arena.D.ws && __arena.D.ws.readyState === 1 && __arena.D.retry === 0 && __arena.D.token, 8000);
+  await advance([a], 0.2); let sa = await bstate(a);
+  check(`${tag}: a dropped connection comes back to the same seat in the same match`, back && sa.seat === 0 && sa.state === 'play' && sa.phase === 'live' && sa.ko === '010000', JSON.stringify(sa));
+  await d.evaluate(() => __arena.pause()); await d.click('#ar-quit');
+  const freed = (await Promise.all(all.map(p => until(p, () => __arena.B.mask === 7, 6000)))).every(Boolean);
+  s = await Promise.all(all.map(bstate));
+  check(`${tag}: when one of four leaves, the other three play on`, freed && s.every(x => x.state === 'play' && x.phase === 'live') && (await d.evaluate(() => __arena.G.state)) === 'menu', JSON.stringify(s.map(x => [x.state, x.phase, x.mask])));
+  await d.context().close();
+
+  // to the end: the first to eight knockouts wins, and every page shows the same board
+  let last = '';
+  for (let n = 0; n < 12; n++) { last = await knockOut(b, c, 2); if (last === 'over' || last === 'timeout') break; await advance(all, 0.1); }
+  for (let i = 0; i < 12 && !(await a.evaluate(() => __arena.G.state === 'brawlend')); i++) { await advance(all, 1); await sleep(150); }
+  await Promise.all(all.map(p => until(p, () => __arena.G.state === 'brawlend', 20000)));
+  s = await Promise.all(all.map(bstate));
+  const heads = await Promise.all(all.map(p => p.textContent('#ar-h1'))), board = await a.evaluate(() => [...document.querySelectorAll('#ar-be-board li')].map(li => li.textContent));
+  check(`${tag}: the match ends at eight knockouts with the same board on every page`, s.every(x => x.state === 'brawlend' && x.ko === '080000' && x.out === '008000') && heads.join('|') === 'Player 2 wins|Victory|Player 2 wins' && /^Player 2 · 8 knockouts/.test(board[0]) && board.length === 3, JSON.stringify([last, s.map(x => [x.state, x.ko, x.out]), heads, board]));
+  await b.screenshot({ path: join(out, 'arena-brawl-end.png') });
+  await c.click('#ar-be-again');
+  await Promise.all(all.map(p => until(p, () => __arena.G.state === 'play' && __arena.B.phase === 'live', 20000)));
+  s = await Promise.all(all.map(bstate));
+  const fresh = await a.evaluate(() => { let n = 0; for (let i = 0; i < __arena.vox.length; i++) n += __arena.vox[i]; return n === __arena.blk.length; });
+  check(`${tag}: any player starts the next match: the score is zero, the forms have traded and the arena is whole`, s.every(x => x.state === 'play' && x.ko === '000000' && x.out === '000000') && s.map(x => x.form).join('') === '010' && fresh, JSON.stringify(s.map(x => [x.state, x.ko, x.form])));
+
+  // down to one player: the match stops and the lobby stays open for the code
+  await b.evaluate(() => __arena.pause()); await b.click('#ar-quit');
+  await c.evaluate(() => __arena.pause()); await c.click('#ar-quit');
+  const alone = await until(a, () => __arena.G.state === 'brawl' && /match stopped/.test(document.getElementById('ar-brawl-status').textContent) && !document.getElementById('ar-brawl-lobby').hidden, 8000);
+  sa = await bstate(a);
+  check(`${tag}: with one player left the match stops and the lobby stays open`, alone && sa.open && !sa.run && sa.mask === 1 && (await roster(a)).join('|') === 'Player 1 (you)' && await a.isDisabled('#ar-brawl-go'), JSON.stringify(sa));
+  check(`${tag}: no errors in any page`, a.errors.length + b.errors.length + c.errors.length === 0, [...a.errors, ...b.errors, ...c.errors].join(' | '));
+  await b.context().close(); await c.context().close();
+
+  // the same code lets a new player in, here on a phone-sized screen, by typing it
+  const e = await player({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+  await e.screenshot({ path: join(out, 'arena-brawl-phone-title.png') });
+  await e.click('#ar-gobrawl'); await e.fill('#ar-brawl-in', code.toLowerCase().replace(/(...)/, '$1 ')); await e.click('#ar-brawl-answer');
+  const two = await until(e, () => __arena.B.mask === 3 && document.querySelectorAll('#ar-brawl-roster li').length === 2);
+  await e.screenshot({ path: join(out, 'arena-brawl-phone-lobby.png') });
+  const fits = await e.evaluate(() => document.documentElement.scrollWidth - innerWidth <= 0);
+  await e.click('#ar-brawl-go');
+  const both = (await Promise.all([a, e].map(p => until(p, () => __arena.G.mode === 'brawl' && __arena.G.state === 'play', 30000)))).every(Boolean);
+  check(`${tag}: a new player joins the same lobby by typing the code on a phone-sized screen, and starts a match`, two && fits && both && (await e.evaluate(() => __arena.D.seat)) === 1, JSON.stringify(await bstate(e)));
+  await Promise.all([a, e].map(p => until(p, () => __arena.B.phase === 'live', 15000))); await advance([a, e], 0.5); await sleep(300); await advance([e], 0.3);
+  await e.screenshot({ path: join(out, 'arena-brawl-phone-play.png') });
+  await e.context().close(); await a.context().close();
+
+  // the welcome says which kind of room a code belongs to, so a duel's code typed into the Brawl panel joins the duel
+  const x = await player(); await x.click('#ar-goduel'); await x.click('#ar-duel-make');
+  await until(x, () => /^[A-HJ-NP-Z2-9]{6}$/.test(document.getElementById('ar-duel-code').textContent));
+  const dcode = await x.textContent('#ar-duel-code'), y = await player();
+  await y.click('#ar-gobrawl'); await y.fill('#ar-brawl-in', dcode); await y.click('#ar-brawl-answer');
+  const crossed = (await Promise.all([x, y].map(p => until(p, () => __arena.G.mode === 'duel' && __arena.G.state === 'play', 30000)))).every(Boolean);
+  check(`${tag}: a duel's code typed into the Brawl panel joins the duel`, crossed && (await y.evaluate(() => __arena.D.kind + ' ' + __arena.D.panel + ' ' + __arena.D.seat)) === 'duel duel 1', await y.evaluate(() => __arena.D.kind + ' ' + __arena.D.panel + ' ' + __arena.D.seat + ' ' + __arena.G.state));
+  check(`${tag}: no errors in those two pages`, x.errors.length + y.errors.length === 0, [...x.errors, ...y.errors].join(' | '));
+  await x.context().close(); await y.context().close();
+
+  // the relay itself: a brawl is opened only from the site's own pages, and a seventh player is told the lobby is full
+  const ask = (path, origin) => new Promise(done => { const ws = new WebSocket(relay + path, { headers: { Origin: origin } }); const t = setTimeout(() => { done({ ws, m: ['silent'] }); }, 5000); ws.onmessage = ev => { clearTimeout(t); done({ ws, m: JSON.parse(ev.data) }); }; ws.onerror = () => { clearTimeout(t); done({ ws, m: ['refused'] }); }; });
+  const stranger = await ask('/duel/brawl', 'https://evil.example');
+  const opened = await ask('/duel/brawl', BASE), seats = [opened]; let full = null;
+  if (opened.m[0] === 'w') { for (let i = 0; i < 5; i++) seats.push(await ask('/duel/join/' + opened.m[3], BASE)); full = await ask('/duel/join/' + opened.m[3], BASE); }
+  check(`${tag}: the relay refuses a brawl from another site, seats six players and tells a seventh the lobby is full`, stranger.m[0] === 'refused' && seats.length === 6 && seats.every((x, i) => x.m[0] === 'w' && x.m[2] === i && x.m[6] === 1) && full && full.m.join(',') === 'e,full,1', JSON.stringify([stranger.m, seats.map(x => x.m.slice(0, 3)), full && full.m]));
+  for (const x of [stranger, ...seats, full]) if (x) try { x.ws.close(); } catch (err) { }
+}
+
 if (which === 'all' || which === 'waves') await waves('desktop', {});
 if (which === 'all' || which === 'phone') await waves('phone', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
 // The sniper duel: the same relay, another kind of room. One scoped shot ends a round; nothing else hurts.
@@ -312,8 +469,8 @@ async function sniper() {
   await a.context().close(); await b.context().close();
 }
 
-// each kind of duel gets a relay of its own: the first run ends by using up the minute's allowance of new duels
-for (const [name, run] of [['duel', duel], ['sniper', sniper]]) if (which === 'all' || which === name) { if (worker) relay = ''; await startRelay(); try { await run(); } finally { if (worker) worker.kill(); } }
+// each run gets a relay of its own: a run can end by using up the minute's allowance of new rooms
+for (const [name, run] of [['brawl', brawl], ['duel', duel], ['sniper', sniper]]) if (which === 'all' || which === name) { if (worker) relay = ''; await startRelay(); try { await run(); } finally { if (worker) worker.kill(); } }
 check('the page asked nothing of any other site', outside.length === 0, [...new Set(outside)].join(' '));
 await browser.close(); server.close();
 console.log(failed ? `${failed} check(s) failed` : 'all checks passed');

@@ -533,6 +533,24 @@ work that someone would share.
   Studio exclusions. The rates are the owner's: change them only on his word.
 - Studio pages do not carry `Book a consultation` or product pitches in their own design; the shared header (where a
   page has it) is the only bridge back.
+- ARENA: the Brawl (December 2, 2026, by the owner's request: "users can create a session and send links to their
+  friends to join the same lobby and play against each other"). Two to six players join one code or link (`#b=CODE`)
+  and fight all against all through the Duel's relay (`workers/duel/brawl.js`; one Durable Object class serves both
+  kinds of room). The game contacts nothing until `Open a lobby` or `Join` is pressed. A brawl sends what a duel
+  sends (position, shots, reported hits, broken blocks) to every other player in the lobby; the relay keeps, in
+  memory and only while the lobby is open, the clock, each player's health, form and knockouts, and the blocks
+  broken in the match, which it sends to a player who joins late, and it stores and logs nothing. A player who joins
+  while a match is on enters it. Forms are locked: the relay gives each seat a form and a knocked-out player comes
+  back in the other; do not let a player change form in a brawl without the owner's direction. No names and no chat:
+  players are Player 1 to Player 6; do not add a name field, a chat or any text one visitor types for another. A
+  change to what a brawl sends or keeps changes the relay, the game page ("What is sent in a brawl") and `/privacy/`
+  ("Game duels and brawls") together. The relay has been live since December 3, 2026, and
+  `.github/workflows/duel-relay.yml` runs on every push to `main` that changes `workers/duel/` and deploys it through
+  the `production` environment; no person has played a brawl yet, and the page says so. CI runs
+  `node psycho-syber/test/arena.mjs` (the page, the game and the relay agree on the brawl's numbers),
+  `node --test workers/duel/room.test.mjs` and `node --test workers/duel/brawl.test.mjs`;
+  `psycho-syber/test/arena-browser.mjs` plays a brawl, a duel and a sniper duel through the real Worker under
+  `wrangler dev`, by hand, as CI has no browser.
 
 ## Public dependency lookup (GitHits)
 

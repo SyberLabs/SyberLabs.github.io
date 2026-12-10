@@ -1,6 +1,7 @@
-// PSYCHO SYBER: ARENA. A first-person arena in 3D with two forms, Psycho and Syber: Waves for one player and a
-// Duel for two browsers. One classic script; it draws with three.js r160 (vendor/three.min.js), and the duel goes
-// through the site's relay at /duel/ (workers/duel/). psycho-syber/README.md ("ARENA") lists the parts and the rules that hold it.
+// PSYCHO SYBER: ARENA. A first-person arena in 3D with two forms, Psycho and Syber: Waves for one player, a Duel
+// for two browsers and a Brawl for two to six. One classic script; it draws with three.js r160
+// (vendor/three.min.js), and the duel and the brawl go through the site's relay at /duel/ (workers/duel/).
+// psycho-syber/README.md ("ARENA") lists the parts and the rules that hold it.
 (() => {
 'use strict';
 const T = window.THREE;
@@ -193,6 +194,10 @@ const LEVELS = {
     M(13, 5, 36, 15, 5, 38, C.hov, true); M(26, 8, 24, 28, 8, 25, C.hov, true); M(36, 7, 20, 38, 7, 22, C.hov, true); M(19, 9, 28, 21, 9, 29, C.hov, true);
   } }
 };
+// Brawl: the Waves arena with eight starts on a ring, each kept clear of blocks. A match gives the six seats the
+// first six in order; a player who comes back takes the start farthest from the others.
+LEVELS.brawl = { spawn: [22, 30], spawns: [[22, 30], [21, 13], [13, 22], [30, 21], [13, 13], [30, 30], [30, 13], [13, 30]], build: LEVELS.arena.build };
+LEVELS.brawl.safe = LEVELS.brawl.spawns;
 const blockTex = mkTex(128, (g, s) => {
   g.fillStyle = '#11121c'; g.fillRect(0, 0, s, s);
   const gr = g.createRadialGradient(s / 2, s / 2, s * 0.08, s / 2, s / 2, s * 0.75); gr.addColorStop(0, 'rgba(255,255,255,0.06)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, s, s);
@@ -269,7 +274,7 @@ function rayVox(ox, oy, oz, dx, dy, dz, maxD) {
 }
 function destroyBlock(x, y, z, fx) {
   const i = vidx(x, y, z); if (!vox[i]) return;
-  vox[i] = 0; const n = voxInst[i]; blockMesh.setMatrixAt(n, ZERO_M); blocksDirty = true; supportDirty = true; if (G.mode === 'duel' && !D.applying) D.out.push(n);
+  vox[i] = 0; const n = voxInst[i]; blockMesh.setMatrixAt(n, ZERO_M); blocksDirty = true; supportDirty = true; if (netOn() && !D.applying) D.out.push(n);
   G.score += 5; G.smashed++;
   if (fx) { const b = blk[n], c = lowSpec ? 3 : 5; for (let k = 0; k < c; k++) spawnP(x * BS + rnd(0.2, 1.8), y * BS + rnd(0.2, 1.8), z * BS + rnd(0.2, 1.8), rnd(-7, 7), rnd(1, 10), rnd(-7, 7), rnd(0.5, 1.1), rnd(5, 10), b.r, b.g, b.b, 26); }
 }
@@ -555,6 +560,8 @@ const In = { keys: {}, jx: 0, jy: 0, mFire: false, tFire: false, mAlt: false, tA
 const enemies = [], projs = [], picks = [], detQ = [];
 P.rocketCd = 0; P.arcCd = 0; P.meteor = null; P.hitCeil = false; P.up = { sto: 0, dyn: 0, gen: 0, geo: 0, exp: 0 };
 G.mode = 'wave'; let SRC = '';
+// a duel or a brawl: the game is played with other browsers through the relay, and the relay keeps health
+function netOn() { return G.mode === 'duel' || G.mode === 'brawl'; }
 const blinkCd = () => 1.3 * (1 - 0.15 * P.up.dyn);
 G.meter = 0; G.od = 0; G.hitstop = 0; G.ca = 0; G.flash = 0; G.crushing = false; G.syncHint = false; G.noAuto = false;
 
@@ -582,12 +589,12 @@ function applyFormUI() {
   H.bFire.textContent = rifle ? 'RIFLE' : P.form === PSYCHO ? 'ROCKET' : 'ARC'; H.bAlt.textContent = P.form === PSYCHO ? 'SLAM' : 'GRAPPLE'; H.bDash.textContent = P.form === PSYCHO ? 'RAM' : 'BLINK';
 }
 function updateHUD(dt) {
-  setText(H.score, 'score', G.mode === 'duel' ? D.score[D.seat] + ' : ' + D.score[1 - D.seat] : String(G.score));
+  setText(H.score, 'score', G.mode === 'duel' ? D.score[D.seat] + ' : ' + D.score[1 - D.seat] : G.mode === 'brawl' ? B.ko[D.seat] + ' KO' : String(G.score));
   const hp = Math.max(0, Math.ceil(P.hp));
   if (hudCache.hp !== hp) { hudCache.hp = hp; H.hpf.style.width = hp + '%'; H.hpn.textContent = hp + ' HP'; }
   const mult = 1 + Math.min(7, Math.floor(G.combo / 3));
   setText(H.combo, 'combo', G.combo > 1 ? '×' + mult + ' · ' + G.combo + ' CHAIN' : '');
-  setText(H.wave, 'wave', G.mode === 'duel' ? 'DUEL · ROUND ' + roman(D.round) + ' · YOU : RIVAL' : G.wave < 1 ? 'GET READY' : 'WAVE ' + roman(G.wave) + ' · ' + (enemies.length + G.queue.length) + ' LEFT');
+  setText(H.wave, 'wave', G.mode === 'duel' ? 'DUEL · ROUND ' + roman(D.round) + ' · YOU : RIVAL' : G.mode === 'brawl' ? brawlClock() : G.wave < 1 ? 'GET READY' : 'WAVE ' + roman(G.wave) + ' · ' + (enemies.length + G.queue.length) + ' LEFT');
   const dr = P.form === PSYCHO ? 1 - P.dashCd / 1.5 : (P.blinks + (P.blinks < 2 ? 1 - P.blinkT / 1.3 : 0)) / 2;
   const ar = P.form === PSYCHO ? (P.altCd > 0 ? 1 - P.altCd / 2.2 : 1) : (P.gCd > 0 ? 0.3 : 1);
   H.cdd.style.transform = 'scaleX(' + clamp(dr, 0, 1).toFixed(2) + ')'; H.cda.style.transform = 'scaleX(' + clamp(ar, 0, 1).toFixed(2) + ')';
@@ -603,8 +610,9 @@ function updateHUD(dt) {
   const sv = G.od > 0 ? Math.min(1, G.od / 9) : G.meter / 100, svq = Math.round(sv * 50);
   if (hudCache.sv !== svq) { hudCache.sv = svq; H.syf.style.width = Math.round(sv * 100) + '%'; }
   const rdy = G.meter >= 100 && G.od <= 0; if (hudCache.rdy !== rdy) { hudCache.rdy = rdy; stage.classList.toggle('ready', rdy); }
-  const boss = enemies.find(e => e.type >= 3), bk = boss ? boss.type : -1;
-  if (hudCache.boss !== bk) { hudCache.boss = bk; H.boss.style.display = boss ? 'block' : 'none'; if (boss) H.bossn.textContent = boss.type >= 4 ? 'Rival · ' + FNAME[boss.type - 4] : 'The Kernel'; }
+  // the bar at the top: the Kernel in Waves, the rival in a duel, and in a brawl the player you hit last
+  const boss = G.mode === 'brawl' ? (B.aim && !B.aim.dead ? B.aim : null) : enemies.find(e => e.type >= 3), bk = boss ? boss.type + 10 * ((boss.seat | 0) + 1) : -1;
+  if (hudCache.boss !== bk) { hudCache.boss = bk; H.boss.style.display = boss ? 'block' : 'none'; if (boss) H.bossn.textContent = boss.type >= 4 ? (G.mode === 'brawl' ? 'Player ' + (boss.seat + 1) : 'Rival') + ' · ' + FNAME[boss.type - 4] : 'The Kernel'; }
   if (boss) H.bossf.style.width = clamp(boss.hp / boss.maxHp * 100, 0, 100).toFixed(1) + '%';
 }
 
@@ -699,7 +707,7 @@ function explode(x, y, z, R, dmg, blockR, owner, form, noSelf, src) {
     else { hurtPlayer(dmg * (0.3 + 0.7 * f)); const k = f * 9 / pd; P.vel.x += px * k; P.vel.y += py * k + 2; P.vel.z += pz * k; }
   }
   boomFx(x, y, z, R, owner === 0 ? FCOL[form] : [1, 0.25, 0.15]);
-  if (owner === 0 && G.mode === 'duel') netSend(['b', r2(x), r2(y), r2(z), r2(R), form]);
+  if (owner === 0 && netOn()) netSend(['b', r2(x), r2(y), r2(z), r2(R), form]);
   return hits;
 }
 // ---- cross-form combos: tag (Syber) -> detonate (Psycho), sync meter -> the merged form
@@ -722,7 +730,7 @@ function updateDet(dt) {
   }
 }
 function addSync(v) {
-  if (G.od > 0 || G.state !== 'play' || G.mode === 'duel') return; const was = G.meter; G.meter = Math.min(100, G.meter + v * (1 + 0.25 * P.up.exp));
+  if (G.od > 0 || G.state !== 'play' || netOn()) return; const was = G.meter; G.meter = Math.min(100, G.meter + v * (1 + 0.25 * P.up.exp));
   if (was < 100 && G.meter >= 100) { sfx.ready(); if (!G.syncHint) { G.syncHint = true; hint('All five rings are lit. Swap now to become Psycho Syber: both weapons, no cooldowns.', 7); } else toast('SYNC READY: SWAP'); }
 }
 function startOverdrive() {
@@ -779,10 +787,10 @@ function killEnemy(e) {
   if (e.type === 3) { banner('Kernel panic', 'The Kernel is down'); sfx.boom(1); }
 }
 function hurtPlayer(d) {
-  if (P.inv > 0 || (G.state !== 'play' && G.mode !== 'duel')) return;
+  if (P.inv > 0 || (G.state !== 'play' && !netOn())) return;
   P.hp -= d; H.dmg.style.transition = 'none'; H.dmg.style.opacity = clamp(0.35 + d / 30, 0, 1); void H.dmg.offsetWidth; H.dmg.style.transition = 'opacity .5s'; H.dmg.style.opacity = P.hp < 30 ? 0.35 : 0;
   G.shake = Math.max(G.shake, 0.5); sfx.hurt(); G.ca = Math.max(G.ca, 0.014);
-  if (P.hp <= 0) { if (G.mode === 'duel') P.hp = 0; else die(); }   // in a duel the relay keeps health and ends the round
+  if (P.hp <= 0) { if (netOn()) P.hp = 0; else die(); }   // in a duel or a brawl the relay keeps health and says who is out
 }
 function spawnProj(kind, x, y, z, dx, dy, dz, spd, dmg) {
   const m = new T.Mesh(kind === 1 ? orbGeo : rocketGeo, projMats[kind]); m.position.set(x, y, z);
@@ -796,7 +804,7 @@ function fireRocket() {
   let t = 90; if (rayVox(e0.x, e0.y, e0.z, d.x, d.y, d.z, 90)) t = RH.t; if (rayEnemies(e0.x, e0.y, e0.z, d.x, d.y, d.z, t, 0)) t = RE.t;
   const m = muzzlePos(); _t2.set(e0.x + d.x * t - m.x, e0.y + d.y * t - m.y, e0.z + d.z * t - m.z); if (t < 2.5) _t2.copy(d); _t2.normalize();
   spawnProj(0, m.x, m.y, m.z, _t2.x, _t2.y, _t2.z, 58, 115);
-  if (G.mode === 'duel') netSend(['r', r2(m.x), r2(m.y), r2(m.z), r2(_t2.x), r2(_t2.y), r2(_t2.z)]);
+  if (netOn()) netSend(['r', r2(m.x), r2(m.y), r2(m.z), r2(_t2.x), r2(_t2.y), r2(_t2.z)]);
   P.recoil = 1; P.flashT = 0.06; flashMat.color.setRGB(1, 0.6, 0.9); sfx.rocket(); G.shake = Math.max(G.shake, 0.12);
 }
 function fireArc() {
@@ -807,7 +815,7 @@ function fireArc() {
   const e = rayEnemies(e0.x, e0.y, e0.z, d.x, d.y, d.z, t, 0.15); if (e) t = RE.t;
   const hx = e0.x + d.x * t, hy = e0.y + d.y * t, hz2 = e0.z + d.z * t, m = muzzlePos();
   addBeam(m.x, m.y, m.z, hx, hy, hz2, 0.07, 0.09, 0.3, 1, 1);
-  if (G.mode === 'duel') { D.shotN++; D.shot[0] = hx; D.shot[1] = hy; D.shot[2] = hz2; }
+  if (netOn()) { D.shotN++; D.shot[0] = hx; D.shot[1] = hy; D.shot[2] = hz2; }
   if (e) {
     const jug = e.launched > 0 && !e.onGround; if (jug && !e.jug) { e.jug = true; toast('JUGGLE x2'); }
     SRC = jug ? 'JUGGLE' : 'ARC';
@@ -923,7 +931,7 @@ function updatePlayer(dt) {
   P.dashCd -= dt; P.altCd -= dt; P.swapCd -= dt; P.surge -= dt; P.gCd -= dt;
   if (P.blinks < 2) { P.blinkT -= dt; if (P.blinkT <= 0) { P.blinks++; P.blinkT = P.blinks < 2 ? blinkCd() : 0; } }
   // actions
-  if (In.swapPressed) { if (G.mode !== 'duel') swapForm(); else if (sniping()) setScope(!P.scope); else if (!(D.lockT > 0)) { D.lockT = 2; toast('FORMS ARE LOCKED THIS ROUND'); } }
+  if (In.swapPressed) { if (!netOn()) swapForm(); else if (sniping()) setScope(!P.scope); else if (!(D.lockT > 0)) { D.lockT = 2; toast(G.mode === 'brawl' ? 'YOUR FORM CHANGES WHEN YOU COME BACK' : 'FORMS ARE LOCKED THIS ROUND'); } }
   if (In.dashPressed) { setScope(false); if (P.form === PSYCHO) ram(); else blink(); }
   if (P.scope && fz) setScope(false);
   const altHeld = In.mAlt || In.tAlt;
@@ -1267,7 +1275,7 @@ function update(dt) {
   G.time += dt;
   const ls = (touchMode ? 0.0052 : 0.0023) * G.sens * (P.scope ? SNIPER.fov / 80 : 1);
   P.yaw -= In.lx * ls; P.pitch = clamp(P.pitch - In.ly * ls, -1.5, 1.5); In.lx = In.ly = 0;
-  updatePlayer(dt); updateEnemies(dt); updateProjs(dt); updatePicks(dt); if (G.mode === 'duel') updateDuel(dt); else updateWaves(dt); updateDet(dt); updateFallers(dt);
+  updatePlayer(dt); updateEnemies(dt); updateProjs(dt); updatePicks(dt); if (G.mode === 'duel') updateDuel(dt); else if (G.mode === 'brawl') updateBrawl(dt); else updateWaves(dt); updateDet(dt); updateFallers(dt);
   supportT -= dt; if (supportDirty && supportT <= 0) { supportDirty = false; supportT = 0.12; checkSupport(); }
   if (G.od > 0) { G.od -= dt; if (G.od <= 0) endOverdrive(); }
   if (G.comboT > 0) { G.comboT -= dt; if (G.comboT <= 0) { G.combo = 0; G.sync = 0; G.lastKillForm = -1; } }
@@ -1312,7 +1320,7 @@ function updateWorldFx(dt) {
 }
 
 /* ============================== state machine ============================== */
-const SECS = ['s-start', 's-pause', 's-dead', 's-pick', 's-duel', 's-duelend'];
+const SECS = ['s-start', 's-pause', 's-dead', 's-pick', 's-duel', 's-duelend', 's-brawl', 's-brawlend'];
 function showSec(id) { for (const k of SECS) $(k).classList.toggle('on', k === id); $('menu').scrollTop = 0; }
 const HEAD0 = [$('eyebrow').textContent, $('h1').innerHTML];
 function setHead(eb, title) { if (eb === undefined) { $('eyebrow').textContent = HEAD0[0]; $('h1').innerHTML = HEAD0[1]; } else { $('eyebrow').textContent = eb; $('h1').textContent = title; } }
@@ -1350,13 +1358,13 @@ function startRun(mode) {
 function play(fresh) { if (fresh) startRun('wave'); else enterPlay(); }
 // One browser cannot stop the other's game, so a duel does not pause: the panel opens, this player stands still,
 // and the duel goes on under it (frame() keeps calling update(), which sends positions and draws the rival). The
-// panel says so in place of "Paused.", and has no Restart.
+// panel says so in place of "Paused.", and has no Restart. A brawl is the same.
 const PAUSE_TEXT = [$('pause-lede').textContent, $('pause-note').textContent, $('resume').textContent];
 function pause() {
-  if (G.state !== 'play') return; const duel = G.mode === 'duel';
-  $('pause-lede').textContent = duel ? 'A duel does not pause. While this panel is open you stand still and your rival can still hit you. The next round closes it.' : PAUSE_TEXT[0];
-  $('pause-note').textContent = duel ? 'Leave the game ends the duel for both players and returns to this page.' : PAUSE_TEXT[1];
-  $('resume').textContent = duel ? 'Back to the duel' : PAUSE_TEXT[2]; $('restart').hidden = duel;
+  if (G.state !== 'play') return; const duel = G.mode === 'duel', brawl = G.mode === 'brawl';
+  $('pause-lede').textContent = duel ? 'A duel does not pause. While this panel is open you stand still and your rival can still hit you. The next round closes it.' : brawl ? 'A brawl does not pause. While this panel is open you stand still and the others can still hit you. The next match closes it.' : PAUSE_TEXT[0];
+  $('pause-note').textContent = duel ? 'Leave the game ends the duel for both players and returns to this page.' : brawl ? 'Leave the game takes you out of the brawl and returns to this page. The others play on.' : PAUSE_TEXT[1];
+  $('resume').textContent = duel ? 'Back to the duel' : brawl ? 'Back to the brawl' : PAUSE_TEXT[2]; $('restart').hidden = duel || brawl;
   setHead(); leavePlay('pause', 's-pause');
 }
 function die() {
@@ -1364,8 +1372,8 @@ function die() {
   if (G.score > G.best) { G.best = G.score; try { localStorage.setItem('psycho-syber.arena.best', String(G.best)); } catch (e) { } }
   $('d-score').textContent = G.score; $('d-wave').textContent = roman(G.wave); $('d-best').textContent = G.best;
 }
-function retry() { if (G.mode === 'duel') return; startRun('wave'); }
-function toTitle() { if (G.mode === 'duel' || D.ws || D.code) { duelClose(); G.mode = 'wave'; } setRun(false); setHead(); G.state = 'menu'; showSec('s-start'); }
+function retry() { if (netOn()) return; startRun('wave'); }
+function toTitle() { if (netOn() || D.ws || D.code) { duelClose(); G.mode = 'wave'; } setRun(false); setHead(); G.state = 'menu'; showSec('s-start'); }
 $('gowave').addEventListener('click', () => startRun('wave'));
 $('retry').addEventListener('click', retry);
 $('restart').addEventListener('click', retry);
@@ -1383,8 +1391,9 @@ $('sens').addEventListener('input', e => { G.sens = +e.target.value; try { local
 // keeps what decides the duel: the countdown, health, rounds and the score. A duel has a six-character code; the
 // first player gets it from the relay and the second joins with it. Messages are JSON arrays (workers/duel/README.md).
 // NET_V is the relay's protocol and PAGE_V is what this page understands: the relay lets only a page that says 3
-// or more into a sniper duel, so a tab still running an older script is told to reload and not handed a rifle it lacks.
-const NET_V = 2, PAGE_V = 3, WINS = { duel: 5, sniper: 7 }, PVP = { ROCKET: 0.5, SLAM: 0.42, RAM: 0.53, ARC: 0.45, JUGGLE: 0.45, CHAIN: 0.45, 'ZIP KICK': 0.55, SNIPER: 1 };
+// or more into a sniper duel, so a tab still running an older script is told to reload and not handed a rifle it lacks,
+// and only a page that says 4 or more into a brawl, which a page from before the brawl would take for a duel.
+const NET_V = 2, PAGE_V = 4, WINS = { duel: 5, sniper: 7 }, PVP = { ROCKET: 0.5, SLAM: 0.42, RAM: 0.53, ARC: 0.45, JUGGLE: 0.45, CHAIN: 0.45, 'ZIP KICK': 0.55, SNIPER: 1 };
 // The relay is a path of this site. A copy of the page served from this machine may name another, for the tests.
 const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const relay = () => (LOCAL && typeof window.__arenaRelay === 'string' ? window.__arenaRelay : location.origin.replace(/^http/, 'ws')) + '/duel/';
@@ -1399,23 +1408,36 @@ const SAID = {
   long: 'The duel was open for 45 minutes and was closed. Start a new one.',
   old: 'This page and the duel server have different versions. Reload the page and try again.',
 };
-const D = { ws: null, kind: 'duel', seat: 0, code: '', token: '', pending: '', said: '', lastRx: 0, retry: 0, retryT: 0, phase: 'idle', round: 0, score: [0, 0], rival: null, rivalHp: 100, buf: [], seq: 0, rseq: -1, lastSend: 0, out: [], applying: false, endT: 0, countT: 0, lastC: 0, shotN: 0, shot: [0, 0, 0], blinkN: 0, rShotN: 0, rBlinkN: 0, lab: null, over: false, lockT: 0 };
+// the same refusals, in a brawl's words
+const SAIDB = {
+  down: 'The brawl server did not answer. Check your connection and try again.',
+  lost: 'The connection to the brawl was lost.',
+  none: 'No lobby has that code. Check it, or open a new one.',
+  full: 'That lobby already has six players.',
+  busy: 'Too many games were started from this network in the last minute. Wait a minute and try again.',
+  wait: 'The lobby went ten minutes without a match and was closed. Open a new one.',
+  long: 'The lobby was open for 45 minutes and was closed. Open a new one.',
+  old: 'This page and the brawl server have different versions. Reload the page and try again.',
+};
+const said = k => (D.kind === 'brawl' ? SAIDB : SAID)[k];
+// kind: what the room is, a duel, a sniper duel or a brawl (the welcome says). panel: which of the two panels is on the page.
+const D = { kind: 'duel', panel: 'duel', rope: null, ws: null, seat: 0, code: '', token: '', pending: '', said: '', lastRx: 0, retry: 0, retryT: 0, phase: 'idle', round: 0, score: [0, 0], rival: null, rivalHp: 100, buf: [], seq: 0, rseq: -1, lastSend: 0, out: [], applying: false, endT: 0, countT: 0, lastC: 0, shotN: 0, shot: [0, 0, 0], blinkN: 0, rShotN: 0, rBlinkN: 0, lab: null, over: false, lockT: 0 };
 const r2 = v => Math.round(v * 100) / 100, fin = Number.isFinite, win = () => WINS[D.kind] || WINS.duel;
 const rope2 = new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshBasicMaterial({ color: 0xbff5ee, transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false }));
-rope2.visible = false; rope2.frustumCulled = false; scene.add(rope2);
+rope2.visible = false; rope2.frustumCulled = false; scene.add(rope2); D.rope = rope2;
 const isOpen = () => !!D.ws && D.ws.readyState === 1;
 function netSend(m) { if (isOpen()) { try { D.ws.send(JSON.stringify(m)); } catch (e) { } } }
-function duelStatus(t) { $('duel-status').textContent = t; }
+function duelStatus(t) { (D.panel === 'brawl' ? $('brawl-status') : $('duel-status')).textContent = t; }
 function duelStep(k) { for (const id of ['duel-start', 'duel-got', 'duel-wait']) $(id).hidden = id !== 'duel-' + k; }
-const linkFor = code => location.origin + location.pathname + '#j=' + code;
+const linkFor = code => location.origin + location.pathname + (D.kind === 'brawl' ? '#b=' : '#j=') + code;
 // take a code out of what was typed or pasted: the six characters, or a whole link that ends in them
-function readCode(text) { const t = String(text || '').trim().toUpperCase(), m = /#J=([A-HJ-NP-Z2-9]{6})$/.exec(t) || /^([A-HJ-NP-Z2-9]{6})$/.exec(t.replace(/[\s-]/g, '')); return m ? m[1] : ''; }
+function readCode(text) { const t = String(text || '').trim().toUpperCase(), m = /#J=([A-HJ-NP-Z2-9]{6})$/.exec(t) || /#B=([A-HJ-NP-Z2-9]{6})$/.exec(t) || /^([A-HJ-NP-Z2-9]{6})$/.exec(t.replace(/[\s-]/g, '')); return m ? m[1] : ''; }
 
 function duelShut() { clearTimeout(D.retryT); const ws = D.ws; D.ws = null; if (ws) { ws.onmessage = ws.onclose = ws.onerror = null; try { ws.close(); } catch (e) { } } }
 // leave for good: tell the relay, so the rival hears at once, and forget the room
 function duelClose() {
   netSend(['q']); duelShut(); D.code = ''; D.token = ''; D.said = ''; D.retry = 0; D.kind = 'duel';
-  D.phase = 'idle'; D.rival = null; D.over = false; D.out.length = 0; rope2.visible = false; P.frozen = false;
+  D.phase = 'idle'; D.rival = null; D.over = false; D.out.length = 0; rope2.visible = false; P.frozen = false; brawlReset();
 }
 function duelOpen(path) {
   duelShut(); let ws; try { ws = new WebSocket(relay() + path); } catch (e) { return duelLost(); }
@@ -1430,24 +1452,28 @@ function duelLost() {
     if (G.state === 'play') toast('CONNECTION LOST'); else duelStatus('Connection lost. Trying again...');
     D.retryT = setTimeout(() => duelOpen('join/' + D.code + '?v=' + PAGE_V + '&t=' + D.token), RETRY[D.retry++]); return;
   }
-  duelDrop(D.said || (D.token ? SAID.lost : SAID.down));
+  duelDrop(D.said || (D.token ? said('lost') : said('down')));
 }
 function duelDrop(why) {
-  const was = G.mode === 'duel'; D.said = ''; D.token = ''; duelShut(); duelClose(); duelStep('start');
-  if (was) { G.mode = 'wave'; setRun(false); setHead('Duel', 'Duel over'); leavePlay('duel', 's-duel'); } duelStatus(why);
+  const was = netOn(), brawl = D.panel === 'brawl'; D.said = ''; D.token = ''; duelShut(); duelClose();
+  if (brawl) brawlStep('start'); else duelStep('start');
+  if (was) { G.mode = 'wave'; setRun(false); if (brawl) { setHead('Brawl', 'Brawl over'); leavePlay('brawl', 's-brawl'); } else { setHead('Duel', 'Duel over'); leavePlay('duel', 's-duel'); } }
+  duelStatus(why);
 }
 function duelCreate(kind) {
-  audioInit(); duelClose(); if (!window.WebSocket) return duelStatus(SAID.down);
+  audioInit(); duelClose(); D.kind = D.panel = 'duel'; if (!window.WebSocket) return duelStatus(SAID.down);
   duelStatus(kind === 'sniper' ? 'Starting a sniper duel...' : 'Starting a duel...'); duelOpen((kind === 'sniper' ? 'new/sniper' : 'new') + '?v=' + PAGE_V);
 }
 function duelJoin(text) {
   audioInit(); const code = readCode(text); if (!code) return duelStatus('A duel code is six letters and digits, like K7M2QX.');
-  duelClose(); if (!window.WebSocket) return duelStatus(SAID.down);
+  duelClose(); D.kind = D.panel = 'duel'; if (!window.WebSocket) return duelStatus(SAID.down);
   D.pending = ''; duelStatus('Joining the duel...'); duelOpen('join/' + code + '?v=' + PAGE_V);
 }
 
 function onNet(m) {
   if (!Array.isArray(m) || !m.length) return; const t = m[0]; D.lastRx = performance.now();
+  // a brawl has its own messages (onBrawl); the welcome, blasts, rockets, broken blocks and refusals are the same in both
+  if (D.kind === 'brawl' && t !== 'w' && t !== 'b' && t !== 'r' && t !== 'k' && t !== 'e') return onBrawl(t, m);
   if (t === 's') {
     if (!(m[1] > D.rseq) || !fin(m[2]) || !fin(m[3]) || !fin(m[4]) || !fin(m[8])) return; D.rseq = m[1];
     D.buf.push({ t: performance.now(), x: m[2], y: m[3], z: m[4], vx: +m[5] || 0, vy: +m[6] || 0, vz: +m[7] || 0, yaw: m[8], fl: m[10] | 0, gx: +m[11] || 0, gy: +m[12] || 0, gz: +m[13] || 0, sn: m[14] | 0, sx: +m[15] || 0, sy: +m[16] || 0, sz: +m[17] || 0, bn: m[18] | 0 });
@@ -1464,8 +1490,11 @@ function onNet(m) {
   else if (t === 'G') { if (D.phase === 'count') { D.phase = 'live'; P.frozen = false; toast('FIGHT'); tone('square', 880, 880, 0.22, 0.14); } }
   else if (t === 'E') endRound(m[1] | 0, m[2] | 0, m[3] | 0, !!m[4]);
   else if (t === 'w') {                                     // welcome: a seat, the room's code, and the token that takes the seat back
-    if (m[1] !== NET_V) { D.said = SAID.old; D.token = ''; return duelLost(); }
-    D.seat = m[2] ? 1 : 0; D.code = String(m[3]); D.token = String(m[4]); D.retry = 0; D.kind = m[6] === 'sniper' ? 'sniper' : 'duel';
+    if (m[1] !== NET_V) { D.said = said('old'); D.token = ''; return duelLost(); }
+    const brawl = m[6] === 1; D.kind = brawl ? 'brawl' : m[6] === 'sniper' ? 'sniper' : 'duel';     // a typed code may belong to any kind of room
+    D.seat = brawl ? clamp(m[2] | 0, 0, SEATS - 1) : m[2] ? 1 : 0; D.code = String(m[3]); D.token = String(m[4]); D.retry = 0;
+    if (brawl) return brawlWelcome(!!m[5]);
+    if (D.panel !== 'duel') openDuel('');
     if (m[5]) { if (G.state === 'play') toast('RECONNECTED'); else duelStatus(D.phase === 'idle' && D.seat === 0 ? 'Waiting for your rival.' : ''); return; }
     D.rseq = -1; D.seq = 0; try { history.replaceState(null, '', location.pathname); } catch (e) { }
     if (D.seat === 0) { $('duel-kind').textContent = D.kind === 'sniper' ? 'Your sniper duel\'s code' : 'Your duel\'s code'; $('duel-code').textContent = D.code; $('duel-invite').value = linkFor(D.code); duelStep('wait'); duelStatus('Waiting for your rival.'); }
@@ -1480,11 +1509,17 @@ function onNet(m) {
     else if (phase === 'over') { D.over = true; if (G.state !== 'duelend') duelEndCard(); }
   } else if (t === 'a') { if (G.state === 'play') toast(m[1] ? 'RIVAL IS BACK' : 'RIVAL LOST CONNECTION'); }
   else if (t === 'q') { D.said = SAID.left; D.token = ''; }
-  else if (t === 'e') { D.said = SAID[m[1]] || SAID.lost; D.token = ''; }
+  else if (t === 'e') { if (m[2] === 1) D.kind = 'brawl'; D.said = said(m[1]) || said('lost'); D.token = ''; }
 }
 function netHitOut(e, d, ix, iy, iz) {
-  if (D.phase !== 'live' || (D.kind === 'sniper' && SRC !== 'SNIPER')) return false; d *= PVP[SRC] || 0.5;   // in a sniper duel only the rifle hurts
-  netSend(['h', r2(d), r2(ix), r2(iy), r2(iz)]); e.flash = 0.12; e.stag = 0.14; hitmarker(); return true;
+  if (G.mode === 'brawl') {                                 // a brawl's hit names the seat it lands on
+    if (B.phase !== 'live') return false; d *= PVP[SRC] || 0.5;
+    netSend(['h', e.seat | 0, r2(d), r2(ix), r2(iy), r2(iz)]); B.aim = e; B.aimT = 4;
+  } else {
+    if (D.phase !== 'live' || (D.kind === 'sniper' && SRC !== 'SNIPER')) return false; d *= PVP[SRC] || 0.5;   // in a sniper duel only the rifle hurts
+    netSend(['h', r2(d), r2(ix), r2(iy), r2(iz)]);
+  }
+  e.flash = 0.12; e.stag = 0.14; hitmarker(); return true;
 }
 // seat 0 is the player who started the duel; the relay says which form seat 0 has this round
 function beginRound(n, form0, s0, s1, count) {
@@ -1510,20 +1545,26 @@ function duelEndCard() {
   $('de-lede').textContent = won ? 'You won ' + me + ' rounds to ' + them + '.' : 'Your rival won ' + them + ' rounds to ' + me + '. Call a rematch.';
   $('de-me').textContent = me; $('de-them').textContent = them; D.endT = 1e9; leavePlay('duelend', 's-duelend'); H.dmg.style.opacity = 0;
 }
-function rivalUpdate(now) {
-  const e = D.rival, b = D.buf; if (!e || e.dead || !b.length) return;
+// R holds one rival: the body, the positions received, health, the label and the rope. In a duel R is D.
+function rivalUpdate(now, R) {
+  const e = R.rival, b = R.buf, rp = R.rope; if (!e || e.dead || !b.length) return;
   const rt = now - 100, last = b[b.length - 1]; let j = b.length - 1; while (j >= 0 && b[j].t > rt) j--;
   let x, y, z, yaw;
   if (j < 0) { x = b[0].x; y = b[0].y; z = b[0].z; yaw = b[0].yaw; }
   else if (j === b.length - 1) { const k = Math.min(0.2, (rt - last.t) / 1000); x = last.x + last.vx * k; y = Math.max(0, last.y + last.vy * k); z = last.z + last.vz * k; yaw = last.yaw; }
   else { const a = b[j], c = b[j + 1], k = clamp((rt - a.t) / Math.max(1, c.t - a.t), 0, 1); x = lerp(a.x, c.x, k); y = lerp(a.y, c.y, k); z = lerp(a.z, c.z, k); let dy = c.yaw - a.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); yaw = a.yaw + dy * k; }
-  e.pos.set(x, y, z); e.yaw = yaw + Math.PI; e.hp = D.rivalHp; if (D.lab) D.lab.pos.set(x, y + 2.7, z);
+  e.pos.set(x, y, z); e.yaw = yaw + Math.PI; e.hp = R.rivalHp; if (R.lab) R.lab.pos.set(x, y + 2.7, z);
   const mx = x, my = y + 1.3, mz = z;
-  if (last.sn !== D.rShotN && D.kind === 'sniper') { D.rShotN = last.sn; addBeam(mx, my, mz, last.sx, last.sy, last.sz, 0.16, 0.5, 1, 0.95, 0.8); burst(last.sx, last.sy, last.sz, 10, 9, 0.35, 8, 1, 0.9, 0.7, 0); sfx.snipe(0.6); }
-  if (last.sn !== D.rShotN) { D.rShotN = last.sn; addBeam(mx, my, mz, last.sx, last.sy, last.sz, 0.07, 0.09, 0.3, 1, 1); burst(last.sx, last.sy, last.sz, 2, 6, 0.25, 6, 0.4, 1, 1, 0); if (Math.random() < 0.5) tone('square', rnd(1300, 1700), 380, 0.07, 0.03); }
-  if (last.bn !== D.rBlinkN) { D.rBlinkN = last.bn; burst(x, y + 1, z, 16, 8, 0.4, 9, 0.2, 1, 1, 0); addShell(x, y + 1, z, 0.3, 2.5, 0.3, 0.37, 0.89, 0.82); }
+  if (last.sn !== R.rShotN && D.kind === 'sniper') { R.rShotN = last.sn; addBeam(mx, my, mz, last.sx, last.sy, last.sz, 0.16, 0.5, 1, 0.95, 0.8); burst(last.sx, last.sy, last.sz, 10, 9, 0.35, 8, 1, 0.9, 0.7, 0); sfx.snipe(0.6); }
+  if (last.sn !== R.rShotN) { R.rShotN = last.sn; addBeam(mx, my, mz, last.sx, last.sy, last.sz, 0.07, 0.09, 0.3, 1, 1); burst(last.sx, last.sy, last.sz, 2, 6, 0.25, 6, 0.4, 1, 1, 0); if (Math.random() < 0.5) tone('square', rnd(1300, 1700), 380, 0.07, 0.03); }
+  if (last.bn !== R.rBlinkN) { R.rBlinkN = last.bn; burst(x, y + 1, z, 16, 8, 0.4, 9, 0.2, 1, 1, 0); addShell(x, y + 1, z, 0.3, 2.5, 0.3, 0.37, 0.89, 0.82); }
   if (last.fl & 1) for (let i = 0; i < 2; i++) spawnP(x + rnd(-0.4, 0.4), y + rnd(0.2, 1.6), z + rnd(-0.4, 0.4), 0, 0, 0, 0.35, 12, 1, 0.3, 0.85, 0);
-  if (last.fl & 2) { _d.set(last.gx - mx, last.gy - my, last.gz - mz); const len = _d.length() || 0.01; _d.multiplyScalar(1 / len); rope2.visible = true; rope2.position.set((last.gx + mx) / 2, (last.gy + my) / 2, (last.gz + mz) / 2); rope2.quaternion.setFromUnitVectors(_z, _d); rope2.scale.set(0.06, 0.06, len); } else rope2.visible = false;
+  if (last.fl & 2) { _d.set(last.gx - mx, last.gy - my, last.gz - mz); const len = _d.length() || 0.01; _d.multiplyScalar(1 / len); rp.visible = true; rp.position.set((last.gx + mx) / 2, (last.gy + my) / 2, (last.gz + mz) / 2); rp.quaternion.setFromUnitVectors(_z, _d); rp.scale.set(0.06, 0.06, len); } else rp.visible = false;
+}
+// where this player is, where they aim and what they are doing: 18 numbers, the same in a duel and a brawl
+function posOut() {
+  const g = P.grapple, fl = (P.ramT > 0 ? 1 : 0) | (g ? 2 : 0) | (P.slamming ? 4 : 0);
+  netSend(['s', ++D.seq, r2(P.pos.x), r2(P.pos.y), r2(P.pos.z), r2(P.vel.x), r2(P.vel.y), r2(P.vel.z), r2(P.yaw), r2(P.pitch), fl, g ? r2(g.x) : 0, g ? r2(g.y) : 0, g ? r2(g.z) : 0, D.shotN, r2(D.shot[0]), r2(D.shot[1]), r2(D.shot[2]), D.blinkN]);
 }
 function updateDuel(dt) {
   const now = performance.now();
@@ -1534,17 +1575,16 @@ function updateDuel(dt) {
     D.endT -= dt; if (D.endT <= 0) { if (D.over) { duelEndCard(); return; } D.endT = 1e9; }
   }
   if (D.lockT > 0) D.lockT -= dt;
-  rivalUpdate(now);
+  rivalUpdate(now, D);
   if (now - D.lastSend > 33 && isOpen() && D.ws.bufferedAmount < 30000) {
-    D.lastSend = now; const g = P.grapple, fl = (P.ramT > 0 ? 1 : 0) | (g ? 2 : 0) | (P.slamming ? 4 : 0);
-    netSend(['s', ++D.seq, r2(P.pos.x), r2(P.pos.y), r2(P.pos.z), r2(P.vel.x), r2(P.vel.y), r2(P.vel.z), r2(P.yaw), r2(P.pitch), fl, g ? r2(g.x) : 0, g ? r2(g.y) : 0, g ? r2(g.z) : 0, D.shotN, r2(D.shot[0]), r2(D.shot[1]), r2(D.shot[2]), D.blinkN]);
+    D.lastSend = now; posOut();
     while (D.out.length) netSend(['k'].concat(D.out.splice(0, 250)));
   }
   setObj(D.phase === 'idle' ? '' : D.kind === 'sniper' ? 'SNIPER DUEL · ONE HIT ENDS THE ROUND · FIRST TO ' + win() : 'YOU ARE ' + FNAME[P.form].toUpperCase() + ' · FORMS LOCKED · FIRST TO ' + win());
   updateLabels();
 }
 function openDuel(code) {
-  setRun(false); setHead('Duel', 'Psycho against Syber'); G.state = 'duel'; showSec('s-duel'); D.pending = code || '';
+  setRun(false); setHead('Duel', 'Psycho against Syber'); G.state = 'duel'; showSec('s-duel'); D.panel = 'duel'; D.pending = code || '';
   if (code) $('duel-got-code').textContent = code;
   duelStep(code ? 'got' : 'start'); duelStatus(window.WebSocket ? '' : SAID.down);
 }
@@ -1552,7 +1592,7 @@ function openDuel(code) {
 // treat fourteen seconds without a word from the relay as a closed connection. The relay speaks every five.
 setInterval(() => {
   if (!isOpen()) return;
-  if (G.mode !== 'duel' || G.state !== 'play' || document.hidden) netSend(['p']);
+  if (!netOn() || G.state !== 'play' || document.hidden || B.dead) netSend(['p']);
   if (performance.now() - D.lastRx > 14000) { const ws = D.ws; D.ws = null; ws.onclose = ws.onmessage = null; try { ws.close(); } catch (e) { } duelLost(); }
 }, 2000);
 addEventListener('pagehide', () => { netSend(['q']); });
@@ -1575,6 +1615,213 @@ $('duel-share').addEventListener('click', () => { const v = $('duel-invite').val
 $('duel-back').addEventListener('click', () => { duelClose(); toTitle(); });
 $('de-again').addEventListener('click', () => { if (!isOpen()) return duelDrop(SAID.lost); netSend(['x']); $('de-lede').textContent = 'Rematch called. The first round is starting.'; });
 $('de-title').addEventListener('click', () => { duelClose(); G.mode = 'wave'; toTitle(); });
+
+/* ============================== brawl: two to six players, all against all, through the same relay ============================== */
+// A brawl is a room with six seats and a lobby (workers/duel/brawl.js). Every player joins with one code or link,
+// any of them starts a match once two are in, and a player who joins during a match enters it. The relay keeps
+// the clock, health, who is in play, each player's form and the knockouts; this page draws what it is told.
+// Forms are locked, as in a duel: the relay gives each seat a form, and a knocked-out player comes back in the other.
+const SEATS = 6, KO = 8, SPAWNS = LEVELS.brawl.spawns;
+const B = { phase: 'idle', mask: 0, away: 0, rv: [], ko: [0, 0, 0, 0, 0, 0], out: [0, 0, 0, 0, 0, 0], matchMs: 0, endAt: 0, countT: 0, lastC: 0, dead: false, backT: 0, endT: 0, aim: null, aimT: 0, win: -2 };
+const pname = i => (i === D.seat ? 'You' : 'Player ' + (i + 1));
+// one record for each other seat, with the fields rivalUpdate() reads
+function rvOf(i) { return B.rv[i] || (B.rv[i] = { seat: i, form: 0, alive: false, rival: null, buf: [], rseq: -1, rivalHp: 100, lab: null, rShotN: 0, rBlinkN: 0, rope: null }); }
+function brawlStep(k) { for (const id of ['brawl-start', 'brawl-got', 'brawl-lobby']) $(id).hidden = id !== 'brawl-' + k; }
+// take a rival's body, label and rope off the screen: with a burst when they were knocked out
+function dropRival(rv, fx) {
+  const e = rv.rival; rv.rival = null; rv.buf.length = 0; if (rv.rope) rv.rope.visible = false;
+  if (rv.lab) { rv.lab.el.remove(); const k = labels.indexOf(rv.lab); if (k >= 0) labels.splice(k, 1); rv.lab = null; }
+  if (!e) return; if (B.aim === e) B.aim = null;
+  if (fx && !e.dead) { const c = e.col, cx = e.pos.x, cy = e.pos.y + e.h * 0.5, cz = e.pos.z; burst(cx, cy, cz, 40, 16, 0.9, 10, c[0], c[1], c[2], 18); addShell(cx, cy, cz, e.hr * 0.5, e.hr * 4, 0.3, c[0], c[1], c[2]); G.shake = Math.max(G.shake, 0.3); }
+  e.dead = true;
+}
+function forget(i) { const rv = B.rv[i]; if (!rv) return; dropRival(rv, false); if (rv.rope) scene.remove(rv.rope); B.rv[i] = null; }
+function brawlReset() {
+  for (let i = 0; i < SEATS; i++) forget(i);
+  B.rv.length = 0; B.phase = 'idle'; B.mask = B.away = 0; B.dead = false; B.aim = null; B.win = -2; B.ko.fill(0); B.out.fill(0);
+}
+function brawlCreate() {
+  audioInit(); duelClose(); D.kind = D.panel = 'brawl'; if (!window.WebSocket) return duelStatus(SAIDB.down);
+  duelStatus('Opening a lobby...'); duelOpen('brawl');
+}
+function brawlJoin(text) {
+  audioInit(); const code = readCode(text); if (!code) return duelStatus('A lobby code is six letters and digits, like K7M2QX.');
+  duelClose(); D.kind = D.panel = 'brawl'; if (!window.WebSocket) return duelStatus(SAIDB.down);
+  D.pending = ''; duelStatus('Joining the lobby...'); duelOpen('join/' + code + '?v=' + PAGE_V);
+}
+function brawlGo() { if (!isOpen()) return duelDrop(said('lost')); netSend(['g']); }
+function openBrawl(code) {
+  setRun(false); setHead('Brawl', 'All against all'); G.state = 'brawl'; showSec('s-brawl'); D.panel = 'brawl'; D.pending = code || '';
+  if (code) $('brawl-got-code').textContent = code;
+  brawlStep(code ? 'got' : 'start'); duelStatus(window.WebSocket ? '' : SAIDB.down);
+}
+// the welcome: a seat in a brawl. The roster and where the brawl stands follow it.
+function brawlWelcome(back) {
+  if (back) { if (G.state === 'play') toast('RECONNECTED'); else duelStatus(''); return; }
+  D.rseq = -1; D.seq = 0; try { history.replaceState(null, '', location.pathname); } catch (e) { }
+  brawlReset(); if (D.panel !== 'brawl' || G.state !== 'brawl') openBrawl('');
+  $('brawl-code').textContent = D.code; $('brawl-invite').value = linkFor(D.code); brawlStep('lobby'); duelStatus('');
+}
+// the lobby's list of players, and the two buttons that start a match: both need two connected players
+function brawlRoster() {
+  const ul = $('brawl-roster'); ul.textContent = ''; let n = 0, here = 0;
+  for (let i = 0; i < SEATS; i++) {
+    if (!(B.mask >> i & 1)) continue; n++; const away = B.away >> i & 1; if (!away) here++;
+    const li = document.createElement('li'); li.textContent = 'Player ' + (i + 1) + (i === D.seat ? ' (you)' : '') + (away ? ' · connection lost' : ''); if (i === D.seat) li.className = 'me'; ul.appendChild(li);
+  }
+  $('brawl-count').textContent = n + ' of ' + SEATS + ' players' + (here < 2 ? '. A match needs two.' : '');
+  $('brawl-go').disabled = $('be-again').disabled = here < 2;
+}
+// back to the lobby panel: at the start, and when a match stops because fewer than two players are left
+function brawlLobby(why) {
+  for (let i = 0; i < SEATS; i++) if (B.rv[i]) { dropRival(B.rv[i], false); B.rv[i].alive = false; }
+  B.phase = 'wait'; B.dead = false; B.aim = null; P.frozen = false; D.out.length = 0;
+  if (G.mode === 'brawl') { G.mode = 'wave'; setRun(false); leavePlay('brawl', 's-brawl'); }
+  if (G.state !== 'brawl') { G.state = 'brawl'; showSec('s-brawl'); }
+  setHead('Brawl', 'All against all'); D.panel = 'brawl'; brawlStep('lobby'); brawlRoster(); duelStatus(why);
+}
+// stand at one of the starts, facing the centre, with full health and nothing waiting
+function brawlPlace(form, k) {
+  const sp = SPAWNS[k % SPAWNS.length], x = sp[0] * BS + 1, z = sp[1] * BS + 1;
+  P.pos.set(x, 0, z); P.vel.set(0, 0, 0); P.yaw = Math.atan2(x - CX, z - CZ); P.pitch = 0; P.hp = 100; P.form = form; P.inv = 0;
+  P.fireCd = P.dashCd = P.altCd = P.swapCd = P.surge = P.gCd = 0; P.ramT = 0; P.slamming = false; P.blinks = 2; P.blinkT = 0; P.grapple = null; P.meteor = null; P.rocketCd = P.arcCd = 0; P.airJumps = 1; rope.visible = false;
+  H.dmg.style.opacity = 0; applyFormUI(); setMusicForm(form);
+}
+// a match begins, or this player walks into one that is on: forms and alive are one bit for each seat
+function brawlBegin(forms, alive, count, left) {
+  G.mode = 'brawl'; resetGame('brawl', true); G.wave = 1; G.waveT = 0; G.score = 0;
+  for (let i = 0; i < SEATS; i++) { const rv = B.rv[i]; if (!rv) continue; rv.rival = null; rv.lab = null; if (rv.rope) rv.rope.visible = false; rv.buf.length = 0; rv.form = forms >> i & 1; rv.alive = !!(alive >> i & 1); rv.rivalHp = 100; }
+  B.phase = count > 0 ? 'count' : 'live'; B.countT = count; B.lastC = 0; B.matchMs = left; B.endAt = performance.now() + left; B.aim = null; B.win = -2; D.out.length = 0;
+  const mine = forms >> D.seat & 1, on = !!(alive >> D.seat & 1);
+  brawlPlace(mine, D.seat); B.dead = !on; B.backT = 0; P.frozen = !on || count > 0;
+  if (G.state !== 'play') enterPlay();
+  banner('Brawl', on ? 'You are ' + FNAME[mine] + ' · first to ' + KO + ' knockouts' : 'Joining the match');
+}
+// Back in play after a knockout, or for the first time after joining late: the start farthest from the others.
+// A player who has just joined has not been sent anyone's position yet, and takes their own seat's start.
+function brawlBack(form) {
+  let best = D.seat, bd = -1, seen = 0;
+  for (const rv of B.rv) if (rv && rv.rival) seen++;
+  for (let k = 0; seen && k < SPAWNS.length; k++) {
+    const x = SPAWNS[k][0] * BS + 1, z = SPAWNS[k][1] * BS + 1; let near = 1e9;
+    for (const rv of B.rv) if (rv && rv.rival) near = Math.min(near, Math.hypot(rv.rival.pos.x - x, rv.rival.pos.z - z));
+    if (near > bd) { bd = near; best = k; }
+  }
+  brawlPlace(form, best); B.dead = false; B.backT = 0; P.frozen = B.phase !== 'live'; P.inv = 1.5; toast('IN PLAY AS ' + FNAME[form].toUpperCase());
+}
+function brawlSpawn(rv, x, y, z) {
+  const e = spawnEnemy(4 + rv.form, x, y, z, -1); e.fly = false; e.yaw = 0; e.maxHp = e.hp = 100; e.seat = rv.seat; rv.rival = e;
+  rv.lab = addLabel(x, y + 2.6, z, 'PLAYER ' + (rv.seat + 1), FNAME[rv.form], '', rv.form === PSYCHO ? '#ff5fcf' : '#5fe3d2'); rv.lab.max = 110;
+  if (!rv.rope) { rv.rope = new T.Mesh(rope2.geometry, rope2.material); rv.rope.visible = false; rv.rope.frustumCulled = false; scene.add(rv.rope); }
+}
+function onBrawl(t, m) {
+  if (t === 's') {                                          // a rival's position: the seat, then what a duel sends
+    const j = m[1] | 0, rv = B.rv[j]; if (!rv || !rv.alive || j === D.seat) return;
+    if (!(m[2] > rv.rseq) || !fin(m[3]) || !fin(m[4]) || !fin(m[5]) || !fin(m[9])) return; rv.rseq = m[2];
+    if (!rv.rival) { brawlSpawn(rv, m[3], m[4], m[5]); rv.rShotN = m[15] | 0; rv.rBlinkN = m[19] | 0; }
+    rv.buf.push({ t: performance.now(), x: m[3], y: m[4], z: m[5], vx: +m[6] || 0, vy: +m[7] || 0, vz: +m[8] || 0, yaw: m[9], fl: m[11] | 0, gx: +m[12] || 0, gy: +m[13] || 0, gz: +m[14] || 0, sn: m[15] | 0, sx: +m[16] || 0, sy: +m[17] || 0, sz: +m[18] || 0, bn: m[19] | 0 });
+    if (rv.buf.length > 14) rv.buf.shift();
+  } else if (t === 'H') {                                   // the relay's word on health: mine, or another player's
+    const j = m[1] | 0, hp = clamp(+m[2] || 0, 0, 100);
+    if (j !== D.seat) { const rv = B.rv[j]; if (rv) { rv.rivalHp = hp; if (rv.rival) rv.rival.flash = 0.12; } return; }
+    if (B.dead) return;
+    const iy = clamp(+m[5] || 0, -30, 30); P.vel.x += clamp(+m[4] || 0, -30, 30); P.vel.y += iy; P.vel.z += clamp(+m[6] || 0, -30, 30); if (iy > 2) { P.onGround = false; P.coyote = 0; }
+    P.inv = 0; hurtPlayer(clamp(+m[3] || 0, 0, 100)); P.hp = hp;
+  } else if (t === 'K') {                                   // a knockout: who, by whom, and both their counts
+    const j = m[1] | 0, by = m[2] | 0; if (j < 0 || j >= SEATS || by < 0 || by >= SEATS) return; B.ko[by] = m[3] | 0; B.out[j] = m[4] | 0;
+    if (j === D.seat) {
+      B.dead = true; B.backT = (+m[5] || 3000) / 1000; P.frozen = true; P.hp = 0; if (P.grapple) releaseGrapple(false); P.slamming = false; P.ramT = 0; P.meteor = null; sfx.die();
+      banner('Knocked out', 'By ' + pname(by) + ' · you come back as ' + FNAME[1 - P.form]);
+    } else {
+      const rv = B.rv[j]; if (rv) { rv.alive = false; dropRival(rv, true); }
+      if (by === D.seat) { killmarker(); sfx.kill(); toast('KNOCKOUT ' + B.ko[by] + ' OF ' + KO); } else toast(pname(by).toUpperCase() + ' KNOCKED OUT ' + pname(j).toUpperCase());
+    }
+  } else if (t === 'B') {                                   // a player is in play: after a knockout, or on joining a match
+    const j = m[1] | 0, form = m[2] ? 1 : 0; if (j < 0 || j >= SEATS) return;
+    if (j === D.seat) return brawlBack(form);
+    const rv = rvOf(j); if (rv.rival) dropRival(rv, false); rv.form = form; rv.alive = true; rv.rivalHp = 100;
+  } else if (t === 'L') {                                   // who is in the room: one bit for each seat, and one for each without a connection
+    const mask = m[1] | 0, was = B.mask; B.mask = mask; B.away = m[2] | 0;
+    for (let i = 0; i < SEATS; i++) {
+      const on = mask >> i & 1, before = was >> i & 1; if (i === D.seat) continue;
+      if (on && !before) { rvOf(i); if (was && G.state === 'play') toast('PLAYER ' + (i + 1) + ' JOINED'); }
+      else if (!on && before) { forget(i); if (G.state === 'play') toast('PLAYER ' + (i + 1) + ' LEFT'); }
+    }
+    brawlRoster();
+  } else if (t === 'S') {                                   // where the brawl stands, on coming in or coming back
+    const phase = String(m[1]), left = +m[2] || 0, forms = m[3] | 0, alive = m[4] | 0;
+    if (phase === 'count' || phase === 'live') {
+      if (G.mode !== 'brawl' || (B.phase !== 'count' && B.phase !== 'live')) brawlBegin(forms, alive, 0, left);
+      for (let i = 0; i < SEATS; i++) { const rv = B.rv[i]; if (!rv) continue; rv.form = forms >> i & 1; rv.rivalHp = clamp(+m[17 + i] || 0, 0, 100); const on = !!(alive >> i & 1); if (rv.alive && !on) dropRival(rv, false); rv.alive = on; }
+      B.phase = phase; B.matchMs = left; B.endAt = performance.now() + left;
+      if (alive >> D.seat & 1) { P.hp = clamp(+m[17 + D.seat] || 0, 0, 100); B.dead = false; P.frozen = phase !== 'live'; } else { B.dead = true; P.frozen = true; }
+    }
+    for (let i = 0; i < SEATS; i++) { B.ko[i] = m[5 + i] | 0; B.out[i] = m[11 + i] | 0; }
+    if (phase === 'over') { B.phase = 'over'; brawlEndCard(); } else if (phase === 'wait') brawlLobby('');
+  } else if (t === 'R') {                                   // a match starts for everyone in the room
+    B.ko.fill(0); B.out.fill(0); brawlBegin(m[3] | 0, m[4] | 0, (+m[1] || 3000) / 1000, +m[2] || 0);
+  } else if (t === 'G') { if (B.phase === 'count') { B.phase = 'live'; B.endAt = performance.now() + B.matchMs; if (!B.dead) P.frozen = false; toast('FIGHT'); tone('square', 880, 880, 0.22, 0.14); } }
+  else if (t === 'E') {                                     // the match is over: the winner's seat, or -1 for a tie
+    B.phase = 'over'; B.win = m[1] | 0; for (let i = 0; i < SEATS; i++) { B.ko[i] = m[2 + i] | 0; B.out[i] = m[8 + i] | 0; }
+    P.frozen = true; B.endT = 2.6; const won = B.win === D.seat;
+    banner(won ? 'You win' : B.win < 0 ? 'Tie' : 'Player ' + (B.win + 1) + ' wins', 'Your knockouts: ' + B.ko[D.seat]); if (won) sfx.pickup();
+    if (G.state !== 'play' && G.state !== 'pause') brawlEndCard();
+  } else if (t === 'a') {                                   // another player's connection dropped (0) or came back (1)
+    const j = m[1] | 0; if (j < 0 || j >= SEATS) return; if (m[2]) B.away &= ~(1 << j); else B.away |= 1 << j;
+    if (G.state === 'play') toast('PLAYER ' + (j + 1) + (m[2] ? ' IS BACK' : ' LOST CONNECTION')); brawlRoster();
+  } else if (t === 'W') brawlLobby('The other players left, so the match stopped. The lobby is still open.');
+}
+function brawlClock() {
+  if (B.phase === 'over') return 'BRAWL · OVER';
+  if (B.dead && B.phase === 'live') return 'KNOCKED OUT' + (B.backT > 0 ? ' · BACK IN ' + Math.ceil(B.backT) : '');
+  if (B.phase !== 'live') return 'BRAWL · GET READY';
+  const s = Math.max(0, Math.ceil((B.endAt - performance.now()) / 1000));
+  return 'BRAWL · ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + ' · FIRST TO ' + KO;
+}
+function brawlEndCard() {
+  const seats = [], me = D.seat; for (let i = 0; i < SEATS; i++) if (B.mask >> i & 1) seats.push(i);
+  seats.sort((a, b) => B.ko[b] - B.ko[a] || B.out[a] - B.out[b] || a - b);
+  const top = seats.length ? B.ko[seats[0]] : 0, first = seats.filter(i => B.ko[i] === top), win = B.win >= -1 ? B.win : first.length === 1 ? first[0] : -1;
+  setHead('Brawl · First to ' + roman(KO), win === me ? 'Victory' : win < 0 ? 'Tie' : 'Player ' + (win + 1) + ' wins');
+  $('be-lede').textContent = 'You made ' + B.ko[me] + (B.ko[me] === 1 ? ' knockout' : ' knockouts') + ' and were knocked out ' + B.out[me] + (B.out[me] === 1 ? ' time.' : ' times.');
+  const ol = $('be-board'); ol.textContent = '';
+  for (const i of seats) { const li = document.createElement('li'); li.textContent = 'Player ' + (i + 1) + (i === me ? ' (you)' : '') + ' · ' + B.ko[i] + (B.ko[i] === 1 ? ' knockout' : ' knockouts') + ' · knocked out ' + B.out[i]; if (i === me) li.className = 'me'; ol.appendChild(li); }
+  $('be-status').textContent = 'The lobby is still open. Its code is ' + D.code + '.';
+  B.endT = 1e9; leavePlay('brawlend', 's-brawlend'); H.dmg.style.opacity = 0; brawlRoster();
+}
+function updateBrawl(dt) {
+  const now = performance.now();
+  if (B.phase === 'count') {                                // the numbers are drawn here; the relay says when the match is live
+    B.countT -= dt; P.frozen = true; const c = Math.ceil(B.countT);
+    if (c !== B.lastC && c > 0) { B.lastC = c; toast(String(c)); tone('square', 440, 440, 0.08, 0.1); }
+  } else if (B.phase === 'over') { B.endT -= dt; if (B.endT <= 0) { brawlEndCard(); return; } }
+  if (B.backT > 0) B.backT -= dt;
+  if (D.lockT > 0) D.lockT -= dt;
+  if (B.aimT > 0) { B.aimT -= dt; if (B.aimT <= 0) B.aim = null; }
+  for (let i = 0; i < SEATS; i++) { const rv = B.rv[i]; if (rv && rv.rival) rivalUpdate(now, rv); }
+  // 20 times a second, where a duel sends 30: with six players that is 100 positions a second into each browser
+  if (now - D.lastSend > 49 && isOpen() && D.ws.bufferedAmount < 30000) {
+    D.lastSend = now; if (!B.dead && (B.phase === 'count' || B.phase === 'live')) posOut();
+    while (D.out.length) netSend(['k'].concat(D.out.splice(0, 250)));
+  }
+  let board = ''; for (let i = 0; i < SEATS; i++) if (B.mask >> i & 1) board += (board ? ' · ' : '') + (i === D.seat ? 'YOU ' : 'P' + (i + 1) + ' ') + B.ko[i];
+  setObj(B.phase === 'idle' ? '' : board);
+  updateLabels();
+}
+if (!navigator.share) $('brawl-share').hidden = true;
+$('brawl-invite').addEventListener('focus', e => e.target.select());
+for (const id of ['brawl-in', 'brawl-invite']) $(id).addEventListener('keydown', e => e.stopPropagation());
+$('gobrawl').addEventListener('click', () => openBrawl(''));
+$('brawl-make').addEventListener('click', brawlCreate);
+$('brawl-answer').addEventListener('click', () => brawlJoin($('brawl-in').value));
+$('brawl-in').addEventListener('keydown', e => { if (e.key === 'Enter') brawlJoin($('brawl-in').value); });
+$('brawl-accept').addEventListener('click', () => brawlJoin(D.pending));
+$('brawl-copy').addEventListener('click', () => copyFrom('brawl-invite', 'Link copied.'));
+$('brawl-share').addEventListener('click', () => { const v = $('brawl-invite').value; if (v && navigator.share) navigator.share({ title: 'PSYCHO SYBER: ARENA brawl', url: v }).catch(() => { }); });
+$('brawl-go').addEventListener('click', brawlGo);
+$('brawl-back').addEventListener('click', () => { duelClose(); toTitle(); });
+$('be-again').addEventListener('click', brawlGo);
+$('be-title').addEventListener('click', () => { duelClose(); G.mode = 'wave'; toTitle(); });
 
 /* ============================== input ============================== */
 // While a game covers the screen, the site's own shortcut ("/" opens the Menu) must not fire underneath it.
@@ -1720,25 +1967,25 @@ function frame(now) {
     update(fdt);
     ema = lerp(ema, raw, 0.05);
     if (ema > 27 && !G.noAuto && (post.on || pixelRatio > 1)) { slowT += dt; if (slowT > 2.5) { if (post.on) { post.on = false; $('glow').textContent = 'GLOW OFF'; } else { pixelRatio = 1; renderer.setPixelRatio(1); resize(); } slowT = 0; ema = 18; } } else slowT = 0;
-  } else if (G.state === 'pause' && G.mode === 'duel') {
-    update(dt);                            // a duel goes on under its panel: see pause()
+  } else if (G.state === 'pause' && netOn()) {
+    update(dt);                            // a duel or a brawl goes on under its panel: see pause()
   } else if (G.state !== 'pause' && G.state !== 'pick') {
     if (!onScreen) return;                 // the title is scrolled out of view: draw nothing
     if (!calm) menuA += dt * 0.12; camera.position.set(CX + Math.cos(menuA) * 52, 20 + Math.sin(menuA * 1.7) * 5, CZ + Math.sin(menuA) * 52); camera.lookAt(CX, 6, CZ);
   }
-  const live = G.state === 'play' || (G.state === 'pause' && G.mode === 'duel');
+  const live = G.state === 'play' || (G.state === 'pause' && netOn());
   if (G.state !== 'pause' || live) updateWorldFx(calm && !live ? 0 : fdt);
   G.ca = Math.max(0, G.ca - dt * 0.09); G.flash = Math.max(0, G.flash - dt * 2.4);
   renderFrame(G.state === 'play' && !P.scope);
 }
 (() => { const c = document.createElement('canvas'); c.width = c.height = 180; const g = c.getContext('2d'), im = g.createImageData(180, 180); for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255 | 0; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); $('grain').style.backgroundImage = 'url(' + c.toDataURL() + ')'; })();
 buildLevel('arena'); applyFormUI(); P.pos.set(SPX * BS + 1, 0, SPZ * BS + 1);
-for (const id of ['gowave', 'goduel']) $(id).disabled = false;
-{ // a duel's link (#j=CODE) opens the duel panel with the code in it; the relay is not contacted until Join is pressed
+for (const id of ['gowave', 'goduel', 'gobrawl']) $(id).disabled = false;
+{ // a duel's link (#j=CODE) or a brawl's (#b=CODE) opens its panel with the code in it; the relay is not contacted until Join is pressed
   const code = readCode(location.href);
-  if (code && /^#j=/i.test(location.hash)) openDuel(code);
+  if (code && /^#j=/i.test(location.hash)) openDuel(code); else if (code && /^#b=/i.test(location.hash)) openBrawl(code);
 }
 requestAnimationFrame(frame);
 // for the scripted browser runs in psycho-syber/test/
-window.__arena = { G, P, In, D, enemies, projs, blk, vox, LEVELS, startRun, pause, swapForm, spawnEnemy, startWave, update, fireRocket, fireArc, hurtPlayer, destroyBlock, duelCreate, duelJoin, duelClose, fireGrapple, fireSniper, setScope, SKY, SNIPER, camera, dims: { GW, GD, GH, BS } };
+window.__arena = { G, P, In, D, enemies, projs, blk, vox, LEVELS, startRun, pause, swapForm, spawnEnemy, startWave, update, fireRocket, fireArc, hurtPlayer, destroyBlock, duelCreate, duelJoin, duelClose, fireGrapple, fireSniper, setScope, SKY, SNIPER, camera, dims: { GW, GD, GH, BS }, B, brawlCreate, brawlJoin, brawlGo };
 })();

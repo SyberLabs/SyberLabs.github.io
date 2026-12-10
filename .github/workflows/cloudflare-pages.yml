@@ -46,6 +46,7 @@ jobs:
         run: |
           node psycho-syber/test/arena.mjs
           node --test workers/duel/room.test.mjs
+          node --test workers/duel/brawl.test.mjs
       - name: Consultation form Worker tests
         run: node --test workers/consult/consult.test.mjs
       - name: Prepare public site
