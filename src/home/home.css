@@ -137,3 +137,23 @@
 .home-contact h2 { margin: 0; max-width: 12em; font: 500 clamp(32px, 4.4vw, 60px)/1.04 var(--sy-sans); letter-spacing: -.035em; color: var(--sy-vellum); text-wrap: balance; }
 
 #studio .sy-studio-cards { margin-top: 28px; }
+
+/* RISE in Claude (CLAUDE.md, "Homepage"): the connector's listing, one card under the hero. The flow uses the
+   homepage's three colours: blue is the model and its checks, green what the reader plays. */
+.home-rise { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding: clamp(24px, 3.2vw, 44px); border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-panel); background: var(--sy-ink-2); }
+.home-rise__tag { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0; color: var(--sy-mist); font: 500 12px/1 var(--sy-mono); letter-spacing: .08em; text-transform: uppercase; }
+.home-rise__badge { --d: var(--sy-cantaloupe); }
+.home-part .home-rise h2 { margin: 22px 0 0; font: 600 clamp(40px, 4.6vw, 64px)/1 var(--sy-sans); letter-spacing: -.035em; }
+.home-part .home-rise__lede { margin: 16px 0 0; max-width: 34em; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; color: var(--sy-body); }
+.home-rise .home-actions { margin-top: 28px; }
+.home-rise__fig { margin: 0; }
+.home-rise__fig figcaption { color: var(--sy-dim); font: 500 12px/1.3 var(--sy-mono); letter-spacing: .06em; text-transform: uppercase; }
+.home-rise__flow { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.home-rise__flow li { --c: var(--sy-electric-hi); display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--sy-rule-2); border-left: 2px solid var(--c); border-radius: 0 var(--sy-r-panel) var(--sy-r-panel) 0; background: var(--sy-midnight); color: var(--sy-vellum); font-size: 15px; line-height: 1.45; }
+.home-rise__flow small { color: var(--c); font: 500 12px/1.3 var(--sy-mono); letter-spacing: .06em; text-transform: uppercase; }
+.home-rise__flow .is-play { --c: var(--sy-success); }
+.home-rise__meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.home-rise__meta span { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border: 1px solid var(--sy-rule); border-radius: var(--sy-r-pill); color: var(--sy-mist); font: 500 12px/1 var(--sy-mono); }
+@media (max-width: 860px) {
+  .home-rise { grid-template-columns: 1fr; }
+}

@@ -14,7 +14,7 @@ const ICONS = {
   menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
 };
 /** @param {keyof ICONS} name @param {number} size @param {string} [cls] */
-const icon = (name, size, cls = '') =>
+export const icon = (name, size, cls = '') =>
   `<svg class="sy-icon ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 /** @type {Record<string, string>} */
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };

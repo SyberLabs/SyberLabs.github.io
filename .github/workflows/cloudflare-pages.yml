@@ -125,6 +125,9 @@ jobs:
           for f in gyre.jpg gyre-mobile.jpg gyre.mp4 gyre-mobile.mp4; do test -s "dist/hero/$f"; done
           for f in dist/hero/*.mp4; do test "$(wc -c < "$f")" -le 2000000 || { echo "$f is over 2 MB"; exit 1; }; done
           if grep -rlF '/hero/gyre' dist --include='*.html' --include='*.js' | grep -vE '^dist/(index\.html|assets/main-[^/]+\.js)$'; then echo 'the hero clip is used outside the homepage'; exit 1; fi
+          # RISE in Claude (CLAUDE.md, "Homepage"): the card under the hero links the connector's directory listing.
+          grep -Fq 'id="rise"' dist/index.html
+          grep -Fq 'https://claude.ai/directory/2dbae130-b638-4b54-9876-ce2899814324' dist/index.html
           # Research: /research/ is the Programs page (CLAUDE.md, "Programs"), and the homepage lists the five programs.
           test -s dist/research/index.html
           for slug in manufacturing verification creative-media artificial-life symbiosis; do grep -Fq "id=\"$slug\"" dist/research/index.html; grep -Fq "href=\"/research/#$slug\"" dist/index.html; done

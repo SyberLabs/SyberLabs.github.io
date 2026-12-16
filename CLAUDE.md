@@ -242,7 +242,8 @@ cut from a proposed list. The test: does a prospective client, partner or hiring
 buy software that checks AI's work? Git history keeps everything; `_redirects` ("December 5, 2026" block) sends each
 old address on.
 
-- **RISE** is no longer a SyberLabs product on this site. `/projects/rise/`, `/rise-demo/` and their films, card and
+- **RISE** is no longer a SyberLabs product on this site. Since December 16, 2026 the homepage carries one card for its Claude connector
+  ("Homepage", RISE in Claude), by the owner's direction; the product page stays cut. `/projects/rise/`, `/rise-demo/` and their films, card and
   dependency snapshot are deleted, and both addresses redirect to the app at rise.syberlabs.io, which keeps running from
   its own repository. The founder's page keeps RISE Composer as a credit, linking the app. The research notes that
   name RISE as their subject (Sybershoke) keep doing so: it is a fact about the experiment.
@@ -424,6 +425,15 @@ footer and, in this order:
   owner's exception to "Do not colour a phrase in a title". CI checks the hero, keeps each clip under 2 MB and fails
   if the clip is used on any other page. From December 6 to 7 the heading was "Construct possibility." alone; until
   December 6 it was Seth's mission line ("Give everyone the power to build what they imagine."), with an orange button.
+- RISE in Claude (`#rise`), since December 16, 2026 by the owner's direction ("put in a RISE MCP now in Claude card
+  with the link to it on directory"): one card under the hero, `riseInClaude` in `src/home/page.js`. RISE's connector
+  was approved for Claude's connector directory on December 11, 2026 and published by SyberLabs that day. The card is
+  a badge ("Now in Claude", the orange dot of a live mark), the name, one line, `Add RISE in Claude` (a line button to
+  the listing, `RISE_IN_CLAUDE.directory` in `projects/site-data.js`), a link to the app, and the three steps of a
+  reading (Claude, RISE, You) in the homepage's colours. Every line comes from the connector's own tool description
+  and RISE's privacy notice ("RISE inside ChatGPT or Claude"); change them from there. This is not the RISE product
+  page cut on December 5 ("December 5 cuts"): `/projects/rise/` stays cut and still redirects to rise.syberlabs.io.
+  The listing's address may ask a signed-out visitor to sign in to Claude first.
 - Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
   (`projectRow` in `projects/project-template.js`): name, category and headline. The status badges ("Work in
   progress", "Private source · early") are on the product pages, not on the first screen, by the owner's direction
