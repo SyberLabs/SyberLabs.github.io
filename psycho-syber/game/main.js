@@ -494,6 +494,7 @@ function frame(now) {
       if (first) { Object.assign(inp, edge); edge = {}; first = false; }
       step(g, inp, DT); drain(); acc -= DT;
       if (g.done) { clear(); break; }
+      if (fx.stop > 0) { acc = 0; break; }   // a hit in this step: hold on it, and drop the steps this frame still owed
     }
     audio.slow(g.slow > 0);
     if (g.L.def.real) audio.urgency(g.realT / verdictAt(g));
