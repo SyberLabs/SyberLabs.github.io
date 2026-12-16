@@ -388,7 +388,7 @@ async function brawl() {
   const ask = (path, origin) => new Promise(done => { const ws = new WebSocket(relay + path, { headers: { Origin: origin } }); const t = setTimeout(() => { done({ ws, m: ['silent'] }); }, 5000); ws.onmessage = ev => { clearTimeout(t); done({ ws, m: JSON.parse(ev.data) }); }; ws.onerror = () => { clearTimeout(t); done({ ws, m: ['refused'] }); }; });
   const stranger = await ask('/duel/brawl', 'https://evil.example');
   const opened = await ask('/duel/brawl', BASE), seats = [opened]; let full = null;
-  if (opened.m[0] === 'w') { for (let i = 0; i < 5; i++) seats.push(await ask('/duel/join/' + opened.m[3], BASE)); full = await ask('/duel/join/' + opened.m[3], BASE); }
+  if (opened.m[0] === 'w') { for (let i = 0; i < 5; i++) seats.push(await ask('/duel/join/' + opened.m[3] + '?v=4', BASE)); full = await ask('/duel/join/' + opened.m[3] + '?v=4', BASE); }   // v: the page version a brawl asks for (PAGE_V in workers/duel/brawl.js)
   check(`${tag}: the relay refuses a brawl from another site, seats six players and tells a seventh the lobby is full`, stranger.m[0] === 'refused' && seats.length === 6 && seats.every((x, i) => x.m[0] === 'w' && x.m[2] === i && x.m[6] === 1) && full && full.m.join(',') === 'e,full,1', JSON.stringify([stranger.m, seats.map(x => x.m.slice(0, 3)), full && full.m]));
   for (const x of [stranger, ...seats, full]) if (x) try { x.ws.close(); } catch (err) { }
 }

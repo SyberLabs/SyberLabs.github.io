@@ -1754,7 +1754,11 @@ function onBrawl(t, m) {
       if (G.mode !== 'brawl' || (B.phase !== 'count' && B.phase !== 'live')) brawlBegin(forms, alive, 0, left);
       for (let i = 0; i < SEATS; i++) { const rv = B.rv[i]; if (!rv) continue; rv.form = forms >> i & 1; rv.rivalHp = clamp(+m[17 + i] || 0, 0, 100); const on = !!(alive >> i & 1); if (rv.alive && !on) dropRival(rv, false); rv.alive = on; }
       B.phase = phase; B.matchMs = left; B.endAt = performance.now() + left;
-      if (alive >> D.seat & 1) { P.hp = clamp(+m[17 + D.seat] || 0, 0, 100); B.dead = false; P.frozen = phase !== 'live'; } else { B.dead = true; P.frozen = true; }
+      if (alive >> D.seat & 1) {
+        // a connection that dropped across a knockout misses the relay's 'B': come back here, in the form the relay gave
+        const mine = forms >> D.seat & 1; if (B.dead || P.form !== mine) brawlBack(mine);
+        P.hp = clamp(+m[17 + D.seat] || 0, 0, 100); B.dead = false; P.frozen = phase !== 'live';
+      } else { B.dead = true; P.frozen = true; }
     }
     for (let i = 0; i < SEATS; i++) { B.ko[i] = m[5 + i] | 0; B.out[i] = m[11 + i] | 0; }
     if (phase === 'over') { B.phase = 'over'; brawlEndCard(); } else if (phase === 'wait') brawlLobby('');
