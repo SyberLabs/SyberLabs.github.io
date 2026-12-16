@@ -20,6 +20,7 @@ const store = { get() { try { return Math.min(STAGES.length - 1, Math.max(0, par
 let state = 'title', si = 0, g = null, tiles = null, fx = makeFx(), cam = { x: 0, y: 0 }, wipe = 1, t = 0, acc = 0, last = 0, hurtT = 0, toastT = 0, shown = {}, total = { time: 0, deaths: 0, threads: 0, of: 0 };
 const keys = new Set(), mouse = { x: VW * 0.7, y: VH * 0.45, fire: false, alt: false };
 let edge = {};   // presses since the last simulated step
+let tap = 0;     // steps a jump press still counts as held: a tap let go between two steps would otherwise be cut to a twitch
 const said = {};        // messages shown only the first times
 let secret = null;      // set while you are on the command ship: the stage to go back to
 let atlas = new Set();  // the Atlas marks found, kept between sessions
@@ -42,7 +43,7 @@ function load(i, persona, def) {
   g.blind = atlas.size;                                                             // each is a place the Thousand Eyes has no record of
   if (gift) g.p.maxHp = g.p.hp = 5;
   tiles = [buildTiles(g.L, 0), buildTiles(g.L, 1)];
-  fx = makeFx(); wipe = 1; acc = 0; edge = {}; shown = {};
+  fx = makeFx(); wipe = 1; acc = 0; edge = {}; tap = 0; shown = {};
   audio.scene(g.L.def.id);
   cam.x = clamp(g.p.x - VW / 2, 0, g.L.w * T - VW); cam.y = clamp(g.p.y - VH * 0.62, 0, g.L.h * T - VH);
   skin(g.persona);
@@ -491,7 +492,12 @@ function frame(now) {
     while (acc >= DT) {
       const inp = { left: held('left'), right: held('right'), up: held('up'), down: held('down'), jump: held('jump'), fire: mouse.fire, alt: mouse.alt, aimX: cam.x + mouse.x, aimY: cam.y + mouse.y };
       if (first) { Object.assign(inp, edge); edge = {}; first = false; }
+      // A press holds jump until the sim has used it (or let it expire) and for three steps after, about 50 ms,
+      // so the quickest tap is still a small real hop. A key held longer keeps the full, variable jump.
+      if (inp.jumpP) tap = 3;
+      if (tap > 0) inp.jump = true;
       step(g, inp, DT); drain(); acc -= DT;
+      if (tap > 0 && !(g.p.jumpBuf > 0)) tap--;
       if (g.done) { clear(); break; }
     }
     audio.slow(g.slow > 0);
