@@ -30,6 +30,8 @@ try { gift = localStorage.getItem('psycho-syber.ship') === '1'; } catch { /* sto
 let mode = null;         // 'anomaly' while THE ANOMALOUS SYSTEM is on: it is not one of the six, and it keeps its own best score
 let bestRot = 0;
 try { bestRot = Math.min(100, Math.max(0, parseInt(localStorage.getItem('psycho-syber.anomaly') || '0', 10) || 0)); } catch { /* storage is optional */ }
+const best = {};         // each stage's fastest clear in seconds, by stage id: the six stages only, kept between sessions
+try { const o = JSON.parse(localStorage.getItem('psycho-syber.best') || '{}'); for (const d of STAGES) { const v = +o[d.id]; if (v > 0 && v < 1e6) best[d.id] = v; } } catch { /* storage is optional */ }
 const metaCv = $('ps-meta-view'), metaCtx = metaCv.getContext('2d'); let metaT = 0;
 let cardAt = 0;          // when the card appeared: a key or button still held from play must not answer it
 const go = fn => { $('ps-card-go').onclick = () => { if (performance.now() - cardAt > 700) fn(); }; };
@@ -136,14 +138,16 @@ function toTitle() {
   pick.hidden = c < 1;   // once a stage is finished, every stage reached can be started from here
   if (c >= 1) pick.replaceChildren(...STAGES.map((d, i) => {
     const li = el('li'), b = el('button', String(i + 1), 'ps-pick__b'), ids = MARKS[i], got = ids.filter(id => atlas.has(id)).length, open = i <= c;
-    b.type = 'button'; b.disabled = !open; b.title = open ? `${d.name}${ids.length ? `: ${got} of ${ids.length} Atlas marks found` : ''}` : 'Not reached yet'; b.setAttribute('aria-label', `Stage ${i + 1}. ${b.title}`);
-    b.onclick = () => begin(i); li.append(b, el('span', ids.length ? `${got}/${ids.length}` : '', 'ps-pick__m')); return li;
+    b.type = 'button'; b.disabled = !open; b.title = open ? `${d.name}${ids.length ? `: ${got} of ${ids.length} Atlas marks found` : ''}${best[d.id] ? `. Best time ${clock(best[d.id])}` : ''}` : 'Not reached yet'; b.setAttribute('aria-label', `Stage ${i + 1}. ${b.title}`);
+    b.onclick = () => begin(i); li.append(b, el('span', ids.length ? `${got}/${ids.length}` : '', 'ps-pick__m'));
+    if (open && best[d.id]) li.append(el('span', clock(best[d.id]), 'ps-pick__m ps-pick__t'));
+    return li;
   }));
 }
 function begin(i) {
   mode = null; endRot(); audio.start(); load(i); state = 'card';
   const d = STAGES[i];
-  $('ps-card-kicker').textContent = `Stage ${i + 1} of ${STAGES.length}`;
+  $('ps-card-kicker').textContent = `Stage ${i + 1} of ${STAGES.length}${best[d.id] ? ` · best ${clock(best[d.id])}` : ''}`;
   $('ps-card-title').textContent = d.name;
   $('ps-card-line').replaceChildren(el('b', d.project), document.createTextNode(' · ' + d.line));
   $('ps-card-stats').hidden = true; $('ps-card-atlas').hidden = true; $('ps-card-link').hidden = true; $('ps-card-go').textContent = 'Begin'; cardAt = 0; go(play);
@@ -206,8 +210,10 @@ function clear() {
   $('ps-card-title').textContent = STAGES[si].name;
   $('ps-card-line').replaceChildren(el('b', STAGES[si].project), document.createTextNode(' · ' + STAGES[si].line));
   const st = $('ps-card-stats'); st.hidden = false;
-  const d = STAGES[si];
-  st.replaceChildren(stat('Time', clock(g.time)), stat('Threads', `${g.threads} of ${g.threadsTotal}`), stat('Falls', String(g.deaths)), stat('Atlas marks', `${atlas.size} of ${ATLAS.length}`), ...(d.timer ? [stat('Evidence', `${g.evidence} of ${g.evidenceTotal}`), stat('Sale time left', clock(g.sale))] : []));
+  const d = STAGES[si], beat = !d.real && !(best[d.id] <= g.time);   // the first clear is a best too
+  if (beat) { best[d.id] = g.time; try { localStorage.setItem('psycho-syber.best', JSON.stringify(best)); } catch { /* private window: best times are not kept */ } }
+  const bs = stat('Best', beat ? `${clock(g.time)} · new` : clock(best[d.id] ?? g.time)); bs.classList.toggle('is-best', beat);
+  st.replaceChildren(stat('Time', clock(g.time)), bs, stat('Threads', `${g.threads} of ${g.threadsTotal}`), stat('Falls', String(g.deaths)), stat('Atlas marks', `${atlas.size} of ${ATLAS.length}`), ...(d.timer ? [stat('Evidence', `${g.evidence} of ${g.evidenceTotal}`), stat('Sale time left', clock(g.sale))] : []));
   const at = $('ps-card-atlas'), lacuna = d.id === 'record'; at.hidden = !lacuna;
   if (lacuna) at.replaceChildren(...ATLAS.map(a => el('li', a.name, atlas.has(a.id) ? 'is-found' : '')));
   const more = $('ps-card-link'); more.hidden = !d.href; if (d.href) { more.href = d.href; more.textContent = `About ${d.project}`; }
