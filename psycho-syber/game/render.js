@@ -455,7 +455,12 @@ function sentinel(c, e, x, y, t, sk) {
 
 // ---------------------------------------------------------------- the frame
 // fx: particles and one-shot overlays, fed by the simulation's events (see feed()).
-export function makeFx() { return { parts: [], rings: [], beams: [], trail: [], shake: 0, log: [], speak: null, flash: 0 }; }
+export function makeFx() { return { parts: [], rings: [], beams: [], trail: [], shake: 0, log: [], speak: null, flash: 0, stop: 0, squash: null, pops: [] }; }
+// Impact: the picture shakes by the larger of what is shaking and what just hit, and the simulation holds still for a
+// few hundredths of a second (main.js reads fx.stop), so a hit lands before the game moves on.
+const kick = (fx, shake, stop = 0) => { fx.shake = Math.max(fx.shake, shake); fx.stop = Math.max(fx.stop, stop); };
+// The player's body squashes on a hard landing and stretches on a jump, then springs back (drawn in drawFrame).
+const squash = (fx, sx, sy, max) => { fx.squash = { sx, sy, t: 0, max }; };
 const burst = (fx, x, y, n, speed, life, color, grav = 0) => { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, s = speed * (0.3 + Math.random() * 0.7); fx.parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life, max: life, color, grav }); } };
 // In the last stage the machine logs what you do, and answers it.
 const LOGS = { throw: 'GLASS: THROWN', predicted: 'GLASS: PREDICTED', roar: 'ROAR: RECORDED', pounce: 'POUNCE: PREDICTED', cord: 'CORD: LOGGED', scan: 'CHECK: NOTHING TO PROVE', seen: 'HIDE: VISIBLE', glassed: 'CLAWS ON GLASS', picture: 'PATRON: PROJECTION', tele: 'ORDER: STAND WHERE SHOWN', judgment: 'VERDICT: AS PREDICTED' };
@@ -473,42 +478,49 @@ function logReal(fx, e, g) {
   else if (k === 'die') log('SUBJECT DOWN');
   else if (k === 'phase' && PHASE[e.n]) say('phase' + e.n, PHASE[e.n]);
   else if (k === 'blind') say('blind', e.n >= 21 ? 'TWENTY-ONE LENSES DARK. YOU FOUND EVERY PLACE MY RECORD GOES QUIET.' : `${e.n} ${e.n === 1 ? 'LENS' : 'LENSES'} DARK. YOU FOUND WHERE MY RECORD GOES QUIET.`);
-  else if (k === 'wall') { log(e.obeyed ? 'ORDER: OBEYED' : 'ORDER: REFUSED'); fx.shake = 0.2; }
-  if (k === 'judgment') { fx.flash = 1.6; fx.shake = 0.6; }
+  else if (k === 'wall') { log(e.obeyed ? 'ORDER: OBEYED' : 'ORDER: REFUSED'); kick(fx, 0.2); }
+  if (k === 'judgment') { fx.flash = 1.6; kick(fx, 0.6, 0.2); }
 }
 export function feed(fx, e, g) {
   const psy = g.persona === 'psycho', k = e.k;
   if (g.L.def.real) logReal(fx, e, g);
-  if (k === 'jump' || k === 'land') burst(fx, e.x, e.y, k === 'land' ? 7 : 4, 34, 0.3, psy ? '#ffb347' : '#7fa6bd');
+  if (k === 'jump') { if (!e.air) burst(fx, e.x, e.y, 4, 34, 0.3, psy ? '#ffb347' : '#7fa6bd'); squash(fx, 0.8, 1.22, 0.16); }   // a jump from the air throws no dust
+  else if (k === 'land') {   // the harder the fall, the more dust and the deeper the squash
+    const hard = Math.min(1, ((e.v || 170) - 170) / 260);
+    burst(fx, e.x - 3, e.y, 4 + Math.round(hard * 6), 30 + hard * 40, 0.3, psy ? '#ffb347' : '#7fa6bd', 60); burst(fx, e.x + 3, e.y, 4 + Math.round(hard * 6), 30 + hard * 40, 0.3, psy ? '#ffb347' : '#7fa6bd', 60);
+    squash(fx, 1.12 + hard * 0.18, 0.86 - hard * 0.16, 0.12 + hard * 0.08); if (hard > 0.6) kick(fx, 0.08 * hard);
+  }
+  else if (k === 'alert') { fx.pops.push({ x: e.x, y: e.y - 22, t: 0, max: 0.45 }); fx.rings.push({ x: e.x, y: e.y - 8, t: 0, max: 0.3, r: 22, color: '#fc734d', w: 2 }); kick(fx, 0.06, 0.05); }   // it has seen you
   else if (k === 'spark') burst(fx, e.x, e.y, 5, 50, 0.25, e.glass ? '#e3f3fc' : '#fc734d');
-  else if (k === 'kill') { burst(fx, e.x, e.y, 22, 80, 0.7, psy ? '#fff2a8' : '#9bdcff', -40); fx.rings.push({ x: e.x, y: e.y, t: 0, max: 0.4, r: 30, color: psy ? '#ff5fa2' : '#4cc0f5' }); fx.shake = 0.18; }
-  else if (k === 'hit') burst(fx, e.x, e.y, 8, 60, 0.3, '#fff');
-  else if (k === 'omen') { fx.rings.push({ x: e.x, y: e.y - 24, t: 0, max: 0.9, r: 120, color: '#fc734d', w: 2 }); fx.shake = 0.25; }
-  else if (k === 'thread') { burst(fx, e.x, e.y, 10, 45, 0.5, psy ? '#5dffb0' : '#4cc0f5', -30); }
+  else if (k === 'kill') { burst(fx, e.x, e.y, 22, 80, 0.7, psy ? '#fff2a8' : '#9bdcff', -40); fx.rings.push({ x: e.x, y: e.y, t: 0, max: 0.4, r: 30, color: psy ? '#ff5fa2' : '#4cc0f5' }); kick(fx, 0.22, 0.09); }
+  else if (k === 'hit') { burst(fx, e.x, e.y, 8, 60, 0.3, '#fff'); kick(fx, 0.08, 0.04); }
+  else if (k === 'omen') { fx.rings.push({ x: e.x, y: e.y - 24, t: 0, max: 0.9, r: 120, color: '#fc734d', w: 2 }); kick(fx, 0.25); }
+  else if (k === 'thread') { burst(fx, e.x, e.y, 10, 45, 0.5, psy ? '#5dffb0' : '#4cc0f5', -30); fx.rings.push({ x: e.x, y: e.y, t: 0, max: 0.3, r: 16, color: psy ? '#5dffb0' : '#4cc0f5', w: 1 }); }
   else if (k === 'swap') { fx.rings.push({ x: e.x, y: e.y - 10, t: 0, max: 0.55, r: 150, color: e.to === 'psycho' ? '#ff5fa2' : '#4cc0f5', w: 3 }); burst(fx, e.x, e.y - 10, 26, 110, 0.6, e.to === 'psycho' ? '#ffb347' : '#9bdcff'); }
   else if (k === 'scan') fx.rings.push({ x: e.x, y: e.y, t: 0, max: 0.6, r: 120, color: '#4cc0f5', w: 1, scan: true });
   else if (k === 'hack') { fx.beams.push({ x0: e.fx, y0: e.fy, x1: e.x, y1: e.y, t: 0, max: 0.45 }); burst(fx, e.x, e.y, 12, 55, 0.45, '#fc734d'); }
-  else if (k === 'roar') { for (let i = 0; i < 3; i++) fx.rings.push({ x: e.x, y: e.y - 6, t: -i * 0.09, max: 0.6, r: 104, color: rb(i * 2), w: 2 }); for (let i = 0; i < 3; i++) fx.rings.push({ x: e.x, y: e.y - 6, t: -0.7 - i * 0.5, max: 1.2, r: 330, color: rb(i * 2 + 1), w: 1 }); fx.shake = 0.3; }   // the mountain answers, three times
-  else if (k === 'pounce') burst(fx, e.x, e.y - 6, 8, 40, 0.3, '#ff5fa2');
-  else if (k === 'hurt' || k === 'die') { burst(fx, e.x, e.y - 10, k === 'die' ? 30 : 12, 90, 0.6, '#fc734d', 120); fx.shake = k === 'die' ? 0.4 : 0.2; }
+  else if (k === 'roar') { for (let i = 0; i < 3; i++) fx.rings.push({ x: e.x, y: e.y - 6, t: -i * 0.09, max: 0.6, r: 104, color: rb(i * 2), w: 2 }); for (let i = 0; i < 3; i++) fx.rings.push({ x: e.x, y: e.y - 6, t: -0.7 - i * 0.5, max: 1.2, r: 330, color: rb(i * 2 + 1), w: 1 }); kick(fx, 0.3, 0.05); }   // the mountain answers, three times
+  else if (k === 'pounce') { burst(fx, e.x, e.y - 6, 8, 40, 0.3, '#ff5fa2'); squash(fx, 1.25, 0.82, 0.14); }
+  else if (k === 'hurt' || k === 'die') { burst(fx, e.x, e.y - 10, k === 'die' ? 30 : 12, 90, 0.6, '#fc734d', 120); kick(fx, k === 'die' ? 0.4 : 0.22, k === 'die' ? 0.14 : 0.08); }
   else if (k === 'crumble' || k === 'crack') burst(fx, e.x, e.y, k === 'crumble' ? 10 : 3, 30, 0.5, psy ? '#d98f1f' : '#6fa9c6', 200);
-  else if (k === 'check') { fx.rings.push({ x: e.x, y: e.y, t: 0, max: 0.5, r: 40, color: psy ? '#fff2a8' : '#4cc0f5', w: 2 }); }
-  else if (k === 'door') burst(fx, e.x, e.y, 14, 50, 0.6, psy ? '#fff2a8' : '#fc734d', -20);
-  else if (k === 'sale') { fx.rings.push({ x: e.x, y: e.y - 10, t: 0, max: 0.8, r: 200, color: '#fc734d', w: 2 }); fx.shake = 0.3; }
+  else if (k === 'check') { fx.rings.push({ x: e.x, y: e.y, t: 0, max: 0.5, r: 40, color: psy ? '#fff2a8' : '#4cc0f5', w: 2 }); burst(fx, e.x, e.y - 6, 12, 50, 0.6, psy ? '#fff2a8' : '#9bdcff', -40); }
+    else if (k === 'sale') { fx.rings.push({ x: e.x, y: e.y - 10, t: 0, max: 0.8, r: 200, color: '#fc734d', w: 2 }); kick(fx, 0.3); }
   else if (k === 'plant') { burst(fx, e.x, e.y - 8, 14, 70, 0.5, psy ? '#f2b632' : '#fc734d'); fx.rings.push({ x: e.x, y: e.y - 8, t: 0, max: 0.4, r: 26, color: psy ? '#ff5fa2' : '#fc734d', w: 2 }); }
-  else if (k === 'turned') { fx.rings.push({ x: e.x, y: e.y, t: 0, max: 0.7, r: 90, color: psy ? '#fff2a8' : '#fc734d', w: 2 }); fx.shake = 0.15; }
+  else if (k === 'turned') { fx.rings.push({ x: e.x, y: e.y, t: 0, max: 0.7, r: 90, color: psy ? '#fff2a8' : '#fc734d', w: 2 }); kick(fx, 0.15); }
   else if (k === 'restored') burst(fx, e.x, e.y, 16, 60, 0.6, '#e3f3fc');
-  else if (k === 'wake') { for (let i = 0; i < 3; i++) fx.rings.push({ x: e.x, y: e.y - 10, t: -i * 0.15, max: 0.9, r: 240, color: '#e3f3fc', w: 1 }); fx.shake = 0.2; }
+  else if (k === 'wake') { for (let i = 0; i < 3; i++) fx.rings.push({ x: e.x, y: e.y - 10, t: -i * 0.15, max: 0.9, r: 240, color: '#e3f3fc', w: 1 }); kick(fx, 0.2); }
   else if (k === 'deleted') { burst(fx, e.x, e.y - 10, 18, 80, 0.5, '#e3f3fc'); fx.rings.push({ x: e.x, y: e.y - 10, t: 0, max: 0.3, r: 18, color: '#fff', w: 1 }); }
-  else if (k === 'click' || k === 'caught') { fx.rings.push({ x: g.p.x, y: g.p.y - 10, t: 0, max: 0.5, r: 60, color: '#fff', w: 2 }); fx.shake = 0.3; }
-  else if (k === 'stunned') burst(fx, e.x, e.y, 10, 60, 0.4, '#9bdcff');
-  else if (k === 'core') { burst(fx, e.x, e.y, 80, 160, 1.4, '#fff', 0); fx.shake = 0.8; for (let i = 0; i < 5; i++) fx.rings.push({ x: e.x, y: e.y, t: -i * 0.12, max: 1, r: 260, color: rb(i), w: 3 }); }
+  else if (k === 'click' || k === 'caught') { fx.rings.push({ x: g.p.x, y: g.p.y - 10, t: 0, max: 0.5, r: 60, color: '#fff', w: 2 }); kick(fx, 0.3, 0.06); }
+  else if (k === 'stunned') { burst(fx, e.x, e.y, 10, 60, 0.4, '#9bdcff'); kick(fx, 0.1, 0.05); }
+  else if (k === 'core') { burst(fx, e.x, e.y, 80, 160, 1.4, '#fff', 0); kick(fx, 0.8, 0.18); for (let i = 0; i < 5; i++) fx.rings.push({ x: e.x, y: e.y, t: -i * 0.12, max: 1, r: 260, color: rb(i), w: 3 }); }
 }
 export function stepFx(fx, dt) {
   for (let i = fx.parts.length - 1; i >= 0; i--) { const p = fx.parts[i]; p.life -= dt; if (p.life <= 0) { fx.parts.splice(i, 1); continue; } p.vy += p.grav * dt; p.x += p.vx * dt; p.y += p.vy * dt; }
   for (let i = fx.rings.length - 1; i >= 0; i--) { const r = fx.rings[i]; r.t += dt; if (r.t >= r.max) fx.rings.splice(i, 1); }
   for (let i = fx.beams.length - 1; i >= 0; i--) { const b = fx.beams[i]; b.t += dt; if (b.t >= b.max) fx.beams.splice(i, 1); }
   if (fx.shake > 0) fx.shake = Math.max(0, fx.shake - dt);
+  if (fx.squash && (fx.squash.t += dt) >= fx.squash.max) fx.squash = null;
+  for (let i = fx.pops.length - 1; i >= 0; i--) if ((fx.pops[i].t += dt) >= fx.pops[i].max) fx.pops.splice(i, 1);
   if (fx.speak && (fx.speak.t -= dt) <= 0) fx.speak = null;
   if (fx.flash > 0) fx.flash = Math.max(0, fx.flash - dt * 0.8);
   if (fx.parts.length > 400) fx.parts.splice(0, fx.parts.length - 400);
@@ -664,12 +676,14 @@ export function drawFrame(c, g, cam, t, sk, tiles, fx) {
   if (psy && !p.dead) claws(c, g, ox, oy, t);
   // the player
   if (!p.dead && !(p.inv > 0 && Math.floor(t * 20) % 2)) {
-    const x = Math.round(p.x) + ox, y = Math.round(p.y) + oy;
+    const x = Math.round(p.x) + ox, y = Math.round(p.y) + oy, sq = fx.squash;
+    if (sq) { const k = 1 - sq.t / sq.max, e2 = k * k; c.save(); c.translate(x, y); c.scale(1 + (sq.sx - 1) * e2, 1 + (sq.sy - 1) * e2); c.translate(-x, -y); }   // scaled about the feet
     if (g.swapT > 0.24) were(c, p, x, y, t);
     else if (psy) {
       if (sk) for (let i = 0; i < fx.trail.length - 1; i += 2) { const q = fx.trail[i]; if (Math.abs(q.x - p.x) + Math.abs(q.y - p.y) > 2) jaguar(c, q, Math.round(q.x) + ox, Math.round(q.y) + oy, t, 0.12 + i * 0.05, i + 1 + t * 4); }
       jaguar(c, p, x, y, t, p.hidden ? 0.45 : 1, 0, !p.hidden);   // hidden, it stays see-through: four dark shapes under it would fill it in
     } else human(c, p, x, y, t, p.hidden);
+    if (sq) c.restore();
   } else if (g.over) {   // the last stage keeps the body in the picture: the record of where it ended
     const x = Math.round(p.x) + ox, y = Math.round(p.y) + oy; c.globalAlpha = 0.5;
     if (psy) jaguar(c, p, x, y, t, 0.5, 0, true); else human(c, p, x, y, t, false);
@@ -677,6 +691,7 @@ export function drawFrame(c, g, cam, t, sk, tiles, fx) {
   }
   // particles, rings, the check beam
   for (const q of fx.parts) { c.globalAlpha = Math.min(1, q.life / q.max * 1.5); R(c, q.color, q.x + ox, q.y + oy, 2, 2); } c.globalAlpha = 1;
+  for (const q of fx.pops) { const k = q.t / q.max, up = Math.min(1, q.t / 0.08); c.globalAlpha = k < 0.7 ? 1 : (1 - k) / 0.3; textC(c, '!', q.x + ox, q.y + oy - 10 - 6 * up, '#fc734d', 2); c.globalAlpha = 1; }   // a large mark springs up over a guard that has you, then the small one stays
   for (const r of fx.rings) { if (r.t < 0) continue; const k = r.t / r.max; c.globalAlpha = 1 - k; ring(c, r.color, r.x + ox, r.y + oy, r.r * (1 - (1 - k) * (1 - k)), r.w || 2); c.globalAlpha = 1; }
   for (const b of fx.beams) { const k = b.t / b.max; for (let i = 0; i < 9; i++) { const u = (k * 1.6 + i / 9) % 1, x = b.x0 + (b.x1 - b.x0) * u + ox, y = b.y0 + (b.y1 - b.y0) * u + oy; R(c, i % 2 ? '#fc734d' : '#9bdcff', x - 1, y - 1, 2 + (i % 3 === 0), 2); } }
   if (g.slow > 0) { c.globalAlpha = Math.min(1, g.slow) * 0.8; for (let i = 0; i < 70; i++) { const rx = (hash(i, 5) * (VW + 80) + t * 40 * (0.6 + hash(i, 7))) % (VW + 80) - 40, ry = (hash(i, 9) * VH + t * 230 * (0.7 + hash(i, 11) * 0.6)) % VH; c.fillStyle = sk ? rb(i * 0.4 + t) : '#9bdcff'; c.fillRect(rx | 0, ry | 0, 1, 5); } c.globalAlpha = 1; }

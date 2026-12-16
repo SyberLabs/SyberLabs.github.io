@@ -196,6 +196,7 @@ export function makeAudio() {
     sale: () => [0, 1, 2].forEach(i => tone('triangle', 196, 190, 0.5, 0.12, sfx, i * 0.3)),
     alarm: () => [0, 1, 2, 3].forEach(i => tone('square', i % 2 ? 520 : 680, i % 2 ? 520 : 680, 0.12, 0.07, sfx, i * 0.14)),
     bolt: () => tone('square', 460, 200, 0.1, 0.035, sfx),
+    alert: () => { tone('square', 988, 988, 0.05, 0.06, sfx); tone('square', 1319, 1319, 0.09, 0.06, sfx, 0.06); },   // a guard has you: two quick notes up, before its first bolt
     crack: () => noise(0.06, 0.1, 'bandpass', 900, 600, sfx),
     crumble: () => noise(0.3, 0.2, 'lowpass', 700, 150, sfx),
     deny: () => tone('square', 150, 130, 0.1, 0.07, sfx),

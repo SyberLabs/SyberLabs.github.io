@@ -448,7 +448,7 @@ function stepPlayer(g, inp, dt) {
       }
       if (p.cling) {
         p.vx = 0; p.vy = inp.up ? -F.climb : inp.down ? F.climb : 0; p.airPounce = true; p.jumping = false;
-        if (inp.spaceP) { p.vx = -p.cling * F.wjx; p.vy = -F.wjy; p.lockDir = p.cling; p.wallLock = 0.16; p.face = -p.cling; p.cling = 0; ev(g, 'jump', p); }
+        if (inp.spaceP) { p.vx = -p.cling * F.wjx; p.vy = -F.wjy; p.lockDir = p.cling; p.wallLock = 0.16; p.face = -p.cling; p.cling = 0; ev(g, 'jump', { x: p.x, y: p.y, air: true }); }
       } else jumpLogic(g, p, inp, F, dt);
       if (inp.fireP && p.pounceCd <= 0 && (p.onGround || p.airPounce)) {
         let ax = inp.aimX - p.x, ay = inp.aimY - (p.y - 6); const d = Math.hypot(ax, ay) || 1; ax /= d; ay /= d;
@@ -498,7 +498,7 @@ function stepPlayer(g, inp, dt) {
       if (!p.onGround) { p.vx += dir * 400 * dt * dy / d; p.vy += dir * 400 * dt * -dx / d; p.vx *= 1 - 0.2 * dt; }
       if (inp.up) r.len = Math.max(r.pts.length > 1 ? 4 : 20, r.len - 80 * dt);
       if (inp.down && !p.onGround && cordLength(r) < CORD_RANGE + 10) r.len += 80 * dt;
-      if (inp.spaceP && !p.onGround) { p.rope = null; p.vy = Math.min(p.vy, -40) - 180; ev(g, 'jump', p); }
+      if (inp.spaceP && !p.onGround) { p.rope = null; p.vy = Math.min(p.vy, -40) - 180; ev(g, 'jump', { x: p.x, y: p.y, air: true }); }
     }
     if (inp.actP && p.actCd <= 0) check(g, p, inp);
   }
@@ -508,7 +508,7 @@ function stepPlayer(g, inp, dt) {
   if (moveX(g, b, p.vx * dt, psy)) { p.vx = 0; if (p.pounce) p.pounce.t = Math.min(p.pounce.t, 0.03); }
   const hy = moveY(g, b, p.vy * dt, psy, true, p.dropT > 0);
   p.onGround = hy === 1;
-  if (hy === 1) { if (!was && vy0 > 170) ev(g, 'land', { x: b.x + b.w / 2, y: b.y + b.h }); p.vy = 0; p.airPounce = true; p.jumping = false; }
+  if (hy === 1) { if (!was && vy0 > 170) ev(g, 'land', { x: b.x + b.w / 2, y: b.y + b.h, v: vy0 }); p.vy = 0; p.airPounce = true; p.jumping = false; }
   else if (hy === -1) p.vy = Math.max(p.vy, 0);
   unbox(p, b);
   if (p.rope) cord(g, p, F, psy, dt);
@@ -642,7 +642,8 @@ function stepEnts(g, wdt) {
       else {
         const dx = px - e.x, dy = py - e.y, d = Math.hypot(dx, dy);
         const sees = vis && d < (hot ? 190 : 128) && (hot || dx * e.dir > 0) && Math.abs(dy) < Math.abs(dx) * 0.9 + 26 && los(g, e.x, e.y - 6, px, py, psy);
-        e.see = sees ? Math.min(1, e.see + wdt * 2.2) : Math.max(0, e.see - wdt * 0.8);
+        const was = e.see; e.see = sees ? Math.min(1, e.see + wdt * 2.2) : Math.max(0, e.see - wdt * 0.8);
+        if (was < 0.75 && e.see >= 0.75) ev(g, 'alert', e);   // it has you: the moment is marked before its first bolt
         if (e.see >= 0.75) {
           e.dir = dx >= 0 ? 1 : -1; e.vx = 0; e.cd -= wdt;
           if (e.cd <= 0 && sees) { e.cd = 1.25; shootAt(g, e.x + e.dir * 6, e.y - 7, px, py, 150, false); ev(g, 'bolt', e); }
@@ -675,7 +676,8 @@ function stepEnts(g, wdt) {
         if (tgt && e.cd <= 0) { e.cd = 0.8; shootAt(g, e.x, e.y, tgt.x + (tgt.vx || 0) * td / 200, tgt.y, 200, true); ev(g, 'bolt', e); }
       } else {
         const d = Math.hypot(px - e.x, py - e.y), sees = vis && d < (hot ? 170 : 112) && los(g, e.x, e.y, px, py, psy);
-        e.see = sees ? Math.min(1, e.see + wdt * 1.8) : Math.max(0, e.see - wdt * 0.7);
+        const was = e.see; e.see = sees ? Math.min(1, e.see + wdt * 1.8) : Math.max(0, e.see - wdt * 0.7);
+        if (was < 0.8 && e.see >= 0.8) ev(g, 'alert', e);
         if (e.see >= 0.8) { hold = true; e.cd -= wdt; if (e.cd <= 0 && sees) { e.cd = 1.5; shootAt(g, e.x, e.y, px, py, 135, false); ev(g, 'bolt', e); } }
         else e.cd = 0.5;
       }
