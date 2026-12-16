@@ -369,6 +369,17 @@ function jumpLogic(g, p, inp, F, dt) {
   if (p.vy >= 0) p.jumping = false;
 }
 
+// Corner forgiveness: a head that would clip the corner of a tile by 4 px or less while rising is slid past it,
+// so the jump goes on instead of stopping dead. Only where the box fits both where it is and where it rises to.
+function cornerNudge(g, b, dy, psy) {
+  const y = b.y + dy;
+  if (!blocked(g, b.x, y, b.w, b.h, psy) || blocked(g, b.x, b.y, b.w, b.h, psy)) return;
+  for (let k = 1; k <= 4; k++) for (const s of [1, -1]) {
+    const x = b.x + s * k;
+    if (!blocked(g, x, y, b.w, b.h, psy) && !blocked(g, x, b.y, b.w, b.h, psy)) { b.x = x; return; }
+  }
+}
+
 function climbable(g, b, dir) {
   const tx = Math.floor((dir > 0 ? b.x + b.w + 1 : b.x - 1) / T), c = tileAt(g.L, tx, Math.floor((b.y + 3) / T));
   return c === C.STONE || c === C.SPIRIT || c === C.STEP_OK || (c === C.METAL && !!g.rot[Math.floor((b.y + 3) / T) * g.L.w + tx]);
@@ -432,6 +443,8 @@ function stepPlayer(g, inp, dt) {
 
   if (psy) {
     if (p.pounce) {
+      // A jump pressed during a pounce is kept as on the ground, so one pressed in its last 0.12 s fires as it ends.
+      if (inp.jumpP) p.jumpBuf = 0.12; else if (p.jumpBuf > 0) p.jumpBuf -= dt;
       p.pounce.t -= dt; p.vx = p.pounce.vx; p.vy = p.pounce.vy;
       if (p.pounce.t <= 0) { p.pounce = null; p.vx *= 0.6; p.vy *= 0.45; }
     } else {
@@ -441,7 +454,8 @@ function stepPlayer(g, inp, dt) {
       // Pushing into stone takes hold of it: in the air at once, and from the ground when up is held with room to rise.
       // A press of W is a jump first, as it was. A stick pushed up is no jump, and must climb all the same.
       const grab = p.onGround ? inp.up && !inp.jumpP && !blocked(g, b.x, b.y - 6, b.w, b.h, true) : p.vy > -120;
-      if (!p.cling && dir && grab && climbable(g, b, dir)) { p.cling = dir; p.coyote = 0; ev(g, 'cling', p); }
+      // Taking hold drops a jump still waiting: on the wall Space is the wall jump, and a stale press must not fire on letting go.
+      if (!p.cling && dir && grab && climbable(g, b, dir)) { p.cling = dir; p.coyote = 0; p.jumpBuf = 0; ev(g, 'cling', p); }
       else if (p.cling && (dir !== p.cling || p.onGround || !climbable(g, b, p.cling))) {
         if (dir === p.cling && inp.up && !p.onGround) { p.vy = -175; p.vx = p.cling * 70; }   // over the top of the wall
         p.cling = 0;
@@ -454,6 +468,7 @@ function stepPlayer(g, inp, dt) {
         let ax = inp.aimX - p.x, ay = inp.aimY - (p.y - 6); const d = Math.hypot(ax, ay) || 1; ax /= d; ay /= d;
         if (p.onGround && ay > 0.1) { ay = 0.1; ax = (ax >= 0 ? 1 : -1) * Math.sqrt(1 - ay * ay); }
         p.pounce = { t: F.pounceT, vx: ax * F.pounce, vy: ay * F.pounce }; p.pounceCd = 0.6; p.airPounce = p.onGround; p.cling = 0; p.face = ax >= 0 ? 1 : -1; p.jumping = false;
+        p.coyote = 0; p.jumpBuf = 0;   // a pounce off the ground leaves no grace jump behind it for when it ends in the air
         ev(g, 'pounce', p);
       }
     }
@@ -506,6 +521,7 @@ function stepPlayer(g, inp, dt) {
   if (!p.pounce && !(psy && p.cling)) p.vy = Math.min(p.vy + GRAV * dt, MAXFALL);
   const b = box(p, F), was = p.onGround, vy0 = p.vy;
   if (moveX(g, b, p.vx * dt, psy)) { p.vx = 0; if (p.pounce) p.pounce.t = Math.min(p.pounce.t, 0.03); }
+  if (p.vy < 0 && !p.rope && !(psy && p.cling)) cornerNudge(g, b, p.vy * dt, psy);
   const hy = moveY(g, b, p.vy * dt, psy, true, p.dropT > 0);
   p.onGround = hy === 1;
   if (hy === 1) { if (!was && vy0 > 170) ev(g, 'land', { x: b.x + b.w / 2, y: b.y + b.h, v: vy0 }); p.vy = 0; p.airPounce = true; p.jumping = false; }
@@ -590,7 +606,8 @@ function hurt(g, n, fromX) {
 function die(g) {
   const p = g.p;
   if (p.dead) return;
-  p.dead = true; p.deadT = 1.0; p.rope = null; p.pounce = null; p.cling = 0; g.deaths++;
+  // 0.6 s from the hit to the standing stone, so a retry follows at once. The burst and the cry fit inside it.
+  p.dead = true; p.deadT = 0.6; p.rope = null; p.pounce = null; p.cling = 0; g.deaths++;
   if (g.L.def.real) { p.deadT = 1e9; g.over = true; ev(g, 'die', p); ev(g, 'real', p); return; }   // nobody comes back from the last stage
   ev(g, 'die', p);
 }

@@ -318,5 +318,19 @@ if (!only) {
     const drop = (x, y) => { const g = stage('machu'); g.p.x = x * T; g.p.y = y * T; run(g, {}, 9); return g.p.y / T; };
     rule('a fall from the upper words lands on a perch', drop(13.5, 31) === 32 && drop(13.5, 27) === 32 && drop(9.5, 33) === 34 && drop(9.5, 29) === 34);
   }
+  { // the controls never eat a press: on flat test floors, a jump pressed late in a pounce fires as it ends; a pounce off
+    // a ledge leaves no grace jump; a head that clips a ceiling corner by 2 px slides past it; a death is back in 0.6 s
+    const floor = (extra = [], w = 40) => { const rows = []; for (let y = 0; y < 20; y++) rows.push((y === 19 ? '#' : ' ').repeat(w)); for (const [x, y, ch] of extra) rows[y] = rows[y].slice(0, x) + ch + rows[y].slice(x + 1); return rows; };
+    const jumps = g => g.ev.filter(e => e.k === 'jump').length;
+    const a = newGame({ id: 't', map: floor([[2, 18, '@']]), persona: 'psycho' }); run(a, {}, 0.3);
+    step(a, { ...idle, fireP: true, aimX: a.p.x + 200, aimY: a.p.y - 6 }, 1 / 60); run(a, {}, 0.12); step(a, { ...idle, jumpP: true }, 1 / 60); run(a, {}, 0.2);
+    const b = newGame({ id: 't', map: floor([[2, 18, '@']]).map((r, y) => y === 19 ? '#'.repeat(5) + ' '.repeat(35) : r), persona: 'psycho' }); run(b, {}, 0.3);
+    step(b, { ...idle, fireP: true, aimX: b.p.x + 200, aimY: b.p.y - 6 }, 1 / 60); run(b, {}, 0.19); step(b, { ...idle, jumpP: true }, 1 / 60);
+    const c = newGame({ id: 't', map: floor([[5, 18, '@'], [6, 15, '#']]) }); c.p.x = 6 * T - 2; run(c, {}, 0.3); let top = c.p.y;
+    step(c, { ...idle, jump: true, jumpP: true }, 1 / 60); run(c, { jump: true }, 0.6, g => { top = Math.min(top, g.p.y); });
+    const d = newGame({ id: 't', map: floor([[2, 18, '@']]) }); run(d, {}, 0.1); step(d, { ...idle, resetP: true }, 1 / 60); run(d, {}, 0.5); const down = d.p.dead; run(d, {}, 0.15);
+    rule('a jump pressed in a pounce fires as it ends, a pounce leaves no grace jump, a ceiling corner is slid past, a death is back in 0.6 s',
+      jumps(a) === 1 && !b.p.onGround && jumps(b) === 0 && top - 20 < 15 * T && c.p.x <= 6 * T - 4 && down && !d.p.dead);
+  }
 }
 process.exit(failed ? 1 : 0);
