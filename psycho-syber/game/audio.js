@@ -188,7 +188,7 @@ export function makeAudio() {
     hit: () => { noise(0.05, 0.2, 'bandpass', 1400, 900, sfx); tone('square', 190, 150, 0.06, 0.07, sfx); },
     kill: () => { noise(0.25, 0.25, 'bandpass', 2400, 300, sfx); [660, 495, 330, 220].forEach((f, i) => tone('triangle', f, f * 0.9, 0.1, 0.09, sfx, i * 0.045)); },
     hurt: () => tone('sawtooth', 240, 100, 0.22, 0.16, sfx),
-    die: () => { tone('sawtooth', 320, 50, 0.7, 0.2, sfx); noise(0.5, 0.2, 'lowpass', 1200, 100, sfx); },
+    die: () => { tone('sawtooth', 320, 50, 0.55, 0.2, sfx); noise(0.5, 0.2, 'lowpass', 1200, 100, sfx); },
     respawn: () => [330, 440, 660].forEach((f, i) => tone('sine', f, f, 0.14, 0.07, sfx, i * 0.07)),
     thread: () => { tone('sine', 1320, 1320, 0.1, 0.07, sfx); tone('sine', 1760, 1760, 0.16, 0.06, sfx, 0.06); },
     check: () => [440, 587, 659, 880].forEach((f, i) => tone('triangle', f, f, 0.26, 0.07, sfx, i * 0.08)),
@@ -196,6 +196,7 @@ export function makeAudio() {
     sale: () => [0, 1, 2].forEach(i => tone('triangle', 196, 190, 0.5, 0.12, sfx, i * 0.3)),
     alarm: () => [0, 1, 2, 3].forEach(i => tone('square', i % 2 ? 520 : 680, i % 2 ? 520 : 680, 0.12, 0.07, sfx, i * 0.14)),
     bolt: () => tone('square', 460, 200, 0.1, 0.035, sfx),
+    alert: () => { tone('square', 988, 988, 0.05, 0.06, sfx); tone('square', 1319, 1319, 0.09, 0.06, sfx, 0.06); },   // a guard has you: two quick notes up, before its first bolt
     crack: () => noise(0.06, 0.1, 'bandpass', 900, 600, sfx),
     crumble: () => noise(0.3, 0.2, 'lowpass', 700, 150, sfx),
     deny: () => tone('square', 150, 130, 0.1, 0.07, sfx),

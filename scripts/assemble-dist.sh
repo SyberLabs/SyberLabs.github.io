@@ -20,7 +20,7 @@ cp -r fonts/v1 fonts/licenses dist/fonts/
 cp fonts/site.css dist/fonts/
 # social preview cards, one per page (regenerate with `node scripts/og-cards.mjs`)
 cp -r og dist/
-for dir in hero factory research services privacy mateo consult studio games psycho-syber tycoon syberverse fishtanks satisfactions; do
+for dir in hero factory research services privacy mateo consult studio games psycho-syber tycoon syberverse fishtanks satisfactions live; do
   cp -r "$dir" dist/
 done
 # product pages: their HTML shells and stylesheet; scripts/prerender.mjs fills them in

@@ -369,6 +369,17 @@ function jumpLogic(g, p, inp, F, dt) {
   if (p.vy >= 0) p.jumping = false;
 }
 
+// Corner forgiveness: a head that would clip the corner of a tile by 4 px or less while rising is slid past it,
+// so the jump goes on instead of stopping dead. Only where the box fits both where it is and where it rises to.
+function cornerNudge(g, b, dy, psy) {
+  const y = b.y + dy;
+  if (!blocked(g, b.x, y, b.w, b.h, psy) || blocked(g, b.x, b.y, b.w, b.h, psy)) return;
+  for (let k = 1; k <= 4; k++) for (const s of [1, -1]) {
+    const x = b.x + s * k;
+    if (!blocked(g, x, y, b.w, b.h, psy) && !blocked(g, x, b.y, b.w, b.h, psy)) { b.x = x; return; }
+  }
+}
+
 function climbable(g, b, dir) {
   const tx = Math.floor((dir > 0 ? b.x + b.w + 1 : b.x - 1) / T), c = tileAt(g.L, tx, Math.floor((b.y + 3) / T));
   return c === C.STONE || c === C.SPIRIT || c === C.STEP_OK || (c === C.METAL && !!g.rot[Math.floor((b.y + 3) / T) * g.L.w + tx]);
@@ -432,6 +443,8 @@ function stepPlayer(g, inp, dt) {
 
   if (psy) {
     if (p.pounce) {
+      // A jump pressed during a pounce is kept as on the ground, so one pressed in its last 0.12 s fires as it ends.
+      if (inp.jumpP) p.jumpBuf = 0.12; else if (p.jumpBuf > 0) p.jumpBuf -= dt;
       p.pounce.t -= dt; p.vx = p.pounce.vx; p.vy = p.pounce.vy;
       if (p.pounce.t <= 0) { p.pounce = null; p.vx *= 0.6; p.vy *= 0.45; }
     } else {
@@ -441,19 +454,21 @@ function stepPlayer(g, inp, dt) {
       // Pushing into stone takes hold of it: in the air at once, and from the ground when up is held with room to rise.
       // A press of W is a jump first, as it was. A stick pushed up is no jump, and must climb all the same.
       const grab = p.onGround ? inp.up && !inp.jumpP && !blocked(g, b.x, b.y - 6, b.w, b.h, true) : p.vy > -120;
-      if (!p.cling && dir && grab && climbable(g, b, dir)) { p.cling = dir; p.coyote = 0; ev(g, 'cling', p); }
+      // Taking hold drops a jump still waiting: on the wall Space is the wall jump, and a stale press must not fire on letting go.
+      if (!p.cling && dir && grab && climbable(g, b, dir)) { p.cling = dir; p.coyote = 0; p.jumpBuf = 0; ev(g, 'cling', p); }
       else if (p.cling && (dir !== p.cling || p.onGround || !climbable(g, b, p.cling))) {
         if (dir === p.cling && inp.up && !p.onGround) { p.vy = -175; p.vx = p.cling * 70; }   // over the top of the wall
         p.cling = 0;
       }
       if (p.cling) {
         p.vx = 0; p.vy = inp.up ? -F.climb : inp.down ? F.climb : 0; p.airPounce = true; p.jumping = false;
-        if (inp.spaceP) { p.vx = -p.cling * F.wjx; p.vy = -F.wjy; p.lockDir = p.cling; p.wallLock = 0.16; p.face = -p.cling; p.cling = 0; ev(g, 'jump', p); }
+        if (inp.spaceP) { p.vx = -p.cling * F.wjx; p.vy = -F.wjy; p.lockDir = p.cling; p.wallLock = 0.16; p.face = -p.cling; p.cling = 0; ev(g, 'jump', { x: p.x, y: p.y, air: true }); }
       } else jumpLogic(g, p, inp, F, dt);
       if (inp.fireP && p.pounceCd <= 0 && (p.onGround || p.airPounce)) {
         let ax = inp.aimX - p.x, ay = inp.aimY - (p.y - 6); const d = Math.hypot(ax, ay) || 1; ax /= d; ay /= d;
         if (p.onGround && ay > 0.1) { ay = 0.1; ax = (ax >= 0 ? 1 : -1) * Math.sqrt(1 - ay * ay); }
         p.pounce = { t: F.pounceT, vx: ax * F.pounce, vy: ay * F.pounce }; p.pounceCd = 0.6; p.airPounce = p.onGround; p.cling = 0; p.face = ax >= 0 ? 1 : -1; p.jumping = false;
+        p.coyote = 0; p.jumpBuf = 0;   // a pounce off the ground leaves no grace jump behind it for when it ends in the air
         ev(g, 'pounce', p);
       }
     }
@@ -498,7 +513,7 @@ function stepPlayer(g, inp, dt) {
       if (!p.onGround) { p.vx += dir * 400 * dt * dy / d; p.vy += dir * 400 * dt * -dx / d; p.vx *= 1 - 0.2 * dt; }
       if (inp.up) r.len = Math.max(r.pts.length > 1 ? 4 : 20, r.len - 80 * dt);
       if (inp.down && !p.onGround && cordLength(r) < CORD_RANGE + 10) r.len += 80 * dt;
-      if (inp.spaceP && !p.onGround) { p.rope = null; p.vy = Math.min(p.vy, -40) - 180; ev(g, 'jump', p); }
+      if (inp.spaceP && !p.onGround) { p.rope = null; p.vy = Math.min(p.vy, -40) - 180; ev(g, 'jump', { x: p.x, y: p.y, air: true }); }
     }
     if (inp.actP && p.actCd <= 0) check(g, p, inp);
   }
@@ -506,9 +521,10 @@ function stepPlayer(g, inp, dt) {
   if (!p.pounce && !(psy && p.cling)) p.vy = Math.min(p.vy + GRAV * dt, MAXFALL);
   const b = box(p, F), was = p.onGround, vy0 = p.vy;
   if (moveX(g, b, p.vx * dt, psy)) { p.vx = 0; if (p.pounce) p.pounce.t = Math.min(p.pounce.t, 0.03); }
+  if (p.vy < 0 && !p.rope && !(psy && p.cling)) cornerNudge(g, b, p.vy * dt, psy);
   const hy = moveY(g, b, p.vy * dt, psy, true, p.dropT > 0);
   p.onGround = hy === 1;
-  if (hy === 1) { if (!was && vy0 > 170) ev(g, 'land', { x: b.x + b.w / 2, y: b.y + b.h }); p.vy = 0; p.airPounce = true; p.jumping = false; }
+  if (hy === 1) { if (!was && vy0 > 170) ev(g, 'land', { x: b.x + b.w / 2, y: b.y + b.h, v: vy0 }); p.vy = 0; p.airPounce = true; p.jumping = false; }
   else if (hy === -1) p.vy = Math.max(p.vy, 0);
   unbox(p, b);
   if (p.rope) cord(g, p, F, psy, dt);
@@ -590,7 +606,8 @@ function hurt(g, n, fromX) {
 function die(g) {
   const p = g.p;
   if (p.dead) return;
-  p.dead = true; p.deadT = 1.0; p.rope = null; p.pounce = null; p.cling = 0; g.deaths++;
+  // 0.6 s from the hit to the standing stone, so a retry follows at once. The burst and the cry fit inside it.
+  p.dead = true; p.deadT = 0.6; p.rope = null; p.pounce = null; p.cling = 0; g.deaths++;
   if (g.L.def.real) { p.deadT = 1e9; g.over = true; ev(g, 'die', p); ev(g, 'real', p); return; }   // nobody comes back from the last stage
   ev(g, 'die', p);
 }
@@ -642,7 +659,8 @@ function stepEnts(g, wdt) {
       else {
         const dx = px - e.x, dy = py - e.y, d = Math.hypot(dx, dy);
         const sees = vis && d < (hot ? 190 : 128) && (hot || dx * e.dir > 0) && Math.abs(dy) < Math.abs(dx) * 0.9 + 26 && los(g, e.x, e.y - 6, px, py, psy);
-        e.see = sees ? Math.min(1, e.see + wdt * 2.2) : Math.max(0, e.see - wdt * 0.8);
+        const was = e.see; e.see = sees ? Math.min(1, e.see + wdt * 2.2) : Math.max(0, e.see - wdt * 0.8);
+        if (was < 0.75 && e.see >= 0.75) ev(g, 'alert', e);   // it has you: the moment is marked before its first bolt
         if (e.see >= 0.75) {
           e.dir = dx >= 0 ? 1 : -1; e.vx = 0; e.cd -= wdt;
           if (e.cd <= 0 && sees) { e.cd = 1.25; shootAt(g, e.x + e.dir * 6, e.y - 7, px, py, 150, false); ev(g, 'bolt', e); }
@@ -675,7 +693,8 @@ function stepEnts(g, wdt) {
         if (tgt && e.cd <= 0) { e.cd = 0.8; shootAt(g, e.x, e.y, tgt.x + (tgt.vx || 0) * td / 200, tgt.y, 200, true); ev(g, 'bolt', e); }
       } else {
         const d = Math.hypot(px - e.x, py - e.y), sees = vis && d < (hot ? 170 : 112) && los(g, e.x, e.y, px, py, psy);
-        e.see = sees ? Math.min(1, e.see + wdt * 1.8) : Math.max(0, e.see - wdt * 0.7);
+        const was = e.see; e.see = sees ? Math.min(1, e.see + wdt * 1.8) : Math.max(0, e.see - wdt * 0.7);
+        if (was < 0.8 && e.see >= 0.8) ev(g, 'alert', e);
         if (e.see >= 0.8) { hold = true; e.cd -= wdt; if (e.cd <= 0 && sees) { e.cd = 1.5; shootAt(g, e.x, e.y, px, py, 135, false); ev(g, 'bolt', e); } }
         else e.cd = 0.5;
       }

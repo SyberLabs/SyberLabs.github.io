@@ -20,6 +20,7 @@ const store = { get() { try { return Math.min(STAGES.length - 1, Math.max(0, par
 let state = 'title', si = 0, g = null, tiles = null, fx = makeFx(), cam = { x: 0, y: 0 }, wipe = 1, t = 0, acc = 0, last = 0, hurtT = 0, toastT = 0, shown = {}, total = { time: 0, deaths: 0, threads: 0, of: 0 };
 const keys = new Set(), mouse = { x: VW * 0.7, y: VH * 0.45, fire: false, alt: false };
 let edge = {};   // presses since the last simulated step
+let tap = 0;     // steps a jump press still counts as held: a tap let go between two steps would otherwise be cut to a twitch
 const said = {};        // messages shown only the first times
 let secret = null;      // set while you are on the command ship: the stage to go back to
 let atlas = new Set();  // the Atlas marks found, kept between sessions
@@ -30,6 +31,8 @@ try { gift = localStorage.getItem('psycho-syber.ship') === '1'; } catch { /* sto
 let mode = null;         // 'anomaly' while THE ANOMALOUS SYSTEM is on: it is not one of the six, and it keeps its own best score
 let bestRot = 0;
 try { bestRot = Math.min(100, Math.max(0, parseInt(localStorage.getItem('psycho-syber.anomaly') || '0', 10) || 0)); } catch { /* storage is optional */ }
+const best = {};         // each stage's fastest clear in seconds, by stage id: the six stages only, kept between sessions
+try { const o = JSON.parse(localStorage.getItem('psycho-syber.best') || '{}'); for (const d of STAGES) { const v = +o[d.id]; if (v > 0 && v < 1e6) best[d.id] = v; } } catch { /* storage is optional */ }
 const metaCv = $('ps-meta-view'), metaCtx = metaCv.getContext('2d'); let metaT = 0;
 let cardAt = 0;          // when the card appeared: a key or button still held from play must not answer it
 const go = fn => { $('ps-card-go').onclick = () => { if (performance.now() - cardAt > 700) fn(); }; };
@@ -42,7 +45,7 @@ function load(i, persona, def) {
   g.blind = atlas.size;                                                             // each is a place the Thousand Eyes has no record of
   if (gift) g.p.maxHp = g.p.hp = 5;
   tiles = [buildTiles(g.L, 0), buildTiles(g.L, 1)];
-  fx = makeFx(); wipe = 1; acc = 0; edge = {}; shown = {};
+  fx = makeFx(); wipe = 1; acc = 0; edge = {}; tap = 0; shown = {};
   audio.scene(g.L.def.id);
   cam.x = clamp(g.p.x - VW / 2, 0, g.L.w * T - VW); cam.y = clamp(g.p.y - VH * 0.62, 0, g.L.h * T - VH);
   skin(g.persona);
@@ -136,14 +139,16 @@ function toTitle() {
   pick.hidden = c < 1;   // once a stage is finished, every stage reached can be started from here
   if (c >= 1) pick.replaceChildren(...STAGES.map((d, i) => {
     const li = el('li'), b = el('button', String(i + 1), 'ps-pick__b'), ids = MARKS[i], got = ids.filter(id => atlas.has(id)).length, open = i <= c;
-    b.type = 'button'; b.disabled = !open; b.title = open ? `${d.name}${ids.length ? `: ${got} of ${ids.length} Atlas marks found` : ''}` : 'Not reached yet'; b.setAttribute('aria-label', `Stage ${i + 1}. ${b.title}`);
-    b.onclick = () => begin(i); li.append(b, el('span', ids.length ? `${got}/${ids.length}` : '', 'ps-pick__m')); return li;
+    b.type = 'button'; b.disabled = !open; b.title = open ? `${d.name}${ids.length ? `: ${got} of ${ids.length} Atlas marks found` : ''}${best[d.id] ? `. Best time ${clock(best[d.id])}` : ''}` : 'Not reached yet'; b.setAttribute('aria-label', `Stage ${i + 1}. ${b.title}`);
+    b.onclick = () => begin(i); li.append(b, el('span', ids.length ? `${got}/${ids.length}` : '', 'ps-pick__m'));
+    if (open && best[d.id]) li.append(el('span', clock(best[d.id]), 'ps-pick__m ps-pick__t'));
+    return li;
   }));
 }
 function begin(i) {
   mode = null; endRot(); audio.start(); load(i); state = 'card';
   const d = STAGES[i];
-  $('ps-card-kicker').textContent = `Stage ${i + 1} of ${STAGES.length}`;
+  $('ps-card-kicker').textContent = `Stage ${i + 1} of ${STAGES.length}${best[d.id] ? ` · best ${clock(best[d.id])}` : ''}`;
   $('ps-card-title').textContent = d.name;
   $('ps-card-line').replaceChildren(el('b', d.project), document.createTextNode(' · ' + d.line));
   $('ps-card-stats').hidden = true; $('ps-card-atlas').hidden = true; $('ps-card-link').hidden = true; $('ps-card-go').textContent = 'Begin'; cardAt = 0; go(play);
@@ -206,8 +211,10 @@ function clear() {
   $('ps-card-title').textContent = STAGES[si].name;
   $('ps-card-line').replaceChildren(el('b', STAGES[si].project), document.createTextNode(' · ' + STAGES[si].line));
   const st = $('ps-card-stats'); st.hidden = false;
-  const d = STAGES[si];
-  st.replaceChildren(stat('Time', clock(g.time)), stat('Threads', `${g.threads} of ${g.threadsTotal}`), stat('Falls', String(g.deaths)), stat('Atlas marks', `${atlas.size} of ${ATLAS.length}`), ...(d.timer ? [stat('Evidence', `${g.evidence} of ${g.evidenceTotal}`), stat('Sale time left', clock(g.sale))] : []));
+  const d = STAGES[si], beat = !d.real && !(best[d.id] <= g.time);   // the first clear is a best too
+  if (beat) { best[d.id] = g.time; try { localStorage.setItem('psycho-syber.best', JSON.stringify(best)); } catch { /* private window: best times are not kept */ } }
+  const bs = stat('Best', beat ? `${clock(g.time)} · new` : clock(best[d.id] ?? g.time)); bs.classList.toggle('is-best', beat);
+  st.replaceChildren(stat('Time', clock(g.time)), bs, stat('Threads', `${g.threads} of ${g.threadsTotal}`), stat('Falls', String(g.deaths)), stat('Atlas marks', `${atlas.size} of ${ATLAS.length}`), ...(d.timer ? [stat('Evidence', `${g.evidence} of ${g.evidenceTotal}`), stat('Sale time left', clock(g.sale))] : []));
   const at = $('ps-card-atlas'), lacuna = d.id === 'record'; at.hidden = !lacuna;
   if (lacuna) at.replaceChildren(...ATLAS.map(a => el('li', a.name, atlas.has(a.id) ? 'is-found' : '')));
   const more = $('ps-card-link'); more.hidden = !d.href; if (d.href) { more.href = d.href; more.textContent = `About ${d.project}`; }
@@ -486,13 +493,20 @@ function frame(now) {
   const dt = last ? Math.min(0.1, (now - last) / 1000) : DT; last = now; t += dt;
   if (!g) return;
   const p = g.p;
-  if (state === 'play') {
+  if (state === 'play' && fx.stop > 0) { fx.stop = Math.max(0, fx.stop - dt); acc = 0; }   // a hit holds the game still for a moment; input waits in edge
+  else if (state === 'play') {
     acc += dt; let first = true;
     while (acc >= DT) {
       const inp = { left: held('left'), right: held('right'), up: held('up'), down: held('down'), jump: held('jump'), fire: mouse.fire, alt: mouse.alt, aimX: cam.x + mouse.x, aimY: cam.y + mouse.y };
       if (first) { Object.assign(inp, edge); edge = {}; first = false; }
+      // A press holds jump until the sim has used it (or let it expire) and for three steps after, about 50 ms,
+      // so the quickest tap is still a small real hop. A key held longer keeps the full, variable jump.
+      if (inp.jumpP) tap = 3;
+      if (tap > 0) inp.jump = true;
       step(g, inp, DT); drain(); acc -= DT;
+      if (tap > 0 && !(g.p.jumpBuf > 0)) tap--;
       if (g.done) { clear(); break; }
+      if (fx.stop > 0) { acc = 0; break; }   // a hit in this step: hold on it, and drop the steps this frame still owed
     }
     audio.slow(g.slow > 0);
     if (g.L.def.real) audio.urgency(g.realT / verdictAt(g));
@@ -500,7 +514,7 @@ function frame(now) {
   } else if (state === 'title') {
     p.x = 60 + (Math.sin(t * 0.12 - 1.5) * 0.5 + 0.5) * (g.L.w * T - VW - 120) + VW / 2; p.y = 320; p.run += dt * 60; p.onGround = true; g.wt += dt; g.wordT += dt; g.t += dt;
   }
-  stepFx(fx, dt);
+  stepFx(fx, dt); if (calm) fx.squash = null;   // reduced motion keeps the body's shape
   if (hurtT > 0) hurtT = Math.max(0, hurtT - dt);
   if (toastT > 0 && (toastT -= dt) <= 0) toastEl.classList.remove('is-on');
   if (wipeHold !== null) wipe = wipeHold; else if (wipe < 1) wipe = Math.min(1, wipe + dt / 0.55);
