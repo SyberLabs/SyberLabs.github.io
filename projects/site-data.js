@@ -25,6 +25,12 @@ export const CONTACT = `mailto:${EMAIL}`;
 // Book a consultation opens the consultation form (consult/, workers/consult/).
 export const CONSULT = '/consult/';
 const CONSULT_PILOT = '/consult/?topic=pilot';
+// RISE in Claude (CLAUDE.md, "Homepage"): its listing in Claude's connector directory, published by SyberLabs on
+// December 11, 2026, and the app itself.
+export const RISE_IN_CLAUDE = {
+  directory: 'https://claude.ai/directory/2dbae130-b638-4b54-9876-ce2899814324',
+  app: 'https://rise.syberlabs.io/',
+};
 // The one person the site names (CLAUDE.md, "The founder"). `open` and `action` are said on /mateo/ only.
 export const FOUNDER = {
   name: 'Mateo Robles',

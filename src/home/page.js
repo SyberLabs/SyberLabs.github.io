@@ -1,8 +1,8 @@
 // @ts-check
 // The homepage, as HTML. vite.config.js writes it into index.html, so the page is complete without JavaScript;
 // src/home/main.js starts the three visuals. CLAUDE.md ("Homepage") has the rules for each part.
-import { esc, header, footer, projectRow, studioCard } from '../../projects/project-template.js';
-import { CONSULT, CONTACT, EMAIL, projects, studio } from '../../projects/site-data.js';
+import { esc, header, footer, icon, projectRow, studioCard } from '../../projects/project-template.js';
+import { CONSULT, CONTACT, EMAIL, RISE_IN_CLAUDE, projects, studio } from '../../projects/site-data.js';
 import { homePrograms } from '../../projects/programs.js';
 
 const syberwork = projects.find(p => p.slug === 'syberwork');
@@ -72,6 +72,33 @@ const STEPS = [
   ['Publish', 'The change is published after that approval.'],
 ];
 
+
+// RISE in Claude: the connector's listing in Claude's directory, by the owner's direction of December 16, 2026
+// (CLAUDE.md, "Homepage"). Every line comes from the connector's own tool description and RISE's privacy notice.
+const RISE_FLOW = [
+  ['is-model', 'Claude', 'Writes the answer as a reading and sends it to RISE.'],
+  ['is-check', 'RISE', 'Checks the reading and hands it back. It keeps no copy.'],
+  ['is-play', 'You', 'Press Play. Your device speaks it, the words appear as they are spoken, over moving imagery.'],
+];
+const riseInClaude = () => `
+  <section id="rise" class="home-part sy-wrap" aria-labelledby="rise-title">
+    <article class="home-rise">
+      <div class="home-rise__copy">
+        <p class="home-rise__tag"><span class="sy-badge home-rise__badge">Now in Claude</span><span>MCP connector</span></p>
+        <h2 id="rise-title">RISE</h2>
+        <p class="home-rise__lede">Ask Claude for a reading, or name RISE. The answer becomes a short piece you watch and listen to, in the chat.</p>
+        <p class="home-actions"><a class="sy-btn sy-btn--line" href="${RISE_IN_CLAUDE.directory}" rel="noopener">Add RISE in Claude${icon('external', 18, 'sy-icon--trail')}</a><a class="home-more" href="${RISE_IN_CLAUDE.app}" rel="noopener">Open RISE in the browser</a></p>
+      </div>
+      <figure class="home-rise__fig">
+        <figcaption>One reading, from question to Play</figcaption>
+        <ol class="home-rise__flow">${RISE_FLOW.map(([k, who, what]) => `
+          <li class="${k}"><small>${who}</small>${what}</li>`).join('')}
+        </ol>
+        <p class="home-rise__meta"><span>rise_present</span><span>rise_guide</span><span>No account or API key</span></p>
+      </figure>
+    </article>
+  </section>`;
+
 // The hero: the gyre with the wordmark, the line, the three ways in and the one action (CLAUDE.md, "Homepage").
 const hero = () => `<section class="home-hero" aria-labelledby="home-title">
     <picture class="home-hero__art">
@@ -89,7 +116,7 @@ const hero = () => `<section class="home-hero" aria-labelledby="home-title">
 export const renderHome = () => `${header('', '/')}
 <main id="main" class="home">
 ${hero()}
-
+${riseInClaude()}
   <section id="products" class="home-part sy-wrap" aria-labelledby="products-title">
     <h2 id="products-title">Products</h2>
     <ul class="sy-project-rows">${projects.map(projectRow).join('')}</ul>
