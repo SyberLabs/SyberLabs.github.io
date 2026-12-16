@@ -486,7 +486,8 @@ function frame(now) {
   const dt = last ? Math.min(0.1, (now - last) / 1000) : DT; last = now; t += dt;
   if (!g) return;
   const p = g.p;
-  if (state === 'play') {
+  if (state === 'play' && fx.stop > 0) { fx.stop = Math.max(0, fx.stop - dt); acc = 0; }   // a hit holds the game still for a moment; input waits in edge
+  else if (state === 'play') {
     acc += dt; let first = true;
     while (acc >= DT) {
       const inp = { left: held('left'), right: held('right'), up: held('up'), down: held('down'), jump: held('jump'), fire: mouse.fire, alt: mouse.alt, aimX: cam.x + mouse.x, aimY: cam.y + mouse.y };
@@ -500,7 +501,7 @@ function frame(now) {
   } else if (state === 'title') {
     p.x = 60 + (Math.sin(t * 0.12 - 1.5) * 0.5 + 0.5) * (g.L.w * T - VW - 120) + VW / 2; p.y = 320; p.run += dt * 60; p.onGround = true; g.wt += dt; g.wordT += dt; g.t += dt;
   }
-  stepFx(fx, dt);
+  stepFx(fx, dt); if (calm) fx.squash = null;   // reduced motion keeps the body's shape
   if (hurtT > 0) hurtT = Math.max(0, hurtT - dt);
   if (toastT > 0 && (toastT -= dt) <= 0) toastEl.classList.remove('is-on');
   if (wipeHold !== null) wipe = wipeHold; else if (wipe < 1) wipe = Math.min(1, wipe + dt / 0.55);
