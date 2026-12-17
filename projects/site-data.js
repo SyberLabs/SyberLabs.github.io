@@ -48,8 +48,8 @@ export const PRIVATE_NOTE = 'Private repository; authorized access required.';
 // Studio and Founder remain accessible in the footer and the Menu.
 
 export const nav = [
-  { id: 'products', label: 'SyberCore', href: '/#products' },
-  { id: 'how', label: 'Syber', href: '/#how' },
+  { id: 'sybercore', label: 'SyberCore', href: '/sybercore/' },
+  { id: 'syber', label: 'Syber', href: '/syber/' },
   { id: 'floor', label: 'Floor', href: '/#floor' },
   { id: 'evidence', label: 'Evidence', href: '/#evidence' },
   { id: 'research', label: 'Research', href: '/research/' },
@@ -143,6 +143,8 @@ export const projects = [
 /** @type {{ title: string, items: MenuItem[] }[]} */
 export const siteMap = [
   { title: 'Products', items: [
+    { label: 'SyberCore', note: 'Apache 2.0 open verification kernel, offline and deterministic', href: '/sybercore/' },
+    { label: 'Syber', note: 'BYOC AI code control plane with sandboxed builds and proof', href: '/syber/' },
     { label: 'SyberWork', note: 'Tests AI-written code before a person approves it', href: '/projects/syberwork/' },
     { label: 'Attest', note: 'Runs every step in your docs', href: '/projects/attest/' },
     { label: 'The factory', note: 'How SyberWork handles one code change', href: '/factory/' },

@@ -5,6 +5,7 @@
 // #floor[data-floor-playground] with [data-floor-preset|form|input|reset|files|verdict|gate|json].
 import { esc, header, footer } from '../../projects/project-template.js';
 import { EMAIL, CONTACT, projects } from '../../projects/site-data.js';
+import { sizeSection, artSection } from './data.js';
 
 const PILOT = '/consult/?topic=pilot';
 const syberwork = projects.find(p => p.slug === 'syberwork');
@@ -65,12 +66,13 @@ const RECEIPT_TABS = [
 ];
 
 const hero = () => `<section id="top" class="home-hero" aria-labelledby="home-title">
+    <picture class="home-hero__art"><source media="(max-width: 600px)" srcset="/hero/gyre-mobile.jpg"><img src="/hero/gyre.jpg" width="1280" height="720" alt="" fetchpriority="high"></picture>
     <div class="sy-wrap hero-grid">
       <div class="hero-copy">
         <p class="sy-eyebrow">AI code admission and verification</p>
         <h1 id="home-title">AI agents write the change. Your tests and a person <em class="sy-spectrum">decide if it merges.</em></h1>
         <p class="hero-lede">SyberCore computes which changes need a person, from the files they touch. Syber benchmarks agents on your pull requests, builds each job in a sandbox, runs your tests on that exact code, and records who reviewed and who merged.</p>
-        <p class="hero-actions"><a class="sy-btn sy-btn--solid" href="${PILOT}">Book a pilot</a><a class="sy-btn sy-btn--line" href="#floor">Try the path floor</a></p>
+        <p class="hero-actions"><a class="sy-btn sy-btn--solid" href="${PILOT}">Book a pilot</a><a class="sy-btn sy-btn--line" href="#floor">Try the path floor</a><a class="home-more" href="/sybercore/">Explore SyberCore</a></p>
       </div>
       <article class="receipt-card" data-spotlight data-tabs aria-labelledby="receipt-title">
         <header class="receipt-card__head">
@@ -97,17 +99,18 @@ const SYBER_TABS = [
   ['line', 'Line', '<p>Agent jobs run as a line under the computed floor. Each builds in a sandbox, is tested on the exact code, and waits for a person to merge.</p>'],
   ['sovereign', 'Sovereign', '<p>The whole control plane runs in your cloud. Your code, keys and records stay in your account.</p>'],
 ];
-/** @param {string} id @param {string} name @param {{ tags: string[], specs?: string[], tabs: Tab[] }} p */
+/** @param {string} id @param {string} name @param {{ tags: string[], specs?: string[], tabs: Tab[], more: [href: string, label: string] }} p */
 const productCard = (id, name, p) => `
       <article class="product-card" data-spotlight data-tabs aria-labelledby="${id}-title">
         <h3 id="${id}-title">${name}</h3>
         <p class="product-card__tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</p>${p.specs ? `
         <p class="product-card__specs">${p.specs.map(s => `<code>${s}</code>`).join('')}</p>` : ''}${tabList(id, `${name} parts`, p.tabs)}${tabPanels(id, p.tabs)}
+        <a class="home-more" href="${p.more[0]}">${p.more[1]}</a>
       </article>`;
 const products = () => `  <section id="products" class="home-part sy-wrap" aria-labelledby="products-title">
     <h2 id="products-title">One company, two products</h2>
     <p class="home-lede">SyberCore decides and records offline with zero credentials. Syber operates, measures, and isolates agents in your cloud.</p>
-    <div class="products-grid">${productCard('sybercore', 'SyberCore', { tags: ['Apache 2.0', 'Open verification kernel'], specs: ['canonical 512', 'floor 5,100', 'event 47'], tabs: CORE_TABS })}${productCard('syber', 'Syber', { tags: ['FSL-1.1', 'BYOC commercial control plane'], tabs: SYBER_TABS })}
+    <div class="products-grid">${productCard('sybercore', 'SyberCore', { tags: ['Apache 2.0', 'Open verification kernel'], specs: ['canonical 512', 'floor 5,100', 'event 47'], tabs: CORE_TABS, more: ['/sybercore/', 'Read SyberCore architecture'] })}${productCard('syber', 'Syber', { tags: ['FSL-1.1', 'BYOC commercial control plane'], tabs: SYBER_TABS, more: ['/syber/', 'Explore Syber platform'] })}
     </div>
   </section>`;
 
@@ -275,7 +278,9 @@ export const renderHome = () => `${header('', '/')}
 ${hero()}
 ${products()}
 ${floor()}
+${sizeSection()}
 ${how()}
+${artSection()}
 ${evidence()}
 ${limits()}
 ${pilot()}

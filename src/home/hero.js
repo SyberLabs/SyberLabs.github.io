@@ -206,3 +206,93 @@ init('[data-tabs]', setupTabs);
 init('[data-floor-playground]', setupFloor);
 init('[data-copy]', setupCopy);
 init('[data-spotlight]', setupSpotlight);
+
+/** @param {HTMLElement} root @param {string} selector @param {(data: DOMStringMap) => void} render */
+function setupPicks(root, selector, render) {
+  const buttons = root.querySelectorAll(selector);
+  buttons.forEach(button => {
+    if (!(button instanceof HTMLButtonElement)) return;
+    button.addEventListener('click', () => {
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      render(button.dataset);
+    });
+  });
+}
+
+init('[data-size-chart]', root => {
+  setupPicks(root, 'button[data-size-band]', data => {
+    for (const field of ['band', 'rate', 'note']) {
+      root.querySelector('[data-size-out-' + field + ']')?.replaceChildren(data[field] ?? '');
+    }
+  });
+});
+init('[data-art-stage]', root => {
+  setupPicks(root, 'button[data-art-pick]', ({ src, name, note, href }) => {
+    const image = root.querySelector('[data-art-img]');
+    if (image instanceof HTMLImageElement && src) {
+      image.alt = name + ' generative plate';
+      image.src = src;
+    }
+    root.querySelector('[data-art-name]')?.replaceChildren(String(name));
+    root.querySelector('[data-art-note]')?.replaceChildren(String(note));
+    root.querySelector('[data-art-link]')?.setAttribute('href', href ?? '');
+  });
+});
+
+init('.home', home => {
+  let frame = 0;
+  function paint() {
+    frame = 0;
+    const depth = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    home.style.setProperty('--scroll', String(Math.min(1, Math.max(0, depth))));
+  }
+  function schedule() {
+    if (!frame && !reduced.matches) frame = requestAnimationFrame(paint);
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  reduced.addEventListener('change', schedule);
+  schedule();
+});
+
+init('.home-hero__art', art => {
+  if (typeof IntersectionObserver === 'undefined') return;
+  const mobile = matchMedia('(max-width: 600px)');
+  const connection = /** @type {Navigator & {connection?: EventTarget & {saveData: boolean}}} */ (navigator).connection;
+  /** @type {HTMLVideoElement | undefined} */
+  let video;
+  let visible = false;
+  function playback() {
+    if (!visible || document.hidden) video?.pause();
+    else video?.play().catch(() => {});
+  }
+  function remove() {
+    video?.pause();
+    video?.remove();
+    video = undefined;
+  }
+  function mount() {
+    remove();
+    if (reduced.matches || connection?.saveData) return;
+    video = document.createElement('video');
+    const current = video;
+    video.setAttribute('aria-hidden', 'true');
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.addEventListener('error', () => { if (current === video) remove(); });
+    video.addEventListener('playing', () => current.classList.add('is-playing'));
+    video.src = mobile.matches ? '/hero/gyre-mobile.mp4' : '/hero/gyre.mp4';
+    art.append(video);
+    playback();
+  }
+  new IntersectionObserver(entries => {
+    visible = entries.at(-1)?.isIntersecting ?? false;
+    playback();
+  }).observe(art);
+  document.addEventListener('visibilitychange', playback);
+  mobile.addEventListener('change', mount);
+  reduced.addEventListener('change', mount);
+  connection?.addEventListener?.('change', mount);
+  mount();
+});
