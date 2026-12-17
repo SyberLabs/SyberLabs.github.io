@@ -4,5 +4,5 @@
 .studio-lede { max-width: 58ch; margin: 18px 0 0; color: var(--sy-body); font-size: 18px; line-height: 1.6; }
 .studio-wings { padding-bottom: clamp(56px, 7vw, 96px); }
 .studio-contact { padding-bottom: clamp(56px, 7vw, 96px); border-top: 1px solid var(--sy-rule); padding-top: clamp(40px, 5vw, 64px); }
-.studio-contact h2 { margin: 0; font: 500 clamp(28px, 3vw, 40px)/1.1 var(--sy-sans); letter-spacing: -.02em; color: var(--sy-vellum); }
+.studio-contact h2 { margin: 0; }
 .studio-contact p { margin: 12px 0 0; color: var(--sy-body); }

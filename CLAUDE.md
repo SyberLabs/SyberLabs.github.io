@@ -14,7 +14,8 @@ phase field and the Menu's attractors) and the homepage's animated Line were the
 were cut on December 7, 2026 by the owner's approval of the simplification pass (SIMPLIFY.md), and the tag
 `archive/animated-visuals-2026-12-07` (or commit `1c19885`) keeps them. Nothing else is decoration on the company pages.
 CI fails if a company page carries a `<video>` or a `<canvas>`. Studio pages are exempt ("Studio"), and so is the
-homepage's hero, the gyre, by the owner's decision of December 7, 2026 ("Homepage").
+homepage's hero, the gyre, by the owner's decision of December 7, 2026 ("Homepage"), and the factory page's recording
+of the first end-to-end run, by the owner's direction of December 17, 2026 ("The factory page's recording").
 Since December 2, 2026, by the owner's direction to be "very conscious about use of red", the header's
 `Book a consultation` is outlined in off-white and turns Electric Blue on hover.
 The theme is defined once, in `src/styles/tokens.css`; pages do not carry their
@@ -550,6 +551,25 @@ Rules:
 The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
 each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.
 
+## The factory page's recording
+
+Since December 17, 2026, by the owner's direction ("open up a pr on the website embed this into the page", with his
+recording of the first end-to-end run attached), the factory page carries one video under its opening part
+(`.factory-demo` in `factory/index.html`): the run from request to merge, 67 seconds, no sound. It is the one exception
+to "CI fails if a company page carries a `<video>`": CI allows a `<video>` on `/factory/` and nowhere else on the
+company pages, fails if it autoplays, mutes or loops, and keeps the file under 15 MB.
+
+- The file is `factory/media/first-run.mp4` (H.264 High, 1920 by 1080, no audio track, `moov` at the front so it can
+  start before it has all loaded), re-encoded from the owner's file with `ffmpeg -c:v libx264 -preset slow -crf 23
+  -tune stillimage -an -movflags +faststart`: about 10.6 MB from 17.8 MB, with the screen text as sharp as before. The
+  poster is `factory/media/first-run.jpg`, the recording's title card at 1.5 seconds.
+- The element has `controls`, `playsinline`, `preload="metadata"` and the poster, and a download link for a browser
+  without video. Nothing loads past the metadata until the visitor presses play.
+- The recording shows the app under its working name and the reviewer's GitHub handle on screen. The page's own words
+  say "the app" and do not repeat either name ("Programs"; "The founder").
+- The caption states only what the recording shows: the job, the pull request in under a minute, a person's review,
+  CI, and a person's merge with self-merge switched off. Change it if the recording is replaced.
+
 From November 25 to December 5, 2026 the homepage was a threshold: Elan (a canvas of dots that built a branching
 figure), the name, "Construct possibility." and the word Enter, leading to an overview page at `/overview/` with a hero
 clip, a factory canvas, the Line and the product rows. Git history keeps both; restoring either is the owner's decision.
@@ -651,21 +671,19 @@ with colour and motion, and his seven Engines run on this site.
   contains a word that matches a project name). They are in `sitemap.xml`. `art/plates/` holds one plate of each,
   from the same repository.
 - The homepage's art band (`#art`, `artBand` in `src/home/page.js`, `art` in `projects/programs.js`) is a gallery of
-  the seven over a slow-drifting plate, with Interferentia largest. Each plate opens its piece. The band's lines are
-  the founder page's approved wording for Engines. It replaced the four-plate row of earlier that day.
-- The hero carries Interferentia's plate over the gyre (`.home-hero__psy`, blended and turning through the hues), the
-  line "Construct possibility." in shifting colour, and a spectrum border on a tile under the pointer. These are the
-  exceptions to "no gradient text" and "no glow" in "SyberLabs website design", on the homepage only. With reduced
-  motion nothing moves. Keep the tiles' text on its dark panel so it stays readable over the colour.
-- Later on December 17, 2026, by Seth's direction ("make all of the other pages on syberlabs.io/* follow this same
-  visual theme and style"), every company page carries the same colour, from the shared stylesheet (the end of
-  `src/styles/components.css`): Interferentia's plate behind the top of `main`, fading out and turning through the
-  hues; the page's title in shifting colour; a spectrum line under the header and over the footer; and a spectrum
-  border on a line button under the pointer. This overrides "Do not colour a phrase in a title" and the no-gradient
-  rule on those pages. The homepage (`main.home`) keeps its own version, the signed-in staff pages (`main.staff`) and
-  PSYCHO SYBER's pages (`main.ps`) are left out, and the Studio wings with their own stylesheets keep their own look.
-  With reduced motion nothing moves. The plate is at low opacity so body text stays readable; check that after any
-  change. The staff pages' stylesheet token changed with it ("How the site is built").
+  the seven over a static `--sy-midnight` surface with one static `--sy-spectrum` top rule, with Interferentia largest.
+  Each plate uses `.sy-plate` framing (without hue distortion on hover) and opens its piece. The band's lines are the
+  founder page's approved wording for Engines.
+- Later on December 17, 2026, following a cross-model visual cohesiveness audit against `SyberLabs/presence` (`CANON.md`
+  §5), the stacked psychedelic/rainbow overlays were removed from both the homepage and company subpages:
+  - The hero keeps the Gyre video as its sole live plate (no `.home-hero__psy` overlay), strengthens the directional
+    scrim, renders `.home-hero__brand` in clean `--sy-vellum`, and sets `.home-hero__line` in Instrument Serif with one
+    static `.sy-spectrum` italic accent (`Construct <em class="sy-spectrum">possibility.</em>`).
+  - Hero project tiles use Atlas `--sy-r-panel` geometry and `--sy-electric` hover borders instead of conic rainbow
+    borders.
+  - Global `src/styles/components.css` no longer injects hue-rotating Interferentia backdrops, rainbow header/footer
+    borders, or animated rainbow `h1` fills on company pages; subpages keep clean `--sy-vellum` titles and per-project
+    `--sy-accent` restraint. The staff pages' stylesheet token changed with it (`?v=20261217b`).
 
 ## Studio
 

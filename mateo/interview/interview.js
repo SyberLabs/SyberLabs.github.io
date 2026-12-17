@@ -18,6 +18,7 @@ const WORDS = {
   taken: 'That time was booked a moment ago. Choose another one.',
   gone: 'That time is no longer open. Choose another one.',
   failed: `The booking did not go through, and no time is held. Press Book again, or use the email address on ${HIS_PAGE}.`,
+  uncertain: `The connection dropped before the answer arrived, so this page cannot tell whether the time was booked. Reload to see if it is still open, or check with Mateo on ${HIS_PAGE}.`,
   sure: 'This frees the time and tells Mateo.',
   kept: 'The booking was not cancelled, so it still stands. Press the button again, or tell Mateo on LinkedIn.',
 };
@@ -28,7 +29,7 @@ const form = $('[data-form]');
 const notice = $('[data-notice]');
 const done = $('[data-done]');
 const button = form.querySelector('button[type="submit"]');
-const state = { slots: [], minutes: 30, day: '', start: 0, token: '' };
+const state = { slots: [], minutes: 30, day: '', start: 0, token: '', sending: false };
 
 // A GET, or a POST when there are fields. Returns the Worker's answer, or null when there is none to read.
 async function ask(path, fields) {
@@ -91,6 +92,7 @@ function press(list, value) {
 }
 
 function pickTime(start) {
+  if (state.sending) return;
   state.start = start;
   press($('[data-times]'), String(start));
   form.elements.namedItem('start').value = start ? String(start) : '';
@@ -102,6 +104,7 @@ function pickTime(start) {
 }
 
 function pickDay(day) {
+  if (state.sending) return;
   state.day = day;
   press($('[data-days]'), day);
   const starts = state.slots.filter(start => dayOf(start) === day);
@@ -147,7 +150,9 @@ function badFields() {
   return bad;
 }
 function busy(on) {
-  button.disabled = on;
+  state.sending = on;
+  button.disabled = on || !state.start;
+  for (const choice of app.querySelectorAll('.book__chip')) choice.disabled = on;
   if (on) button.setAttribute('aria-busy', 'true');
   else button.removeAttribute('aria-busy');
 }
@@ -181,7 +186,9 @@ function wrongFields(data) {
 const REASONS = ['busy', 'paused', 'taken', 'gone'];
 async function refused(data) {
   if (wrongFields(data)) return;
-  const why = REASONS.includes(data?.error) ? data.error : 'failed';
+  let why = 'failed';
+  if (!data) why = 'uncertain';
+  else if (REASONS.includes(data.error)) why = data.error;
   const stale = why === 'taken' || why === 'gone';
   if (stale && !(await load())) return;
   tell($('[data-status]'), WORDS[why], true);
@@ -206,7 +213,7 @@ function ready() {
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!ready()) return;
+  if (state.sending || !ready()) return;
   busy(true);
   tell($('[data-status]'), '');
   const data = await ask('book', new FormData(form));

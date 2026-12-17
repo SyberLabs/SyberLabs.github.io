@@ -38,6 +38,8 @@
   --sy-danger: #ff7a8a;
   --sy-accent: var(--sy-electric);
   --sy-accent-rise: var(--sy-electric);
+  /* The canon's one spectrum (SyberLabs/presence/kit/cards.html): a single static italic phrase, never a title. */
+  --sy-spectrum: linear-gradient(100deg, #90d8f0 0%, #4890f0 30%, #9a6bff 58%, #ff58d6 80%, #ffb54a 100%);
 
   /* type */
   --sy-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -50,7 +52,7 @@
   --sy-header-h: 64px;
   --sy-r-pill: 3px;
   --sy-r-panel: 4px;
-  --sy-r-input: 10px;
+  --sy-r-input: var(--sy-r-panel);
   --sy-r-sm: 4px;
   --sy-ease: cubic-bezier(.2, .8, .2, 1);
   --sy-t-hover: 120ms;
@@ -76,7 +78,7 @@
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
   --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px; --space-10: 128px;
   --radius-sm: 4px;
-  --radius: 14px;
+  --radius: var(--sy-r-panel);
   --radius-full: 999px;
   --control-height: 46px;
   --header-height: var(--sy-header-h);
