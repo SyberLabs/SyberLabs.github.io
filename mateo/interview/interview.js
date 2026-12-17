@@ -11,6 +11,7 @@ const WORDS = {
   loading: 'Loading the open times.',
   unreachable: `The open times could not be loaded. Reload the page to try again, or use the email address on ${HIS_PAGE}.`,
   none: `No times are open right now. His email address is on ${HIS_PAGE}.`,
+  choose: 'Choose a day and a time.',
   invalid: 'Some fields need another look.',
   busy: 'Several requests have come from your network in the last minute. Wait a minute and press Book again.',
   paused: `Booking is paused for now. His email address is on ${HIS_PAGE}.`,
@@ -64,6 +65,12 @@ function tell(target, html, error = false) {
   target.classList.toggle('is-error', error);
 }
 
+// Takes the line beside Book away once what it asked for has been done: it stays only while it is still true.
+function settle(...asked) {
+  const status = $('[data-status]');
+  if (asked.includes(status.textContent)) tell(status, '');
+}
+
 // One choice in a list: a button that says whether it is the chosen one.
 function chip({ value, text, small, pick }) {
   const item = document.createElement('li');
@@ -88,9 +95,10 @@ function pickTime(start) {
   press($('[data-times]'), String(start));
   form.elements.namedItem('start').value = start ? String(start) : '';
   const chosen = $('[data-chosen]');
-  chosen.textContent = start ? when(start, state.minutes) : 'Choose a day and a time.';
+  chosen.textContent = start ? when(start, state.minutes) : WORDS.choose;
   chosen.classList.toggle('is-set', Boolean(start));
   button.disabled = !start;
+  if (start) settle(WORDS.choose, WORDS.taken, WORDS.gone);
 }
 
 function pickDay(day) {
@@ -179,16 +187,19 @@ async function refused(data) {
   tell($('[data-status]'), WORDS[why], true);
 }
 
+// A field's error goes as soon as the field is right, and the line beside Book goes with the last of them.
 form.addEventListener('input', event => {
   const { name, value } = event.target;
-  if (Object.hasOwn(RULES, name) && RULES[name](value) !== null) mark(name, false);
+  if (!Object.hasOwn(RULES, name) || RULES[name](value) === null) return;
+  mark(name, false);
+  if (!form.querySelector('.is-invalid')) settle(WORDS.invalid);
 });
 
 // Checks the page's side of the form. Returns whether it may be sent.
 function ready() {
   const bad = badFields();
   if (!bad.length && state.start) return true;
-  tell($('[data-status]'), bad.length ? WORDS.invalid : 'Choose a day and a time.', true);
+  tell($('[data-status]'), bad.length ? WORDS.invalid : WORDS.choose, true);
   field(bad[0])?.focus();
   return false;
 }
