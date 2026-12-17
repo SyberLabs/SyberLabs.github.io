@@ -48,8 +48,8 @@ the page says booking is not working.
 2. **Workers & Pages > syberlabs-interview > Settings > Variables and Secrets**: add a secret named `TO_ASSISTANT`
    whose value is the assistant's address. It is a secret so that the address of an inbox an AI reads is not written
    in this public repository. `wrangler deploy` keeps secrets. Until it is set only `TO` is emailed.
-3. Confirm the hours in `config.js` with Mateo (currently weekdays, 10:00 to 01:00 Pacific, 30 minutes,
-   a day's notice, three weeks ahead, closed December 25 and January 1).
+3. Confirm the hours in `config.js` with Mateo (currently every day, weekends included, 10:00 to 01:00
+   Pacific, 30 minutes, a day's notice, about six months (183 days) ahead, closed December 25 and January 1).
 4. Book a time at `/mateo/interview/` and check that both inboxes get the email; then cancel it from the page.
 
 ## Tests and deploy

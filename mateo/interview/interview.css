@@ -1,6 +1,6 @@
 /* The interview booking page (/mateo/interview/) and its cancel page (/mateo/interview/cancel/). Tokens, type,
    fields, buttons, the header and the footer come from /syberlabs.css; this file lays the two pages out.
-   Each page has one orange: Book this time, or Cancel this interview. A chosen day or time is Electric Blue. */
+   Each page has one orange: Book this time, or Cancel this interview. A chosen day or time is Electric Blue. A day with open times is tinted blue. */
 .book { padding-top: var(--space-8); padding-bottom: var(--space-10); }
 /* The script shows and hides parts with the hidden attribute; a part's own display rule must not undo that. */
 .book [hidden] { display: none !important; }
@@ -9,20 +9,41 @@
 .book__notice { max-width: 60ch; margin-top: var(--space-7); }
 .book__notice a, .book__status a, .book__note a { text-decoration: underline; }
 
-/* The picker beside the form on a laptop; one above the other on a phone. */
-.book__app { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-8); align-items: start; margin-top: var(--space-7); }
+/* The calendar and the day's times beside the form on a laptop; one above the other on a phone. */
+.book__app { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: var(--space-7); align-items: start; margin-top: var(--space-7); }
 .book__app h2 { margin: 0 0 var(--space-3); color: var(--sy-mist); font: 500 12px/1.4 var(--sy-mono); letter-spacing: .14em; text-transform: uppercase; }
-.book__pick section + section { margin-top: var(--space-6); }
-.book__days, .book__times { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-.book__days { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
-.book__times { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
-.book__chip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 48px; padding: 8px 6px; border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-panel); background: rgba(7, 18, 26, .82); color: var(--sy-vellum); font: 500 15px/1.2 var(--sy-sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: border-color var(--sy-t-hover), background-color var(--sy-t-hover); }
+.book__pick { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-5); padding: var(--space-5); border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-panel); background: rgba(7, 18, 26, .82); }
+
+/* The month: seven columns, a day with open times is a button, the chosen one Electric Blue. */
+.book__cal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: var(--space-3); }
+.book__app .book__cal-head h2 { margin: 0; color: var(--sy-vellum); font: 500 17px/1.3 var(--sy-sans); letter-spacing: 0; text-transform: none; }
+.book__cal-nav { display: flex; gap: 6px; }
+.book__nav { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--sy-rule-2); border-radius: 999px; background: transparent; color: var(--sy-vellum); cursor: pointer; transition: border-color var(--sy-t-hover), opacity var(--sy-t-hover); }
+.book__nav:hover:not(:disabled) { border-color: var(--sy-electric); }
+.book__nav:disabled { opacity: .3; cursor: default; }
+.book__week, .book__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.book__week { margin-bottom: 4px; color: var(--sy-mist); font: 500 12px/2 var(--sy-mono); letter-spacing: .08em; text-align: center; text-transform: uppercase; }
+.book__date { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-height: 40px; padding: 0; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--sy-mist); font: 400 15px/1 var(--sy-sans); font-variant-numeric: tabular-nums; opacity: .45; }
+.book__date.is-open { color: var(--sy-vellum); font-weight: 600; opacity: 1; background: rgba(2, 151, 222, .12); cursor: pointer; transition: border-color var(--sy-t-hover), background-color var(--sy-t-hover), transform var(--sy-t-hover); }
+.book__date.is-open:hover { border-color: var(--sy-electric); }
+.book__date.is-today::after { content: ""; position: absolute; bottom: 5px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.book__date[aria-pressed="true"] { border-color: var(--sy-electric-hi); background: var(--sy-electric-deep); color: #fff; }
+.book__date:focus-visible, .book__nav:focus-visible, .book__soonest:focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: 2px; }
+.book__soonest { display: block; width: 100%; margin-top: var(--space-4); padding: 10px 12px; border: 1px dashed var(--sy-rule-2); border-radius: var(--sy-r-panel); background: transparent; color: var(--sy-mist); font: 400 14px/1.4 var(--sy-sans); text-align: left; cursor: pointer; transition: border-color var(--sy-t-hover), color var(--sy-t-hover); }
+.book__soonest:hover { border-color: var(--sy-electric); color: var(--sy-vellum); }
+.book__soonest b { color: var(--sy-vellum); font-weight: 500; }
+
+/* The chosen day's times: one column that scrolls beside the month. */
+.book__day { display: flex; flex-direction: column; min-width: 0; }
+.book__times { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--space-2); max-height: 380px; margin: 0; padding: 2px 6px 2px 2px; overflow-y: auto; list-style: none; overscroll-behavior: contain; scrollbar-width: thin; }
+.book__times.is-fresh li { animation: book-in .22s ease-out both; }
+@keyframes book-in { from { opacity: 0; transform: translateY(4px); } }
+.book__chip { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 8px 6px; border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-panel); background: rgba(7, 18, 26, .82); color: var(--sy-vellum); font: 500 15px/1.2 var(--sy-sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: border-color var(--sy-t-hover), background-color var(--sy-t-hover); }
 .book__chip:hover { border-color: var(--sy-electric); }
-.book__chip:focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: 3px; }
+.book__chip:focus-visible { outline: 2px solid var(--sy-electric-hi); outline-offset: 2px; }
 .book__chip[aria-pressed="true"] { border-color: var(--sy-electric-hi); background: var(--sy-electric-deep); color: #fff; }
-.book__chip small { color: var(--sy-mist); font: 500 12px/1.2 var(--sy-mono); letter-spacing: .1em; text-transform: uppercase; }
-.book__chip[aria-pressed="true"] small { color: var(--sy-vellum); }
-.book__days .book__chip { min-height: 60px; }
+.book__pick button:disabled { cursor: default; }
+@media (prefers-reduced-motion: reduce) { .book__times.is-fresh li { animation: none; } }
 
 .book__form { display: grid; gap: 20px; padding: var(--space-5); border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-panel); background: rgba(7, 18, 26, .82); }
 .book__app .book__form h2 { margin: 0; }
@@ -45,14 +66,14 @@
 .book__done .book__next { display: flex; flex-wrap: wrap; gap: 12px; max-width: none; margin-top: var(--space-6); }
 .book__done .book__status:empty { display: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .book__app { grid-template-columns: 1fr; gap: var(--space-6); }
 }
 @media (max-width: 640px) {
   .book { padding-top: var(--space-6); padding-bottom: var(--space-8); }
   .book__app { margin-top: var(--space-6); }
-  .book__days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .book__times { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .book__pick { grid-template-columns: 1fr; padding: var(--space-4); }
+  .book__times { grid-template-columns: repeat(3, minmax(0, 1fr)); max-height: none; overflow: visible; }
   .book__form, .book__done { padding: var(--space-4); }
   .book__send .sy-btn, .book__next .sy-btn { width: 100%; }
 }

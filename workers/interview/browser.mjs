@@ -74,6 +74,8 @@ async function startWorker(site, port) {
     .replace('ORIGINS = "https://syberlabs.io"', 'ORIGINS = "http://syberlabs.io"')
     .replace('SITE = "https://syberlabs.io"', `SITE = "${site}"`)
     .replace('[[send_email]]', 'TO_ASSISTANT = "assistant@example.com"\n\n[[send_email]]')
+    // The binding lists each address it may send to; the stand-in assistant joins the list here.
+    .replace(/allowed_destination_addresses = \[([^\]]*)\]/, 'allowed_destination_addresses = [$1, "assistant@example.com"]')
     .replace(/limit = \d+/g, 'limit = 1000');
   await writeFile(join(work, 'wrangler.toml'), config);
   const child = spawn(resolve('deploy/node_modules/.bin/wrangler'), ['dev', '--config', join(work, 'wrangler.toml'), '--port', String(port), '--ip', '127.0.0.1', '--persist-to', join(work, 'state')], { env: { ...process.env, WRANGLER_SEND_METRICS: 'false' }, stdio: ['ignore', 'pipe', 'pipe'] });

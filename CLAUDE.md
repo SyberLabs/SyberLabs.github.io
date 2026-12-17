@@ -184,8 +184,11 @@ address and to his AI assistant's inbox. It is built into the site and is not Ca
 so the next agent does not swap it in: Calendly always asks the person booking for an email address, and its widget
 is a script from another origin, which the site does not load ("How the site is built").
 
-- The page is `/mateo/interview/` (`mateo/interview/index.html`, `interview.css`, `interview.js`), with the shared
-  header and footer. It shows the open days and times in the visitor's own time zone and asks for three things: a
+- The page is `/mateo/interview/` (`mateo/interview/index.html`, `interview.css`, `interview.js`, `month.js`), with the
+  shared header and footer. Since December 17, 2026, by Seth's direction (weekends, "more seamless and reactive",
+  "book months in advance"), it is a month calendar with previous and next month, the chosen day's times beside it, a
+  soonest-time shortcut, arrow-key moves between open dates, and a refresh every minute and on returning to the tab so
+  a time someone else takes disappears. It shows the open days and times in the visitor's own time zone and asks for three things: a
   name, a company and a LinkedIn profile. It asks for nothing else ("thats it"): no email address, no phone number
   and no message. `Book this time` is the page's one orange. After a booking the page shows the time, a calendar
   file, a Google Calendar link and a way to cancel. The page needs JavaScript; without it, it points to the email

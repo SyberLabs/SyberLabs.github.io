@@ -13,8 +13,8 @@
 export const HOURS = {
   // His zone. Every time below is a clock time there, daylight saving included.
   timeZone: 'America/Los_Angeles',
-  // 0 is Sunday. Monday to Friday.
-  weekdays: [1, 2, 3, 4, 5],
+  // 0 is Sunday. Every day of the week, weekends included (Seth's direction, December 17, 2026).
+  weekdays: [0, 1, 2, 3, 4, 5, 6],
   // The first call starts at `from`; the last one ends at `until` (when `until` is past midnight, it runs into the next morning).
   from: '10:00',
   until: '01:00',
@@ -22,7 +22,8 @@ export const HOURS = {
   minutes: 30,
   // A time can be booked no sooner than this many hours ahead and no later than this many days ahead.
   noticeHours: 24,
-  aheadDays: 21,
+  // About six months, so a visitor can book months ahead.
+  aheadDays: 183,
   // Dates in his zone with no calls.
   closed: ['2026-12-25', '2027-01-01'],
 };

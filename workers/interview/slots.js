@@ -60,16 +60,30 @@ export function instant(date, minutes, timeZone) {
   return guess;
 }
 
+/** @param {Hours} hours @returns {[number, number]} the first start and the end of the day, in minutes after midnight */
+function span(hours) {
+  const from = minutesOf(hours.from);
+  const until = minutesOf(hours.until);
+  return [from, until <= from ? until + 24 * 60 : until];
+}
+
 /** @param {string} date @param {Hours} hours @returns {number[]} every start time on one date in the founder's zone */
 function startsOn(date, hours) {
   if (!hours.weekdays.includes(weekday(date)) || hours.closed.includes(date)) return [];
-  const from = minutesOf(hours.from);
-  let until = minutesOf(hours.until);
-  if (until <= from) until += 24 * 60;
+  const [from, until] = span(hours);
+  const next = addDays(date, 1);
+  // The zone's offset is read at the first and the last start. When they agree (no clock change inside the hours,
+  // which is every day but a handful), the starts between are a fixed step apart; otherwise each is read on its own.
+  // This keeps six months of times to two zone lookups a day.
+  const lastAt = from + Math.floor((until - from - hours.minutes) / hours.minutes) * hours.minutes;
+  if (lastAt < from) return [];
+  const first = instant(date, from, hours.timeZone);
+  const steady = instant(date, lastAt, hours.timeZone) - first === (lastAt - from) * MINUTE;
   const starts = [];
-  for (let at = from; at + hours.minutes <= until; at += hours.minutes) {
-    const start = instant(date, at, hours.timeZone);
-    if (!hours.closed.includes(dateIn(start, hours.timeZone))) starts.push(start);
+  for (let at = from; at <= lastAt; at += hours.minutes) {
+    // A start past midnight falls on the next date there, which may itself be closed.
+    if (at >= 24 * 60 && hours.closed.includes(next)) continue;
+    starts.push(steady ? first + (at - from) * MINUTE : instant(date, at, hours.timeZone));
   }
   return starts;
 }
