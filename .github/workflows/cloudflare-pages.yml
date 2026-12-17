@@ -160,7 +160,7 @@ jobs:
           for f in research/dynamic-circulator/index.html research/dynamic-circulator/circulator.js research/dynamic-circulator/kernel.js research/dynamic-circulator/adapters.js research/skypredict/index.html research/relay/index.html research/relay/relay.js research/relay/store.js research/relay/vendor/relay-core.js; do test -s "dist/$f"; done
           grep -Fq 'href="/research/dynamic-circulator/"' dist/research/index.html
           # The five project tiles in the homepage's hero (CLAUDE.md, "Homepage"): each with a picture and a way to open it.
-          for name in syberwork prism rise flyspace circulator skypredict relay; do test -s "dist/hero/projects/$name.webp"; grep -Fq "/hero/projects/$name.webp" dist/index.html; done
+          for name in syberwork prism porchlight githits rise flyspace circulator skypredict relay games; do test -s "dist/hero/projects/$name.webp"; grep -Fq "/hero/projects/$name.webp" dist/index.html; done
           grep -Fq 'id="try"' dist/index.html
           for href in 'https://rise.syberlabs.io/' 'https://omni.syberlabs.io/' '/research/dynamic-circulator/' '/research/skypredict/' '/research/relay/'; do grep -Fq "href=\"$href\"" dist/index.html; done
           grep -Fq 'href="/research/skypredict/"' dist/research/index.html

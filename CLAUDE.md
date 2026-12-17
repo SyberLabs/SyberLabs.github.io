@@ -458,6 +458,14 @@ footer and, in this order:
   Prism (`/research/prism/`; its picture is a diagram drawn for the site from Prism's README, and its alt text says it
   is a diagram) come first. The tile says SyberWork, the public product; the internal name the owner took off the site
   on December 7 ("Programs") is not used. Below 1500px the tiles show no one-line note.
+- Later still on December 17, by Seth's direction ("also integrate PorchLight and GitHits partnership and the games
+  and the artwork"), the hero holds ten tiles in two rows of five: SyberWork, Prism, PorchLight (links its entry on
+  `/mateo/`; its picture is the mark from the project's own repository), GitHits partnership (links
+  `/services/#partnerships`; its picture is a diagram drawn for the site that states the stand-in limit), RISE,
+  OmniOS (FLYSPACE), Dynamic Circulator, SkyPredict V2, Relay and Games (`/games/`, with Studio's games picture). To
+  fit two rows on a laptop's first screen the wordmark is a little smaller than before, the tiles show no one-line
+  note, and their pictures are cropped wider on a short screen. Studio (`#studio`) moved up to follow the art, so the
+  order under the hero is Art, Studio, RISE in Claude, Products and the rest. CI requires the ten pictures.
 - Art by Mateo Robles (`#art`), since December 17, 2026 by the same direction: four of his Engines plates (Gyre,
   Ostensoria, Interferentia, Vestigia, from `mateo/work/`), large, right under the first screen, from `art` in
   `projects/programs.js`. The line over them is his page's approved wording for Engines ("browser art drawn from
