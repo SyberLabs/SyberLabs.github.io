@@ -178,19 +178,35 @@ function checkLinks({ rel, list }) {
 parsed.forEach(checkIds);
 for (const page of parsed.values()) for (const check of [checkMetadata, checkBannedWord, checkTags, checkHeadings, checkLinks]) check(page);
 
-// The homepage states the mission, links each product, offers the one conversion action and names the founder
-// (CLAUDE.md, "Homepage"), outside the Menu so the Menu's links do not satisfy it.
+// The homepage states what the two products do, links each, shows the first job's receipt, keeps its limits, offers
+// the pilot and names the founder (CLAUDE.md, "December 2026 direction: SyberCore and Syber"), outside the Menu so the
+// Menu's links do not satisfy it. It carries no video, canvas or spectrum text.
 /** @type {[string, RegExp][]} */
 const HOME_NEEDS = [
-  ['the headline', /<h1[^>]*>.*SyberLabs.*Construct (?:<em[^>]*>)?possibility\.(?:<\/em>)?<\/span><\/h1>/],
-  ['a link to SyberWork', /href="\/projects\/syberwork\/"/],
-  ['a link to Attest', /href="\/projects\/attest\/"/],
-  ['Book a consultation', /href="\/consult\/"[^>]*>Book a consultation</],
+  ['the headline', /<h1[^>]*>AI agents write the change\. Your tests and a person decide if it merges\.<\/h1>/],
+  ['a link to SyberCore', /href="\/sybercore\/"/],
+  ['a link to Syber', /href="\/syber\/"/],
+  ['the first job’s receipt', /class="sy-receipt"[\s\S]*WO-20261215-d91c6b4bab[\s\S]*One job, December 14, 2026, on a SyberLabs test repository\./],
+  ...['products', 'floor', 'how', 'limits', 'pilot'].map(id => /** @type {[string, RegExp]} */ ([`#${id}`, new RegExp(`id="${id}"`)])),
+  ['Book a pilot', /href="\/consult\/\?topic=pilot"[^>]*>Book a pilot</],
   ['the founder’s name', /Founded by (?:<a [^>]*>)?Mateo Robles/],
   ['a link to the founder’s page', /href="\/mateo\/"/],
 ];
 const home = parsed.get('index.html')?.html.replace(/<details class="sy-menu[\s\S]*?<\/details>/, '');
 for (const [what, re] of HOME_NEEDS) if (home !== undefined && !re.test(home)) report('index.html', `the homepage is missing ${what}`, true);
+if (home !== undefined && /<video|<canvas|sy-spectrum/.test(home)) report('index.html', 'the homepage carries a video, a canvas or spectrum text', true);
+
+// SyberWork is deprecated (CLAUDE.md, "December 2026 direction"). Its notice, the two product pages that say what
+// replaced it and the founder's credits may name it; no other company page does.
+const SYBERWORK_OK = /^(projects\/syberwork|sybercore|syber|mateo|games|psycho-syber|tycoon|syberverse|fishtanks|satisfactions|live|art)\//;
+for (const { rel, html } of parsed.values()) {
+  const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ');
+  if (!SYBERWORK_OK.test(rel) && /SyberWork/.test(text)) report(rel, 'names SyberWork, which is deprecated', true);
+}
+// New public copy has no em dash (CLAUDE.md, "Wording"): the pages this direction wrote are held to it.
+for (const rel of ['index.html', 'sybercore/index.html', 'syber/index.html', 'projects/syberwork/index.html', 'factory/index.html']) {
+  if (parsed.get(rel)?.html.includes('—')) report(rel, 'contains an em dash (U+2014)', true);
+}
 
 // Sources a reader can open (CLAUDE.md): a page linking a private repository says PRIVATE_NOTE, and a product whose
 // repository is private is not called public or open source and offers no View source.
@@ -218,7 +234,10 @@ const pageUrls = new Set(files.filter(rel => rel.endsWith('index.html')).map(pag
 const locs = [...(await readText('sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => String(m[1]).trim());
 if (!existsSync(join(root, 'sitemap.xml'))) report('sitemap.xml', 'sitemap.xml missing from dist', true);
 for (const loc of locs.filter(loc => !pageUrls.has(loc))) report('sitemap.xml', `sitemap URL has no page: ${loc}`, true);
-const unlisted = existsSync(join(root, 'sitemap.xml')) ? files.filter(rel => rel.endsWith('index.html') && !SITEMAP_EXEMPT.has(rel) && !locs.includes(pageUrl(rel))) : [];
+// A noindex page (SyberWork's notice) stays out of the sitemap, and the sitemap never lists one.
+const noindex = new Set([...parsed.values()].filter(page => page.rel !== '404.html' && !indexed(page)).map(page => page.rel));
+for (const rel of noindex) if (locs.includes(pageUrl(rel))) report('sitemap.xml', `sitemap lists a noindex page: ${pageUrl(rel)}`, true);
+const unlisted = existsSync(join(root, 'sitemap.xml')) ? files.filter(rel => rel.endsWith('index.html') && !SITEMAP_EXEMPT.has(rel) && !noindex.has(rel) && !locs.includes(pageUrl(rel))) : [];
 for (const rel of unlisted) report('sitemap.xml', `page missing from sitemap: ${pageUrl(rel)}`);
 
 const fatal = findings.filter(f => f.fatal).length;

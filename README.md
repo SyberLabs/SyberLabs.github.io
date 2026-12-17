@@ -1,17 +1,18 @@
 # SyberLabs homepage
 
-Company site for [syberlabs.io](https://syberlabs.io/). It sells two products, SyberWork and Attest, and SyberLabs'
-consulting and design partnerships. `CLAUDE.md` has the rules for its copy and look.
+Company site for [syberlabs.io](https://syberlabs.io/). It sells two products, SyberCore and Syber, and SyberLabs'
+consulting and design partnerships. SyberWork is deprecated; its page is a notice. `CLAUDE.md` has the rules for its copy and look.
 
 ## How it is built
 
 Static pages on Cloudflare Pages, built with Vite. `pnpm install` and `pnpm build:site` write the whole site to `dist/`;
 `pnpm dev` serves it for work on the homepage and the shared styles.
 
-- **Homepage.** `src/home/page.js` renders it to HTML at build time (Vite writes it into `index.html`): what SyberLabs
-  makes, the products, the five steps of how SyberWork handles a change, SyberWork's recorded run as two flows,
-  Attest's findings, the GitHits partnership, the agent projects and contact, inside the shared header and footer.
-  `src/home/home.css` styles it. No framework and no script of its own.
+- **Homepage and product pages.** `src/home/page.js` renders the homepage to HTML at build time (Vite writes it into
+  `index.html`): the headline, the first Syber job's receipt, the two products, what the floor decides, how a Syber job
+  runs, what is not true yet and the pilot, inside the shared header and footer. `src/products/sybercore.js` and
+  `src/products/syber.js` write `/sybercore/` and `/syber/` the same way, and `src/products/parts.js` holds the parts
+  they share. `src/home/home.css` and `src/products/products.css` style them. No framework and no script of their own.
 - **Shared stylesheet.** `/syberlabs.css` is `fonts/site.css` followed by `src/styles/` (`tokens`, `base`, `type`,
   `chrome`, `components`). The Midnight theme is defined once, in `tokens.css`. Each static page links it and, where it
   needs one, its own small stylesheet.

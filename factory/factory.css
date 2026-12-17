@@ -1,5 +1,5 @@
-/* The factory page: the homepage's Midnight stage (src/styles/), with the Admit step in Cantaloupe.
-   One column of reading, a numbered line for the Build Thread, a grid of guarantees, and an honest list of limits. */
+/* The factory page: the first Syber job, recorded (CLAUDE.md, "The factory page's recording"). One column of reading,
+   the recording, a numbered line for the six steps, and an honest list of limits. */
 body.syber-factory { background:var(--sy-ink); }
 .factory { padding-bottom:40px; }
 .factory h2 { margin:0 0 14px; }
@@ -27,8 +27,8 @@ body.syber-factory { background:var(--sy-ink); }
   .factory section { padding-block:52px; }
 }
 
-/* The six steps as one line (index.html, .factory-map): who acts at each step. Blue is SyberWork, orange the model's
-   proposal, green what a person approves. The words carry the meaning; the colours repeat it. */
+/* The six steps as one line (index.html, .factory-map): who acts at each step. Blue is Syber and its rules, orange a
+   model, green a person. The words carry the meaning; the colours repeat it. */
 .factory-map { margin:28px 0 8px; }
 .factory-map ol { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); margin:0; padding:0; list-style:none; counter-reset:none; }
 .factory-map li { --d:var(--sy-electric-hi); position:relative; display:grid; gap:6px; padding:18px 14px 16px 0; border-top:2px solid var(--d); }

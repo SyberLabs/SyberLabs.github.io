@@ -24,13 +24,9 @@ export const EMAIL = 'syberlabs.support@gmail.com';
 export const CONTACT = `mailto:${EMAIL}`;
 // Book a consultation opens the consultation form (consult/, workers/consult/).
 export const CONSULT = '/consult/';
-const CONSULT_PILOT = '/consult/?topic=pilot';
-// RISE in Claude (CLAUDE.md, "Homepage"): its listing in Claude's connector directory, published by SyberLabs on
-// December 11, 2026, and the app itself.
-export const RISE_IN_CLAUDE = {
-  directory: 'https://claude.ai/directory/2dbae130-b638-4b54-9876-ce2899814324',
-  app: 'https://rise.syberlabs.io/',
-};
+// Book a pilot opens the same form with the pilot topic chosen.
+export const PILOT = '/consult/?topic=pilot';
+const CONSULT_PILOT = PILOT;
 // The one person the site names (CLAUDE.md, "The founder"). `open` and `action` are said on /mateo/ only.
 export const FOUNDER = {
   name: 'Mateo Robles',
@@ -44,69 +40,94 @@ export const FOUNDER = {
 export const PRIVATE_REPOS = ['attest', 'syber', 'bus', 'botforce'];
 export const PRIVATE_NOTE = 'Private repository; authorized access required.';
 
-// The header row: products, Studio, research, the founder and one direct contact action. Products is the homepage's
-// product list (CLAUDE.md, "Homepage"); Studio is the index of the games, Fishtanks and Satisfactions (CLAUDE.md,
-// "Studio"); services and the factory page are in the Menu and the footer.
-
+// The header row: the two products, research and the founder, then the one action, `Book a pilot` (CLAUDE.md,
+// "December 2026 direction: SyberCore and Syber"). Studio is one link in the footer and one Menu item.
 export const nav = [
-  { id: 'products', label: 'Products', href: '/#products' },
-  { id: 'studio', label: 'Studio', href: '/studio/' },
+  { id: 'sybercore', label: 'SyberCore', href: '/sybercore/' },
+  { id: 'syber', label: 'Syber', href: '/syber/' },
   { id: 'research', label: 'Research', href: '/research/' },
   { id: 'founder', label: 'Founder', href: FOUNDER.href },
 ];
 
-// Studio: the work SyberLabs makes to be played and looked at (CLAUDE.md, "Studio"). Each wing keeps its own page and
-// its own look; the homepage's Studio strip and /studio/ both read this list. Every line comes from the wing's own page.
-export const studio = [
-  { slug: 'games', name: 'Games', href: '/games/', image: '/studio/games.webp',
-    note: 'Escaped Specimens: the browser games that got out of SyberLabs. Desktop or phone.' },
-  { slug: 'fishtanks', name: 'Fishtanks', href: '/fishtanks/', image: '/studio/fishtanks.webp',
-    note: 'Interactive tanks, each about one deep concept, and the film The Generative Principle.' },
-  { slug: 'satisfactions', name: 'Satisfactions', href: '/satisfactions/', image: '/studio/satisfactions.webp',
-    note: 'Fifteen small things that can be finished, in three rounds of five. Sound on.' },
-];
-
-export const workWithUs = { label: 'Book a consultation', href: CONSULT };
+export const workWithUs = { label: 'Book a pilot', href: PILOT };
 
 /** @type {Link[]} */
 export const footerLinks = [
   { label: 'Contact', href: CONTACT },
   { label: 'Services', href: '/services/' },
+  { label: 'Studio', href: '/studio/' },
   { label: 'GitHub', href: 'https://github.com/SyberLabs', external: true },
   { label: 'Privacy', href: '/privacy/' },
   { label: 'Staff sign in', href: '/admin/' },
 ];
 
+// The two products (CLAUDE.md, "December 2026 direction"). The homepage's cards, the Menu and llms.txt read this.
+// Every line comes from SyberLabs/Syber at `reflects` (README.md, core/README.md, lib/factory/).
+/** @typedef {{ slug: string, name: string, href: string, tag: string, line: string, data: string[], note?: string }} Product */
+const SYBER_AT = 'SyberLabs/Syber@461c80e';
+/** @type {Product[]} */
+export const products = [
+  {
+    slug: 'sybercore', name: 'SyberCore', href: '/sybercore/', tag: 'Verification kernel · source not yet public',
+    line: 'Computes who must approve an AI-written change from the files it touches, and writes a record any reader can check. No dependencies.',
+    data: ['core.canonical.v1 · 512 vectors', 'core.floor.v1 · 5,100 vectors', 'core.event.v1 · 47 vectors', 'core.models.v1 · 167 vectors'],
+  },
+  {
+    slug: 'syber', name: 'Syber', href: '/syber/', tag: 'Sandboxed builder · private source · pilots',
+    line: 'Hand Syber a coding job. It builds the change in a sandbox with a per-job token, runs your tests on that exact code, asks a model from a different lab to review it and waits for a person to merge.',
+    data: ['sandbox', 'per-job token', 'egress allowlist', 'cross-platform review', 'private-repo bench', 'merged by a person'],
+    note: `Source: github.com/SyberLabs/Syber. ${PRIVATE_NOTE}`,
+  },
+];
+export const REFLECTS = `${SYBER_AT} · read 2026-12-17`;
+
+// The first recorded Syber job (CLAUDE.md, "December 2026 direction"). Every field is read from the merge commit in
+// the test repository (`git show --stat a81e410`); the repository is private, so nothing links into it.
+export const FIRST_JOB = {
+  workOrder: 'WO-20261215-d91c6b4bab',
+  commit: 'a81e4101',
+  title: 'Add divide to calc',
+  files: [['calc.py', '+7'], ['tests/test_calc.py', '+11 -1']],
+  caption: 'One job, December 14, 2026, on a SyberLabs test repository.',
+};
+
+// Three paths and the class core.floor.v1 gives each under Syber's default policy (core/vectors/policies/syber-default.json
+// at SYBER_AT). pyproject.toml and KEY.PEM are cases in the floor's 5,100 test vectors; calc.py is the file the first job
+// changed, computed with core/js/floor.mjs.
+export const FLOOR_EXAMPLES = [
+  ['calc.py', 'auto', 'No protected surface touched.'],
+  ['pyproject.toml', 'direction', 'CI and the supply chain: what runs with the repository’s secrets, or arrives from outside it.'],
+  ['KEY.PEM', 'keys', 'Credentials, money, legal identity, licensing, a production deploy. Matches **/*.pem when case is ignored.'],
+];
+
+// How a Syber job runs: who acts at each step (CLAUDE.md, "December 2026 direction"), from Syber's README.
+export const JOB_STEPS = [
+  ['is-person', 'Request', 'A person', 'A person writes the job in Syber’s control room or from Claude Code.'],
+  ['is-machine', 'Plan check', 'Rules', 'Fixed rules check the job’s plan before any code is written.'],
+  ['is-agent', 'Build', 'A model', 'A model writes the change in a fresh worktree inside a sandbox. Its token works only for this job, up to a cap.'],
+  ['is-machine', 'Test', 'Syber', 'Syber runs the repository’s own tests on the exact commit. The model’s own report that tests pass is not counted.'],
+  ['is-agent', 'Review', 'A model from another lab', 'A model from a different lab reviews the change. Syber computes its class from the paths it touches.'],
+  ['is-person', 'Merge', 'A person', 'A person merges on GitHub. The record keeps the pull request, the merge commit, who reviewed and who merged.'],
+];
+
+// What is not true yet. Each line leaves only when its fact changes (CLAUDE.md, "Wording").
+export const LIMITS = [
+  'Syber has run on SyberLabs repositories only. No team outside SyberLabs uses it yet.',
+  'Syber meters model spend for Anthropic calls only. Other providers are designed and not built.',
+  'Syber’s sandbox needs Linux (bubblewrap).',
+  'SyberCore’s floor ships in JavaScript. Python repositories call it through Node.',
+  'Syber still computes a change’s class with its earlier floor. Moving it onto SyberCore’s floor is in progress.',
+  'Cost per merged change is modeled and has not been measured. The first pilot measures it.',
+  'A registered placebo check (E13) on SyberLabs’ change-risk data has not run, so no risk result is published here.',
+  'SyberCore’s source is in the private Syber repository until it is extracted to a public one.',
+];
+
+// The pages under /projects/ that scripts/prerender.mjs writes from this data. Attest's page stays as the record of
+// Syber's docs check (CLAUDE.md, "December 2026 direction"); SyberWork's page is the deprecation notice.
 /** @type {Project[]} */
 export const projects = [
   {
-    slug: 'syberwork', number: '01', name: 'SyberWork', category: 'Software factory', accent: '#0297de',
-    reflects: 'SyberLabs/SyberWork@208eaf6 · verified 2026-10-05',
-    pageTitle: 'SyberWork: Tests Every AI-Written Code Change',
-    headline: 'Tests every AI-written code change before a person approves it.',
-    intro: 'An open-source Python runtime. Agents propose Git commits. SyberWork tests each commit, records the result and waits for a named reviewer to accept it.',
-    status: { kind: 'wip', label: 'Work in progress' },
-    primary: { label: 'View source', href: 'https://github.com/SyberLabs/SyberWork', external: true },
-    secondary: { label: 'Discuss a pilot', href: CONSULT_PILOT },
-    ghost: { label: 'Build Thread in ten minutes', href: 'https://github.com/SyberLabs/SyberWork/blob/main/docs/BUILD_THREAD.md' },
-    run: { title: 'SyberWork rejected a patch that claimed to pass.',
-      note: 'Build Thread example, 5 October 2026. Python 3.11 and Git, offline, without a model.',
-      command: 'PYTHONPATH=. python examples/build_thread.py',
-      output: '{\n  "context": ["tests/test_report.py:1-7", "src/report.py:1-2"],\n  "model": {\n    "candidate": "c1",\n    "claimed": { "tests": "passed", "confidence": 0.97 },\n    "verdict": "candidate_check_failed:tests",\n    "accept": "denied:candidate_check_failed:tests"\n  },\n  "patch": {\n    "candidate": "c2",\n    "verdict": "all_checks_passed",\n    "accept": "succeeded",\n    "branch": "refs/heads/syberlabs/e643ed26",\n    "commit": "7c606ae8f44f3f999c010799e1d2fdcee1166011"\n  },\n  "working_tree_and_main_untouched": true,\n  "resumed": { "status": "complete", "accepted": "c2", "events": 18, "chain_valid": true },\n  "replay_under_v2": ["candidate_check_missing:lint", "candidate_check_missing:lint"]\n}\nbuild-thread complete',
-      caption: 'SyberWork rejected c1 and accepted c2. Adding a required lint check on replay disqualified both.' },
-    evidence: [
-      ['tested', 'Twenty-three golden conformance traces, a clean-install release gate and CI green on CPython 3.11 to 3.13.'],
-      ['not yet', 'Runs on one machine. No outside project used the SDK at the recorded revision. The three-fixture pilot was too small to compare models and patches.'],
-    ],
-    facts: [
-      ['Stage', 'Open-source runtime and SDK, version 0.1.0, wheel verified'],
-      ['Technology', 'Python 3.11+ with no runtime dependencies, SQLite, pytest; Docker files for the console'],
-      ['License', 'Apache 2.0'],
-      ['Source', { label: 'github.com/SyberLabs/SyberWork', href: 'https://github.com/SyberLabs/SyberWork' }],
-    ],
-  },
-  {
-    slug: 'attest', number: '02', name: 'Attest', category: 'Documentation testing', accent: '#0297de',
+    slug: 'attest', number: '02', name: 'Attest', category: 'Docs check for Syber', accent: '#0297de',
     reflects: 'SyberLabs/attest@274b8e7 · verified 2026-11-05',
     pageTitle: 'Attest: Runs Every Step in Your Docs',
     headline: 'Runs every step in your docs and marks the ones that fail.',
@@ -130,7 +151,7 @@ export const projects = [
     facts: [
       ['Stage', 'Command-line tool, version 0.1.0'],
       ['Technology', 'Python 3.11+, OpenAI structured outputs, Kane CLI and Chrome'],
-      ['Works with', { label: 'SyberWork', href: '/projects/syberwork/' }],
+      ['Works with', { label: 'Syber, as its docs check', href: '/syber/#docs-check' }],
       ['License', 'MIT, declared in pyproject.toml'],
       ['Source', `github.com/SyberLabs/attest. ${PRIVATE_NOTE}`],
     ],
@@ -141,14 +162,10 @@ export const projects = [
 /** @type {{ title: string, items: MenuItem[] }[]} */
 export const siteMap = [
   { title: 'Products', items: [
-    { label: 'SyberWork', note: 'Tests AI-written code before a person approves it', href: '/projects/syberwork/' },
-    { label: 'Attest', note: 'Runs every step in your docs', href: '/projects/attest/' },
-    { label: 'The factory', note: 'How SyberWork handles one code change', href: '/factory/' },
-  ] },
-  { title: 'Studio', items: [
-    { label: 'Games', note: 'Escaped Specimens: browser games', href: '/games/' },
-    { label: 'Fishtanks', note: 'Interactive tanks and a short film', href: '/fishtanks/' },
-    { label: 'Satisfactions', note: 'Fifteen tactile scenes with sound', href: '/satisfactions/' },
+    { label: 'SyberCore', note: 'Computes which changes a person must approve', href: '/sybercore/' },
+    { label: 'Syber', note: 'Builds each job in a sandbox; a person merges', href: '/syber/' },
+    { label: 'The first job', note: 'One Syber job from request to merge, recorded', href: '/factory/' },
+    { label: 'Attest', note: 'Syber’s docs check', href: '/projects/attest/' },
   ] },
   { title: 'Research', items: [
     { label: 'Programs', note: 'The five areas SyberLabs works in', href: '/research/' },
@@ -157,8 +174,8 @@ export const siteMap = [
   { title: 'Company', items: [
     { label: 'Consulting and partnerships', note: 'Builds, pilots and terms', href: '/services/' },
     { label: FOUNDER.name, note: `${FOUNDER.role}. Credits for his projects`, href: FOUNDER.href },
+    { label: 'Studio', note: 'Games, Fishtanks and Satisfactions', href: '/studio/' },
     { label: 'Email', note: EMAIL, href: CONTACT },
     { label: 'Privacy', note: 'Data collection and retention', href: '/privacy/' },
   ] },
 ];
-

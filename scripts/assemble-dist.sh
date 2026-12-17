@@ -26,7 +26,7 @@ done
 # product pages: their HTML shells and stylesheet; scripts/prerender.mjs fills them in
 mkdir -p dist/projects
 cp projects/*.css dist/projects/
-cp -r projects/*/ dist/projects/
+for dir in projects/*/; do cp -R "${dir%/}" dist/projects/; done
 # the game's Node tests are not part of the site
 rm -rf dist/psycho-syber/test dist/psycho-syber/README.md
 # llms.txt / llms-full.txt are generated from projects/site-data.js; fails the build if stale (regenerate with `node scripts/llms.mjs`)

@@ -1,0 +1,93 @@
+/* The parts the homepage and the two product pages share (src/products/parts.js) and the product pages' own frame.
+   Three colours: blue is the model and its checks, green what passed or was merged, orange what was stopped or
+   needs a person. The words carry the meaning; the colours repeat it. */
+
+/* The first job's receipt. */
+.sy-receipt { margin: 0; padding: 22px 24px; border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-panel); background: var(--sy-ink-2); }
+.sy-receipt__head { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 14px; color: var(--sy-mist); font: 500 12px/1.3 var(--sy-mono); letter-spacing: .1em; text-transform: uppercase; }
+.sy-receipt__state { display: inline-flex; align-items: center; gap: 8px; color: var(--sy-success); }
+.sy-receipt__state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.sy-receipt dl { margin: 0; display: grid; }
+.sy-receipt dl div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--sy-rule); }
+.sy-receipt dt { color: var(--sy-dim); font: 500 12px/1.5 var(--sy-mono); text-transform: uppercase; letter-spacing: .06em; }
+.sy-receipt dd { margin: 0; color: var(--sy-vellum); font: 500 13.5px/1.5 var(--sy-mono); overflow-wrap: anywhere; }
+.sy-receipt figcaption { margin-top: 14px; color: var(--sy-mist); font-size: 14px; line-height: 1.55; }
+
+/* A class: a mono word with a dot. */
+.sy-class { --d: var(--sy-success); display: inline-flex; align-items: center; gap: 8px; font: 500 13px/1 var(--sy-mono); color: var(--sy-vellum); }
+.sy-class::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--d); }
+.sy-class.is-tiebreak { --d: var(--sy-electric-hi); }
+.sy-class.is-direction { --d: var(--sy-warning); }
+.sy-class.is-keys { --d: var(--sy-cantaloupe); }
+
+/* Tables: the floor's examples and SyberCore's contracts. */
+.sy-floor { margin: 24px 0 0; }
+.sy-floor table, .sy-table table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.sy-floor th, .sy-table th { padding: 10px 12px 10px 0; text-align: left; color: var(--sy-dim); font: 500 12px/1.3 var(--sy-mono); letter-spacing: .06em; text-transform: uppercase; border-bottom: 1px solid var(--sy-rule-2); }
+.sy-floor td, .sy-table td { padding: 14px 12px 14px 0; vertical-align: top; color: var(--sy-body); line-height: 1.5; border-bottom: 1px solid var(--sy-rule); }
+.sy-floor td:first-child, .sy-table td:first-child { white-space: nowrap; }
+.sy-floor figcaption { margin-top: 12px; color: var(--sy-mist); font-size: 14px; line-height: 1.6; }
+.sy-table { overflow-x: auto; }
+.sy-num { font-family: var(--sy-mono); text-align: right; }
+@media (max-width: 640px) {
+  .sy-floor thead { display: none; }
+  .sy-floor tr { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding: 14px 0; border-bottom: 1px solid var(--sy-rule); }
+  .sy-floor td { padding: 0; border: 0; }
+  .sy-floor td:last-child { grid-column: 1 / -1; }
+}
+
+/* How a Syber job runs: six steps on one line, who acts at each. */
+.sy-job { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 8px 0 0; padding: 0; list-style: none; }
+.sy-job li { --d: var(--sy-electric-hi); position: relative; display: grid; align-content: start; gap: 6px; padding: 18px 14px 16px 0; border-top: 2px solid var(--d); }
+.sy-job li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--sy-ink); border: 2px solid var(--d); }
+.sy-job li.is-agent { --d: var(--sy-cantaloupe); }
+.sy-job li.is-person { --d: var(--sy-success); }
+.sy-job b { color: var(--sy-vellum); font: 600 16px/1.3 var(--sy-sans); }
+.sy-job b span { color: var(--sy-dim); font: 500 12px/1 var(--sy-mono); margin-right: 4px; }
+.sy-job small { color: var(--d); font: 500 12px/1.3 var(--sy-mono); letter-spacing: .04em; text-transform: uppercase; }
+.sy-job li > span { color: var(--sy-mist); font-size: 14px; line-height: 1.45; }
+.sy-job__note { margin: 20px 0 0; max-width: 66ch; color: var(--sy-body); font-size: 15px; line-height: 1.6; }
+@media (max-width: 900px) {
+  .sy-job { grid-template-columns: 1fr; }
+  .sy-job li { border-top: 0; border-left: 2px solid var(--d); padding: 4px 0 18px 20px; }
+  .sy-job li::before { top: 4px; left: -7px; }
+}
+
+/* Not yet: the limits, as a list. */
+.sy-limits { display: grid; gap: 12px; max-width: 72ch; margin: 0; padding: 0; list-style: none; }
+.sy-limits + .sy-limits, .sy-floor + .sy-limits { margin-top: 20px; }
+.sy-limits li { position: relative; padding-left: 20px; color: var(--sy-body); font-size: 15.5px; line-height: 1.6; }
+.sy-limits li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--sy-cantaloupe); }
+
+/* Attest's findings: what the docs said beside what the product shows. */
+.sy-attest { margin: 20px 0 0; }
+.sy-attest figcaption { max-width: 72ch; color: var(--sy-mist); font-size: 15px; line-height: 1.6; }
+.sy-attest__found { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.sy-attest__found li { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); align-items: center; gap: 12px 24px; padding: 14px 16px; border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-panel); }
+.sy-attest__where { color: var(--sy-vellum); font-weight: 600; }
+.sy-attest__diff { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sy-attest del, .sy-attest ins { display: grid; gap: 4px; padding: 8px 12px; border-left: 2px solid; font: 500 14px/1.4 var(--sy-mono); text-decoration: none; }
+.sy-attest del { border-color: var(--sy-cantaloupe); color: var(--sy-body); }
+.sy-attest ins { border-color: var(--sy-success); color: var(--sy-vellum); }
+.sy-attest del span, .sy-attest ins span { font: 500 12px/1.3 var(--sy-sans); color: var(--sy-dim); }
+.sy-attest__marks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0 0; color: var(--sy-mist); font-size: 14px; }
+.sy-mark { --d: var(--sy-mist); display: inline-flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 11px; border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-pill); font: 500 12px/1 var(--sy-mono); }
+.sy-mark::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--d); }
+.sy-mark.is-proven { --d: var(--sy-success); } .sy-mark.is-stale { --d: var(--sy-warning); } .sy-mark.is-broken { --d: var(--sy-cantaloupe); }
+.sy-mark.is-unverifiable { --d: var(--sy-electric-hi); } .sy-mark.is-skipped { --d: var(--sy-dim); }
+@media (max-width: 760px) { .sy-attest__found li, .sy-attest__diff { grid-template-columns: 1fr; } }
+
+/* The product pages: hero, the floor's classes, the security model and the facts. */
+.sy-product { padding-bottom: clamp(64px, 8vw, 112px); }
+.sy-product__hero { padding-top: clamp(40px, 8vh, 96px); }
+.sy-product__hero h1 { margin: 24px 0 0; max-width: 18em; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.06; letter-spacing: -.035em; }
+.sy-product__tag { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 28px 0 0; color: var(--sy-mist); font: 500 12px/1 var(--sy-mono); letter-spacing: .08em; text-transform: uppercase; }
+.sy-product__lede { margin: 22px 0 0; max-width: 62ch; color: var(--sy-body); font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; }
+.sy-classes, .sy-security, .sy-facts { margin: 0 0 8px; display: grid; }
+.sy-classes div, .sy-security div, .sy-facts div { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 8px 28px; padding: 14px 0; border-top: 1px solid var(--sy-rule); }
+.sy-classes dt, .sy-security dt, .sy-facts dt { color: var(--sy-vellum); font-weight: 600; }
+.sy-classes dd, .sy-security dd, .sy-facts dd { margin: 0; color: var(--sy-body); line-height: 1.6; }
+.sy-security code { display: block; margin-top: 4px; color: var(--sy-electric-hi); font: 500 13px/1.4 var(--sy-mono); }
+.sy-facts { margin-top: 28px; }
+.sy-facts dt { color: var(--sy-dim); font: 500 12px/1.6 var(--sy-mono); letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 640px) { .sy-classes div, .sy-security div, .sy-facts div { grid-template-columns: 1fr; } }

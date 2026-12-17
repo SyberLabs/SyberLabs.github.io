@@ -6,7 +6,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
-import { projects, siteMap } from '../projects/site-data.js';
+import { FIRST_JOB, FLOOR_EXAMPLES, JOB_STEPS, LIMITS, REFLECTS, products, projects, siteMap } from '../projects/site-data.js';
 import { programs } from '../projects/programs.js';
 
 /** @typedef {import('../projects/site-data.js').Project} Project */
@@ -32,8 +32,24 @@ async function describe(href) {
   return meta?.[1] === undefined ? null : decode(meta[1]);
 }
 
-// Listed elsewhere: the homepage, the products (their own section) and the factory ("How we build").
-const LISTED = new Set(['/', '/factory/', ...projects.map(p => `/projects/${p.slug}/`)]);
+// Listed elsewhere: the homepage, the products and product pages (their own section) and the factory ("The first job").
+const LISTED = new Set(['/', '/factory/', ...products.map(p => p.href), ...projects.map(p => `/projects/${p.slug}/`)]);
+/** @typedef {import('../projects/site-data.js').Product} Product */
+/** @param {Product} p */
+const productSummary = p => [
+  `- [${p.name}](${ORIGIN}${p.href}): ${p.line}`,
+  `  - Status: ${p.tag}`,
+  `  - ${p.data.join('; ')}`,
+  ...(p.note ? [`  - ${p.note}`] : []),
+].join('\n');
+// The facts the homepage and product pages share, for the full text.
+const shared = [
+  `## The first job\n\n${FIRST_JOB.caption} Work order ${FIRST_JOB.workOrder}, request "${FIRST_JOB.title}", merge commit ${FIRST_JOB.commit}, files ${FIRST_JOB.files.map(f => f.join(' ')).join(', ')}. Merged by a person on GitHub; self-merge is off.`,
+  `## What the floor decides\n\n${FLOOR_EXAMPLES.map(([path, cls, why]) => `- ${path}: ${cls}. ${why}`).join('\n')}`,
+  `## How a Syber job runs\n\n${JOB_STEPS.map(([, name, who, what]) => `- ${name} (${who}): ${what}`).join('\n')}`,
+  `## Not yet\n\n${LIMITS.map(l => `- ${l}`).join('\n')}`,
+  `Reflects ${REFLECTS}.`,
+].join('\n\n');
 /** @param {Project} p */
 const source = p => p.facts.flatMap(([k, v]) => (k === 'Source' && typeof v !== 'string' ? [v.href] : []))[0];
 /** @param {string | Link} v */
@@ -86,14 +102,14 @@ const factory = await describe('/factory/');
 const tail = [
   `## Programs\n\n${programs.map(p => `- [${p.name}](${ORIGIN}/research/#${p.slug}): ${p.line}`).join('\n')}`,
   ...groups,
-  `## How we build\n\n${factory ? `- [The factory](${ORIGIN}/factory/): ${factory}` : ''}`,
+  `## The first job\n\n${factory ? `- [The first Syber job](${ORIGIN}/factory/): ${factory}` : ''}`,
   `## Full text\n\n- [Full text for agents](${ORIGIN}/llms-full.txt): Every project field in one file.`,
 ].join('\n\n');
 
 /** @type {Record<string, string>} */
 const outputs = {
-  'llms.txt': [head, `## Products\n\n${projects.map(projectSummary).join('\n')}`, tail].join('\n\n') + '\n',
-  'llms-full.txt': [head, '# Products', ...projects.map(projectFull), tail].join('\n\n') + '\n',
+  'llms.txt': [head, `## Products\n\n${[...products.map(productSummary), ...projects.map(projectSummary)].join('\n')}`, tail].join('\n\n') + '\n',
+  'llms-full.txt': [head, '# Products', products.map(productSummary).join('\n'), shared, ...projects.map(projectFull), tail].join('\n\n') + '\n',
 };
 const check = process.argv.includes('--check');
 const stale = [];

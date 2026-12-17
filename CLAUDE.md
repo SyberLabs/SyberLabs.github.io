@@ -22,6 +22,50 @@ The theme is defined once, in `src/styles/tokens.css`; pages do not carry their
 own colour blocks. The design kit `kit/v2/` that product apps vendor was
 unpublished on December 7, 2026 (SIMPLIFY.md); `/kit/*` redirects to the homepage and apps keep their copies.
 
+## December 2026 direction: SyberCore and Syber
+
+Since December 17, 2026 the company pages sell two products, **SyberCore** and **Syber**, by MasterMind RFC 0009
+(section 7, Site PR 1 and 2 and the product pages). This section supersedes "Homepage", "Art" (on the homepage), the
+"two products (SyberWork and Attest)" sentence below and the 2026-12-07 rule that Syber is internal and not named.
+
+- **SyberCore** is the verification kernel: `core.canonical.v1` (512 vectors), `core.floor.v1` (5,100), `core.event.v1`
+  (47) and `core.models.v1` (167), from `core/README.md` in SyberLabs/Syber. Its source is `core/` in that private
+  repository, so the site calls it "source not yet public", links nothing under it and carries `PRIVATE_NOTE`. When it
+  is extracted to a public repository, link it and change the tag, the "Not yet" line and this section the same day.
+- **Syber** is the sandboxed builder. Its page (`/syber/`) names the file in `lib/factory/` behind each security control,
+  as text with `PRIVATE_NOTE`. Attest is Syber's docs check (`/syber/#docs-check`, with the Kane CLI Hack Day result);
+  `/projects/attest/` stays as its page.
+- **SyberWork is deprecated.** `/projects/syberwork/` is a `noindex` notice (static HTML with the shared chrome): what
+  replaces each part, and the October 5 recorded run as earlier history. It is out of the homepage, the Menu,
+  `sitemap.xml` and `llms.txt`; `og/syberwork.png` is deleted. `scripts/qa.mjs` fails a company page that names
+  SyberWork, except the notice, `/sybercore/`, `/syber/` and `/mateo/` (his credit stays). Pointing the notice at
+  `/sybercore/#from-syberwork` with a 301, and archiving the repository, wait for the owner (RFC 0009, 2.2).
+- **Pages.** `src/home/page.js` (homepage), `src/products/sybercore.js` and `src/products/syber.js` write their pages at
+  build time through `vite.config.js` (`PAGES`, rollup inputs); `src/products/parts.js` holds what they share (the
+  first job's receipt, the floor's examples, the six steps, the limits, Attest's figure), read from `FIRST_JOB`,
+  `FLOOR_EXAMPLES`, `JOB_STEPS` and `LIMITS` in `projects/site-data.js`, so the pages cannot disagree.
+  `src/home/home.css` and `src/products/products.css` style them.
+- **Homepage**, in order: the hero (H1 "AI agents write the change. Your tests and a person decide if it merges.", what
+  each product does, the status line "December 2026. Tested on SyberLabs repositories. No team outside SyberLabs uses
+  Syber yet." and the receipt of the first job), Two products (`#products`), What the floor decides (`#floor`), How a
+  Syber job runs (`#how`, linking `/factory/`), Not yet (`#limits`) and Run a pilot (`#pilot`, the page's one orange
+  button). No video, canvas, picture or spectrum text: the gyre, the ten project tiles, the art band, the Studio strip,
+  the RISE card and the Programs list left it (their files stay; git history keeps the markup). `qa.mjs` `HOME_NEEDS`
+  and CI require each part.
+- **The first job's receipt** is read from the merge commit `a81e410` in the private test repository: work order
+  `WO-20261215-d91c6b4bab`, the two files and their line counts, merged by a person. Its caption is the claim's
+  ceiling: "One job, December 14, 2026, on a SyberLabs test repository." Do not add a cost, class, reviewer or test
+  count until the job's own record is exported and reviewed.
+- **Claims.** Do not publish the E9 or E10 numbers, and do not call a change "touched by a fix" (the SZZ label) a bug or
+  defect: the placebo check E13 has not run. The "Not yet" list (`LIMITS`) stays; a line leaves only when its fact
+  changes, recorded here.
+- **The action** is `Book a pilot` (`PILOT`, `/consult/?topic=pilot`) in the header and the homepage's pilot part. The
+  services page keeps its own `Book a consultation`.
+- **Navigation.** The header is SyberCore, Syber, Research, Founder. Studio is one link in every shared footer and one
+  item in the Menu's Company group. `/studio/`, `/games/`, `/art/` and the other Studio pages stay published until the
+  owner sets up `studio.syberlabs.io` (RFC 0009 Site PR 6).
+- **No em dash** (U+2014) on the homepage, `/sybercore/`, `/syber/`, the notice or `/factory/`: `qa.mjs` and CI fail on one.
+
 ## How the site is built
 
 - `/syberlabs.css`, the stylesheet every page links, is `fonts/site.css` then `src/styles/` in this order: `tokens`,
@@ -51,10 +95,10 @@ unpublished on December 7, 2026 (SIMPLIFY.md); `/kit/*` redirects to the homepag
   Do not colour a phrase in a title: on this site Electric Blue means a link.
 - Mono is for data (coordinates, hashes, commit references, status labels). Nothing is set below 12px.
 
-The site has two parts ("Studio" below). The company pages sell SyberLabs' two products (SyberWork and Attest)
-and its consulting and design partnerships. Studio holds the work made to be played and watched. Keep `Book a
-consultation`, which opens the consultation form ("The consultation form" below), as the one conversion action (header,
-the homepage, services and the factory page) and
+The site has two parts ("Studio" below). The company pages sell SyberLabs' two products (SyberCore and Syber; "December
+2026 direction") and its consulting and design partnerships. Studio holds the work made to be played and watched. Keep `Book a
+pilot` (the header and the homepage; "December 2026 direction") and, on the services page, `Book a consultation`,
+both of which open the consultation form ("The consultation form" below), as the conversion actions, and
 the single company inbox in `projects/site-data.js` (`EMAIL`). The site speaks
 as SyberLabs and names one person: its founder, Mateo Robles ("The founder"
 below). Do not name any other individual, anyone's employer or a phone number on
@@ -410,6 +454,8 @@ material stays out of it.
 
 ## Homepage
 
+Superseded on December 17, 2026 by "December 2026 direction: SyberCore and Syber"; kept as history.
+
 Since December 5, 2026 the homepage is the company's front page (`src/home/page.js`, `src/home/home.css`), by Seth's direction to de-slop the site ("December 5 cuts"). The same evening Mateo said it looked
 "way too plain", and Seth chose visuals that show the product over the old decoration. It has the shared header and
 footer and, in this order:
@@ -518,8 +564,10 @@ company pages, fails if it autoplays, mutes or loops, and keeps the file under 1
   poster is `factory/media/first-run.jpg`, the recording's title card at 1.5 seconds.
 - The element has `controls`, `playsinline`, `preload="metadata"` and the poster, and a download link for a browser
   without video. Nothing loads past the metadata until the visitor presses play.
-- The recording shows the app under its working name and the reviewer's GitHub handle on screen. The page's own words
-  say "the app" and do not repeat either name ("Programs"; "The founder").
+- The recording shows the reviewer's GitHub handle on screen. The page does not repeat it ("The founder"). Since
+  December 17, 2026 the page names Syber ("December 2026 direction"), is titled "The first Syber job, from request to
+  merge", has the six steps of a Syber job and Syber's limits, and the recording's section is `#first-run`, which the
+  homepage and `/syber/` link.
 - The caption states only what the recording shows: the job, the pull request in under a minute, a person's review,
   CI, and a person's merge with self-merge switched off. Change it if the recording is replaced.
 
@@ -611,6 +659,9 @@ site's default link preview.
   Cloudflare's analytics script is on every public page ("How the site is built").
 
 ## Art
+
+The homepage's art band left with "December 2026 direction"; the Engines' pages stay under `/art/`, and their back
+link goes to the founder's Engines entry (`/mateo/#engines`).
 
 Since December 17, 2026, by Seth's direction ("more artistic and psychedelic"), the homepage shows the founder's art
 with colour and motion, and his seven Engines run on this site.

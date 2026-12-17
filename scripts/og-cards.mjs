@@ -37,14 +37,21 @@ const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // One entry per page. `seed` names the sigil (projects use their slug, so the card carries the same
 // mark as the page); `line` is the single sentence under the headline.
 const pages = [
-  { slug: 'home', path: '/', eyebrow: 'SyberLabs', headline: 'Construct possibility.',
-    line: 'A studio for AI software and generative worlds.', seed: 'syberlabs', accent: ICE },
+  { slug: 'home', path: '/', eyebrow: 'SyberLabs · SyberCore and Syber', headline: 'AI agents write the change. A person decides if it merges.',
+    line: 'SyberCore computes which changes need a person. Syber builds each job in a sandbox and runs your tests on that exact code.', seed: 'syberlabs', accent: ICE },
+  // The two products (projects/site-data.js `products`); their pages are written by src/products/.
+  { slug: 'sybercore', path: '/sybercore/', eyebrow: 'SyberCore · Verification kernel', headline: 'Which AI-written changes need a person',
+    line: 'Four contracts with no dependencies, held to 5,826 shared test vectors.', seed: 'sybercore', accent: ICE,
+    badge: { kind: 'wip', label: 'Source not yet public' }, name: 'SyberCore' },
+  { slug: 'syber', path: '/syber/', eyebrow: 'Syber · Sandboxed builder', headline: 'Hand Syber a coding job. A person merges.',
+    line: 'A sandbox and a per-job token for the builder, your tests on the exact code, a review from another lab.', seed: 'syber', accent: ICE,
+    badge: { kind: 'wip', label: 'Private source · pilots' }, name: 'Syber' },
   // The founder's card carries his photograph in the plate in place of a sigil (`photo`, with its caption in `name`).
   { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Founder', headline: 'Mateo Robles',
     line: 'Projects, credits and résumés for full-time roles in the San Francisco Bay Area.', seed: 'mateo', accent: ICE,
     photo: 'mateo/mateo-robles-640.webp', name: 'Founder of SyberLabs' },
-  { slug: 'factory', path: '/factory/', eyebrow: 'SyberLabs · The factory', headline: 'How SyberWork checks a change',
-    line: 'Follow one Git commit through tests, review and approval.', seed: 'syberwork', accent: ICE },
+  { slug: 'factory', path: '/factory/', eyebrow: 'Syber · The first job', headline: 'The first Syber job, request to merge',
+    line: 'Recorded: Syber builds the change in a sandbox, CI passes and a person merges.', seed: 'syber-first-job', accent: ICE },
   ...projects.map(p => ({
     slug: p.slug, path: `/projects/${p.slug}/`, eyebrow: `Project ${p.number} · ${p.category}`, headline: p.headline,
     // the whole intro when it fits four lines, otherwise its first sentence
