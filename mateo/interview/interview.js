@@ -6,19 +6,19 @@ import { RULES } from './fields.js';
 import { when, icsFile, googleLink } from './event.js';
 
 const API = '/mateo/interview/api/';
-const HIS_PAGE = '<a href="/mateo/#contact">his page</a>';
+const HIS_PAGE = '<a href="/mateo/">his page</a>';
 const WORDS = {
   loading: 'Loading the open times.',
-  unreachable: `The open times could not be loaded. Reload the page to try again, or use the email address on ${HIS_PAGE}.`,
-  none: `No times are open right now. His email address is on ${HIS_PAGE}.`,
+  unreachable: `The open times could not be loaded. Reload the page to try again, or reach Mateo on LinkedIn from ${HIS_PAGE}.`,
+  none: `No times are open right now. Reach Mateo on LinkedIn from ${HIS_PAGE}.`,
   choose: 'Choose a day and a time.',
   invalid: 'Some fields need another look.',
   busy: 'Several requests have come from your network in the last minute. Wait a minute and press Book again.',
-  paused: `Booking is paused for now. His email address is on ${HIS_PAGE}.`,
+  paused: `Booking is paused for now. Reach Mateo on LinkedIn from ${HIS_PAGE}.`,
   taken: 'That time was booked a moment ago. Choose another one.',
   gone: 'That time is no longer open. Choose another one.',
-  failed: `The booking did not go through, and no time is held. Press Book again, or use the email address on ${HIS_PAGE}.`,
-  uncertain: `The connection dropped before the answer arrived, so this page cannot tell whether the time was booked. Reload to see if it is still open, or check with Mateo on ${HIS_PAGE}.`,
+  failed: `The booking did not go through, and no time is held. Press Book again, or reach Mateo on LinkedIn from ${HIS_PAGE}.`,
+  uncertain: `The connection dropped before the answer arrived, so this page cannot tell whether the time was booked. Reload to see if it is still open, or reach Mateo on LinkedIn from ${HIS_PAGE}.`,
   sure: 'This frees the time and tells Mateo.',
   kept: 'The booking was not cancelled, so it still stands. Press the button again, or tell Mateo on LinkedIn.',
 };
@@ -162,7 +162,7 @@ function booked(data) {
   Object.assign(state, { start: data.start, minutes: data.minutes, token: data.cancel });
   const event = {
     start: data.start, minutes: data.minutes, made: Date.now(), uid: `interview-${data.start}@syberlabs.io`,
-    title: 'Interview with Mateo Robles',
+    title: 'Call with Mateo Robles',
     details: 'Booked at https://syberlabs.io/mateo/interview/. Mateo sends the call link on LinkedIn.',
   };
   $('[data-done-when]').textContent = when(data.start, data.minutes);

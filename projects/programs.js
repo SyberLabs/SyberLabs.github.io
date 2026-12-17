@@ -114,6 +114,11 @@ export const renderPrograms = () => `<main id="main">
       <h2 id="other-title">Other public work</h2>
       <ul class="pg-items">${otherWork.map(openItem).join('')}</ul>
     </section>
+    <section id="book" class="pg-other sy-wrap" aria-labelledby="book-title">
+      <h2 id="book-title">Work with Mateo</h2>
+      <p class="pg-lede">Want to build on any of this or collaborate directly? Pick a time on Mateo&rsquo;s calendar.</p>
+      <p><a class="sy-btn sy-btn--solid" href="/mateo/interview/">Book time with Mateo</a></p>
+    </section>
   </main>`;
 
 // The homepage's Programs part: each program's name, linking to its row on /research/, and its line.

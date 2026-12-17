@@ -15,6 +15,7 @@
 .home-hero h1 { margin: 0; max-width: none; }
 .home-hero__line { display: block; margin-top: 10px; font: 400 clamp(28px, 3.2vw, 52px)/1.08 var(--sy-serif); letter-spacing: -.015em; color: var(--sy-vellum); }
 .home-hero__brand { display: block; width: max-content; padding: .04em .02em .1em; font: 600 clamp(64px, 8vw, 132px)/.95 var(--sy-sans); letter-spacing: -.045em; color: var(--sy-vellum); filter: none; }
+.home-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 22px 0 0; }
 .home-hero__foot { position: relative; width: 100%; padding-bottom: clamp(8px, 2vh, 20px); }
 /* The ten projects, at the foot of the first screen: a picture of each, its name and the action that opens it. */
 .home-tiles { list-style: none; margin: 0 0 6px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 12px; }

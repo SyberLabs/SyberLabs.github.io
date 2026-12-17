@@ -11,7 +11,7 @@
 .sy-lockup img, .sy-lockup svg { width: 22px; height: auto; flex: none; }
 .sy-header .sy-lockup { font-size: 17px; font-weight: 500; letter-spacing: 0; }
 
-/* The row: section links on wide screens, and the one action, Book a consultation, at every width. */
+/* The row: section links on wide screens, and the direct calendar booking action at every width. */
 .sy-nav { margin-left: auto; }
 .sy-nav ul { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
 .sy-nav ul a { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--sy-mist); text-decoration: none; font-size: 15px; transition: color var(--sy-t-hover) var(--sy-ease); }
@@ -19,10 +19,10 @@
 .sy-nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: var(--sy-electric); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--sy-t-enter) var(--sy-ease); }
 .sy-nav ul a:hover::after, .sy-nav ul a[aria-current]::after { transform: scaleX(1); }
 .sy-nav ul a .sy-icon { width: 12px; height: 12px; margin-left: 4px; color: var(--sy-dim); }
-/* The header's one action is outlined: the page's own solid button, lower down, is the one orange on the screen. */
-.sy-nav ul a.sy-nav__cta { white-space: nowrap; min-height: 36px; padding: 0 16px; border: 1px solid rgba(241, 246, 249, .42); border-radius: var(--sy-r-pill); background: rgba(2, 7, 10, .4); color: var(--sy-vellum); font-weight: 500; font-size: 14px; }
+/* The header's primary action is solid Cantaloupe Orange so booking with Mateo is one click from any screen. */
+.sy-nav ul a.sy-nav__cta { white-space: nowrap; min-height: 36px; padding: 0 16px; border: 1px solid var(--sy-cantaloupe); border-radius: var(--sy-r-pill); background: var(--sy-cantaloupe); color: var(--sy-midnight); font-weight: 600; font-size: 14px; transition: background-color var(--sy-t-hover) var(--sy-ease), border-color var(--sy-t-hover) var(--sy-ease); }
 .sy-nav ul a.sy-nav__cta::after { display: none; }
-.sy-nav ul a.sy-nav__cta:hover { color: #fff; border-color: var(--sy-electric); background: rgba(2, 151, 222, .16); }
+.sy-nav ul a.sy-nav__cta:hover { color: var(--sy-midnight); border-color: var(--sy-cantaloupe-hi); background: var(--sy-cantaloupe-hi); }
 
 /* ---------- Menu: <details class="sy-menu">, so it opens and closes without JavaScript ---------- */
 .sy-menu { display: block; position: relative; margin-left: 24px; }

@@ -2,7 +2,7 @@
 // The homepage, as HTML. vite.config.js writes it into index.html, so the page is complete without JavaScript;
 // src/home/main.js starts the three visuals. CLAUDE.md ("Homepage") has the rules for each part.
 import { esc, header, footer, icon, projectRow, studioCard } from '../../projects/project-template.js';
-import { CONSULT, CONTACT, EMAIL, RISE_IN_CLAUDE, projects, studio } from '../../projects/site-data.js';
+import { BOOK, RISE_IN_CLAUDE, projects, studio } from '../../projects/site-data.js';
 import { homeArt, homePrograms, homeTry } from '../../projects/programs.js';
 
 const syberwork = projects.find(p => p.slug === 'syberwork');
@@ -107,6 +107,7 @@ const hero = () => `<section class="home-hero" aria-labelledby="home-title">
     </picture>
     <div class="home-hero__copy sy-wrap">
       <h1 id="home-title"><span class="home-hero__brand">SyberLabs</span><span class="home-hero__line">Construct <em class="sy-spectrum">possibility.</em></span></h1>
+      <p class="home-hero__cta"><a class="sy-btn sy-btn--solid" href="${BOOK}">Book time with Mateo${icon('arrow', 18, 'sy-icon--trail')}</a><a class="sy-btn sy-btn--line" href="/mateo/">About Mateo</a></p>
     </div>
     <nav id="try" class="home-hero__foot sy-wrap" aria-label="Projects">
       <ul class="home-tiles">${homeTry()}
@@ -170,9 +171,9 @@ ${riseInClaude()}
 
   <section id="contact" class="home-contact" aria-labelledby="contact-title">
     <div class="home-contact__copy sy-wrap">
-      <h2 id="contact-title" class="sy-h2--close">Build what you imagine.</h2>
-      <p class="home-contact__lede">We&rsquo;ll help you ship it.</p>
-      <p class="home-actions"><a class="sy-btn sy-btn--line" href="${CONSULT}">Book a consultation</a><a class="home-more" href="${CONTACT}">${EMAIL}</a></p>
+      <h2 id="contact-title" class="sy-h2--close">Work directly with Mateo.</h2>
+      <p class="home-contact__lede">Skip the forms and back-and-forth emails. Pick a time on his calendar and talk straight to the founder.</p>
+      <p class="home-actions"><a class="sy-btn sy-btn--solid" href="${BOOK}">Book time with Mateo${icon('arrow', 18, 'sy-icon--trail')}</a><a class="home-more" href="/mateo/">About Mateo Robles</a></p>
     </div>
   </section>
 </main>

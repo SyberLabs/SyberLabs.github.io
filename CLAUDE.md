@@ -146,13 +146,7 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   included: his LinkedIn profile carries his work history. It gives no date on which he can start.
 - The roles he is looking for are the ones in `truth/roles.md`. The page says "Open to full-time roles in the San
   Francisco Bay Area" and nothing about why.
-- His page's action is `Interview Mateo`. Since December 17, 2026, by Seth's direction, both buttons open the booking
-  page at `/mateo/interview/` ("The interview booking"); until then they opened an email, and CI now requires the
-  link. Email is the second way, under the lower button: a link that opens an email to the address he approved for
-  hiring inquiries (`hello.mateorobles@gmail.com`; it is also on his own site), a link that opens a new message to
-  him in Gmail, and `Copy address`, a button `mateo/mateo.js` shows when the browser can copy (`/privacy/`, "Email",
-  says so). If booking ever stops working the page says so and those links still work. That address, his LinkedIn and GitHub profiles and his own site
-  appear on `/mateo/` and on no other page: CI fails if they do. No phone number appears anywhere. `Book a consultation` stays the company's one conversion action on every other page.
+- His page's action is `Book time with Mateo` (`/mateo/interview/`). Since December 17, 2026, by Seth's direction, the entire site pushes directly to Mateo's calendar (`/mateo/interview/`) instead of email links or consultation forms: header (`Book with Mateo`), homepage hero and footer CTA, Menu, footer, products, services, factory, studio, research, and `/mateo/`. `/consult/`, `/book`, and `/call` 301-redirect to `/mateo/interview/`. That address, his LinkedIn and GitHub profiles and his own site appear on `/mateo/` and on no other page: CI fails if they do. No phone number appears anywhere.
 - The page is written in the third person, as SyberLabs, and follows Wording.
 - When he has taken a role, change the line and the Roles part on his page and the link preview's line, and keep his
   name and the credits. No other page says he is looking.
@@ -198,9 +192,7 @@ is a script from another origin, which the site does not load ("How the site is 
   address on the founder's page.
 - `/mateo/interview/cancel/` (`cancel.js`) is where the link in the founder's email goes, with the booking's time and
   token after the `#`. Opening the page cancels nothing; its button does.
-- Both pages are `noindex` and are in neither `sitemap.xml` nor the Menu. They are part of `/mateo/`, the one place
-  the job search is said ("Where the job search is said, and why"), and CI's founder checks already leave that
-  folder out.
+- `/mateo/interview/` is the site's primary booking page (indexed and in `sitemap.xml`, linked from the sticky header, Menu, footer, homepage, products, services, factory, studio, research, and `/mateo/`). `/mateo/interview/cancel/` stays `noindex` and out of `sitemap.xml`. `/consult/`, `/book`, and `/call` 301-redirect to `/mateo/interview/`.
 - The Worker is `workers/interview/` (`syberlabs-interview`, on `/mateo/interview/api/*`); its README has the
   mechanics. A time cannot be booked twice: one Durable Object holds the calendar in SQLite with the time as the key.
   Each booking and each cancellation is emailed to the founder's own address (the one on his page) and to his
