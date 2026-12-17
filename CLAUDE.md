@@ -230,8 +230,9 @@ completely from syberlabs.io". It had been the fourth product, in the overview p
   `server/views/saves.js`, migration 0003) and its tile on the signed-in launchpad (`server/views/admin-home.js`). The
   production probe was cut on December 7, 2026 (SIMPLIFY.md). Retiring the app itself, and deciding
   what happens to backups people saved, is the owner's decision; remove these then.
-- CI fails if a page, card, film or snapshot for FLYSPACE is in `dist/` again, or if a public page names FLYSPACE,
-  OmniOS or omni.syberlabs.io.
+- CI fails if a page, card, film or snapshot for FLYSPACE is in `dist/` again, or if a public page links
+  omni.syberlabs.io. Since December 16, 2026, by Seth's direction, `/research/` names FLYSPACE (formerly OmniOS) and
+  OmniOS Agent and links their public repositories ("Programs"); no other public page names them, and CI checks that.
 
 ## December 5 cuts
 
@@ -493,8 +494,15 @@ page replaced the redirect from `/research/` to Driftbench, and the header's Res
   2026). Internal work is not named anywhere on the public site, by the owner's direction of December 7 ("cut the
   names out of the repos some are internal like mastermind and process compiler"): the first version of the page
   listed internal names under each program, and they came off the same day. CI fails if a public page names one of
-  the internal projects in its list. Do not name FLYSPACE or OmniOS here ("FLYSPACE sunset"). Each item's line is a
+  the internal projects in its list. Each item's line is a
   fact from that item's own page, repository README or the site's data.
+- Since December 16, 2026, by Seth's direction ("put all these back onto syberlabs.io"; the founder's résumés name
+  these projects, and a reader must be able to open each one from the site), the symbiosis program also lists Relay,
+  FLYSPACE (formerly OmniOS) and OmniOS Agent, and an "Other public work" list under the five programs (`otherWork` in
+  `projects/programs.js`, `#other`) carries SkyPredict V2. Each links its public repository, read without credentials
+  on that day. The lines say what each project is and nothing about who built it: credits for the founder stay on
+  `/mateo/` and come from his career files ("The founder"). The FLYSPACE product page, film and preview link stay cut
+  ("FLYSPACE sunset"). CI requires the five labels on `/research/`.
 - Each program's picture is a still of SyberLabs' own work in that program, in `research/img/`: the Line (from the
   homepage before December 7), SyberWork's recorded run with Attest's findings, Turritopsis, Elan (from its full-screen
   page before December 5) and RISE. They are images, not canvases, and each has alt text that says what it shows. No

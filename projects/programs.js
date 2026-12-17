@@ -52,8 +52,17 @@ export const programs = [
     alt: 'RISE: a line of a poem shown over moving violet light.',
     items: [
       { label: 'RISE', href: 'https://rise.syberlabs.io/', note: 'Shows text at a pace you set, with sound and moving visuals.' },
+      { label: 'Relay', href: 'https://github.com/SyberLabs/relay', note: 'Keeps job application facts, reviewed drafts and history in one place and carries them between AI tools. Early release.' },
+      { label: 'FLYSPACE (formerly OmniOS)', href: 'https://github.com/SyberLabs/Flyspace', note: 'A canvas over live data: blocks pull real numbers and are wired together.' },
+      { label: 'OmniOS Agent', href: 'https://github.com/SyberLabs/omni-agent', note: 'A local HTTP surface where an agent finds named actions and controls disposable Chrome tabs, with no API key.' },
     ],
   },
+];
+
+// Public repositories outside the five programs (CLAUDE.md, "Programs"). Same rule: a signed-out visitor can open each.
+/** @type {ProgramItem[]} */
+export const otherWork = [
+  { label: 'SkyPredict V2', href: 'https://github.com/SyberLabs/skypredict-v2', note: 'Predicts U.S. domestic flight delays before departure from 6.96M BTS 2024 flight records, with checks that no feature uses data from after departure.' },
 ];
 
 const EXTERNAL = /^https?:/;
@@ -79,6 +88,10 @@ export const renderPrograms = () => `<main id="main">
       <p class="pg-lede">The five areas SyberLabs works in, and what you can open in each today.</p>
     </section>
     <section class="pg-programs sy-wrap" aria-label="Programs">${programs.map(programRow).join('')}
+    </section>
+    <section id="other" class="pg-other sy-wrap" aria-labelledby="other-title">
+      <h2 id="other-title">Other public work</h2>
+      <ul class="pg-items">${otherWork.map(openItem).join('')}</ul>
     </section>
   </main>`;
 
