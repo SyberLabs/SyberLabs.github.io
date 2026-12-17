@@ -52,7 +52,7 @@ export const programs = [
     alt: 'RISE: a line of a poem shown over moving violet light.',
     items: [
       { label: 'RISE', href: 'https://rise.syberlabs.io/', note: 'Shows text at a pace you set, with sound and moving visuals.' },
-      { label: 'Relay', href: 'https://github.com/SyberLabs/relay', note: 'Helps job seekers manage applications across their AI tools. Early release.' },
+      { label: 'Relay', href: 'https://github.com/SyberLabs/relay', note: 'Keeps job application facts, reviewed drafts and history in one place and carries them between AI tools. Early release.' },
       { label: 'FLYSPACE (formerly OmniOS)', href: 'https://github.com/SyberLabs/Flyspace', note: 'A canvas over live data: blocks pull real numbers and are wired together.' },
       { label: 'OmniOS Agent', href: 'https://github.com/SyberLabs/omni-agent', note: 'A local HTTP surface where an agent finds named actions and controls disposable Chrome tabs, with no API key.' },
     ],
