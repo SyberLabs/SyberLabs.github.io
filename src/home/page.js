@@ -109,9 +109,10 @@ const products = () => `  <section id="products" class="part sy-wrap" aria-label
 
 // Live projects a visitor can open now (CLAUDE.md, "Homepage"), from tryProjects in projects/programs.js so the
 // wording matches /research/. Each links its demo or preview and, where public, its repository.
-const WORK = ['Relay', 'OmniOS (FLYSPACE)', 'Dynamic Circulator', 'SkyPredict V2'];
-const workCard = (/** @type {typeof tryProjects[number]} */ p) => `
-      <li class="work-card" data-spotlight>
+// PorchLight is first and takes the full row: its demo is the one a visitor can finish in under a minute.
+const WORK = ['PorchLight', 'Relay', 'OmniOS (FLYSPACE)', 'Dynamic Circulator', 'SkyPredict V2'];
+const workCard = (/** @type {typeof tryProjects[number]} */ p, /** @type {number} */ i) => `
+      <li class="work-card${i === 0 ? ' work-card--wide' : ''}" data-spotlight>
         <a class="work-card__shot" href="${p.href}"><img src="/hero/projects/${p.image}.webp" width="640" height="360" alt="${esc(p.alt)}" loading="lazy"></a>
         <div class="work-card__body">
           <h3>${esc(p.label)}</h3>

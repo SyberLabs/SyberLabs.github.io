@@ -109,15 +109,20 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
 - Since December 4, 2026 the page is laid out for a hiring manager who skims, by the owner's direction to revamp it
   ("not useful or informative or interesting" lines out). It opens as a staff profile: his photograph, his name,
   "Founder of SyberLabs", one sentence on what he does (`.founder-lede`), the line that says he is open to roles and
-  the ways to reach him. Then three facts at a glance (`.founder-proof`), each linking to the part that shows it,
-  then four facts (education, coursework, tools, his role at SyberLabs). The hackathon placing stays out of the first
+  the ways to reach him. Then three facts at a glance (`.founder-proof`): since December 17, 2026 the first opens the
+  PorchLight demo ("The PorchLight demo") and says what PorchLight does, without the placing; the other two link the
+  part of the page that shows them. Then two facts (education, with the month he graduated, and tools; the owner cut
+  the coursework and SyberLabs-role facts on December 5, 2026). The count of agent-written commits, a card in that row
+  until December 17, is the second sentence under the Projects heading. The hackathon placing stays out of the first
   screen, by the owner's direction ("not as a huge card right next to my name"): it is one line in PorchLight's entry. The page's `<meta name="description">`,
   its link preview and the `description` in its structured data say the same in short: change them together.
 - The Work part ("Projects") has seven entries, strongest proof first: PorchLight, RISE Composer, SyberWork, Attest,
   GitHits, Engines and, since December 16, 2026 by the owner's direction, Relay (his credit is the wording of C-090 and
   C-092; the engineer who leads it is not named). The line under them links the homepage and `/research/`. Each is a tag, the name, what it is, its links, then his part as two bullets (since December 5,
   2026; three or four before) and,
-  where there is one, a "Checked by" line. RISE's entry links the app itself (its product page was cut on December 5,
+  where there is one, a "Checked by" line. PorchLight's entry says what it does in the full wording of C-032 and
+  C-033, links its demo on this site first and carries a still of the demo (`mateo/work/porchlight-demo.webp`), which
+  opens it. RISE's entry links the app itself (its product page was cut on December 5,
   2026) and carries a still (`mateo/work/rise-composer.webp`), and Engines four
   of its plates (`mateo/work/`, cropped from the plates in sykosyber/engines). Lines that state nothing a reader can
   use ("No placing is recorded", the on-screen-marker example) were taken off on that day; the GitHits entry keeps
@@ -134,7 +139,7 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   SyberLabs/mateo-career on October 27, 2026; replace all three together when they are rebuilt there. They say
   "Co-founder", as the career files do.
 - The page prints: saved as a PDF from the browser it is black on white, without the header, footer and buttons, and
-  with each link's address beside it. It is three pages on Letter (the RISE still is left off paper); check the count after a change to the page.
+  with each link's address beside it. It is three pages on Letter (the PorchLight and RISE stills are left off paper); check the count after a change to the page.
 - Every sentence about him comes from the private repository SyberLabs/mateo-career (`truth/claims.md`: rows marked
   `keep`, and the plain-English text of rows marked `rewrite`; `truth/projects.md`; `truth/roles.md`) or from his own
   published site, https://syberlabs.space/mateo-site/, which is built from the same files. Do not add a claim about
@@ -222,6 +227,46 @@ is a script from another origin, which the site does not load ("How the site is 
 - The founder's page links the booking page only once the steps in the Worker's README ("Before the button is
   switched over") are done: until the two addresses are verified in Cloudflare no booking can be emailed, so every
   booking is undone, and the hours are his to confirm. "The founder" says what the page's buttons open.
+
+## The PorchLight demo
+
+Since December 17, 2026 PorchLight, the founder's hackathon project, has a demo at `/mateo/porchlight/`, by the owner's
+direction to improve the founder's chances with a hiring manager for a software engineering role: a reader should see
+his lead project work in under a minute, and until then the site gave it one paragraph and a link to its code. It is
+under `/mateo/` and not `/research/` for two reasons: it links the project's repository, which is on his own GitHub
+account, and his profiles may appear on his pages only ("The founder"); and its last section credits him, in his
+approved wording (C-030, C-031), which no page under `/research/` does ("Project pages").
+
+- The page (`mateo/porchlight/index.html`, `porchlight.css`, `porchlight.js`) has the shared header and footer, is in
+  `sitemap.xml`, uses `/research/driftbench/report.css` as the project pages do and the site's default link preview.
+  It replays seven recorded reports: five that PorchLight routed, one it stopped as a possible emergency and one it
+  left for a person. On a routed report the visitor can change the recorded card (a made-up reporting link, a source
+  the search never returned) and watch the source check refuse it.
+- `vendor/recorded.js` and `test/porchlight/fixtures.json` are generated by `test/porchlight/make-fixtures.py`, which
+  imports PorchLight's own Python from a checkout of sykosyber/porchlight (MIT License; `LICENSE.txt` ships with the
+  page) and writes out its committed demo cache and what its rules return. Never edit either by hand. To regenerate,
+  copy the checkout to a scratch directory (the pipeline cases write `data/pins.json`), install pydantic,
+  python-dotenv and httpx, and run `python make-fixtures.py <scratch copy> <this repository> <commit>`. No API key is
+  needed or read.
+- `rules.js` is a JavaScript copy of four of PorchLight's rules (the emergency keywords, the removal of personal
+  details, the source check and the rule-based fallback card), and `replay.js` applies them in the order of
+  PorchLight's pipeline. CI runs `node --test 'test/porchlight/*.test.mjs'`: the copy must agree with the Python on
+  every fixture case, and four reports must match the app's own run of them. The page states the number of cases
+  (280), and a test fails if the page and the fixtures differ. Never change a rule to behave better than the project
+  does: when the Python changes, regenerate the fixtures and make the copy pass.
+- The page has no box for a new report, and CI fails if one appears. A new report needs PorchLight's live search and
+  model, which the page does not call. Judged by the keyword rules alone some reports would get a wrong answer, and a
+  wrong answer about an emergency must not be on the founder's page. Adding a box is the owner's decision.
+- Three recorded drafts (pothole, graffiti, branch) were written under an earlier version of the model's instructions
+  and carry a mistake: a "[date of report]" placeholder, or a date the report never gave. The page shows them as
+  recorded and says so under each. Do not tidy them.
+- The words on a pin's card are PorchLight's own (its routing card and its interface's labels). The classifier model
+  behind the second emergency check is not named on the page.
+- The demo stores nothing and sends nothing: no cookie, no local storage, no request. The page says so by naming the
+  actor ("The demo sends nothing you do here to a server"), and CI fails if that sentence leaves it. If the demo ever
+  keeps or sends anything, `/privacy/` changes with it.
+- The two pictures of it (`mateo/work/porchlight-demo.webp` on the founder's page, `hero/projects/porchlight.webp` on
+  the homepage) are one screenshot of the demo's first report. Retake both when the demo's look changes.
 
 ## December 4 cuts
 
@@ -473,7 +518,10 @@ The sections, in order:
 - Live projects (`#work`), by the owner's direction of December 17, 2026 (the founder's résumés name these projects and an
   interviewer must find them from the homepage): Relay, OmniOS (FLYSPACE), Dynamic Circulator and SkyPredict V2, read
   from `tryProjects` in `projects/programs.js`, each opening its demo, preview or results with its public source. The
-  header's `Projects` item links here (it replaced `Floor`). CI requires `#work` and the four links. The cards say what
+  header's `Projects` item links here (it replaced `Floor`). Since later that day PorchLight is first, as a card that
+  takes the full row (`.work-card--wide`) and opens its demo ("The PorchLight demo"): it is the lead project on the
+  founder's résumés and the one demo a visitor can finish in under a minute. Its card links the demo and not the
+  repository, because the founder's GitHub account stays on his pages. CI requires `#work` and the five links. The cards say what
   each project is, not who built it; credits stay on `/mateo/` ("The founder").
 - Floor (`#floor`): the live `core.floor.v1` playground: presets, any path, a large verdict and the three-class scale.
 - Size (`#size`): the size-v1 chart (97,693 changes) with spectrum bars and the selected band as a large number.

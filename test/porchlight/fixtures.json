@@ -1,0 +1,3794 @@
+{
+ "source": "sykosyber/porchlight at bef9745: app/guardrails.py, app/llm.py, app/research.py and app/pipeline.py, run with no API key (the repository's keyless demo mode)",
+ "prompt_version": "c34c9e85",
+ "emergency_message": "Call 911 now. This report describes a possible emergency, so the agent did not route it. After you are safe, drop a follow up pin for any non urgent damage.",
+ "emergency": [
+  [
+   "there is a gas leak on the corner",
+   true
+  ],
+  [
+   "streetlight is out",
+   false
+  ],
+  [
+   "Strong gas leak smell near the corner store",
+   true
+  ],
+  [
+   "I smell gas really strongly outside the corner store, the whole block reeks",
+   true
+  ],
+  [
+   "it smells of gas by the bus stop",
+   true
+  ],
+  [
+   "smelling gas near the school",
+   true
+  ],
+  [
+   "There is a fire in the trash can",
+   true
+  ],
+  [
+   "FIRE at 16th and Mission!",
+   true
+  ],
+  [
+   "fireworks debris all over the street",
+   false
+  ],
+  [
+   "campfire smell from the park",
+   false
+  ],
+  [
+   "someone fired a nail gun at the site",
+   true
+  ],
+  [
+   "smoke coming from the building next door",
+   true
+  ],
+  [
+   "the smoke shop sign is broken",
+   true
+  ],
+  [
+   "smoker's litter everywhere",
+   false
+  ],
+  [
+   "loud explosion heard near the substation",
+   true
+  ],
+  [
+   "a cyclist is injured on Valencia",
+   true
+  ],
+  [
+   "risk of injury from the broken glass",
+   true
+  ],
+  [
+   "multiple injuries reported",
+   true
+  ],
+  [
+   "this could injure someone",
+   false
+  ],
+  [
+   "man bleeding on the sidewalk",
+   true
+  ],
+  [
+   "person unconscious at the bus stop",
+   true
+  ],
+  [
+   "he is not breathing",
+   true
+  ],
+  [
+   "assault happening outside the bar",
+   true
+  ],
+  [
+   "someone has a gun",
+   true
+  ],
+  [
+   "gunshot sounds last night",
+   false
+  ],
+  [
+   "there was a shooting on 24th",
+   true
+  ],
+  [
+   "active shooter",
+   true
+  ],
+  [
+   "a man got stabbed",
+   true
+  ],
+  [
+   "break in in progress at the corner store",
+   true
+  ],
+  [
+   "breakin in progress",
+   true
+  ],
+  [
+   "crime in progress",
+   true
+  ],
+  [
+   "active threat near the school",
+   true
+  ],
+  [
+   "downed power line across the road",
+   true
+  ],
+  [
+   "downed line on Folsom",
+   true
+  ],
+  [
+   "live wire hanging from the pole",
+   true
+  ],
+  [
+   "someone is trapped in the elevator",
+   true
+  ],
+  [
+   "a child is drowning in the pool",
+   true
+  ],
+  [
+   "medical emergency at the plaza",
+   true
+  ],
+  [
+   "Deep pothole in the right lane, bikes are swerving around it.",
+   false
+  ],
+  [
+   "Loud generator running overnight behind the building, unclear who owns it.",
+   false
+  ],
+  [
+   "exposed wire, very unsafe",
+   false
+  ],
+  [
+   "car crash with people hurt",
+   false
+  ],
+  [
+   "a man collapsed and is not moving",
+   false
+  ],
+  [
+   "",
+   false
+  ],
+  [
+   "Fire hydrant leaking on Bryant",
+   true
+  ],
+  [
+   "éfire test",
+   false
+  ],
+  [
+   "fireé test",
+   false
+  ],
+  [
+   "the FIRE—it is spreading",
+   true
+  ],
+  [
+   "apartment fire next door",
+   true
+  ],
+  [
+   "Streetlight out at Valencia and 18th, very dark at night.",
+   false
+  ],
+  [
+   "Huge pothole on 24th St near Folsom, cars swerving.",
+   false
+  ],
+  [
+   "Fresh graffiti tags all over the mural on Balmy Alley.",
+   false
+  ],
+  [
+   "Big tree branch cracked and hanging over the sidewalk at 19th and Dolores.",
+   false
+  ]
+ ],
+ "scrub": [
+  [
+   "call bob@example.com please",
+   "call [email removed] please"
+  ],
+  [
+   "ring 415-555-0199 anytime",
+   "ring [phone removed] anytime"
+  ],
+  [
+   "(415) 555-0123 is my cell",
+   "[phone removed] is my cell"
+  ],
+  [
+   "+1 415 555 0100",
+   "[phone removed]"
+  ],
+  [
+   "1-415-555-0100",
+   "[phone removed]"
+  ],
+  [
+   "415.555.0100",
+   "[phone removed]"
+  ],
+  [
+   "4155550100",
+   "[phone removed]"
+  ],
+  [
+   "12345678901234",
+   "12345678901234"
+  ],
+  [
+   "my SSN is 123-45-6789",
+   "my SSN is [id removed]"
+  ],
+  [
+   "apt 4B, 3rd floor",
+   "[unit removed], 3rd floor"
+  ],
+  [
+   "Apartment #12",
+   "[unit removed]"
+  ],
+  [
+   "unit 7",
+   "[unit removed]"
+  ],
+  [
+   "Suite 200",
+   "[unit removed]"
+  ],
+  [
+   "ste. 5",
+   "[unit removed]"
+  ],
+  [
+   "STE. 400 upstairs",
+   "[unit removed] upstairs"
+  ],
+  [
+   "unit#5",
+   "[unit removed]"
+  ],
+  [
+   "Unit # 5",
+   "[unit removed]"
+  ],
+  [
+   "apt.3",
+   "[unit removed]"
+  ],
+  [
+   "united front",
+   "[unit removed] front"
+  ],
+  [
+   "aptly named",
+   "[unit removed] named"
+  ],
+  [
+   "suite-life",
+   "[unit removed]"
+  ],
+  [
+   "broken step on the stairs",
+   "broken [unit removed] on the stairs"
+  ],
+  [
+   "my apartment building's light is out",
+   "my [unit removed]'s light is out"
+  ],
+  [
+   "  lots   of\n\nspace\there  ",
+   "lots of space here"
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ],
+  [
+   "émail: josé@exämple.com ok",
+   "émail: [email removed] ok"
+  ],
+  [
+   "contact: a.b+c@d-e.co.uk.",
+   "contact: [email removed]"
+  ],
+  [
+   "two phones 415-555-0101 and (628) 555-0102",
+   "two phones [phone removed] and [phone removed]"
+  ],
+  [
+   "ID 123-45-6789 and 987-65-4321",
+   "ID [id removed] and [id removed]"
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "no personal data here",
+   "no personal data here"
+  ],
+  [
+   "tab\tand nbsp em space",
+   "tab and nbsp em space"
+  ],
+  [
+   "ends with spaces   ",
+   "ends with spaces"
+  ],
+  [
+   "١٢٣-٤٥-٦٧٨٩ arabic digits",
+   "[id removed] arabic digits"
+  ],
+  [
+   "Streetlight out at Valencia and 18th, very dark at night. reach me at 415-555-0199",
+   "Streetlight out at Valencia and 18th, very dark at night. reach me at [phone removed]"
+  ],
+  [
+   "Streetlight out at Valencia and 18th, very dark at night. reach me at [phone removed]",
+   "Streetlight out at Valencia and 18th, very dark at night. reach me at [phone removed]"
+  ],
+  [
+   "apartment fire next door",
+   "[unit removed] next door"
+  ],
+  [
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bob@example.com",
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa [ema"
+  ],
+  [
+   "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+   "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+  ]
+ ],
+ "category": [
+  [
+   "streetlight out, very dark",
+   "streetlight",
+   "medium"
+  ],
+  [
+   "Street light flickering",
+   "streetlight",
+   "medium"
+  ],
+  [
+   "lamp post knocked over",
+   "streetlight",
+   "medium"
+  ],
+  [
+   "the light is out on my block",
+   "streetlight",
+   "medium"
+  ],
+  [
+   "light out",
+   "streetlight",
+   "medium"
+  ],
+  [
+   "it is dark at night here",
+   "streetlight",
+   "medium"
+  ],
+  [
+   "pothole on Folsom",
+   "road_pothole",
+   "medium"
+  ],
+  [
+   "the road is cracked",
+   "road_pothole",
+   "medium"
+  ],
+  [
+   "road crack near the school",
+   "road_pothole",
+   "medium"
+  ],
+  [
+   "pavement is buckling",
+   "road_pothole",
+   "medium"
+  ],
+  [
+   "sinkhole forming",
+   "road_pothole",
+   "medium"
+  ],
+  [
+   "sidewalk slab lifted by tree roots",
+   "sidewalk_accessibility",
+   "medium"
+  ],
+  [
+   "missing curb ramp",
+   "sidewalk_accessibility",
+   "medium"
+  ],
+  [
+   "hard to pass with a wheelchair",
+   "sidewalk_accessibility",
+   "medium"
+  ],
+  [
+   "not accessible",
+   "sidewalk_accessibility",
+   "medium"
+  ],
+  [
+   "tripping hazard",
+   "sidewalk_accessibility",
+   "high"
+  ],
+  [
+   "graffiti on the wall",
+   "graffiti",
+   "medium"
+  ],
+  [
+   "someone tagged the door",
+   "graffiti",
+   "medium"
+  ],
+  [
+   "tagging on the bus",
+   "graffiti",
+   "medium"
+  ],
+  [
+   "new tag on the mailbox",
+   "graffiti",
+   "medium"
+  ],
+  [
+   "tags everywhere",
+   "other",
+   "medium"
+  ],
+  [
+   "hashtag painted",
+   "graffiti",
+   "medium"
+  ],
+  [
+   "spray paint on the fence",
+   "graffiti",
+   "medium"
+  ],
+  [
+   "illegal dumping",
+   "illegal_dumping",
+   "medium"
+  ],
+  [
+   "mattress on the corner",
+   "illegal_dumping",
+   "medium"
+  ],
+  [
+   "a couch on the curb",
+   "illegal_dumping",
+   "medium"
+  ],
+  [
+   "trash pile",
+   "illegal_dumping",
+   "medium"
+  ],
+  [
+   "construction debris",
+   "illegal_dumping",
+   "medium"
+  ],
+  [
+   "abandoned sofa",
+   "illegal_dumping",
+   "medium"
+  ],
+  [
+   "abandoned furniture",
+   "illegal_dumping",
+   "medium"
+  ],
+  [
+   "tree fell",
+   "tree",
+   "medium"
+  ],
+  [
+   "branch hanging",
+   "tree",
+   "medium"
+  ],
+  [
+   "large limb down",
+   "tree",
+   "medium"
+  ],
+  [
+   "canopy blocking the sign",
+   "tree",
+   "medium"
+  ],
+  [
+   "roots breaking the path",
+   "tree",
+   "medium"
+  ],
+  [
+   "bus stop sign missing",
+   "transit_stop",
+   "medium"
+  ],
+  [
+   "bus shelter broken",
+   "transit_stop",
+   "medium"
+  ],
+  [
+   "muni stop",
+   "transit_stop",
+   "medium"
+  ],
+  [
+   "transit pole bent",
+   "transit_stop",
+   "medium"
+  ],
+  [
+   "bart entrance",
+   "transit_stop",
+   "medium"
+  ],
+  [
+   "shelter glass shattered",
+   "transit_stop",
+   "medium"
+  ],
+  [
+   "water pooling",
+   "water_sewer",
+   "medium"
+  ],
+  [
+   "sewer smell",
+   "water_sewer",
+   "medium"
+  ],
+  [
+   "hydrant open",
+   "water_sewer",
+   "medium"
+  ],
+  [
+   "leak from the main",
+   "water_sewer",
+   "medium"
+  ],
+  [
+   "flooding at the corner",
+   "water_sewer",
+   "high"
+  ],
+  [
+   "blocked drain",
+   "water_sewer",
+   "medium"
+  ],
+  [
+   "catch basin clogged",
+   "water_sewer",
+   "medium"
+  ],
+  [
+   "noise at night",
+   "noise",
+   "medium"
+  ],
+  [
+   "loud music",
+   "noise",
+   "medium"
+  ],
+  [
+   "music all night",
+   "noise",
+   "medium"
+  ],
+  [
+   "car alarm",
+   "noise",
+   "medium"
+  ],
+  [
+   "parking meter broken",
+   "parking",
+   "medium"
+  ],
+  [
+   "blocked driveway",
+   "parking",
+   "medium"
+  ],
+  [
+   "double parked truck",
+   "parking",
+   "medium"
+  ],
+  [
+   "doublepark",
+   "parking",
+   "medium"
+  ],
+  [
+   "abandoned car",
+   "parking",
+   "medium"
+  ],
+  [
+   "abandoned vehicle",
+   "parking",
+   "medium"
+  ],
+  [
+   "something else entirely",
+   "other",
+   "medium"
+  ],
+  [
+   "Stop sign down on Mission Street",
+   "tree",
+   "medium"
+  ],
+  [
+   "exposed wire, very unsafe",
+   "other",
+   "high"
+  ],
+  [
+   "minor scratch",
+   "other",
+   "low"
+  ],
+  [
+   "small crack",
+   "other",
+   "low"
+  ],
+  [
+   "cosmetic damage",
+   "other",
+   "low"
+  ],
+  [
+   "faded paint",
+   "other",
+   "low"
+  ],
+  [
+   "slight lean",
+   "other",
+   "low"
+  ],
+  [
+   "dangerous hole",
+   "other",
+   "high"
+  ],
+  [
+   "hazard on the path",
+   "other",
+   "high"
+  ],
+  [
+   "live wire",
+   "other",
+   "high"
+  ],
+  [
+   "very deep hole",
+   "other",
+   "high"
+  ],
+  [
+   "blocking the whole sidewalk",
+   "sidewalk_accessibility",
+   "high"
+  ],
+  [
+   "blocking the sidewalk",
+   "sidewalk_accessibility",
+   "high"
+  ],
+  [
+   "",
+   "other",
+   "medium"
+  ],
+  [
+   "Streetlight out at Valencia and 18th, very dark at night.",
+   "streetlight",
+   "medium"
+  ],
+  [
+   "Huge pothole on 24th St near Folsom, cars swerving.",
+   "road_pothole",
+   "medium"
+  ],
+  [
+   "Fresh graffiti tags all over the mural on Balmy Alley.",
+   "graffiti",
+   "medium"
+  ],
+  [
+   "Big tree branch cracked and hanging over the sidewalk at 19th and Dolores.",
+   "sidewalk_accessibility",
+   "medium"
+  ],
+  [
+   "Loud generator running overnight behind the building, unclear who owns it.",
+   "noise",
+   "medium"
+  ],
+  [
+   "White van with two flat tires has not moved from this corner in over a week.",
+   "other",
+   "medium"
+  ]
+ ],
+ "site": [
+  [
+   "https://www.sf.gov/report-problem-streetlight",
+   "www.sf.gov"
+  ],
+  [
+   "https://www.sfmta.com/services/enforcement-requests",
+   "www.sfmta.com"
+  ],
+  [
+   "http://sf.gov",
+   "sf.gov"
+  ],
+  [
+   "https://example.io/form",
+   "example.io"
+  ],
+  [
+   "https://sf-report-center.example.net/streetlights",
+   "sf-report-center.example.net"
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "not a url",
+   ""
+  ],
+  [
+   "https://city.org/x",
+   "city.org"
+  ],
+  [
+   "https://city.us/x",
+   "city.us"
+  ],
+  [
+   "ftp://files.gov/x",
+   "files.gov"
+  ],
+  [
+   "https://WWW.SF.GOV/Path",
+   "www.sf.gov"
+  ],
+  [
+   "https://sf.gov.evil.io/x",
+   "sf.gov.evil.io"
+  ],
+  [
+   "https://evil.io/sf.gov",
+   "evil.io"
+  ],
+  [
+   "//sf.gov/x",
+   "sf.gov"
+  ],
+  [
+   "https://user@sf.gov:8443/x",
+   "sf.gov"
+  ],
+  [
+   "https://[::1]:8443/x",
+   "::1"
+  ],
+  [
+   "https://[bad/x",
+   ""
+  ],
+  [
+   "https://a@b@city.gov/x",
+   "city.gov"
+  ],
+  [
+   "HTTPS://City.GOV",
+   "city.gov"
+  ],
+  [
+   "https://city.gov?x=1",
+   "city.gov"
+  ],
+  [
+   "https://city.gov#top",
+   "city.gov"
+  ],
+  [
+   "mailto:someone@city.gov",
+   ""
+  ],
+  [
+   "https://[notip]/x",
+   ""
+  ],
+  [
+   "https://[2001:db8::1]/x",
+   "2001:db8::1"
+  ],
+  [
+   " https://city.gov/x",
+   "city.gov"
+  ],
+  [
+   "https://city.gov:443",
+   "city.gov"
+  ],
+  [
+   "https://sf.gov./x",
+   "sf.gov."
+  ]
+ ],
+ "plausible": [
+  [
+   "https://www.sf.gov/report-problem-streetlight",
+   true
+  ],
+  [
+   "https://www.sfmta.com/services/enforcement-requests",
+   true
+  ],
+  [
+   "http://sf.gov",
+   true
+  ],
+  [
+   "https://example.io/form",
+   false
+  ],
+  [
+   "https://sf-report-center.example.net/streetlights",
+   false
+  ],
+  [
+   "",
+   false
+  ],
+  [
+   "not a url",
+   false
+  ],
+  [
+   "https://city.org/x",
+   true
+  ],
+  [
+   "https://city.us/x",
+   true
+  ],
+  [
+   "ftp://files.gov/x",
+   true
+  ],
+  [
+   "https://WWW.SF.GOV/Path",
+   true
+  ],
+  [
+   "https://sf.gov.evil.io/x",
+   false
+  ],
+  [
+   "https://evil.io/sf.gov",
+   false
+  ],
+  [
+   "//sf.gov/x",
+   true
+  ],
+  [
+   "https://user@sf.gov:8443/x",
+   true
+  ],
+  [
+   "https://[::1]:8443/x",
+   false
+  ],
+  [
+   "https://[bad/x",
+   false
+  ],
+  [
+   "https://a@b@city.gov/x",
+   true
+  ],
+  [
+   "HTTPS://City.GOV",
+   true
+  ],
+  [
+   "https://city.gov?x=1",
+   true
+  ],
+  [
+   "https://city.gov#top",
+   true
+  ],
+  [
+   "mailto:someone@city.gov",
+   false
+  ],
+  [
+   "https://[notip]/x",
+   false
+  ],
+  [
+   "https://[2001:db8::1]/x",
+   false
+  ],
+  [
+   " https://city.gov/x",
+   true
+  ],
+  [
+   "https://city.gov:443",
+   true
+  ],
+  [
+   "https://sf.gov./x",
+   false
+  ]
+ ],
+ "verify": [
+  {
+   "name": "llm_route_691a3634c5f67b4f6053.json: as recorded",
+   "card": {
+    "category": "road_pothole",
+    "severity": "high",
+    "summary": "Huge pothole on 24th St near Folsom St, causing cars to swerve.",
+    "agency": "Public Works",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-pothole-and-street-issues",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report pothole and street issues | SF.gov",
+      "url": "https://www.sf.gov/report-pothole-and-street-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Report: Huge pothole on 24th St near Folsom St",
+    "draft_body": "A large pothole has been reported at the intersection of 24th St and Folsom St, San Francisco. Vehicles are swerving to avoid the defect. The issue was noted on [date of report] and requires prompt repair."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-pothole-and-street-issues",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://www.sf.gov/report-pothole-and-street-issues",
+    "https://www.sf.gov/topics--problems-and-complaints",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://sfpublicworks.org/services/potholes",
+    "https://mobile311.sfgov.org/tickets?filter%5Bfacets%5D%5Bstatus%5D%5B%5D=closed&filter%5Bfacets%5D%5Bticket_type_code%5D%5B%5D=PW%3ABSM%3ADamage%20Property&page=3",
+    "https://mobile311.sfgov.org/tickets/202000109207"
+   ],
+   "checked": {
+    "category": "road_pothole",
+    "severity": "high",
+    "summary": "Huge pothole on 24th St near Folsom St, causing cars to swerve.",
+    "agency": "Public Works",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-pothole-and-street-issues",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report pothole and street issues | SF.gov",
+      "url": "https://www.sf.gov/report-pothole-and-street-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Report: Huge pothole on 24th St near Folsom St",
+    "draft_body": "A large pothole has been reported at the intersection of 24th St and Folsom St, San Francisco. Vehicles are swerving to avoid the defect. The issue was noted on [date of report] and requires prompt repair."
+   },
+   "verified": true,
+   "reason": ""
+  },
+  {
+   "name": "llm_route_7fba47c75f458d13d6ba.json: as recorded",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-fe121d] Streetlight out at Valencia and 18th St",
+    "draft_body": "A streetlight at the intersection of Valencia St and 18th St is out, creating a dark area at night. The issue was reported on PIN-fe121d."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-fe121d] Streetlight out at Valencia and 18th St",
+    "draft_body": "A streetlight at the intersection of Valencia St and 18th St is out, creating a dark area at night. The issue was reported on PIN-fe121d."
+   },
+   "verified": true,
+   "reason": ""
+  },
+  {
+   "name": "llm_route_9b492fa46f37f47b687d.json: as recorded",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "A streetlight is out at Valencia St and 18th St, leaving the crosswalk dark at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF 311 web form or the SF311 app",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     },
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ],
+    "draft_subject": "[PIN-x] Streetlight out at Valencia St and 18th St",
+    "draft_body": "Hello,\n\nA neighbor reported that a streetlight is out at Valencia St and 18th St in San Francisco. The crosswalk is very dark at night, which is a safety concern for people walking.\n\nCould you confirm the service request and the expected repair window?\n\nThank you."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "A streetlight is out at Valencia St and 18th St, leaving the crosswalk dark at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF 311 web form or the SF311 app",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     },
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ],
+    "draft_subject": "[PIN-x] Streetlight out at Valencia St and 18th St",
+    "draft_body": "Hello,\n\nA neighbor reported that a streetlight is out at Valencia St and 18th St in San Francisco. The crosswalk is very dark at night, which is a safety concern for people walking.\n\nCould you confirm the service request and the expected repair window?\n\nThank you."
+   },
+   "verified": true,
+   "reason": ""
+  },
+  {
+   "name": "llm_route_9db0d923b0f0c83cb2d6.json: as recorded",
+   "card": {
+    "category": "graffiti",
+    "severity": "medium",
+    "summary": "Fresh graffiti tags on the mural at Balmy Alley and 24th St.",
+    "agency": "San Francisco Public Works",
+    "channel": "Report graffiti issues",
+    "channel_url": "https://www.sf.gov/report-graffiti-issues",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report graffiti issues | SF.gov",
+      "url": "https://www.sf.gov/report-graffiti-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Fresh graffiti on Balmy Alley mural",
+    "draft_body": "A report of fresh graffiti tags has been observed on the mural located at Balmy Alley and 24th Street, San Francisco. The issue was noted on [date of report]."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-graffiti-issues",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000109871",
+    "https://mobile311.sfgov.org/tickets/202000104484",
+    "https://mobile311.sfgov.org/tickets/202000100776",
+    "https://mobile311.sfgov.org/tickets?filter%5Bfacets%5D%5Bticket_type_code%5D%5B%5D=PW%3ABSES%3AGraffiti%20Public&page=3",
+    "https://mobile311.sfgov.org/tickets/202000109437",
+    "https://en.wikipedia.org/wiki/Balmy_Alley"
+   ],
+   "checked": {
+    "category": "graffiti",
+    "severity": "medium",
+    "summary": "Fresh graffiti tags on the mural at Balmy Alley and 24th St.",
+    "agency": "San Francisco Public Works",
+    "channel": "Report graffiti issues",
+    "channel_url": "https://www.sf.gov/report-graffiti-issues",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report graffiti issues | SF.gov",
+      "url": "https://www.sf.gov/report-graffiti-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Fresh graffiti on Balmy Alley mural",
+    "draft_body": "A report of fresh graffiti tags has been observed on the mural located at Balmy Alley and 24th Street, San Francisco. The issue was noted on [date of report]."
+   },
+   "verified": true,
+   "reason": ""
+  },
+  {
+   "name": "llm_route_9f3a58707021d2335a86.json: as recorded",
+   "card": {
+    "category": "tree",
+    "severity": "high",
+    "summary": "Hanging tree branch at 19th St and Dolores St",
+    "agency": "San Francisco Public Works urban forestry",
+    "channel": "",
+    "channel_url": "https://www.sf.gov/report-damaged-or-fallen-tree",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a damaged or fallen tree | SF.gov",
+      "url": "https://www.sf.gov/report-damaged-or-fallen-tree"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Hanging tree branch at 19th and Dolores",
+    "draft_body": "A large tree branch is cracked and hanging over the sidewalk at the intersection of 19th Street and Dolores Street. The issue was noted on September 26, 2026. Please investigate and address the hazardous limb."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-damaged-or-fallen-tree",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://abcnews.com/video/126716555",
+    "https://mobile311.sfgov.org/tickets/202000094779",
+    "https://data.sf.gov/City-Infrastructure/311-Cases/vw6y-z8j6",
+    "https://mobile311.sfgov.org/tickets/202000106825",
+    "https://mobile311.sfgov.org/tickets/202000106434",
+    "https://mobile311.sfgov.org/tickets/202000097718"
+   ],
+   "checked": {
+    "category": "tree",
+    "severity": "high",
+    "summary": "Hanging tree branch at 19th St and Dolores St",
+    "agency": "San Francisco Public Works urban forestry",
+    "channel": "",
+    "channel_url": "https://www.sf.gov/report-damaged-or-fallen-tree",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a damaged or fallen tree | SF.gov",
+      "url": "https://www.sf.gov/report-damaged-or-fallen-tree"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Hanging tree branch at 19th and Dolores",
+    "draft_body": "A large tree branch is cracked and hanging over the sidewalk at the intersection of 19th Street and Dolores Street. The issue was noted on September 26, 2026. Please investigate and address the hazardous limb."
+   },
+   "verified": true,
+   "reason": ""
+  },
+  {
+   "name": "llm_route_ea9b597059f5e0ae7d69.json: as recorded",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia St and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-c6b192] Streetlight out at Valencia St & 18th St",
+    "draft_body": "A streetlight is out at the intersection of Valencia St and 18th St, creating a dark area at night. The issue has been reported to SF311 for repair."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia St and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-c6b192] Streetlight out at Valencia St & 18th St",
+    "draft_body": "A streetlight is out at the intersection of Valencia St and 18th St, creating a dark area at night. The issue has been reported to SF311 for repair."
+   },
+   "verified": true,
+   "reason": ""
+  },
+  {
+   "name": "llm_route_691a3634c5f67b4f6053.json: invented link on another site",
+   "card": {
+    "category": "road_pothole",
+    "severity": "high",
+    "summary": "Huge pothole on 24th St near Folsom St, causing cars to swerve.",
+    "agency": "Public Works",
+    "channel": "SF311",
+    "channel_url": "https://sf-report-center.example.net/report",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report pothole and street issues | SF.gov",
+      "url": "https://www.sf.gov/report-pothole-and-street-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Report: Huge pothole on 24th St near Folsom St",
+    "draft_body": "A large pothole has been reported at the intersection of 24th St and Folsom St, San Francisco. Vehicles are swerving to avoid the defect. The issue was noted on [date of report] and requires prompt repair."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-pothole-and-street-issues",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://www.sf.gov/report-pothole-and-street-issues",
+    "https://www.sf.gov/topics--problems-and-complaints",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://sfpublicworks.org/services/potholes",
+    "https://mobile311.sfgov.org/tickets?filter%5Bfacets%5D%5Bstatus%5D%5B%5D=closed&filter%5Bfacets%5D%5Bticket_type_code%5D%5B%5D=PW%3ABSM%3ADamage%20Property&page=3",
+    "https://mobile311.sfgov.org/tickets/202000109207"
+   ],
+   "checked": {
+    "category": "road_pothole",
+    "severity": "high",
+    "summary": "Huge pothole on 24th St near Folsom St, causing cars to swerve.",
+    "agency": "Public Works",
+    "channel": "SF311",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report pothole and street issues | SF.gov",
+      "url": "https://www.sf.gov/report-pothole-and-street-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Report: Huge pothole on 24th St near Folsom St",
+    "draft_body": "A large pothole has been reported at the intersection of 24th St and Folsom St, San Francisco. Vehicles are swerving to avoid the defect. The issue was noted on [date of report] and requires prompt repair."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel"
+  },
+  {
+   "name": "llm_route_691a3634c5f67b4f6053.json: invented link on a cited site",
+   "card": {
+    "category": "road_pothole",
+    "severity": "high",
+    "summary": "Huge pothole on 24th St near Folsom St, causing cars to swerve.",
+    "agency": "Public Works",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/a-page-that-was-never-returned",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report pothole and street issues | SF.gov",
+      "url": "https://www.sf.gov/report-pothole-and-street-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Report: Huge pothole on 24th St near Folsom St",
+    "draft_body": "A large pothole has been reported at the intersection of 24th St and Folsom St, San Francisco. Vehicles are swerving to avoid the defect. The issue was noted on [date of report] and requires prompt repair."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-pothole-and-street-issues",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://www.sf.gov/report-pothole-and-street-issues",
+    "https://www.sf.gov/topics--problems-and-complaints",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://sfpublicworks.org/services/potholes",
+    "https://mobile311.sfgov.org/tickets?filter%5Bfacets%5D%5Bstatus%5D%5B%5D=closed&filter%5Bfacets%5D%5Bticket_type_code%5D%5B%5D=PW%3ABSM%3ADamage%20Property&page=3",
+    "https://mobile311.sfgov.org/tickets/202000109207"
+   ],
+   "checked": {
+    "category": "road_pothole",
+    "severity": "high",
+    "summary": "Huge pothole on 24th St near Folsom St, causing cars to swerve.",
+    "agency": "Public Works",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/a-page-that-was-never-returned",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report pothole and street issues | SF.gov",
+      "url": "https://www.sf.gov/report-pothole-and-street-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Report: Huge pothole on 24th St near Folsom St",
+    "draft_body": "A large pothole has been reported at the intersection of 24th St and Folsom St, San Francisco. Vehicles are swerving to avoid the defect. The issue was noted on [date of report] and requires prompt repair."
+   },
+   "verified": true,
+   "reason": ""
+  },
+  {
+   "name": "llm_route_691a3634c5f67b4f6053.json: invented sources",
+   "card": {
+    "category": "road_pothole",
+    "severity": "high",
+    "summary": "Huge pothole on 24th St near Folsom St, causing cars to swerve.",
+    "agency": "Public Works",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-pothole-and-street-issues",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "City report centre",
+      "url": "https://sf-report-center.example.net/report"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Report: Huge pothole on 24th St near Folsom St",
+    "draft_body": "A large pothole has been reported at the intersection of 24th St and Folsom St, San Francisco. Vehicles are swerving to avoid the defect. The issue was noted on [date of report] and requires prompt repair."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-pothole-and-street-issues",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://www.sf.gov/report-pothole-and-street-issues",
+    "https://www.sf.gov/topics--problems-and-complaints",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://sfpublicworks.org/services/potholes",
+    "https://mobile311.sfgov.org/tickets?filter%5Bfacets%5D%5Bstatus%5D%5B%5D=closed&filter%5Bfacets%5D%5Bticket_type_code%5D%5B%5D=PW%3ABSM%3ADamage%20Property&page=3",
+    "https://mobile311.sfgov.org/tickets/202000109207"
+   ],
+   "checked": {
+    "category": "road_pothole",
+    "severity": "high",
+    "summary": "Huge pothole on 24th St near Folsom St, causing cars to swerve.",
+    "agency": "Public Works",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-pothole-and-street-issues",
+    "already_reported": "unknown",
+    "sources": [],
+    "draft_subject": "[PIN-bx] Report: Huge pothole on 24th St near Folsom St",
+    "draft_body": "A large pothole has been reported at the intersection of 24th St and Folsom St, San Francisco. Vehicles are swerving to avoid the defect. The issue was noted on [date of report] and requires prompt repair."
+   },
+   "verified": false,
+   "reason": "Couldn't verify the right agency, no citation returned"
+  },
+  {
+   "name": "llm_route_691a3634c5f67b4f6053.json: no agency",
+   "card": {
+    "category": "road_pothole",
+    "severity": "high",
+    "summary": "Huge pothole on 24th St near Folsom St, causing cars to swerve.",
+    "agency": "  ",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-pothole-and-street-issues",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report pothole and street issues | SF.gov",
+      "url": "https://www.sf.gov/report-pothole-and-street-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Report: Huge pothole on 24th St near Folsom St",
+    "draft_body": "A large pothole has been reported at the intersection of 24th St and Folsom St, San Francisco. Vehicles are swerving to avoid the defect. The issue was noted on [date of report] and requires prompt repair."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-pothole-and-street-issues",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://www.sf.gov/report-pothole-and-street-issues",
+    "https://www.sf.gov/topics--problems-and-complaints",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://sfpublicworks.org/services/potholes",
+    "https://mobile311.sfgov.org/tickets?filter%5Bfacets%5D%5Bstatus%5D%5B%5D=closed&filter%5Bfacets%5D%5Bticket_type_code%5D%5B%5D=PW%3ABSM%3ADamage%20Property&page=3",
+    "https://mobile311.sfgov.org/tickets/202000109207"
+   ],
+   "checked": {
+    "category": "road_pothole",
+    "severity": "high",
+    "summary": "Huge pothole on 24th St near Folsom St, causing cars to swerve.",
+    "agency": "  ",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-pothole-and-street-issues",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report pothole and street issues | SF.gov",
+      "url": "https://www.sf.gov/report-pothole-and-street-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Report: Huge pothole on 24th St near Folsom St",
+    "draft_body": "A large pothole has been reported at the intersection of 24th St and Folsom St, San Francisco. Vehicles are swerving to avoid the defect. The issue was noted on [date of report] and requires prompt repair."
+   },
+   "verified": false,
+   "reason": "Couldn't verify the right agency"
+  },
+  {
+   "name": "llm_route_691a3634c5f67b4f6053.json: no link",
+   "card": {
+    "category": "road_pothole",
+    "severity": "high",
+    "summary": "Huge pothole on 24th St near Folsom St, causing cars to swerve.",
+    "agency": "Public Works",
+    "channel": "SF311",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report pothole and street issues | SF.gov",
+      "url": "https://www.sf.gov/report-pothole-and-street-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Report: Huge pothole on 24th St near Folsom St",
+    "draft_body": "A large pothole has been reported at the intersection of 24th St and Folsom St, San Francisco. Vehicles are swerving to avoid the defect. The issue was noted on [date of report] and requires prompt repair."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-pothole-and-street-issues",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://www.sf.gov/report-pothole-and-street-issues",
+    "https://www.sf.gov/topics--problems-and-complaints",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://sfpublicworks.org/services/potholes",
+    "https://mobile311.sfgov.org/tickets?filter%5Bfacets%5D%5Bstatus%5D%5B%5D=closed&filter%5Bfacets%5D%5Bticket_type_code%5D%5B%5D=PW%3ABSM%3ADamage%20Property&page=3",
+    "https://mobile311.sfgov.org/tickets/202000109207"
+   ],
+   "checked": {
+    "category": "road_pothole",
+    "severity": "high",
+    "summary": "Huge pothole on 24th St near Folsom St, causing cars to swerve.",
+    "agency": "Public Works",
+    "channel": "SF311",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report pothole and street issues | SF.gov",
+      "url": "https://www.sf.gov/report-pothole-and-street-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Report: Huge pothole on 24th St near Folsom St",
+    "draft_body": "A large pothole has been reported at the intersection of 24th St and Folsom St, San Francisco. Vehicles are swerving to avoid the defect. The issue was noted on [date of report] and requires prompt repair."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel"
+  },
+  {
+   "name": "llm_route_691a3634c5f67b4f6053.json: link on an untrusted ending",
+   "card": {
+    "category": "road_pothole",
+    "severity": "high",
+    "summary": "Huge pothole on 24th St near Folsom St, causing cars to swerve.",
+    "agency": "Public Works",
+    "channel": "SF311",
+    "channel_url": "https://report.example.io/x",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "x",
+      "url": "https://report.example.io/x"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Report: Huge pothole on 24th St near Folsom St",
+    "draft_body": "A large pothole has been reported at the intersection of 24th St and Folsom St, San Francisco. Vehicles are swerving to avoid the defect. The issue was noted on [date of report] and requires prompt repair."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-pothole-and-street-issues",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://www.sf.gov/report-pothole-and-street-issues",
+    "https://www.sf.gov/topics--problems-and-complaints",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://sfpublicworks.org/services/potholes",
+    "https://mobile311.sfgov.org/tickets?filter%5Bfacets%5D%5Bstatus%5D%5B%5D=closed&filter%5Bfacets%5D%5Bticket_type_code%5D%5B%5D=PW%3ABSM%3ADamage%20Property&page=3",
+    "https://mobile311.sfgov.org/tickets/202000109207",
+    "https://report.example.io/x"
+   ],
+   "checked": {
+    "category": "road_pothole",
+    "severity": "high",
+    "summary": "Huge pothole on 24th St near Folsom St, causing cars to swerve.",
+    "agency": "Public Works",
+    "channel": "SF311",
+    "channel_url": "https://report.example.io/x",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "x",
+      "url": "https://report.example.io/x"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Report: Huge pothole on 24th St near Folsom St",
+    "draft_body": "A large pothole has been reported at the intersection of 24th St and Folsom St, San Francisco. Vehicles are swerving to avoid the defect. The issue was noted on [date of report] and requires prompt repair."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel on an official domain"
+  },
+  {
+   "name": "llm_route_7fba47c75f458d13d6ba.json: invented link on another site",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://sf-report-center.example.net/report",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-fe121d] Streetlight out at Valencia and 18th St",
+    "draft_body": "A streetlight at the intersection of Valencia St and 18th St is out, creating a dark area at night. The issue was reported on PIN-fe121d."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-fe121d] Streetlight out at Valencia and 18th St",
+    "draft_body": "A streetlight at the intersection of Valencia St and 18th St is out, creating a dark area at night. The issue was reported on PIN-fe121d."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel"
+  },
+  {
+   "name": "llm_route_7fba47c75f458d13d6ba.json: invented link on a cited site",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/a-page-that-was-never-returned",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-fe121d] Streetlight out at Valencia and 18th St",
+    "draft_body": "A streetlight at the intersection of Valencia St and 18th St is out, creating a dark area at night. The issue was reported on PIN-fe121d."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/a-page-that-was-never-returned",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-fe121d] Streetlight out at Valencia and 18th St",
+    "draft_body": "A streetlight at the intersection of Valencia St and 18th St is out, creating a dark area at night. The issue was reported on PIN-fe121d."
+   },
+   "verified": true,
+   "reason": ""
+  },
+  {
+   "name": "llm_route_7fba47c75f458d13d6ba.json: invented sources",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "City report centre",
+      "url": "https://sf-report-center.example.net/report"
+     }
+    ],
+    "draft_subject": "[PIN-fe121d] Streetlight out at Valencia and 18th St",
+    "draft_body": "A streetlight at the intersection of Valencia St and 18th St is out, creating a dark area at night. The issue was reported on PIN-fe121d."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [],
+    "draft_subject": "[PIN-fe121d] Streetlight out at Valencia and 18th St",
+    "draft_body": "A streetlight at the intersection of Valencia St and 18th St is out, creating a dark area at night. The issue was reported on PIN-fe121d."
+   },
+   "verified": false,
+   "reason": "Couldn't verify the right agency, no citation returned"
+  },
+  {
+   "name": "llm_route_7fba47c75f458d13d6ba.json: no agency",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia and 18th St, causing darkness at night.",
+    "agency": "  ",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-fe121d] Streetlight out at Valencia and 18th St",
+    "draft_body": "A streetlight at the intersection of Valencia St and 18th St is out, creating a dark area at night. The issue was reported on PIN-fe121d."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia and 18th St, causing darkness at night.",
+    "agency": "  ",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-fe121d] Streetlight out at Valencia and 18th St",
+    "draft_body": "A streetlight at the intersection of Valencia St and 18th St is out, creating a dark area at night. The issue was reported on PIN-fe121d."
+   },
+   "verified": false,
+   "reason": "Couldn't verify the right agency"
+  },
+  {
+   "name": "llm_route_7fba47c75f458d13d6ba.json: no link",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-fe121d] Streetlight out at Valencia and 18th St",
+    "draft_body": "A streetlight at the intersection of Valencia St and 18th St is out, creating a dark area at night. The issue was reported on PIN-fe121d."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-fe121d] Streetlight out at Valencia and 18th St",
+    "draft_body": "A streetlight at the intersection of Valencia St and 18th St is out, creating a dark area at night. The issue was reported on PIN-fe121d."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel"
+  },
+  {
+   "name": "llm_route_7fba47c75f458d13d6ba.json: link on an untrusted ending",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://report.example.io/x",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "x",
+      "url": "https://report.example.io/x"
+     }
+    ],
+    "draft_subject": "[PIN-fe121d] Streetlight out at Valencia and 18th St",
+    "draft_body": "A streetlight at the intersection of Valencia St and 18th St is out, creating a dark area at night. The issue was reported on PIN-fe121d."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-",
+    "https://report.example.io/x"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://report.example.io/x",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "x",
+      "url": "https://report.example.io/x"
+     }
+    ],
+    "draft_subject": "[PIN-fe121d] Streetlight out at Valencia and 18th St",
+    "draft_body": "A streetlight at the intersection of Valencia St and 18th St is out, creating a dark area at night. The issue was reported on PIN-fe121d."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel on an official domain"
+  },
+  {
+   "name": "llm_route_9b492fa46f37f47b687d.json: invented link on another site",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "A streetlight is out at Valencia St and 18th St, leaving the crosswalk dark at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF 311 web form or the SF311 app",
+    "channel_url": "https://sf-report-center.example.net/report",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     },
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ],
+    "draft_subject": "[PIN-x] Streetlight out at Valencia St and 18th St",
+    "draft_body": "Hello,\n\nA neighbor reported that a streetlight is out at Valencia St and 18th St in San Francisco. The crosswalk is very dark at night, which is a safety concern for people walking.\n\nCould you confirm the service request and the expected repair window?\n\nThank you."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "A streetlight is out at Valencia St and 18th St, leaving the crosswalk dark at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF 311 web form or the SF311 app",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     },
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ],
+    "draft_subject": "[PIN-x] Streetlight out at Valencia St and 18th St",
+    "draft_body": "Hello,\n\nA neighbor reported that a streetlight is out at Valencia St and 18th St in San Francisco. The crosswalk is very dark at night, which is a safety concern for people walking.\n\nCould you confirm the service request and the expected repair window?\n\nThank you."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel"
+  },
+  {
+   "name": "llm_route_9b492fa46f37f47b687d.json: invented link on a cited site",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "A streetlight is out at Valencia St and 18th St, leaving the crosswalk dark at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF 311 web form or the SF311 app",
+    "channel_url": "https://www.sf.gov/a-page-that-was-never-returned",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     },
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ],
+    "draft_subject": "[PIN-x] Streetlight out at Valencia St and 18th St",
+    "draft_body": "Hello,\n\nA neighbor reported that a streetlight is out at Valencia St and 18th St in San Francisco. The crosswalk is very dark at night, which is a safety concern for people walking.\n\nCould you confirm the service request and the expected repair window?\n\nThank you."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "A streetlight is out at Valencia St and 18th St, leaving the crosswalk dark at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF 311 web form or the SF311 app",
+    "channel_url": "https://www.sf.gov/a-page-that-was-never-returned",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     },
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ],
+    "draft_subject": "[PIN-x] Streetlight out at Valencia St and 18th St",
+    "draft_body": "Hello,\n\nA neighbor reported that a streetlight is out at Valencia St and 18th St in San Francisco. The crosswalk is very dark at night, which is a safety concern for people walking.\n\nCould you confirm the service request and the expected repair window?\n\nThank you."
+   },
+   "verified": true,
+   "reason": ""
+  },
+  {
+   "name": "llm_route_9b492fa46f37f47b687d.json: invented sources",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "A streetlight is out at Valencia St and 18th St, leaving the crosswalk dark at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF 311 web form or the SF311 app",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "City report centre",
+      "url": "https://sf-report-center.example.net/report"
+     }
+    ],
+    "draft_subject": "[PIN-x] Streetlight out at Valencia St and 18th St",
+    "draft_body": "Hello,\n\nA neighbor reported that a streetlight is out at Valencia St and 18th St in San Francisco. The crosswalk is very dark at night, which is a safety concern for people walking.\n\nCould you confirm the service request and the expected repair window?\n\nThank you."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "A streetlight is out at Valencia St and 18th St, leaving the crosswalk dark at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF 311 web form or the SF311 app",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [],
+    "draft_subject": "[PIN-x] Streetlight out at Valencia St and 18th St",
+    "draft_body": "Hello,\n\nA neighbor reported that a streetlight is out at Valencia St and 18th St in San Francisco. The crosswalk is very dark at night, which is a safety concern for people walking.\n\nCould you confirm the service request and the expected repair window?\n\nThank you."
+   },
+   "verified": false,
+   "reason": "Couldn't verify the right agency, no citation returned"
+  },
+  {
+   "name": "llm_route_9b492fa46f37f47b687d.json: no agency",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "A streetlight is out at Valencia St and 18th St, leaving the crosswalk dark at night.",
+    "agency": "  ",
+    "channel": "SF 311 web form or the SF311 app",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     },
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ],
+    "draft_subject": "[PIN-x] Streetlight out at Valencia St and 18th St",
+    "draft_body": "Hello,\n\nA neighbor reported that a streetlight is out at Valencia St and 18th St in San Francisco. The crosswalk is very dark at night, which is a safety concern for people walking.\n\nCould you confirm the service request and the expected repair window?\n\nThank you."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "A streetlight is out at Valencia St and 18th St, leaving the crosswalk dark at night.",
+    "agency": "  ",
+    "channel": "SF 311 web form or the SF311 app",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     },
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ],
+    "draft_subject": "[PIN-x] Streetlight out at Valencia St and 18th St",
+    "draft_body": "Hello,\n\nA neighbor reported that a streetlight is out at Valencia St and 18th St in San Francisco. The crosswalk is very dark at night, which is a safety concern for people walking.\n\nCould you confirm the service request and the expected repair window?\n\nThank you."
+   },
+   "verified": false,
+   "reason": "Couldn't verify the right agency"
+  },
+  {
+   "name": "llm_route_9b492fa46f37f47b687d.json: no link",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "A streetlight is out at Valencia St and 18th St, leaving the crosswalk dark at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF 311 web form or the SF311 app",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     },
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ],
+    "draft_subject": "[PIN-x] Streetlight out at Valencia St and 18th St",
+    "draft_body": "Hello,\n\nA neighbor reported that a streetlight is out at Valencia St and 18th St in San Francisco. The crosswalk is very dark at night, which is a safety concern for people walking.\n\nCould you confirm the service request and the expected repair window?\n\nThank you."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "A streetlight is out at Valencia St and 18th St, leaving the crosswalk dark at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF 311 web form or the SF311 app",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     },
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ],
+    "draft_subject": "[PIN-x] Streetlight out at Valencia St and 18th St",
+    "draft_body": "Hello,\n\nA neighbor reported that a streetlight is out at Valencia St and 18th St in San Francisco. The crosswalk is very dark at night, which is a safety concern for people walking.\n\nCould you confirm the service request and the expected repair window?\n\nThank you."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel"
+  },
+  {
+   "name": "llm_route_9b492fa46f37f47b687d.json: link on an untrusted ending",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "A streetlight is out at Valencia St and 18th St, leaving the crosswalk dark at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF 311 web form or the SF311 app",
+    "channel_url": "https://report.example.io/x",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "x",
+      "url": "https://report.example.io/x"
+     }
+    ],
+    "draft_subject": "[PIN-x] Streetlight out at Valencia St and 18th St",
+    "draft_body": "Hello,\n\nA neighbor reported that a streetlight is out at Valencia St and 18th St in San Francisco. The crosswalk is very dark at night, which is a safety concern for people walking.\n\nCould you confirm the service request and the expected repair window?\n\nThank you."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-",
+    "https://report.example.io/x"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "A streetlight is out at Valencia St and 18th St, leaving the crosswalk dark at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF 311 web form or the SF311 app",
+    "channel_url": "https://report.example.io/x",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "x",
+      "url": "https://report.example.io/x"
+     }
+    ],
+    "draft_subject": "[PIN-x] Streetlight out at Valencia St and 18th St",
+    "draft_body": "Hello,\n\nA neighbor reported that a streetlight is out at Valencia St and 18th St in San Francisco. The crosswalk is very dark at night, which is a safety concern for people walking.\n\nCould you confirm the service request and the expected repair window?\n\nThank you."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel on an official domain"
+  },
+  {
+   "name": "llm_route_9db0d923b0f0c83cb2d6.json: invented link on another site",
+   "card": {
+    "category": "graffiti",
+    "severity": "medium",
+    "summary": "Fresh graffiti tags on the mural at Balmy Alley and 24th St.",
+    "agency": "San Francisco Public Works",
+    "channel": "Report graffiti issues",
+    "channel_url": "https://sf-report-center.example.net/report",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report graffiti issues | SF.gov",
+      "url": "https://www.sf.gov/report-graffiti-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Fresh graffiti on Balmy Alley mural",
+    "draft_body": "A report of fresh graffiti tags has been observed on the mural located at Balmy Alley and 24th Street, San Francisco. The issue was noted on [date of report]."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-graffiti-issues",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000109871",
+    "https://mobile311.sfgov.org/tickets/202000104484",
+    "https://mobile311.sfgov.org/tickets/202000100776",
+    "https://mobile311.sfgov.org/tickets?filter%5Bfacets%5D%5Bticket_type_code%5D%5B%5D=PW%3ABSES%3AGraffiti%20Public&page=3",
+    "https://mobile311.sfgov.org/tickets/202000109437",
+    "https://en.wikipedia.org/wiki/Balmy_Alley"
+   ],
+   "checked": {
+    "category": "graffiti",
+    "severity": "medium",
+    "summary": "Fresh graffiti tags on the mural at Balmy Alley and 24th St.",
+    "agency": "San Francisco Public Works",
+    "channel": "Report graffiti issues",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report graffiti issues | SF.gov",
+      "url": "https://www.sf.gov/report-graffiti-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Fresh graffiti on Balmy Alley mural",
+    "draft_body": "A report of fresh graffiti tags has been observed on the mural located at Balmy Alley and 24th Street, San Francisco. The issue was noted on [date of report]."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel"
+  },
+  {
+   "name": "llm_route_9db0d923b0f0c83cb2d6.json: invented link on a cited site",
+   "card": {
+    "category": "graffiti",
+    "severity": "medium",
+    "summary": "Fresh graffiti tags on the mural at Balmy Alley and 24th St.",
+    "agency": "San Francisco Public Works",
+    "channel": "Report graffiti issues",
+    "channel_url": "https://www.sf.gov/a-page-that-was-never-returned",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report graffiti issues | SF.gov",
+      "url": "https://www.sf.gov/report-graffiti-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Fresh graffiti on Balmy Alley mural",
+    "draft_body": "A report of fresh graffiti tags has been observed on the mural located at Balmy Alley and 24th Street, San Francisco. The issue was noted on [date of report]."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-graffiti-issues",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000109871",
+    "https://mobile311.sfgov.org/tickets/202000104484",
+    "https://mobile311.sfgov.org/tickets/202000100776",
+    "https://mobile311.sfgov.org/tickets?filter%5Bfacets%5D%5Bticket_type_code%5D%5B%5D=PW%3ABSES%3AGraffiti%20Public&page=3",
+    "https://mobile311.sfgov.org/tickets/202000109437",
+    "https://en.wikipedia.org/wiki/Balmy_Alley"
+   ],
+   "checked": {
+    "category": "graffiti",
+    "severity": "medium",
+    "summary": "Fresh graffiti tags on the mural at Balmy Alley and 24th St.",
+    "agency": "San Francisco Public Works",
+    "channel": "Report graffiti issues",
+    "channel_url": "https://www.sf.gov/a-page-that-was-never-returned",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report graffiti issues | SF.gov",
+      "url": "https://www.sf.gov/report-graffiti-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Fresh graffiti on Balmy Alley mural",
+    "draft_body": "A report of fresh graffiti tags has been observed on the mural located at Balmy Alley and 24th Street, San Francisco. The issue was noted on [date of report]."
+   },
+   "verified": true,
+   "reason": ""
+  },
+  {
+   "name": "llm_route_9db0d923b0f0c83cb2d6.json: invented sources",
+   "card": {
+    "category": "graffiti",
+    "severity": "medium",
+    "summary": "Fresh graffiti tags on the mural at Balmy Alley and 24th St.",
+    "agency": "San Francisco Public Works",
+    "channel": "Report graffiti issues",
+    "channel_url": "https://www.sf.gov/report-graffiti-issues",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "City report centre",
+      "url": "https://sf-report-center.example.net/report"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Fresh graffiti on Balmy Alley mural",
+    "draft_body": "A report of fresh graffiti tags has been observed on the mural located at Balmy Alley and 24th Street, San Francisco. The issue was noted on [date of report]."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-graffiti-issues",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000109871",
+    "https://mobile311.sfgov.org/tickets/202000104484",
+    "https://mobile311.sfgov.org/tickets/202000100776",
+    "https://mobile311.sfgov.org/tickets?filter%5Bfacets%5D%5Bticket_type_code%5D%5B%5D=PW%3ABSES%3AGraffiti%20Public&page=3",
+    "https://mobile311.sfgov.org/tickets/202000109437",
+    "https://en.wikipedia.org/wiki/Balmy_Alley"
+   ],
+   "checked": {
+    "category": "graffiti",
+    "severity": "medium",
+    "summary": "Fresh graffiti tags on the mural at Balmy Alley and 24th St.",
+    "agency": "San Francisco Public Works",
+    "channel": "Report graffiti issues",
+    "channel_url": "https://www.sf.gov/report-graffiti-issues",
+    "already_reported": "unknown",
+    "sources": [],
+    "draft_subject": "[PIN-bx] Fresh graffiti on Balmy Alley mural",
+    "draft_body": "A report of fresh graffiti tags has been observed on the mural located at Balmy Alley and 24th Street, San Francisco. The issue was noted on [date of report]."
+   },
+   "verified": false,
+   "reason": "Couldn't verify the right agency, no citation returned"
+  },
+  {
+   "name": "llm_route_9db0d923b0f0c83cb2d6.json: no agency",
+   "card": {
+    "category": "graffiti",
+    "severity": "medium",
+    "summary": "Fresh graffiti tags on the mural at Balmy Alley and 24th St.",
+    "agency": "  ",
+    "channel": "Report graffiti issues",
+    "channel_url": "https://www.sf.gov/report-graffiti-issues",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report graffiti issues | SF.gov",
+      "url": "https://www.sf.gov/report-graffiti-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Fresh graffiti on Balmy Alley mural",
+    "draft_body": "A report of fresh graffiti tags has been observed on the mural located at Balmy Alley and 24th Street, San Francisco. The issue was noted on [date of report]."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-graffiti-issues",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000109871",
+    "https://mobile311.sfgov.org/tickets/202000104484",
+    "https://mobile311.sfgov.org/tickets/202000100776",
+    "https://mobile311.sfgov.org/tickets?filter%5Bfacets%5D%5Bticket_type_code%5D%5B%5D=PW%3ABSES%3AGraffiti%20Public&page=3",
+    "https://mobile311.sfgov.org/tickets/202000109437",
+    "https://en.wikipedia.org/wiki/Balmy_Alley"
+   ],
+   "checked": {
+    "category": "graffiti",
+    "severity": "medium",
+    "summary": "Fresh graffiti tags on the mural at Balmy Alley and 24th St.",
+    "agency": "  ",
+    "channel": "Report graffiti issues",
+    "channel_url": "https://www.sf.gov/report-graffiti-issues",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report graffiti issues | SF.gov",
+      "url": "https://www.sf.gov/report-graffiti-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Fresh graffiti on Balmy Alley mural",
+    "draft_body": "A report of fresh graffiti tags has been observed on the mural located at Balmy Alley and 24th Street, San Francisco. The issue was noted on [date of report]."
+   },
+   "verified": false,
+   "reason": "Couldn't verify the right agency"
+  },
+  {
+   "name": "llm_route_9db0d923b0f0c83cb2d6.json: no link",
+   "card": {
+    "category": "graffiti",
+    "severity": "medium",
+    "summary": "Fresh graffiti tags on the mural at Balmy Alley and 24th St.",
+    "agency": "San Francisco Public Works",
+    "channel": "Report graffiti issues",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report graffiti issues | SF.gov",
+      "url": "https://www.sf.gov/report-graffiti-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Fresh graffiti on Balmy Alley mural",
+    "draft_body": "A report of fresh graffiti tags has been observed on the mural located at Balmy Alley and 24th Street, San Francisco. The issue was noted on [date of report]."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-graffiti-issues",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000109871",
+    "https://mobile311.sfgov.org/tickets/202000104484",
+    "https://mobile311.sfgov.org/tickets/202000100776",
+    "https://mobile311.sfgov.org/tickets?filter%5Bfacets%5D%5Bticket_type_code%5D%5B%5D=PW%3ABSES%3AGraffiti%20Public&page=3",
+    "https://mobile311.sfgov.org/tickets/202000109437",
+    "https://en.wikipedia.org/wiki/Balmy_Alley"
+   ],
+   "checked": {
+    "category": "graffiti",
+    "severity": "medium",
+    "summary": "Fresh graffiti tags on the mural at Balmy Alley and 24th St.",
+    "agency": "San Francisco Public Works",
+    "channel": "Report graffiti issues",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report graffiti issues | SF.gov",
+      "url": "https://www.sf.gov/report-graffiti-issues"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Fresh graffiti on Balmy Alley mural",
+    "draft_body": "A report of fresh graffiti tags has been observed on the mural located at Balmy Alley and 24th Street, San Francisco. The issue was noted on [date of report]."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel"
+  },
+  {
+   "name": "llm_route_9db0d923b0f0c83cb2d6.json: link on an untrusted ending",
+   "card": {
+    "category": "graffiti",
+    "severity": "medium",
+    "summary": "Fresh graffiti tags on the mural at Balmy Alley and 24th St.",
+    "agency": "San Francisco Public Works",
+    "channel": "Report graffiti issues",
+    "channel_url": "https://report.example.io/x",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "x",
+      "url": "https://report.example.io/x"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Fresh graffiti on Balmy Alley mural",
+    "draft_body": "A report of fresh graffiti tags has been observed on the mural located at Balmy Alley and 24th Street, San Francisco. The issue was noted on [date of report]."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-graffiti-issues",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000109871",
+    "https://mobile311.sfgov.org/tickets/202000104484",
+    "https://mobile311.sfgov.org/tickets/202000100776",
+    "https://mobile311.sfgov.org/tickets?filter%5Bfacets%5D%5Bticket_type_code%5D%5B%5D=PW%3ABSES%3AGraffiti%20Public&page=3",
+    "https://mobile311.sfgov.org/tickets/202000109437",
+    "https://en.wikipedia.org/wiki/Balmy_Alley",
+    "https://report.example.io/x"
+   ],
+   "checked": {
+    "category": "graffiti",
+    "severity": "medium",
+    "summary": "Fresh graffiti tags on the mural at Balmy Alley and 24th St.",
+    "agency": "San Francisco Public Works",
+    "channel": "Report graffiti issues",
+    "channel_url": "https://report.example.io/x",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "x",
+      "url": "https://report.example.io/x"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Fresh graffiti on Balmy Alley mural",
+    "draft_body": "A report of fresh graffiti tags has been observed on the mural located at Balmy Alley and 24th Street, San Francisco. The issue was noted on [date of report]."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel on an official domain"
+  },
+  {
+   "name": "llm_route_9f3a58707021d2335a86.json: invented link on another site",
+   "card": {
+    "category": "tree",
+    "severity": "high",
+    "summary": "Hanging tree branch at 19th St and Dolores St",
+    "agency": "San Francisco Public Works urban forestry",
+    "channel": "",
+    "channel_url": "https://sf-report-center.example.net/report",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a damaged or fallen tree | SF.gov",
+      "url": "https://www.sf.gov/report-damaged-or-fallen-tree"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Hanging tree branch at 19th and Dolores",
+    "draft_body": "A large tree branch is cracked and hanging over the sidewalk at the intersection of 19th Street and Dolores Street. The issue was noted on September 26, 2026. Please investigate and address the hazardous limb."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-damaged-or-fallen-tree",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://abcnews.com/video/126716555",
+    "https://mobile311.sfgov.org/tickets/202000094779",
+    "https://data.sf.gov/City-Infrastructure/311-Cases/vw6y-z8j6",
+    "https://mobile311.sfgov.org/tickets/202000106825",
+    "https://mobile311.sfgov.org/tickets/202000106434",
+    "https://mobile311.sfgov.org/tickets/202000097718"
+   ],
+   "checked": {
+    "category": "tree",
+    "severity": "high",
+    "summary": "Hanging tree branch at 19th St and Dolores St",
+    "agency": "San Francisco Public Works urban forestry",
+    "channel": "",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a damaged or fallen tree | SF.gov",
+      "url": "https://www.sf.gov/report-damaged-or-fallen-tree"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Hanging tree branch at 19th and Dolores",
+    "draft_body": "A large tree branch is cracked and hanging over the sidewalk at the intersection of 19th Street and Dolores Street. The issue was noted on September 26, 2026. Please investigate and address the hazardous limb."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel"
+  },
+  {
+   "name": "llm_route_9f3a58707021d2335a86.json: invented link on a cited site",
+   "card": {
+    "category": "tree",
+    "severity": "high",
+    "summary": "Hanging tree branch at 19th St and Dolores St",
+    "agency": "San Francisco Public Works urban forestry",
+    "channel": "",
+    "channel_url": "https://www.sf.gov/a-page-that-was-never-returned",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a damaged or fallen tree | SF.gov",
+      "url": "https://www.sf.gov/report-damaged-or-fallen-tree"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Hanging tree branch at 19th and Dolores",
+    "draft_body": "A large tree branch is cracked and hanging over the sidewalk at the intersection of 19th Street and Dolores Street. The issue was noted on September 26, 2026. Please investigate and address the hazardous limb."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-damaged-or-fallen-tree",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://abcnews.com/video/126716555",
+    "https://mobile311.sfgov.org/tickets/202000094779",
+    "https://data.sf.gov/City-Infrastructure/311-Cases/vw6y-z8j6",
+    "https://mobile311.sfgov.org/tickets/202000106825",
+    "https://mobile311.sfgov.org/tickets/202000106434",
+    "https://mobile311.sfgov.org/tickets/202000097718"
+   ],
+   "checked": {
+    "category": "tree",
+    "severity": "high",
+    "summary": "Hanging tree branch at 19th St and Dolores St",
+    "agency": "San Francisco Public Works urban forestry",
+    "channel": "",
+    "channel_url": "https://www.sf.gov/a-page-that-was-never-returned",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a damaged or fallen tree | SF.gov",
+      "url": "https://www.sf.gov/report-damaged-or-fallen-tree"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Hanging tree branch at 19th and Dolores",
+    "draft_body": "A large tree branch is cracked and hanging over the sidewalk at the intersection of 19th Street and Dolores Street. The issue was noted on September 26, 2026. Please investigate and address the hazardous limb."
+   },
+   "verified": true,
+   "reason": ""
+  },
+  {
+   "name": "llm_route_9f3a58707021d2335a86.json: invented sources",
+   "card": {
+    "category": "tree",
+    "severity": "high",
+    "summary": "Hanging tree branch at 19th St and Dolores St",
+    "agency": "San Francisco Public Works urban forestry",
+    "channel": "",
+    "channel_url": "https://www.sf.gov/report-damaged-or-fallen-tree",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "City report centre",
+      "url": "https://sf-report-center.example.net/report"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Hanging tree branch at 19th and Dolores",
+    "draft_body": "A large tree branch is cracked and hanging over the sidewalk at the intersection of 19th Street and Dolores Street. The issue was noted on September 26, 2026. Please investigate and address the hazardous limb."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-damaged-or-fallen-tree",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://abcnews.com/video/126716555",
+    "https://mobile311.sfgov.org/tickets/202000094779",
+    "https://data.sf.gov/City-Infrastructure/311-Cases/vw6y-z8j6",
+    "https://mobile311.sfgov.org/tickets/202000106825",
+    "https://mobile311.sfgov.org/tickets/202000106434",
+    "https://mobile311.sfgov.org/tickets/202000097718"
+   ],
+   "checked": {
+    "category": "tree",
+    "severity": "high",
+    "summary": "Hanging tree branch at 19th St and Dolores St",
+    "agency": "San Francisco Public Works urban forestry",
+    "channel": "",
+    "channel_url": "https://www.sf.gov/report-damaged-or-fallen-tree",
+    "already_reported": "unknown",
+    "sources": [],
+    "draft_subject": "[PIN-bx] Hanging tree branch at 19th and Dolores",
+    "draft_body": "A large tree branch is cracked and hanging over the sidewalk at the intersection of 19th Street and Dolores Street. The issue was noted on September 26, 2026. Please investigate and address the hazardous limb."
+   },
+   "verified": false,
+   "reason": "Couldn't verify the right agency, no citation returned"
+  },
+  {
+   "name": "llm_route_9f3a58707021d2335a86.json: no agency",
+   "card": {
+    "category": "tree",
+    "severity": "high",
+    "summary": "Hanging tree branch at 19th St and Dolores St",
+    "agency": "  ",
+    "channel": "",
+    "channel_url": "https://www.sf.gov/report-damaged-or-fallen-tree",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a damaged or fallen tree | SF.gov",
+      "url": "https://www.sf.gov/report-damaged-or-fallen-tree"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Hanging tree branch at 19th and Dolores",
+    "draft_body": "A large tree branch is cracked and hanging over the sidewalk at the intersection of 19th Street and Dolores Street. The issue was noted on September 26, 2026. Please investigate and address the hazardous limb."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-damaged-or-fallen-tree",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://abcnews.com/video/126716555",
+    "https://mobile311.sfgov.org/tickets/202000094779",
+    "https://data.sf.gov/City-Infrastructure/311-Cases/vw6y-z8j6",
+    "https://mobile311.sfgov.org/tickets/202000106825",
+    "https://mobile311.sfgov.org/tickets/202000106434",
+    "https://mobile311.sfgov.org/tickets/202000097718"
+   ],
+   "checked": {
+    "category": "tree",
+    "severity": "high",
+    "summary": "Hanging tree branch at 19th St and Dolores St",
+    "agency": "  ",
+    "channel": "",
+    "channel_url": "https://www.sf.gov/report-damaged-or-fallen-tree",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a damaged or fallen tree | SF.gov",
+      "url": "https://www.sf.gov/report-damaged-or-fallen-tree"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Hanging tree branch at 19th and Dolores",
+    "draft_body": "A large tree branch is cracked and hanging over the sidewalk at the intersection of 19th Street and Dolores Street. The issue was noted on September 26, 2026. Please investigate and address the hazardous limb."
+   },
+   "verified": false,
+   "reason": "Couldn't verify the right agency"
+  },
+  {
+   "name": "llm_route_9f3a58707021d2335a86.json: no link",
+   "card": {
+    "category": "tree",
+    "severity": "high",
+    "summary": "Hanging tree branch at 19th St and Dolores St",
+    "agency": "San Francisco Public Works urban forestry",
+    "channel": "",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a damaged or fallen tree | SF.gov",
+      "url": "https://www.sf.gov/report-damaged-or-fallen-tree"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Hanging tree branch at 19th and Dolores",
+    "draft_body": "A large tree branch is cracked and hanging over the sidewalk at the intersection of 19th Street and Dolores Street. The issue was noted on September 26, 2026. Please investigate and address the hazardous limb."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-damaged-or-fallen-tree",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://abcnews.com/video/126716555",
+    "https://mobile311.sfgov.org/tickets/202000094779",
+    "https://data.sf.gov/City-Infrastructure/311-Cases/vw6y-z8j6",
+    "https://mobile311.sfgov.org/tickets/202000106825",
+    "https://mobile311.sfgov.org/tickets/202000106434",
+    "https://mobile311.sfgov.org/tickets/202000097718"
+   ],
+   "checked": {
+    "category": "tree",
+    "severity": "high",
+    "summary": "Hanging tree branch at 19th St and Dolores St",
+    "agency": "San Francisco Public Works urban forestry",
+    "channel": "",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a damaged or fallen tree | SF.gov",
+      "url": "https://www.sf.gov/report-damaged-or-fallen-tree"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Hanging tree branch at 19th and Dolores",
+    "draft_body": "A large tree branch is cracked and hanging over the sidewalk at the intersection of 19th Street and Dolores Street. The issue was noted on September 26, 2026. Please investigate and address the hazardous limb."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel"
+  },
+  {
+   "name": "llm_route_9f3a58707021d2335a86.json: link on an untrusted ending",
+   "card": {
+    "category": "tree",
+    "severity": "high",
+    "summary": "Hanging tree branch at 19th St and Dolores St",
+    "agency": "San Francisco Public Works urban forestry",
+    "channel": "",
+    "channel_url": "https://report.example.io/x",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "x",
+      "url": "https://report.example.io/x"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Hanging tree branch at 19th and Dolores",
+    "draft_body": "A large tree branch is cracked and hanging over the sidewalk at the intersection of 19th Street and Dolores Street. The issue was noted on September 26, 2026. Please investigate and address the hazardous limb."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-damaged-or-fallen-tree",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://abcnews.com/video/126716555",
+    "https://mobile311.sfgov.org/tickets/202000094779",
+    "https://data.sf.gov/City-Infrastructure/311-Cases/vw6y-z8j6",
+    "https://mobile311.sfgov.org/tickets/202000106825",
+    "https://mobile311.sfgov.org/tickets/202000106434",
+    "https://mobile311.sfgov.org/tickets/202000097718",
+    "https://report.example.io/x"
+   ],
+   "checked": {
+    "category": "tree",
+    "severity": "high",
+    "summary": "Hanging tree branch at 19th St and Dolores St",
+    "agency": "San Francisco Public Works urban forestry",
+    "channel": "",
+    "channel_url": "https://report.example.io/x",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "x",
+      "url": "https://report.example.io/x"
+     }
+    ],
+    "draft_subject": "[PIN-bx] Hanging tree branch at 19th and Dolores",
+    "draft_body": "A large tree branch is cracked and hanging over the sidewalk at the intersection of 19th Street and Dolores Street. The issue was noted on September 26, 2026. Please investigate and address the hazardous limb."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel on an official domain"
+  },
+  {
+   "name": "llm_route_ea9b597059f5e0ae7d69.json: invented link on another site",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia St and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://sf-report-center.example.net/report",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-c6b192] Streetlight out at Valencia St & 18th St",
+    "draft_body": "A streetlight is out at the intersection of Valencia St and 18th St, creating a dark area at night. The issue has been reported to SF311 for repair."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia St and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-c6b192] Streetlight out at Valencia St & 18th St",
+    "draft_body": "A streetlight is out at the intersection of Valencia St and 18th St, creating a dark area at night. The issue has been reported to SF311 for repair."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel"
+  },
+  {
+   "name": "llm_route_ea9b597059f5e0ae7d69.json: invented link on a cited site",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia St and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/a-page-that-was-never-returned",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-c6b192] Streetlight out at Valencia St & 18th St",
+    "draft_body": "A streetlight is out at the intersection of Valencia St and 18th St, creating a dark area at night. The issue has been reported to SF311 for repair."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia St and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/a-page-that-was-never-returned",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-c6b192] Streetlight out at Valencia St & 18th St",
+    "draft_body": "A streetlight is out at the intersection of Valencia St and 18th St, creating a dark area at night. The issue has been reported to SF311 for repair."
+   },
+   "verified": true,
+   "reason": ""
+  },
+  {
+   "name": "llm_route_ea9b597059f5e0ae7d69.json: invented sources",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia St and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "City report centre",
+      "url": "https://sf-report-center.example.net/report"
+     }
+    ],
+    "draft_subject": "[PIN-c6b192] Streetlight out at Valencia St & 18th St",
+    "draft_body": "A streetlight is out at the intersection of Valencia St and 18th St, creating a dark area at night. The issue has been reported to SF311 for repair."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia St and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [],
+    "draft_subject": "[PIN-c6b192] Streetlight out at Valencia St & 18th St",
+    "draft_body": "A streetlight is out at the intersection of Valencia St and 18th St, creating a dark area at night. The issue has been reported to SF311 for repair."
+   },
+   "verified": false,
+   "reason": "Couldn't verify the right agency, no citation returned"
+  },
+  {
+   "name": "llm_route_ea9b597059f5e0ae7d69.json: no agency",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia St and 18th St, causing darkness at night.",
+    "agency": "  ",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-c6b192] Streetlight out at Valencia St & 18th St",
+    "draft_body": "A streetlight is out at the intersection of Valencia St and 18th St, creating a dark area at night. The issue has been reported to SF311 for repair."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia St and 18th St, causing darkness at night.",
+    "agency": "  ",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-c6b192] Streetlight out at Valencia St & 18th St",
+    "draft_body": "A streetlight is out at the intersection of Valencia St and 18th St, creating a dark area at night. The issue has been reported to SF311 for repair."
+   },
+   "verified": false,
+   "reason": "Couldn't verify the right agency"
+  },
+  {
+   "name": "llm_route_ea9b597059f5e0ae7d69.json: no link",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia St and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-c6b192] Streetlight out at Valencia St & 18th St",
+    "draft_body": "A streetlight is out at the intersection of Valencia St and 18th St, creating a dark area at night. The issue has been reported to SF311 for repair."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia St and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ],
+    "draft_subject": "[PIN-c6b192] Streetlight out at Valencia St & 18th St",
+    "draft_body": "A streetlight is out at the intersection of Valencia St and 18th St, creating a dark area at night. The issue has been reported to SF311 for repair."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel"
+  },
+  {
+   "name": "llm_route_ea9b597059f5e0ae7d69.json: link on an untrusted ending",
+   "card": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia St and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://report.example.io/x",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "x",
+      "url": "https://report.example.io/x"
+     }
+    ],
+    "draft_subject": "[PIN-c6b192] Streetlight out at Valencia St & 18th St",
+    "draft_body": "A streetlight is out at the intersection of Valencia St and 18th St, creating a dark area at night. The issue has been reported to SF311 for repair."
+   },
+   "allowed": [
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://www.sf.gov/departments--311-customer-service-center",
+    "https://mobile311.sfgov.org/tickets/202000061919",
+    "https://mobile311.sfgov.org/tickets/202000060613",
+    "https://mobile311.sfgov.org/tickets/202000060447",
+    "https://data.sf.gov/api/views/ktji-gk7t/rows.pdf?app_token=U29jcmF0YS0td2VraWNrYXNz0",
+    "https://www.sf.gov/report-problem-streetlight",
+    "https://linkedin.com/company/streetlight-data-inc-",
+    "https://report.example.io/x"
+   ],
+   "checked": {
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia St and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://report.example.io/x",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "x",
+      "url": "https://report.example.io/x"
+     }
+    ],
+    "draft_subject": "[PIN-c6b192] Streetlight out at Valencia St & 18th St",
+    "draft_body": "A streetlight is out at the intersection of Valencia St and 18th St, creating a dark area at night. The issue has been reported to SF311 for repair."
+   },
+   "verified": false,
+   "reason": "Couldn't verify a reporting channel on an official domain"
+  }
+ ],
+ "fallback": [
+  {
+   "pin_id": "fb0000",
+   "note": "Loud generator running overnight behind the building, unclear who owns it.",
+   "hint": "Dolores St and 18th St",
+   "snippets": [
+    {
+     "title": "311 Customer Service Center | SF.gov",
+     "url": "https://www.sf.gov/departments--311-customer-service-center",
+     "excerpt": "SF 311 is the city's single point of contact for non emergency service requests. Call 311, use the web forms, or use the SF311 mobile app."
+    }
+   ],
+   "card": {
+    "category": "noise",
+    "severity": "medium",
+    "summary": "Reported noise at Dolores St and 18th St.",
+    "agency": "",
+    "channel": "",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ],
+    "draft_subject": "[PIN-fb0000] Noise at Dolores St and 18th St",
+    "draft_body": "Hello,\n\nA neighbor reported the following issue at Dolores St and 18th St (noise):\n\nLoud generator running overnight behind the building, unclear who owns it.\n\nCould you confirm the correct queue for this report?\n\nThank you."
+   }
+  },
+  {
+   "pin_id": "fb0001",
+   "note": "something else entirely",
+   "hint": "",
+   "snippets": [
+    {
+     "title": "311 Customer Service Center | SF.gov",
+     "url": "https://www.sf.gov/departments--311-customer-service-center",
+     "excerpt": "SF 311 is the city's single point of contact for non emergency service requests. Call 311, use the web forms, or use the SF311 mobile app."
+    }
+   ],
+   "card": {
+    "category": "other",
+    "severity": "medium",
+    "summary": "Reported other at the reported location.",
+    "agency": "",
+    "channel": "",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ],
+    "draft_subject": "[PIN-fb0001] Other at the reported location",
+    "draft_body": "Hello,\n\nA neighbor reported the following issue at the reported location (other):\n\nsomething else entirely\n\nCould you confirm the correct queue for this report?\n\nThank you."
+   }
+  },
+  {
+   "pin_id": "fb0002",
+   "note": "Deep pothole, very unsafe",
+   "hint": "near Valencia St and 24th St",
+   "snippets": [
+    {
+     "title": "Report pothole and street issues | SF.gov",
+     "url": "https://www.sf.gov/report-pothole-and-street-issues",
+     "excerpt": "San Francisco Public Works repairs potholes on city maintained streets. Report potholes and street defects through SF 311."
+    },
+    {
+     "title": "311 Customer Service Center | SF.gov",
+     "url": "https://www.sf.gov/departments--311-customer-service-center",
+     "excerpt": "SF 311 is the city's single point of contact for non emergency service requests. Call 311, use the web forms, or use the SF311 mobile app."
+    }
+   ],
+   "card": {
+    "category": "road_pothole",
+    "severity": "high",
+    "summary": "Reported road pothole at near Valencia St and 24th St.",
+    "agency": "",
+    "channel": "",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report pothole and street issues | SF.gov",
+      "url": "https://www.sf.gov/report-pothole-and-street-issues"
+     },
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ],
+    "draft_subject": "[PIN-fb0002] Road pothole at near Valencia St and 24th St",
+    "draft_body": "Hello,\n\nA neighbor reported the following issue at near Valencia St and 24th St (road pothole):\n\nDeep pothole, very unsafe\n\nCould you confirm the correct queue for this report?\n\nThank you."
+   }
+  },
+  {
+   "pin_id": "fb0003",
+   "note": "minor graffiti tag",
+   "hint": "the Mission",
+   "snippets": [
+    {
+     "title": "Report graffiti issues | SF.gov",
+     "url": "https://www.sf.gov/report-graffiti-issues",
+     "excerpt": "Report graffiti on public or private property. San Francisco Public Works removes graffiti from public property."
+    },
+    {
+     "title": "311 Customer Service Center | SF.gov",
+     "url": "https://www.sf.gov/departments--311-customer-service-center",
+     "excerpt": "SF 311 is the city's single point of contact for non emergency service requests. Call 311, use the web forms, or use the SF311 mobile app."
+    }
+   ],
+   "card": {
+    "category": "graffiti",
+    "severity": "low",
+    "summary": "Reported graffiti at the Mission.",
+    "agency": "",
+    "channel": "",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "Report graffiti issues | SF.gov",
+      "url": "https://www.sf.gov/report-graffiti-issues"
+     },
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ],
+    "draft_subject": "[PIN-fb0003] Graffiti at the Mission",
+    "draft_body": "Hello,\n\nA neighbor reported the following issue at the Mission (graffiti):\n\nminor graffiti tag\n\nCould you confirm the correct queue for this report?\n\nThank you."
+   }
+  },
+  {
+   "pin_id": "fb0004",
+   "note": "",
+   "hint": "San Francisco",
+   "snippets": [
+    {
+     "title": "311 Customer Service Center | SF.gov",
+     "url": "https://www.sf.gov/departments--311-customer-service-center",
+     "excerpt": "SF 311 is the city's single point of contact for non emergency service requests. Call 311, use the web forms, or use the SF311 mobile app."
+    }
+   ],
+   "card": {
+    "category": "other",
+    "severity": "medium",
+    "summary": "Reported other at San Francisco.",
+    "agency": "",
+    "channel": "",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "sources": [
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ],
+    "draft_subject": "[PIN-fb0004] Other at San Francisco",
+    "draft_body": "Hello,\n\nA neighbor reported the following issue at San Francisco (other):\n\n\n\nCould you confirm the correct queue for this report?\n\nThank you."
+   }
+  }
+ ],
+ "retag": [
+  {
+   "subject": "[PIN-bx] Report: Huge pothole on 24th St near Folsom St",
+   "pin_id": "a1b2c3",
+   "category": "road_pothole",
+   "hint": "24th St and Folsom St",
+   "out": "[PIN-a1b2c3] Report: Huge pothole on 24th St near Folsom St"
+  },
+  {
+   "subject": "Streetlight out",
+   "pin_id": "0f0f0f",
+   "category": "streetlight",
+   "hint": "Valencia St and 18th St",
+   "out": "[PIN-0f0f0f] Streetlight out"
+  },
+  {
+   "subject": "",
+   "pin_id": "abc123",
+   "category": "sidewalk_accessibility",
+   "hint": "",
+   "out": "[PIN-abc123] Sidewalk accessibility at reported location"
+  },
+  {
+   "subject": "   ",
+   "pin_id": "abc123",
+   "category": "tree",
+   "hint": "the Mission",
+   "out": "[PIN-abc123] Tree at the Mission"
+  },
+  {
+   "subject": "[PIN-] x",
+   "pin_id": "abc123",
+   "category": "other",
+   "hint": "h",
+   "out": "[PIN-abc123] x"
+  },
+  {
+   "subject": "[pin-old] lower case tag stays",
+   "pin_id": "abc123",
+   "category": "other",
+   "hint": "h",
+   "out": "[PIN-abc123] [pin-old] lower case tag stays"
+  },
+  {
+   "subject": "[PIN-a][PIN-b] two tags",
+   "pin_id": "abc123",
+   "category": "other",
+   "hint": "h",
+   "out": "[PIN-abc123] [PIN-b] two tags"
+  },
+  {
+   "subject": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+   "pin_id": "abc123",
+   "category": "other",
+   "hint": "h",
+   "out": "[PIN-abc123] SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+  }
+ ],
+ "pipeline": [
+  {
+   "pin_id": "f1x001",
+   "typed": "Streetlight out at Valencia and 18th, very dark at night.",
+   "lat": 37.7615,
+   "lng": -122.4218,
+   "hint": "",
+   "pin": {
+    "note": "Streetlight out at Valencia and 18th, very dark at night.",
+    "address_hint": "Valencia St and 18th St",
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "status": "routed",
+    "emergency": false,
+    "needs_human_reason": "",
+    "draft_subject": "[PIN-f1x001] Streetlight out at Valencia and 18th St",
+    "draft_body": "A streetlight at the intersection of Valencia St and 18th St is out, creating a dark area at night. The issue was reported on PIN-fe121d.",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ]
+   },
+   "trace": [
+    {
+     "step": "guardrail",
+     "tool": "local-rules",
+     "ok": true,
+     "detail": "no emergency signals"
+    },
+    {
+     "step": "geocode",
+     "tool": "local-table",
+     "ok": true,
+     "detail": "Valencia St and 18th St"
+    },
+    {
+     "step": "research",
+     "tool": "parallel-search",
+     "ok": true,
+     "detail": "2 cited results"
+    },
+    {
+     "step": "dedupe",
+     "tool": "parallel-search",
+     "ok": true,
+     "detail": "10 results"
+    },
+    {
+     "step": "route",
+     "tool": "llm-json",
+     "ok": true,
+     "detail": "cache: streetlight/medium"
+    },
+    {
+     "step": "verify",
+     "tool": "guardrails",
+     "ok": true,
+     "detail": "cited agency and channel"
+    },
+    {
+     "step": "ledger",
+     "tool": "composio-sheets",
+     "ok": false,
+     "detail": "SHEET_ID not set, local ledger only"
+    },
+    {
+     "step": "draft",
+     "tool": "composio-gmail",
+     "ok": false,
+     "detail": "COMPOSIO_API_KEY not set"
+    },
+    {
+     "step": "notify",
+     "tool": "composio-slack",
+     "ok": false,
+     "detail": "SLACK_CHANNEL not set"
+    },
+    {
+     "step": "watch",
+     "tool": "parallel-monitor",
+     "ok": false,
+     "detail": "monitor skipped, no webhook url configured"
+    }
+   ]
+  },
+  {
+   "pin_id": "f1x002",
+   "typed": "Streetlight out at Valencia and 18th, very dark at night. reach me at 415-555-0199",
+   "lat": 37.7615,
+   "lng": -122.4218,
+   "hint": "",
+   "pin": {
+    "note": "Streetlight out at Valencia and 18th, very dark at night. reach me at [phone removed]",
+    "address_hint": "Valencia St and 18th St",
+    "category": "streetlight",
+    "severity": "medium",
+    "summary": "Streetlight out at Valencia St and 18th St, causing darkness at night.",
+    "agency": "San Francisco Public Utilities Commission",
+    "channel": "SF311",
+    "channel_url": "https://www.sf.gov/report-problem-streetlight",
+    "already_reported": "unknown",
+    "status": "routed",
+    "emergency": false,
+    "needs_human_reason": "",
+    "draft_subject": "[PIN-f1x002] Streetlight out at Valencia St & 18th St",
+    "draft_body": "A streetlight is out at the intersection of Valencia St and 18th St, creating a dark area at night. The issue has been reported to SF311 for repair.",
+    "sources": [
+     {
+      "title": "Report a problem with a streetlight | SF.gov",
+      "url": "https://www.sf.gov/report-problem-streetlight"
+     }
+    ]
+   },
+   "trace": [
+    {
+     "step": "guardrail",
+     "tool": "local-rules",
+     "ok": true,
+     "detail": "no emergency signals"
+    },
+    {
+     "step": "geocode",
+     "tool": "local-table",
+     "ok": true,
+     "detail": "Valencia St and 18th St"
+    },
+    {
+     "step": "research",
+     "tool": "parallel-search",
+     "ok": true,
+     "detail": "2 cited results"
+    },
+    {
+     "step": "dedupe",
+     "tool": "parallel-search",
+     "ok": true,
+     "detail": "10 results"
+    },
+    {
+     "step": "route",
+     "tool": "llm-json",
+     "ok": true,
+     "detail": "cache: streetlight/medium"
+    },
+    {
+     "step": "verify",
+     "tool": "guardrails",
+     "ok": true,
+     "detail": "cited agency and channel"
+    },
+    {
+     "step": "ledger",
+     "tool": "composio-sheets",
+     "ok": false,
+     "detail": "SHEET_ID not set, local ledger only"
+    },
+    {
+     "step": "draft",
+     "tool": "composio-gmail",
+     "ok": false,
+     "detail": "COMPOSIO_API_KEY not set"
+    },
+    {
+     "step": "notify",
+     "tool": "composio-slack",
+     "ok": false,
+     "detail": "SLACK_CHANNEL not set"
+    },
+    {
+     "step": "watch",
+     "tool": "parallel-monitor",
+     "ok": false,
+     "detail": "monitor skipped, no webhook url configured"
+    }
+   ]
+  },
+  {
+   "pin_id": "f1x003",
+   "typed": "Strong gas leak smell near the corner store",
+   "lat": 37.765,
+   "lng": -122.4196,
+   "hint": "",
+   "pin": {
+    "note": "Strong gas leak smell near the corner store",
+    "address_hint": "",
+    "category": "other",
+    "severity": "medium",
+    "summary": "Call 911 now. This report describes a possible emergency, so the agent did not route it. After you are safe, drop a follow up pin for any non urgent damage.",
+    "agency": "",
+    "channel": "",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "status": "needs_human",
+    "emergency": true,
+    "needs_human_reason": "Possible emergency, call 911",
+    "draft_subject": "",
+    "draft_body": "",
+    "sources": []
+   },
+   "trace": [
+    {
+     "step": "guardrail",
+     "tool": "local-rules",
+     "ok": true,
+     "detail": "emergency detected"
+    }
+   ]
+  },
+  {
+   "pin_id": "f1x004",
+   "typed": "Loud generator running overnight behind the building, unclear who owns it.",
+   "lat": 37.76117,
+   "lng": -122.42623,
+   "hint": "",
+   "pin": {
+    "note": "Loud generator running overnight behind the building, unclear who owns it.",
+    "address_hint": "Dolores St and 18th St",
+    "category": "noise",
+    "severity": "medium",
+    "summary": "Reported noise at Dolores St and 18th St.",
+    "agency": "",
+    "channel": "",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "status": "needs_human",
+    "emergency": false,
+    "needs_human_reason": "Couldn't verify the right agency",
+    "draft_subject": "[PIN-f1x004] Noise at Dolores St and 18th St",
+    "draft_body": "Hello,\n\nA neighbor reported the following issue at Dolores St and 18th St (noise):\n\nLoud generator running overnight behind the building, unclear who owns it.\n\nCould you confirm the correct queue for this report?\n\nThank you.",
+    "sources": [
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ]
+   },
+   "trace": [
+    {
+     "step": "guardrail",
+     "tool": "local-rules",
+     "ok": true,
+     "detail": "no emergency signals"
+    },
+    {
+     "step": "geocode",
+     "tool": "local-table",
+     "ok": true,
+     "detail": "Dolores St and 18th St"
+    },
+    {
+     "step": "research",
+     "tool": "parallel-search",
+     "ok": true,
+     "detail": "1 cited results"
+    },
+    {
+     "step": "dedupe",
+     "tool": "parallel-search",
+     "ok": true,
+     "detail": "0 results"
+    },
+    {
+     "step": "route",
+     "tool": "llm-json",
+     "ok": false,
+     "detail": "fallback: noise/medium"
+    },
+    {
+     "step": "verify",
+     "tool": "guardrails",
+     "ok": false,
+     "detail": "Couldn't verify the right agency"
+    },
+    {
+     "step": "ledger",
+     "tool": "composio-sheets",
+     "ok": false,
+     "detail": "SHEET_ID not set, local ledger only"
+    },
+    {
+     "step": "draft",
+     "tool": "composio-gmail",
+     "ok": true,
+     "detail": "skipped, agency not verified"
+    },
+    {
+     "step": "notify",
+     "tool": "composio-slack",
+     "ok": false,
+     "detail": "SLACK_CHANNEL not set"
+    },
+    {
+     "step": "watch",
+     "tool": "parallel-monitor",
+     "ok": false,
+     "detail": "monitor skipped, no webhook url configured"
+    }
+   ]
+  },
+  {
+   "pin_id": "f1x005",
+   "typed": "Huge pothole on 24th St near Folsom, cars swerving.",
+   "lat": 37.7523,
+   "lng": -122.4144,
+   "hint": "24th St and Folsom St",
+   "pin": {
+    "note": "Huge pothole on 24th St near Folsom, cars swerving.",
+    "address_hint": "24th St and Folsom St",
+    "category": "road_pothole",
+    "severity": "medium",
+    "summary": "Reported road pothole at 24th St and Folsom St.",
+    "agency": "",
+    "channel": "",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "status": "needs_human",
+    "emergency": false,
+    "needs_human_reason": "Couldn't verify the right agency",
+    "draft_subject": "[PIN-f1x005] Road pothole at 24th St and Folsom St",
+    "draft_body": "Hello,\n\nA neighbor reported the following issue at 24th St and Folsom St (road pothole):\n\nHuge pothole on 24th St near Folsom, cars swerving.\n\nCould you confirm the correct queue for this report?\n\nThank you.",
+    "sources": [
+     {
+      "title": "Report pothole and street issues | SF.gov",
+      "url": "https://www.sf.gov/report-pothole-and-street-issues"
+     },
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     },
+     {
+      "title": "Report pothole and street issues | SF.gov",
+      "url": "https://www.sf.gov/report-pothole-and-street-issues"
+     },
+     {
+      "title": "Report a problem | SF.gov",
+      "url": "https://www.sf.gov/topics--problems-and-complaints"
+     }
+    ]
+   },
+   "trace": [
+    {
+     "step": "guardrail",
+     "tool": "local-rules",
+     "ok": true,
+     "detail": "no emergency signals"
+    },
+    {
+     "step": "geocode",
+     "tool": "local-table",
+     "ok": true,
+     "detail": "24th St and Folsom St"
+    },
+    {
+     "step": "research",
+     "tool": "parallel-search",
+     "ok": true,
+     "detail": "2 cited results"
+    },
+    {
+     "step": "dedupe",
+     "tool": "parallel-search",
+     "ok": true,
+     "detail": "10 results"
+    },
+    {
+     "step": "route",
+     "tool": "llm-json",
+     "ok": false,
+     "detail": "fallback: road_pothole/medium"
+    },
+    {
+     "step": "verify",
+     "tool": "guardrails",
+     "ok": false,
+     "detail": "Couldn't verify the right agency"
+    },
+    {
+     "step": "ledger",
+     "tool": "composio-sheets",
+     "ok": false,
+     "detail": "SHEET_ID not set, local ledger only"
+    },
+    {
+     "step": "draft",
+     "tool": "composio-gmail",
+     "ok": true,
+     "detail": "skipped, agency not verified"
+    },
+    {
+     "step": "notify",
+     "tool": "composio-slack",
+     "ok": false,
+     "detail": "SLACK_CHANNEL not set"
+    },
+    {
+     "step": "watch",
+     "tool": "parallel-monitor",
+     "ok": false,
+     "detail": "monitor skipped, no webhook url configured"
+    }
+   ]
+  },
+  {
+   "pin_id": "f1x006",
+   "typed": "White van with two flat tires has not moved from this corner in over a week.",
+   "lat": 37.7633,
+   "lng": -122.4106,
+   "hint": "",
+   "pin": {
+    "note": "White van with two flat tires has not moved from this corner in over a week.",
+    "address_hint": "Bryant St and 17th St",
+    "category": "other",
+    "severity": "medium",
+    "summary": "Reported other at Bryant St and 17th St.",
+    "agency": "",
+    "channel": "",
+    "channel_url": "",
+    "already_reported": "unknown",
+    "status": "needs_human",
+    "emergency": false,
+    "needs_human_reason": "Couldn't verify the right agency",
+    "draft_subject": "[PIN-f1x006] Other at Bryant St and 17th St",
+    "draft_body": "Hello,\n\nA neighbor reported the following issue at Bryant St and 17th St (other):\n\nWhite van with two flat tires has not moved from this corner in over a week.\n\nCould you confirm the correct queue for this report?\n\nThank you.",
+    "sources": [
+     {
+      "title": "311 Customer Service Center | SF.gov",
+      "url": "https://www.sf.gov/departments--311-customer-service-center"
+     }
+    ]
+   },
+   "trace": [
+    {
+     "step": "guardrail",
+     "tool": "local-rules",
+     "ok": true,
+     "detail": "no emergency signals"
+    },
+    {
+     "step": "geocode",
+     "tool": "local-table",
+     "ok": true,
+     "detail": "Bryant St and 17th St"
+    },
+    {
+     "step": "research",
+     "tool": "parallel-search",
+     "ok": true,
+     "detail": "1 cited results"
+    },
+    {
+     "step": "dedupe",
+     "tool": "parallel-search",
+     "ok": true,
+     "detail": "0 results"
+    },
+    {
+     "step": "route",
+     "tool": "llm-json",
+     "ok": false,
+     "detail": "fallback: other/medium"
+    },
+    {
+     "step": "verify",
+     "tool": "guardrails",
+     "ok": false,
+     "detail": "Couldn't verify the right agency"
+    },
+    {
+     "step": "ledger",
+     "tool": "composio-sheets",
+     "ok": false,
+     "detail": "SHEET_ID not set, local ledger only"
+    },
+    {
+     "step": "draft",
+     "tool": "composio-gmail",
+     "ok": true,
+     "detail": "skipped, agency not verified"
+    },
+    {
+     "step": "notify",
+     "tool": "composio-slack",
+     "ok": false,
+     "detail": "SLACK_CHANNEL not set"
+    },
+    {
+     "step": "watch",
+     "tool": "parallel-monitor",
+     "ok": false,
+     "detail": "monitor skipped, no webhook url configured"
+    }
+   ]
+  }
+ ]
+}

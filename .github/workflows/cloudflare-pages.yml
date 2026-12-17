@@ -59,6 +59,11 @@ jobs:
       - name: Relay demo store over Relay's bundled rules
         # research/relay/store.js applies the rules in research/relay/vendor/relay-core.js (CLAUDE.md, "Project pages").
         run: node --test test/relay/store.test.mjs
+      - name: PorchLight demo against PorchLight's Python rules
+        # mateo/porchlight/rules.js must give the answers PorchLight's own Python gives on every recorded case, and
+        # replay.js must match the app's own run of four reports (test/porchlight/; CLAUDE.md, "The PorchLight demo").
+        # Quoted glob: node expands it.
+        run: node --test 'test/porchlight/*.test.mjs'
       - name: Prepare public site
         run: |
           pnpm build:site
@@ -75,7 +80,7 @@ jobs:
           grep -Fq 'id="floor"' dist/index.html
           grep -Fq 'id="art"' dist/index.html
           grep -Fq 'id="work"' dist/index.html
-          for p in /research/relay/ /research/dynamic-circulator/ /research/skypredict/ https://omni.syberlabs.io/; do grep -Fq "href=\"$p\"" dist/index.html; done
+          for p in /mateo/porchlight/ /research/relay/ /research/dynamic-circulator/ /research/skypredict/ https://omni.syberlabs.io/; do grep -Fq "href=\"$p\"" dist/index.html; done
           grep -Fq 'id="how"' dist/index.html
           grep -Fq 'id="evidence"' dist/index.html
           grep -Fq 'id="limits"' dist/index.html
@@ -184,6 +189,15 @@ jobs:
           grep -Fq 'href="/research/dynamic-circulator/"' dist/research/index.html
           grep -Fq 'href="/research/skypredict/"' dist/research/index.html
           grep -Fq 'The trained models are not published' dist/research/skypredict/index.html
+          # The PorchLight demo (CLAUDE.md, "The PorchLight demo"): the page, its scripts, the recorded data and the
+          # project's license. It says what it sends, the founder's page links it, and it replays recorded reports
+          # only: it has no box for a new report, and adding one is the owner's decision.
+          for f in index.html porchlight.css porchlight.js replay.js rules.js vendor/recorded.js LICENSE.txt; do test -s "dist/mateo/porchlight/$f"; done
+          grep -Fq 'The demo sends nothing you do here to a server' dist/mateo/porchlight/index.html
+          grep -Fq 'href="/mateo/porchlight/"' dist/mateo/index.html
+          grep -Fq 'https://syberlabs.io/mateo/porchlight/' dist/sitemap.xml
+          if grep -qiE '<(input|textarea)|contenteditable' dist/mateo/porchlight/index.html; then echo 'the PorchLight demo takes no new report'; exit 1; fi
+          if grep -qE "['\"](input|textarea)['\"]|contentEditable" dist/mateo/porchlight/porchlight.js; then echo 'the PorchLight demo takes no new report'; exit 1; fi
           # Prism's page says it is in development and names its private repository with the note.
           grep -Fq 'Prism has no public deployment' dist/research/prism/index.html
           grep -Fq 'Private repository; authorized access required.' dist/research/prism/index.html

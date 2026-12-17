@@ -108,6 +108,12 @@
 .work-card__links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 0 !important; flex: 0 !important; }
 .work-card__src { font-size: 14px; color: var(--sy-mist); }
 .work-card__src:hover { color: var(--sy-electric-hi); }
+/* The first project takes the full row: its picture beside its text. */
+.work-card--wide { grid-column: 1 / -1; flex-direction: row; }
+.work-card--wide .work-card__shot { flex: 0 0 58%; border-bottom: 0; border-right: 1px solid var(--edge); }
+.work-card--wide .work-card__shot img { object-position: left top; }
+.work-card--wide .work-card__body { justify-content: center; }
+.work-card--wide .work-card__body > p { flex: 0 1 auto; }
 
 /* ---------- floor playground ---------- */
 .floor { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); border: 1px solid var(--edge); border-radius: 8px; background: var(--sy-ink-2); }
@@ -246,6 +252,8 @@
   .hero__art { inset: 0; opacity: .55; }
   .part-head { grid-template-columns: 1fr; row-gap: 20px; }
   .products, .work, .floor, .size, .part--split { grid-template-columns: 1fr; }
+  .work-card--wide { flex-direction: column; }
+  .work-card--wide .work-card__shot { flex: none; border-right: 0; border-bottom: 1px solid var(--edge); }
   .floor__in { border-right: 0; border-bottom: 1px solid var(--edge); }
   .part--split .part-head { position: static; }
   .more-links { grid-template-columns: 1fr; gap: 0; }
