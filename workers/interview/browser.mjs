@@ -6,11 +6,12 @@
 // Exit code 1 if any check fails. Screenshots go to <outDir>.
 import { createRequire } from 'node:module';
 import { createServer, request } from 'node:http';
+import { once } from 'node:events';
 import { spawn } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { mkdirSync, mkdtempSync, existsSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, extname, resolve } from 'node:path';
+import { join, extname, resolve, sep } from 'node:path';
 import { when } from '../../mateo/interview/event.js';
 
 const require = createRequire(process.env.PW_REQUIRE_FROM || import.meta.url);
@@ -29,18 +30,38 @@ function check(name, ok, extra = '') {
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${extra ? ` · ${extra}` : ''}`);
 }
 
-// The site: dist/ from this machine, with the booking page's own files read live from the repository so that a
-// change to them needs no rebuild, and the Worker's addresses passed on to wrangler dev.
-function serve(worker) {
+// The four addresses the Worker answers. The site below passes on these and nothing else.
+const CALLS = ['slots', 'book', 'find', 'cancel'];
+
+/** @param {import('node:http').IncomingMessage} req @returns {string | null} the path asked for, or null if it cannot be read */
+function pathOf(req) {
+  try {
+    return decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
+  } catch {
+    return null;
+  }
+}
+
+// The file for a path: from dist/, or for the booking page's own files from the repository first, so that a change
+// to them needs no rebuild. A path that climbs out of its folder finds nothing.
+function fileFor(path) {
+  const name = path.endsWith('/') ? `${path}index.html` : path;
+  const folders = [resolve('.'), resolve('dist')].slice(name.startsWith('/mateo/interview/') ? 0 : 1);
+  return folders.map(folder => ({ folder, file: resolve(folder, `.${name}`) })).find(({ folder, file }) => file.startsWith(`${folder}${sep}`) && existsSync(file) && statSync(file).isFile())?.file;
+}
+
+// The site, on this machine only: files from fileFor(), and the Worker's four addresses passed on to wrangler dev
+// at a fixed address and port. What a request can choose is which of the four, never where the call goes.
+function serve(port) {
   return createServer(async (req, res) => {
-    const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    if (path.startsWith(API)) return void req.pipe(request(`${worker}${req.url}`, { method: req.method, headers: req.headers }, back => { res.writeHead(back.statusCode, back.headers); back.pipe(res); }));
-    const name = path.endsWith('/') ? `${path}index.html` : path;
-    const file = [resolve('.'), resolve('dist')].slice(name.startsWith('/mateo/interview/') ? 0 : 1).map(base => join(base, name)).find(found => existsSync(found) && statSync(found).isFile());
+    const path = pathOf(req);
+    const call = CALLS.find(name => path === `${API}${name}`);
+    if (call) return void req.pipe(request({ host: '127.0.0.1', port, path: `${API}${call}`, method: req.method, headers: req.headers }, back => { res.writeHead(back.statusCode ?? 502, back.headers); back.pipe(res); }));
+    const file = path === null ? undefined : fileFor(path);
     if (!file) return void res.writeHead(404).end('not found');
     res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
     return void res.end(await readFile(file));
-  }).listen(0);
+  }).listen(0, '127.0.0.1');
 }
 
 // This Worker under wrangler dev, from a copy of its config that points the emails' links at this run's site, gives
@@ -183,7 +204,8 @@ async function visit(browser, site, [tag, viewport]) {
 }
 
 const port = 8800 + Math.floor(Math.random() * 100);
-const server = serve(`http://127.0.0.1:${port}`);
+const server = serve(port);
+await once(server, 'listening');
 const site = `http://127.0.0.1:${server.address().port}`;
 const worker = await startWorker(site, port);
 const browser = await chromium.launch({ executablePath: process.env.PW_EXECUTABLE || undefined, args: ['--no-sandbox'] });
