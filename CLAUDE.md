@@ -449,23 +449,35 @@ material stays out of it.
 
 ## Homepage
 
-Since December 17, 2026 the homepage (`src/home/page.js`, `src/home/home.css`) follows the MasterMind RFC-0009 alignment. It uses the shared header (nav: `SyberCore`, `Syber`, `Floor`, `Evidence`, `Research`, plus `Book with Mateo` linking `/mateo/interview/`) and shared footer (which keeps `Studio` and `Founder` accessible alongside the Menu). Studio (`/studio/`), Art (`/art/*`), and Research (`/research/*`) remain published on their own routes.
+Since December 17, 2026, by Seth's direction ("THE WEBSITE LOOKS LIKE SHIT ITS FILLED WITH SLOP OVERHAUL IT AGAIN"),
+the homepage (`src/home/page.js`, `src/home/data.js`, `src/home/home.css`, `src/home/hero.js`) is one designed system,
+built and checked in a browser by one author: the founder's Engines are the only imagery, one spectrum is the only
+emphasis colour, every heading is large, tight Instrument Sans, and JetBrains Mono is for data only. What it replaced,
+kept here so the next agent does not bring it back: eight stacked bordered boxes with tabs, mono labels and JSON
+dumps (a developer console, not a company), the art buried at the fifth screen, and a dimmed Gyre hero.
 
-The homepage sections, in order:
+The sections, in order:
 
-- Hero (`#top`): headline `AI agents write the change.` and the interactive Job Receipt Inspector for the recorded run `WO-20261215-d91c6b4bab`, with `Book time with Mateo` (`/mateo/interview/`).
-- Products (`#products`): `SyberCore` (the enforcement and verification core) and `Syber` (the job runtime), alongside links to the product pages `/projects/syberwork/` and `/projects/attest/`.
-- Floor (`#floor`): interactive `core.floor.v1` path-floor playground showing how protected paths and policy boundaries are enforced before changes land.
-- How it works (`#how`): the 6-step Syber Job pipeline from work order to verified merge, with a link to `/factory/`.
-- Evidence (`#evidence`): SyberWork's recorded run drawn as two flows (`.run-flows`, read from `run` in `projects/site-data.js`) and Attest's outdated labels from Kane CLI Hack Day (`.attest-found`, read from Attest's intro and evidence rows).
-- Not yet (`#limits`): explicit current limits and unverified claims, stated plainly.
-- Run a pilot (`#pilot`): `Book time with Mateo` (`/mateo/interview/`) and a link to `/mateo/`.
+- Hero (`#top`): full-bleed Interferentia plate (pointer parallax, slow hue drift), the headline `AI agents write the
+  change.` with `You decide what ships.` in the spectrum, `Book time with Mateo`, and one strip with the recorded job
+  `WO-20261215-d91c6b4bab`.
+- Products (`#products`): SyberCore (Sophia plate) and Syber (Civitas plate), each with its four parts as rows. No tabs.
+- Floor (`#floor`): the live `core.floor.v1` playground: presets, any path, a large verdict and the three-class scale.
+- Size (`#size`): the size-v1 chart (97,693 changes) with spectrum bars and the selected band as a large number.
+- How (`#how`): the six steps all visible on one spectrum line, with a link to `/factory/`.
+- Art (`#art`): the seven Engines as a full-bleed reel; each opens its piece; links `/studio/`.
+- Evidence (`#evidence`): SyberWork's run (`.run-flows`) and Attest's findings (`.attest-found`), from site data.
+- Not yet (`#limits`), then the pilot (`#pilot`) over the Gyre plate.
 
 Rules:
 
-- Every visual on the homepage shows the product, a recorded run, or an interactive policy/receipt inspection. No decorative video, canvas, or generated art.
-- `scripts/qa.mjs` fails the build if the headline (`AI agents write the change.`), `SyberCore`, `WO-20261215-d91c6b4bab`, `Book time with Mateo` (`/mateo/interview/`), the links to `/projects/syberwork/` and `/projects/attest/`, the founder's name, or the link to `/mateo/` is missing outside the Menu.
-- CI also requires the shared header, `#top`, `#products`, `#floor`, `#how`, `#evidence`, `#limits`, `#pilot`, `SyberCore`, `WO-20261215-d91c6b4bab`, `Book time with Mateo`, `.run-flows`, `.attest-found`, `/projects/syberwork/`, `/projects/attest/`, and `/studio/`.
+- No tabs, JSON dumps or box-in-box on the homepage. A section is a heading, one lede and one thing to look at or use.
+- Imagery is the founder's Engines plates only (`/art/plates/`). No video and no canvas on the homepage.
+- All motion stops under `prefers-reduced-motion`; no text animates in.
+- `scripts/qa.mjs` and CI keep their homepage requirements (headline, `SyberCore`, the work order, `Book time with
+  Mateo`, the SyberWork and Attest links, the founder, the section ids including `#art`, `.run-flows`,
+  `.attest-found`, `/studio/`).
+- Check every change by screenshots at 1440px and 390px before opening a pull request.
 
 The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
 each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.
