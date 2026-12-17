@@ -1,6 +1,6 @@
 # SyberLabs
 
-> SyberWork tests AI-written code. Attest checks documentation against the app. SyberLabs also builds AI agent systems for clients.
+> SyberCore computes which AI-written changes need a person from the files they touch. Syber benchmarks coding agents on your pull requests, builds in a sandbox, runs your tests and records who reviewed and merged.
 
 Product details reflect the repository revisions listed below. See the [full text](https://syberlabs.io/llms-full.txt) for test results and limits.
 
@@ -30,6 +30,7 @@ Product details reflect the repository revisions listed below. See the [full tex
 
 ## Studio
 
+- [Studio](https://syberlabs.io/studio/): Games, generative tanks and tactile pieces made at SyberLabs. They run in your browser, on desktop or phone.
 - [Games](https://syberlabs.io/games/): The SyberLabs games: four that play in the browser now (SYBER TYCOON, PSYCHO SYBER, PSYCHO SYBER: ARENA and SYBERVERSE) and four still in development.
 - [Fishtanks](https://syberlabs.io/fishtanks/): SyberLabs Fishtanks: interactive digital tanks, each about one deep concept, with one gesture and a world that develops over minutes. Elan, Turritopsis and Strata, and the short film The Generative Principle.
 - [Satisfactions](https://syberlabs.io/satisfactions/): Satisfactions: a playlist of small, tactile, finishable things. Fifteen in three rounds. Comb sand and set stones, wash stone, pop a sheet, shave soap, set an inlay; peel a film, pour a tray full, topple a line of tiles, coil a rope, pull three zips shut; then ring a plate until its sand draws a figure, gather ferrofluid with a magnet, let ink bloom on water, still a pool, smooth silk. Do them by hand or watch them done perfectly.

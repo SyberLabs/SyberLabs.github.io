@@ -44,15 +44,15 @@ export const FOUNDER = {
 export const PRIVATE_REPOS = ['attest', 'syber', 'bus', 'botforce'];
 export const PRIVATE_NOTE = 'Private repository; authorized access required.';
 
-// The header row: products, Studio, research, the founder and one direct contact action. Products is the homepage's
-// product list (CLAUDE.md, "Homepage"); Studio is the index of the games, Fishtanks and Satisfactions (CLAUDE.md,
-// "Studio"); services and the factory page are in the Menu and the footer.
+// The header row (MasterMind RFC-0009 IA): SyberCore, Syber, Floor, Evidence, Research, and one direct pilot CTA.
+// Studio and Founder remain accessible in the footer and the Menu.
 
 export const nav = [
-  { id: 'products', label: 'Products', href: '/#products' },
-  { id: 'studio', label: 'Studio', href: '/studio/' },
+  { id: 'products', label: 'SyberCore', href: '/#products' },
+  { id: 'how', label: 'Syber', href: '/#how' },
+  { id: 'floor', label: 'Floor', href: '/#floor' },
+  { id: 'evidence', label: 'Evidence', href: '/#evidence' },
   { id: 'research', label: 'Research', href: '/research/' },
-  { id: 'founder', label: 'Founder', href: FOUNDER.href },
 ];
 
 // Studio: the work SyberLabs makes to be played and looked at (CLAUDE.md, "Studio"). Each wing keeps its own page and
@@ -66,10 +66,12 @@ export const studio = [
     note: 'Fifteen small things that can be finished, in three rounds of five. Sound on.' },
 ];
 
-export const workWithUs = { label: 'Book a consultation', href: CONSULT };
+export const workWithUs = { label: 'Book a pilot', href: CONSULT_PILOT };
 
 /** @type {Link[]} */
 export const footerLinks = [
+  { label: 'Studio', href: '/studio/' },
+  { label: 'Founder', href: FOUNDER.href },
   { label: 'Contact', href: CONTACT },
   { label: 'Services', href: '/services/' },
   { label: 'GitHub', href: 'https://github.com/SyberLabs', external: true },
@@ -146,6 +148,7 @@ export const siteMap = [
     { label: 'The factory', note: 'How SyberWork handles one code change', href: '/factory/' },
   ] },
   { title: 'Studio', items: [
+    { label: 'Studio', note: 'Games, Fishtanks and Satisfactions', href: '/studio/' },
     { label: 'Games', note: 'Escaped Specimens: browser games', href: '/games/' },
     { label: 'Fishtanks', note: 'Interactive tanks and a short film', href: '/fishtanks/' },
     { label: 'Satisfactions', note: 'Fifteen tactile scenes with sound', href: '/satisfactions/' },
