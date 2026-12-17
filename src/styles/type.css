@@ -4,6 +4,9 @@
 main h1, .sy-display { font: 500 clamp(38px, 5.4vw, 80px)/1.03 var(--sy-sans); letter-spacing: -.045em; color: var(--sy-vellum); text-wrap: balance; }
 main h1 em, .sy-display em { font-style: normal; }
 .sy-display { margin: 0; }
+/* The canon's single static spectrum phrase: an italic serif run in body or display copy. Never inside a standard
+   subpage's main h1, which stays clean Vellum. */
+.sy-spectrum { font: italic 400 1em/inherit var(--sy-serif); background: var(--sy-spectrum); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
 .sy-title { font: 400 40px/44px var(--sy-sans); margin: 0; color: var(--sy-vellum); }
 .sy-heading { font: 600 22px/30px var(--sy-sans); letter-spacing: -.01em; margin: 0; }
 .sy-subheading { margin: 0; font: 600 18px/28px var(--sy-sans); color: var(--sy-vellum); }

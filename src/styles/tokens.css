@@ -38,6 +38,8 @@
   --sy-danger: #ff7a8a;
   --sy-accent: var(--sy-electric);
   --sy-accent-rise: var(--sy-electric);
+  /* The canon's one spectrum (SyberLabs/presence/kit/cards.html): a single static italic phrase, never a title. */
+  --sy-spectrum: linear-gradient(100deg, #90d8f0 0%, #4890f0 30%, #9a6bff 58%, #ff58d6 80%, #ffb54a 100%);
 
   /* type */
   --sy-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
