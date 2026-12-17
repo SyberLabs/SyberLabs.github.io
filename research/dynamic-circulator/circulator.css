@@ -14,11 +14,11 @@
 .dc-button--main:hover { border-color: var(--sy-cantaloupe); filter: brightness(1.08); }
 .dc article p.dc-description, article p.dc-description { margin: 0; font-size: 14px; line-height: 22px; }
 .dc-graph { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--sy-r-panel); background: var(--sy-ink-2); }
-.dc-edge { stroke: #24313a; stroke-width: 1; }
+.dc-edge { stroke: var(--sy-rule-2); stroke-width: 1; }
 .dc-edge--live { stroke: var(--sy-electric); stroke-linecap: round; opacity: .85; }
-.dc-node { fill: var(--sy-ink-2); stroke: #7d8b94; stroke-width: 1.5; }
+.dc-node { fill: var(--sy-ink-2); stroke: var(--sy-dim); stroke-width: 1.5; }
 .dc-node--here { fill: var(--sy-electric); stroke: var(--sy-electric); }
-.dc-label { fill: #e8eef1; font-size: 14px; text-anchor: middle; }
+.dc-label { fill: var(--sy-vellum); font-size: 14px; text-anchor: middle; }
 .dc-p { fill: var(--sy-electric); font-family: var(--font-mono); font-size: 12px; text-anchor: middle; }
 .dc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 article p.dc-status { margin: 0 0 0 6px; font-size: 14px; line-height: 20px; }
@@ -33,7 +33,7 @@ article p.dc-status { margin: 0 0 0 6px; font-size: 14px; line-height: 20px; }
 .dc-sub { margin: var(--space-3) 0 0; font-size: 16px; font-weight: 600; color: var(--text); }
 .dc-telemetry { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14px; color: var(--text-2); }
 .dc-telemetry li { display: grid; grid-template-columns: minmax(110px, 9rem) minmax(0, 1fr) 4rem; align-items: center; gap: 12px; }
-.dc-track { display: block; height: 8px; border-radius: 4px; background: #16212a; }
+.dc-track { display: block; height: 8px; border-radius: 4px; background: var(--sy-ink-3); }
 @media (max-width: 640px) {
   .dc-controls { grid-template-columns: 1fr; }
   .dc-table td:nth-child(2), .dc-table th:nth-child(2) { display: none; }
