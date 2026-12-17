@@ -17,6 +17,7 @@ export const programs = [
       { label: 'SyberWork', href: '/projects/syberwork/', note: 'Tests every AI-written code change before a person approves it.' },
       { label: 'The factory', href: '/factory/', note: 'The six steps from a proposed change to an approved one.' },
       { label: 'Prism', href: '/research/prism/', note: 'Routes each task to an agent the organization may use, chosen by measured outcomes. In development.' },
+      { label: 'factory-core', href: 'https://github.com/SyberLabs/factory-core', note: 'Open research on which AI-written changes need a person’s review. On 20,443 open-source changes, at a 20% review budget, its learned kernel flagged 61% of the changes later fixed, against 15% for a fixed rule.' },
     ],
   },
   {
@@ -72,6 +73,7 @@ export const otherWork = [
 /** @type {TryProject[]} */
 export const tryProjects = [
   { label: 'SyberWork', href: '/factory/', action: 'See the factory', image: 'syberwork', alt: 'SyberWork: a network proposes changes that pass Propose, Check and Review on the way to Approve.', note: 'The SyberLabs software factory: AI agents write each change, and tests and a person decide what ships.', source: 'https://github.com/SyberLabs/SyberWork' },
+  { label: 'factory-core', href: 'https://github.com/SyberLabs/factory-core', action: 'Open the repository', image: 'factory-core', alt: 'Chart from factory-core experiment E4: at the same 20% review budget, the learned kernel flagged 61% of later-fixed changes, random choice 20% and the fixed rule 15%.', note: 'SyberLabs’ open research lab for the factory: deciding which AI-written changes a person should review.' },
   { label: 'Prism', href: '/research/prism/', action: 'Read about Prism', image: 'prism', alt: 'Diagram of Prism: a task enters the router, which reads the ledger, picks one of three agents and writes an audit record.', note: 'Routes each task to an agent the organization may use, chosen by measured outcomes. In development.' },
   { label: 'PorchLight', href: '/mateo/#porchlight', action: 'Read about it', image: 'porchlight', alt: 'PorchLight’s mark: a small robot under a porch light.', note: 'Drop a pin on a neighborhood problem and it finds which San Francisco agency fixes it. Third place at a hackathon.' },
   { label: 'GitHits partnership', href: '/services/#partnerships', action: 'Read about it', image: 'githits', alt: 'Diagram: Claude Code asks the SyberLabs client, which calls GitHits code search and returns an example.', note: 'A Python client and a Claude Code integration for GitHits code search. Live measurement is pending.' },
