@@ -105,9 +105,8 @@ const hero = () => `<section class="home-hero" aria-labelledby="home-title">
       <source media="(max-width: 600px)" srcset="/hero/gyre-mobile.jpg">
       <img src="/hero/gyre.jpg" width="1280" height="720" alt="" fetchpriority="high">
     </picture>
-    <div class="home-hero__psy" aria-hidden="true"></div>
     <div class="home-hero__copy sy-wrap">
-      <h1 id="home-title"><span class="home-hero__brand" data-text="SyberLabs">SyberLabs</span><span class="home-hero__line">Construct possibility.</span></h1>
+      <h1 id="home-title"><span class="home-hero__brand">SyberLabs</span><span class="home-hero__line">Construct <em class="sy-spectrum">possibility.</em></span></h1>
     </div>
     <nav id="try" class="home-hero__foot sy-wrap" aria-label="Projects">
       <ul class="home-tiles">${homeTry()}
@@ -116,11 +115,10 @@ const hero = () => `<section class="home-hero" aria-labelledby="home-title">
     </nav>
   </section>`;
 
-// Art by Mateo Robles (CLAUDE.md, "Art"): the seven Engines over one of them running live.
+// Art by Mateo Robles (CLAUDE.md, "Art"): seven plates linking to the live Engines.
 const artBand = () => `  <section id="art" class="home-art-band" aria-labelledby="art-title">
-    <div class="home-art__live" aria-hidden="true"></div>
     <div class="sy-wrap home-art__in">
-      <h2 id="art-title">Art by Mateo Robles</h2>
+      <h2 id="art-title">Art by <em class="sy-spectrum">Mateo Robles</em></h2>
       <p class="home-art__lede">Engines: seven pieces of browser art drawn from math, which he made with Claude. One of them is Claude&rsquo;s self-portrait. Each runs live in your browser. The film at the top of this page is made from Gyre&rsquo;s math.</p>
       <ul class="home-art">${homeArt()}
       </ul>
@@ -172,7 +170,7 @@ ${riseInClaude()}
 
   <section id="contact" class="home-contact" aria-labelledby="contact-title">
     <div class="home-contact__copy sy-wrap">
-      <h2 id="contact-title">Build what you imagine.</h2>
+      <h2 id="contact-title" class="sy-h2--close">Build what you imagine.</h2>
       <p class="home-contact__lede">We&rsquo;ll help you ship it.</p>
       <p class="home-actions"><a class="sy-btn sy-btn--line" href="${CONSULT}">Book a consultation</a><a class="home-more" href="${CONTACT}">${EMAIL}</a></p>
     </div>

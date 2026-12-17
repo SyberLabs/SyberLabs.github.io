@@ -4,12 +4,9 @@
 // read projects/site-data.js, so a changed headline or status only needs `node scripts/og-cards.mjs`
 // and a bump of the `?v=` on the og:image URLs. The PNGs are committed: they are the published assets.
 //
-// Rendering: headless Chromium through Playwright (SwiftShader, device scale factor 1). Google Fonts
-// is not reachable from the render host, so the card declares the Atlas stacks and falls through to
-// the system serif / sans / mono (Liberation Serif, DejaVu Sans, DejaVu Sans Mono on the build box);
-// no webfont is embedded. Each PNG is then quantised to a 256-colour palette with ffmpeg when it
-// would otherwise exceed 200 KB.
-//
+// Rendering: headless Chromium through Playwright (SwiftShader, device scale factor 1). Embed the site's
+// local Atlas fonts. Quantise oversized PNGs with ffmpeg (200 KB, or 500 KB for the portrait).
+
 //   node scripts/og-cards.mjs            all cards
 //   node scripts/og-cards.mjs home mateo  only those slugs
 //
@@ -71,20 +68,30 @@ const sigil = (await readFile(resolve(root, 'scripts/vendor/syber-sigil.js'), 'u
 
 const DOT = { live: '#fc734d', early: ICE, research: '#7fcff5', wip: '#fc734d' };
 
+// Keep weights, styles and Unicode ranges in sync with the site.
+const fonts = [
+  'instrument-sans-latin-wght-normal.woff2',
+  'instrument-serif-latin-400-normal.woff2',
+  'instrument-serif-latin-400-italic.woff2',
+  'jetbrains-mono-latin-wght-normal.woff2',
+];
+let fontCss = await readFile(resolve(root, 'fonts/site.css'), 'utf8');
+for (const file of fonts) {
+  const data = await readFile(resolve(root, 'fonts/v1', file));
+  fontCss = fontCss.replace(`/fonts/v1/${file}`, `data:font/woff2;base64,${data.toString('base64')}`);
+}
+
 function card(p) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
-/* Midnight theme tokens (src/styles/). The webfonts are not loaded: see the note at the top of og-cards.mjs. */
+${fontCss}
 :root { --ink: #02070a; --vellum: #f1f6f9; --body: #c3cfd6; --mist: #93a4ae; --dim: #708490; --rule: rgba(140,200,235,.14); --rule-2: rgba(140,200,235,.28);
-  --accent: ${p.accent};
   --serif: "Instrument Serif", Georgia, "Liberation Serif", "Times New Roman", serif;
   --sans: "Instrument Sans", system-ui, "DejaVu Sans", "Liberation Sans", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "DejaVu Sans Mono", "Liberation Mono", monospace; }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: 1200px; height: 630px; overflow: hidden; }
 body { position: relative; color: var(--vellum); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
-  background: radial-gradient(60% 80% at 82% 50%, color-mix(in srgb, var(--accent) 16%, transparent), #0000 70%),
-    radial-gradient(30% 34% at 82% 108%, rgba(252,115,77,.34), #0000 70%), radial-gradient(60% 40% at 82% 112%, rgba(252,115,77,.12), #0000 70%), var(--ink); }
-.stars { display: none; }
+  background: var(--ink); }
 .frame { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 440px; gap: 48px; padding: 56px 64px 52px; }
 .copy { display: flex; flex-direction: column; min-width: 0; }
 .lockup { display: inline-flex; align-items: center; gap: 12px; font: 600 15px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--vellum); }
@@ -94,22 +101,20 @@ body { position: relative; color: var(--vellum); font: 400 17px/1.6 var(--sans);
 .headline { margin-top: 18px; font: 400 ${p.headline.length > 54 ? 50 : p.headline.length > 42 ? 58 : p.headline.length > 28 ? 64 : 76}px/1.02 var(--serif); letter-spacing: -.015em; color: var(--vellum); text-wrap: balance; }
 .line { margin-top: 22px; font: 400 22px/1.4 var(--sans); color: var(--body); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .foot { margin-top: auto; display: flex; align-items: center; gap: 18px; padding-top: 24px; }
-.badge { display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--rule-2); background: rgba(2,7,10,.6);
+.badge { display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px; border-radius: 3px; border: 1px solid var(--rule-2); background: rgba(2,7,10,.6);
   font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--vellum); white-space: nowrap; }
-.badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--d); box-shadow: 0 0 10px var(--d); }
+.badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--d); }
 .url { font: 500 15px/1 var(--mono); letter-spacing: .06em; color: var(--dim); white-space: nowrap; }
-.plate { position: relative; align-self: center; width: 440px; height: 440px; border-radius: 14px; border: 1px solid var(--rule); background: rgba(12,27,37,.55); overflow: hidden; }
-.plate::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 50%, color-mix(in srgb, var(--accent) 12%, transparent), #0000 72%); }
+.plate { position: relative; align-self: center; width: 440px; height: 440px; border-radius: 4px; border: 1px solid var(--rule-2); overflow: hidden; }
 .ring { position: absolute; inset: 22px; border-radius: 50%; border: 1px solid var(--rule); }
 .ring::after { content: ""; position: absolute; inset: 20px; border-radius: 50%; border: 1px dashed var(--rule); }
 canvas { position: absolute; inset: 0; width: 440px; height: 440px; display: block; }
 .plate-cap { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
 /* a photograph in the plate: it fills the frame without its colour, as on the founder's page, and its caption stands on a shade so it reads over the picture */
 .plate--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06); }
-.plate--photo::before { z-index: 1; background: linear-gradient(to top, rgba(2,7,10,.86), #0000 30%); }
+.plate--photo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(2,7,10,.86), #0000 30%); }
 .plate--photo .plate-cap { z-index: 2; color: var(--vellum); }
 </style></head><body>
-<div class="stars"></div>
 <div class="frame">
   <div class="copy">
     <div class="lockup"><img src="${logo}" alt="">SyberLabs</div>
@@ -135,6 +140,10 @@ async function optimise(file, limit = LIMIT) {
       `split[a][b];[a]palettegen=max_colors=${colors}:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a`, tmp]);
     if ((await stat(tmp)).size <= limit) break;
   }
+  if ((await stat(tmp)).size > limit) {
+    await rm(tmp);
+    throw new Error(`${file} exceeds ${limit} bytes after quantisation`);
+  }
   await writeFile(file, await readFile(tmp));
   await rm(tmp);
 }
@@ -151,6 +160,15 @@ try {
   for (const p of want) {
     if (p.photo) p.photoData = `data:image/webp;base64,${(await readFile(resolve(root, p.photo))).toString('base64')}`;
     await page.setContent(card(p), { waitUntil: 'load' });
+    await page.evaluate(async count => {
+      const faces = [...document.fonts];
+      // Force even unused faces (such as italic) to decode before capture.
+      await Promise.all(faces.map(face => face.load()));
+      await document.fonts.ready;
+      if (faces.length !== count || faces.some(face => face.status !== 'loaded')) {
+        throw new Error('Incomplete Atlas font set');
+      }
+    }, fonts.length);
     if (p.photo) {
       // a card with a photograph has no sigil to draw: wait for the picture itself
       await page.waitForFunction(() => { const i = document.querySelector('.plate--photo img'); return i && i.complete && i.naturalWidth > 0; });

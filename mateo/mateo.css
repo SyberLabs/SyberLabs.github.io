@@ -48,7 +48,7 @@
 
 /* Sections under the first screen. */
 .founder-section { padding-top: var(--space-8); padding-bottom: var(--space-8); border-top: 1px solid var(--line); }
-.founder-head h2 { margin: var(--space-4) 0 0; color: var(--sy-vellum); font: 400 clamp(30px, 3.2vw, 40px)/1.1 var(--sy-sans); letter-spacing: -.02em; text-wrap: balance; }
+.founder-head h2 { margin: var(--space-4) 0 0; }
 .founder-head > p:not(.sy-eyebrow) { max-width: var(--measure); margin: var(--space-4) 0 0; color: var(--sy-body); font-size: 17px; line-height: 1.6; }
 
 /* Projects: the name, what it is and its links on the left; his part, as a short list, on the right. */
