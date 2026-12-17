@@ -455,96 +455,23 @@ material stays out of it.
 
 ## Homepage
 
-Since December 5, 2026 the homepage is the company's front page (`src/home/page.js`, `src/home/home.css`), by Seth's direction to de-slop the site ("December 5 cuts"). The same evening Mateo said it looked
-"way too plain", and Seth chose visuals that show the product over the old decoration. It has the shared header and
-footer and, in this order:
+Since December 17, 2026 the homepage (`src/home/page.js`, `src/home/home.css`) follows the MasterMind RFC-0009 alignment. It uses the shared header (nav: `SyberCore`, `Syber`, `Floor`, `Evidence`, `Research`, plus `Book a pilot` linking `/consult/?topic=pilot`) and shared footer (which keeps `Studio` and `Founder` accessible alongside the Menu). Studio (`/studio/`), Art (`/art/*`), and Research (`/research/*`) remain published on their own routes.
 
-- The hero (`.home-hero`), since December 7, 2026 by the owner's direction ("the blue text with the full size visual
-  was the best it's been"): the gyre full bleed behind the heading, as on the November 15 homepage. The heading is the
-  SyberLabs wordmark in chromatic blue (`.home-hero__brand`, as wide as the screen allows) over the line "Construct
-  possibility.", and nothing else but three small links at the hero's foot, Products, Studio and Research
-  (`.home-triad` in `.home-hero__foot`, after November 15's Factory, Studio and Liminal). The owner asked for "the most
-  premium approach" ("Too much text here"), so the description line and the hero's own `Book a consultation` came out
-  the same day: the header carries `Book a consultation` on every screen, and the products say what SyberLabs makes.
-  Do not add copy or buttons to the hero. The hero is a little shorter than the screen on a laptop; on a phone (600px
-  and narrower) it is a banner over about two thirds of the screen, so the Products part shows below it (the owner's
-  direction of December 7: "the banner is at the top of screen"). The page loads the still (`hero/gyre.jpg`, about 150 KB, or
-  `hero/gyre-mobile.jpg` on a phone, a 3:4 cut of the portrait clip); `src/home/hero.js` lays the looping clip
-  (`hero/gyre.mp4`, about 1.5 MB, or `hero/gyre-mobile.mp4`, about 1.1 MB) over it, and only when the visitor allows motion and has no data saver on. The clip pauses off screen and in a
-  hidden tab; on any error or blocked autoplay the still stays. The wordmark's colour and its one sheen are the
-  owner's exception to "Do not colour a phrase in a title". CI checks the hero, keeps each clip under 2 MB and fails
-  if the clip is used on any other page. From December 6 to 7 the heading was "Construct possibility." alone; until
-  December 6 it was Seth's mission line ("Give everyone the power to build what they imagine."), with an orange button.
-- RISE in Claude (`#rise`), since December 16, 2026 by the owner's direction ("put in a RISE MCP now in Claude card
-  with the link to it on directory"): one card under the hero, `riseInClaude` in `src/home/page.js`. RISE's connector
-  was approved for Claude's connector directory on December 11, 2026 and published by SyberLabs that day. The card is
-  a badge ("Now in Claude", the orange dot of a live mark), the name, one line, `Add RISE in Claude` (a line button to
-  the listing, `RISE_IN_CLAUDE.directory` in `projects/site-data.js`), a link to the app, and the three steps of a
-  reading (Claude, RISE, You) in the homepage's colours. On a phone (600px and narrower) the card ends at its two
-  links, by the owner's direction ("Entire card should fit comfortably on screen"): the steps and tool names are hidden. Every line comes from the connector's own tool description
-  and RISE's privacy notice ("RISE inside ChatGPT or Claude"); change them from there. This is not the RISE product
-  page cut on December 5 ("December 5 cuts"): `/projects/rise/` stays cut and still redirects to rise.syberlabs.io.
-  The listing's address may ask a signed-out visitor to sign in to Claude first.
-- The five projects (`#try`), in the hero since December 17, 2026 by Seth's direction ("all of these 5 projects should
-  be visible in a nice visual way directly on the landing page at the top... since that's what's on his resume"): a row
-  of five tiles at the foot of the first screen, above the three small links, from `tryProjects` in
-  `projects/programs.js`: RISE (the app), OmniOS (FLYSPACE) (its public preview), Dynamic Circulator and Relay (their
-  demos on this site) and SkyPredict V2 (its recorded results). Each tile is a picture, the name, one line and the
-  action that opens it; the whole tile is the link. This is the exception to "Do not add copy or buttons to the hero"
-  above: the wordmark and the line stay as they are, and nothing else joins them. The pictures are screenshots of the
-  projects themselves, 640 by 360, in `hero/projects/`: RISE from `research/img/symbiosis.webp`; FLYSPACE from the app
-  run locally from its repository; the other three from their pages on this site. Retake one when its project's
-  screen changes; no generated or stock picture goes here. On a phone the tiles are two to a row under the wordmark,
-  and the one-line notes are hidden below 1100px. From December 16 to 17 the five were cards in a part of their own
-  under the RISE card. The homepage is the second page allowed to name FLYSPACE and link its preview ("FLYSPACE
-  sunset"). CI requires `#try`, its five links and the five pictures.
-- Later on December 17, by Seth's direction ("now incorporate Prism and Syber / SyberWork (the main SyberFactory
-  software factory) here along with some of Mateo's more impressive visual art on this very landing page"), the row
-  has seven tiles: SyberWork (the factory page; its picture is the Line from `research/img/manufacturing.webp`) and
-  Prism (`/research/prism/`; its picture is a diagram drawn for the site from Prism's README, and its alt text says it
-  is a diagram) come first. The tile says SyberWork, the public product; the internal name the owner took off the site
-  on December 7 ("Programs") is not used. Below 1500px the tiles show no one-line note.
-- Later still on December 17, by Seth's direction ("also integrate PorchLight and GitHits partnership and the games
-  and the artwork"), the hero holds ten tiles in two rows of five: SyberWork, Prism, PorchLight (links its entry on
-  `/mateo/`; its picture is the mark from the project's own repository), GitHits partnership (links
-  `/services/#partnerships`; its picture is a diagram drawn for the site that states the stand-in limit), RISE,
-  OmniOS (FLYSPACE), Dynamic Circulator, SkyPredict V2, Relay and Games (`/games/`, with Studio's games picture). To
-  fit two rows on a laptop's first screen the wordmark is a little smaller than before, the tiles show no one-line
-  note, and their pictures are cropped wider on a short screen. Studio (`#studio`) moved up to follow the art, so the
-  order under the hero is Art, Studio, RISE in Claude, Products and the rest. CI requires the ten pictures.
-- Art by Mateo Robles (`#art`) follows the first screen ("Art").
-- Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
-  (`projectRow` in `projects/project-template.js`): name, category and headline. The status badges ("Work in
-  progress", "Private source · early") are on the product pages, not on the first screen, by the owner's direction
-  of December 6.
-- How SyberWork handles a change (`#how`): the five steps (Propose, Check, Review, Approve, Publish) as a numbered
-  list in the factory page's words, and a link to `/factory/`. Until December 7, 2026 this was the Line, an animated
-  illustration with an `Approve` button; the list is what it showed without JavaScript.
-- Test results (`#proof`): SyberWork's recorded run drawn as two flows, one per proposed change (what the
-  model claimed, what SyberWork's checks found, accepted or rejected), read from `run` in `projects/site-data.js` so
-  the picture and the product page cannot disagree; then Attest's outdated text from Kane CLI Hack Day (what the docs
-  said, what the product shows) and its five marks, every word from Attest's intro and evidence rows; then the GitHits
-  design partnership (`#partners`) in one line. Its limits (a local API fixture, live impact unmeasured) are on the
-  services page, not the homepage, since December 6.
-- Programs (`#programs`): the five programs ("Programs"), each its name, linking to its row on `/research/`, and its
-  line, from `programs` in `projects/programs.js`. Text only. Until December 7, 2026 this part was Agent projects
-  (Syber, Bus and Botforce); they are internal and no longer named ("Programs").
-- Studio (`#studio`): one line and the three Studio cards (`studioCard`, from `studio` in `projects/site-data.js`),
-  linking Games, Fishtanks, Satisfactions and `/studio/` ("Studio").
-- Contact (`#contact`): the heading "Build what you imagine.", the line "We'll help you ship it.", `Book a
-  consultation` as a line button and the company inbox.
+The homepage sections, in order:
+
+- Hero (`#top`): headline `AI agents write the change.` and the interactive Job Receipt Inspector for the recorded run `WO-20261215-d91c6b4bab`, with `Book a pilot` (`/consult/?topic=pilot`).
+- Products (`#products`): `SyberCore` (the enforcement and verification core) and `Syber` (the job runtime), alongside links to the product pages `/projects/syberwork/` and `/projects/attest/`.
+- Floor (`#floor`): interactive `core.floor.v1` path-floor playground showing how protected paths and policy boundaries are enforced before changes land.
+- How it works (`#how`): the 6-step Syber Job pipeline from work order to verified merge, with a link to `/factory/`.
+- Evidence (`#evidence`): SyberWork's recorded run drawn as two flows (`.run-flows`, read from `run` in `projects/site-data.js`) and Attest's outdated labels from Kane CLI Hack Day (`.attest-found`, read from Attest's intro and evidence rows).
+- Not yet (`#limits`): explicit current limits and unverified claims, stated plainly.
+- Run a pilot (`#pilot`): direct pilot CTA (`Book a pilot`, `/consult/?topic=pilot`) and the company inbox.
 
 Rules:
 
-- Each product is described by its own data; do not restate a product in the page's own words beyond the opening
-  paragraph. Add a product to the page by adding it to `projects` in `projects/site-data.js`.
-- Every picture below the hero shows the product or what it found. The gyre is the page's one piece of art; do not add
-  another image, canvas, clip or motto. Three colours:
-  blue is the model and its checks, green what passed, was approved or is published, orange what was stopped or
-  returned; the run's flows and Attest's figure use them.
-- `scripts/qa.mjs` fails the build if the heading (the wordmark and "Construct possibility."), the links to both products, `Book a consultation`, the founder's
-  name or the link to his page is missing outside the Menu. CI also requires the header, the five steps, the run's flows,
-  Attest's figure, `#products`, `#partners`, `#contact` and a link to each program's row on `/research/`.
+- Every visual on the homepage shows the product, a recorded run, or an interactive policy/receipt inspection. No decorative video, canvas, or generated art.
+- `scripts/qa.mjs` fails the build if the headline (`AI agents write the change.`), `SyberCore`, `WO-20261215-d91c6b4bab`, `Book a pilot` (`/consult/?topic=pilot`), the links to `/projects/syberwork/` and `/projects/attest/`, the founder's name, or the link to `/mateo/` is missing outside the Menu.
+- CI also requires the shared header, `#top`, `#products`, `#floor`, `#how`, `#evidence`, `#limits`, `#pilot`, `SyberCore`, `WO-20261215-d91c6b4bab`, `Book a pilot`, `.run-flows`, `.attest-found`, `/projects/syberwork/`, `/projects/attest/`, and `/studio/`.
 
 The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
 each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.

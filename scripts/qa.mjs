@@ -184,10 +184,12 @@ for (const page of parsed.values()) for (const check of [checkMetadata, checkBan
 // (CLAUDE.md, "Homepage"), outside the Menu so the Menu's links do not satisfy it.
 /** @type {[string, RegExp][]} */
 const HOME_NEEDS = [
-  ['the headline', /<h1[^>]*>.*SyberLabs.*Construct (?:<em[^>]*>)?possibility\.(?:<\/em>)?<\/span><\/h1>/],
+  ['the headline', /<h1[^>]*>.*AI agents write the change\./s],
+  ['SyberCore', /SyberCore/],
+  ['the recorded job receipt (WO-20261215-d91c6b4bab)', /WO-20261215-d91c6b4bab/],
+  ['Book a pilot', /href="\/consult\/\?topic=pilot"[^>]*>Book a pilot</],
   ['a link to SyberWork', /href="\/projects\/syberwork\/"/],
   ['a link to Attest', /href="\/projects\/attest\/"/],
-  ['Book a consultation', /href="\/consult\/"[^>]*>Book a consultation</],
   ['the founder’s name', /Founded by (?:<a [^>]*>)?Mateo Robles/],
   ['a link to the founder’s page', /href="\/mateo\/"/],
 ];
