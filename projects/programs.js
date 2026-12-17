@@ -4,7 +4,7 @@
 // Every item is something a signed-out visitor can open. Internal work is not named on the site.
 import { esc } from './project-template.js';
 
-/** @typedef {{ label: string, href: string, note: string }} ProgramItem */
+/** @typedef {{ label: string, href: string, note: string, source?: string }} ProgramItem */
 /** @typedef {{ slug: string, name: string, line: string, image: string, alt: string, items: ProgramItem[] }} Program */
 
 /** @type {Program[]} */
@@ -43,7 +43,7 @@ export const programs = [
     alt: 'Elan: loose dots docked into a branching figure, each strand forking into two.',
     items: [
       { label: 'OSAHR', href: 'https://github.com/SyberLabs/OSAHR_Cell', note: 'Stochastic adaptive graph rewriting over a typed directed hypergraph, in Python.' },
-      { label: 'Dynamic Circulator', href: 'https://github.com/SyberLabs/dynamic-circulator', note: 'Agents route over a weighted graph, and each move writes back into the agent’s state.' },
+      { label: 'Dynamic Circulator', href: '/research/dynamic-circulator/', note: 'Agents route over a weighted graph, and each move writes back into the agent’s state. Runs in your browser.', source: 'https://github.com/SyberLabs/dynamic-circulator' },
     ],
   },
   {
@@ -52,8 +52,8 @@ export const programs = [
     alt: 'RISE: a line of a poem shown over moving violet light.',
     items: [
       { label: 'RISE', href: 'https://rise.syberlabs.io/', note: 'Shows text at a pace you set, with sound and moving visuals.' },
-      { label: 'Relay', href: 'https://github.com/SyberLabs/relay', note: 'Keeps job application facts, reviewed drafts and history in one place and carries them between AI tools. Early release.' },
-      { label: 'FLYSPACE (formerly OmniOS)', href: 'https://github.com/SyberLabs/Flyspace', note: 'A canvas over live data: blocks pull real numbers and are wired together.' },
+      { label: 'Relay', href: 'https://github.com/SyberLabs/relay', note: 'Keeps job application facts, reviewed drafts and history in one place and carries them between AI tools. Early release, run from its repository; the pilot is by invitation.' },
+      { label: 'FLYSPACE (formerly OmniOS)', href: 'https://omni.syberlabs.io/', note: 'A canvas over live data: blocks pull real numbers and are wired together. Public preview; AI answers are off.', source: 'https://github.com/SyberLabs/Flyspace' },
       { label: 'OmniOS Agent', href: 'https://github.com/SyberLabs/omni-agent', note: 'A local HTTP surface where an agent finds named actions and controls disposable Chrome tabs, with no API key.' },
     ],
   },
@@ -62,13 +62,16 @@ export const programs = [
 // Public repositories outside the five programs (CLAUDE.md, "Programs"). Same rule: a signed-out visitor can open each.
 /** @type {ProgramItem[]} */
 export const otherWork = [
-  { label: 'SkyPredict V2', href: 'https://github.com/SyberLabs/skypredict-v2', note: 'Predicts U.S. domestic flight delays before departure from 6.96M BTS 2024 flight records, with checks that no feature uses data from after departure.' },
+  { label: 'SkyPredict V2', href: '/research/skypredict/', note: 'Predicts U.S. domestic flight delays before departure from 6.96M BTS 2024 flight records, with checks that no feature uses data from after departure. Recorded results.', source: 'https://github.com/SyberLabs/skypredict-v2' },
 ];
 
 const EXTERNAL = /^https?:/;
 
 /** @param {ProgramItem} item */
-const openItem = item => `<li><a href="${item.href}"${EXTERNAL.test(item.href) ? ' rel="noopener"' : ''}>${esc(item.label)}</a><span>${esc(item.note)}</span></li>`;
+const sourceLink = item => (item.source ? ` <a class="pg-source" href="${item.source}" rel="noopener">Source</a>` : '');
+
+/** @param {ProgramItem} item */
+const openItem = item => `<li><a href="${item.href}"${EXTERNAL.test(item.href) ? ' rel="noopener"' : ''}>${esc(item.label)}</a><span>${esc(item.note)}${sourceLink(item)}</span></li>`;
 
 /** @param {Program} p */
 const programRow = p => `

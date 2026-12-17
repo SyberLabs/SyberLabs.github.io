@@ -233,8 +233,8 @@ completely from syberlabs.io". It had been the fourth product, in the overview p
   `server/views/saves.js`, migration 0003) and its tile on the signed-in launchpad (`server/views/admin-home.js`). The
   production probe was cut on December 7, 2026 (SIMPLIFY.md). Retiring the app itself, and deciding
   what happens to backups people saved, is the owner's decision; remove these then.
-- CI fails if a page, card, film or snapshot for FLYSPACE is in `dist/` again, or if a public page links
-  omni.syberlabs.io. Since December 16, 2026, by Seth's direction, `/research/` names FLYSPACE (formerly OmniOS) and
+- CI fails if a page, card, film or snapshot for FLYSPACE is in `dist/` again, or if a public page other than
+  `/research/` links omni.syberlabs.io (`/research/` links the preview since later on December 16, 2026). Since December 16, 2026, by Seth's direction, `/research/` names FLYSPACE (formerly OmniOS) and
   OmniOS Agent and links their public repositories ("Programs"); no other public page names them, and CI checks that.
 
 ## December 5 cuts
@@ -507,12 +507,38 @@ page replaced the redirect from `/research/` to Driftbench, and the header's Res
   on that day. The lines say what each project is and nothing about who built it: credits for the founder stay on
   `/mateo/` and come from his career files ("The founder"). The FLYSPACE product page, film and preview link stay cut
   ("FLYSPACE sunset"). CI requires the five labels on `/research/`.
+- Later on December 16, 2026, by Seth's direction ("all of these projects i named should be live on syberlabs.io so that
+  people can actually use them and try them out"), each of those items opens something a visitor can use where one
+  exists ("Project pages"): Dynamic Circulator and SkyPredict V2 link their pages on this site, FLYSPACE links its
+  public preview at omni.syberlabs.io, and an item may carry a second link, `source`, to its repository. Relay stays a
+  repository link: its deployment is an invited pilot behind sign-in, and opening it is the owner's decision.
 - Each program's picture is a still of SyberLabs' own work in that program, in `research/img/`: the Line (from the
   homepage before December 7), SyberWork's recorded run with Attest's findings, Turritopsis, Elan (from its full-screen
   page before December 5) and RISE. They are images, not canvases, and each has alt text that says what it shows. No
   generated or stock picture goes on this page.
 - The two program lines that state a mission (creative media and symbiosis) are the owner's wording, kept short; the
   rest of the page follows Wording.
+
+## Project pages
+
+Since December 16, 2026, by Seth's direction, two projects have a page under `/research/`, each with the shared header
+and footer, in `sitemap.xml`, and styled by `/research/driftbench/report.css` plus its own stylesheet. They use the
+site's default link preview.
+
+- `/research/dynamic-circulator/` is a demo that runs in the visitor's browser: one agent on three of the repository's
+  demo graphs (mall, airport, museum), with the starting intent, beta and temperature under the visitor's control.
+  `kernel.js` is a port of the base routing law in `kernel.py` of SyberLabs/dynamic-circulator; `adapters.js` holds the
+  three graphs; `circulator.js` draws the page (SVG, no canvas). `test/circulator/kernel.test.mjs` checks the port
+  against `test/circulator/fixtures.json`, which was written by running the Python kernel (its `source` field names
+  the commit): move probabilities and the state update agree to nine decimal places, and CI runs the test. When the
+  Python law changes, regenerate the fixtures from it and make the port pass; never edit a fixture by hand. The page
+  says what is not ported (edge learning, the memory law, the simulator, the service). Keep that list true.
+- `/research/skypredict/` shows SkyPredict V2's recorded results. Every number is from
+  `results/v2/final_test_metrics.json`, `results/v2/metrics*.json` and `docs/results.md` in the SkyPredict V2
+  repository. The trained models are not published, and the page says so: "The trained models are not published, so
+  this page cannot score a flight." CI fails if that sentence leaves the page. Do not add a form that appears to
+  predict a flight unless a published model is behind it.
+- Neither page says who built the project. Credits for the founder are on `/mateo/` only ("The founder").
 
 ## Studio
 

@@ -17,3 +17,4 @@
   .pg-program { grid-template-columns: 1fr; }
   .pg-items li { grid-template-columns: 1fr; gap: 2px; }
 }
+.pg-source { margin-left: 6px; white-space: nowrap; }
