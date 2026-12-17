@@ -2,16 +2,16 @@
 /rise/* https://rise.syberlabs.io/:splat 301
 # December 5, 2026: FLYSPACE (formerly OmniOS) was taken off the site (CLAUDE.md, "FLYSPACE sunset"). Its old addresses
 # and shortcuts land on the homepage.
-/omni / 301
-/omni/* / 301
-/omnios / 301
-/omnios/* / 301
-/flyspace / 301
-/flyspace/* / 301
-/projects/omnios / 301
-/projects/omnios/* / 301
-/projects/flyspace / 301
-/projects/flyspace/* / 301
+/omni /research/ 301
+/omni/* /research/ 301
+/omnios /research/ 301
+/omnios/* /research/ 301
+/flyspace /research/ 301
+/flyspace/* /research/ 301
+/projects/omnios /research/ 301
+/projects/omnios/* /research/ 301
+/projects/flyspace /research/ 301
+/projects/flyspace/* /research/ 301
 /omni-demo/* / 301
 /sketch https://sketch.syberlabs.io/ 301
 /sketch/* https://sketch.syberlabs.io/:splat 301
@@ -27,8 +27,8 @@
 /mateo/demos/* /mateo/ 301
 /mateo/media/* /mateo/ 301
 /mateo_robles_resume.pdf /mateo/ 301
-/projects/relay / 301
-/projects/relay/* / 301
+/projects/relay /research/ 301
+/projects/relay/* /research/ 301
 /projects/osahr / 301
 /projects/osahr/* / 301
 /relay-demo/* / 301
