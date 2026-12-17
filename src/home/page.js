@@ -6,6 +6,7 @@
 import { esc, header, footer } from '../../projects/project-template.js';
 import { BOOK, projects } from '../../projects/site-data.js';
 import { sizeSection, artSection, plate } from './data.js';
+import { tryProjects } from '../../projects/programs.js';
 
 const syberwork = projects.find(p => p.slug === 'syberwork');
 if (!syberwork) throw new Error('homepage: no SyberWork in projects/site-data.js');
@@ -83,6 +84,31 @@ const products = () => `  <section id="products" class="part sy-wrap" aria-label
     <div class="products">${PRODUCTS.map(productCard).join('')}
     </div>
   </section>`;
+
+// Live projects a visitor can open now (CLAUDE.md, "Homepage"), from tryProjects in projects/programs.js so the
+// wording matches /research/. Each links its demo or preview and, where public, its repository.
+const WORK = ['Relay', 'OmniOS (FLYSPACE)', 'Dynamic Circulator', 'SkyPredict V2'];
+const workCard = (/** @type {typeof tryProjects[number]} */ p) => `
+      <li class="work-card" data-spotlight>
+        <a class="work-card__shot" href="${p.href}"><img src="/hero/projects/${p.image}.webp" width="640" height="360" alt="${esc(p.alt)}" loading="lazy"></a>
+        <div class="work-card__body">
+          <h3>${esc(p.label)}</h3>
+          <p>${esc(p.note)}</p>
+          <p class="work-card__links"><a class="arrow-link" href="${p.href}">${esc(p.action)}</a>${p.source ? `<a class="work-card__src" href="${p.source}" rel="noopener">Source on GitHub</a>` : ''}</p>
+        </div>
+      </li>`;
+const work = () => {
+  const picks = WORK.map(name => {
+    const p = tryProjects.find(t => t.label === name);
+    if (!p) throw new Error(`homepage: no ${name} in tryProjects`);
+    return p;
+  });
+  return `  <section id="work" class="part sy-wrap" aria-labelledby="work-title">${head(['work', 'Live projects', 'Open it. Run it.', 'Projects from the lab that run today: demos in your browser, a public preview and recorded results, each with its public source.'])}
+    <ul class="work">${picks.map(workCard).join('')}
+    </ul>
+    <p class="part-foot"><a class="arrow-link" href="/research/">Every program and project</a></p>
+  </section>`;
+};
 
 // The playground's default, pre-rendered so the floor reads without JavaScript. hero.js recomputes it live.
 const GATES = {
@@ -238,6 +264,7 @@ export const renderHome = () => `${header('', '/')}
 <main id="main" class="home">
 ${hero()}
 ${products()}
+${work()}
 ${floor()}
 ${sizeSection()}
 ${how()}

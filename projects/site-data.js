@@ -44,13 +44,13 @@ export const FOUNDER = {
 export const PRIVATE_REPOS = ['attest', 'syber', 'bus', 'botforce'];
 export const PRIVATE_NOTE = 'Private repository; authorized access required.';
 
-// The header row (MasterMind RFC-0009 IA): SyberCore, Syber, Floor, Evidence, Research, and one direct CTA: book time with Mateo.
+// The header row (MasterMind RFC-0009 IA): SyberCore, Syber, Projects (the homepage's live projects), Evidence, Research, and one direct CTA: book time with Mateo.
 // Studio and Founder remain accessible in the footer and the Menu.
 
 export const nav = [
   { id: 'sybercore', label: 'SyberCore', href: '/sybercore/' },
   { id: 'syber', label: 'Syber', href: '/syber/' },
-  { id: 'floor', label: 'Floor', href: '/#floor' },
+  { id: 'work', label: 'Projects', href: '/#work' },
   { id: 'evidence', label: 'Evidence', href: '/#evidence' },
   { id: 'research', label: 'Research', href: '/research/' },
 ];
