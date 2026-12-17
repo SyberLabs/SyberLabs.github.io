@@ -439,13 +439,19 @@ footer and, in this order:
   and RISE's privacy notice ("RISE inside ChatGPT or Claude"); change them from there. This is not the RISE product
   page cut on December 5 ("December 5 cuts"): `/projects/rise/` stays cut and still redirects to rise.syberlabs.io.
   The listing's address may ask a signed-out visitor to sign in to Claude first.
-- Try the projects (`#try`), since December 16, 2026 by Seth's direction ("all of these should be live and fully usable
-  from the syberlabs.io landing page"): five cards under the RISE card, from `tryProjects` in `projects/programs.js`:
-  RISE (the app), FLYSPACE (its public preview), Dynamic Circulator (the demo on this site), SkyPredict V2 (its
-  recorded results) and, since December 17, Relay (the demo on this site; its card opened the repository for a few
-  hours before that). Each card is the name, one line, the action that opens it and, where
-  the code is public, a Source link. The five sit on one row on a laptop. The homepage is the second page
-  allowed to name FLYSPACE and link its preview ("FLYSPACE sunset"). CI requires the part and its five links.
+- The five projects (`#try`), in the hero since December 17, 2026 by Seth's direction ("all of these 5 projects should
+  be visible in a nice visual way directly on the landing page at the top... since that's what's on his resume"): a row
+  of five tiles at the foot of the first screen, above the three small links, from `tryProjects` in
+  `projects/programs.js`: RISE (the app), OmniOS (FLYSPACE) (its public preview), Dynamic Circulator and Relay (their
+  demos on this site) and SkyPredict V2 (its recorded results). Each tile is a picture, the name, one line and the
+  action that opens it; the whole tile is the link. This is the exception to "Do not add copy or buttons to the hero"
+  above: the wordmark and the line stay as they are, and nothing else joins them. The pictures are screenshots of the
+  projects themselves, 640 by 360, in `hero/projects/`: RISE from `research/img/symbiosis.webp`; FLYSPACE from the app
+  run locally from its repository; the other three from their pages on this site. Retake one when its project's
+  screen changes; no generated or stock picture goes here. On a phone the tiles are two to a row under the wordmark,
+  and the one-line notes are hidden below 1100px. From December 16 to 17 the five were cards in a part of their own
+  under the RISE card. The homepage is the second page allowed to name FLYSPACE and link its preview ("FLYSPACE
+  sunset"). CI requires `#try`, its five links and the five pictures.
 - Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
   (`projectRow` in `projects/project-template.js`): name, category and headline. The status badges ("Work in
   progress", "Private source · early") are on the product pages, not on the first screen, by the owner's direction

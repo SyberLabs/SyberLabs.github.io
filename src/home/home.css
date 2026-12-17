@@ -3,14 +3,14 @@
 
 /* The hero (CLAUDE.md, "Homepage"): the gyre, full bleed, with the SyberLabs wordmark over it. The still loads first;
    src/home/hero.js lays the looping clip over it when motion is allowed. */
-.home-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: clamp(560px, 82svh, 800px); background: var(--sy-midnight); }
+.home-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; min-height: clamp(600px, calc(100svh - 74px), 900px); background: var(--sy-midnight); }
 .home-hero__art img, .home-hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .home-hero__art img { z-index: -2; }
 .home-hero__video { z-index: -1; opacity: 0; transition: opacity 1.2s ease; }
 .home-hero__video.is-ready { opacity: 1; }
 .home-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(90deg, rgba(2, 7, 10, .7) 0%, rgba(2, 7, 10, 0) 55%), linear-gradient(0deg, var(--sy-midnight) 0%, rgba(2, 7, 10, 0) 28%); }
-.home-hero__copy { position: relative; width: 100%; padding-top: clamp(56px, 8vh, 96px); padding-bottom: clamp(56px, 8vh, 96px); text-shadow: 0 2px 3px #000e, 0 0 18px #000c; }
+.home-hero__copy { position: relative; width: 100%; margin: auto 0; padding-top: clamp(20px, 4vh, 56px); padding-bottom: clamp(16px, 3vh, 40px); text-shadow: 0 2px 3px #000e, 0 0 18px #000c; }
 .home-hero h1 { margin: 0; max-width: none; }
 .home-hero__line { display: block; margin-top: 18px; color: var(--sy-vellum); font: 400 clamp(28px, 3.2vw, 48px)/1.12 var(--sy-sans); letter-spacing: -.03em; }
 /* The wordmark in chromatic blue: the element's text is the deep lower edge, ::before the lit upper edge, ::after the
@@ -25,17 +25,30 @@
   -webkit-background-clip: text; background-clip: text; animation: brand-sheen 2.6s cubic-bezier(.3, .6, .2, 1) .6s both; }
 @keyframes brand-sheen { from { background-position: -160% 0, 0 0; } to { background-position: 260% 0, 0 0; } }
 /* The three ways in sit at the foot of the hero, like a caption. */
-.home-hero__foot { position: absolute; left: 0; right: 0; bottom: clamp(16px, 3vh, 32px); }
+.home-hero__foot { position: relative; width: 100%; padding-bottom: clamp(8px, 2vh, 20px); }
+/* The five projects, at the foot of the first screen: a picture of each, its name and the action that opens it. */
+.home-tiles { list-style: none; margin: 0 0 6px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.home-tile { display: grid; grid-template-rows: auto auto 1fr auto; height: 100%; overflow: hidden; color: var(--sy-vellum); text-decoration: none; background: rgba(2, 7, 10, .78); border: 1px solid var(--sy-rule-2); border-radius: 12px; }
+.home-tile:hover, .home-tile:focus-visible { border-color: var(--sy-electric); }
+.home-tile img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--sy-rule-2); background: #0a1014; }
+.home-tile__name { padding: 12px 14px 0; font: 600 16px/1.25 var(--sy-sans); letter-spacing: -.01em; }
+.home-tile__note { padding: 4px 14px 0; color: var(--sy-body); font-size: 13px; line-height: 1.45; }
+.home-tile__go { padding: 10px 14px 13px; color: var(--sy-electric); font-size: 14px; font-weight: 500; }
+.home-tile__go::after { content: " \2192"; }
+@media (max-width: 1100px) { .home-tile__note { display: none; } }
 .home-triad { display: flex; flex-wrap: wrap; margin: 0; padding: 0 0 0 .2em; list-style: none; }
 .home-triad li + li::before { content: ""; display: inline-block; width: 3px; height: 3px; margin: 0 14px 3px; border-radius: 50%; background: var(--sy-cantaloupe); vertical-align: middle; }
 .home-triad a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sy-vellum); text-decoration: none; font: 500 13px/1 var(--sy-mono); letter-spacing: .22em; text-transform: uppercase; }
 .home-triad a:hover { color: var(--sy-electric); }
 @media (max-width: 600px) {
   /* On a phone the hero is a banner at the top of the screen (about two thirds of it); the 3:4 cut fills it. */
-  .home-hero { align-items: center; min-height: 66svh; }
+  .home-hero { min-height: 0; }
+  .home-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .home-tile__name { padding: 9px 10px 0; font-size: 14px; }
+  .home-tile__go { padding: 6px 10px 10px; font-size: 13px; }
   .home-hero__art img, .home-hero__video { object-position: center top; }
   .home-hero::after { background: linear-gradient(180deg, rgba(2, 7, 10, .5) 0%, rgba(2, 7, 10, .1) 45%, rgba(2, 7, 10, .55) 82%, var(--sy-midnight) 100%); }
-  .home-hero__copy { padding-top: 24px; padding-bottom: 72px; }
+  .home-hero__copy { padding-top: 22px; padding-bottom: 20px; }
   .home-hero__brand { font-size: clamp(56px, 18vw, 92px); }
   .home-hero__line { margin-top: 10px; font-size: 26px; }
 
@@ -166,17 +179,3 @@
   .home-part .home-rise__lede { margin-top: 12px; font-size: 17px; }
   .home-rise .home-actions { margin-top: 20px; gap: 8px 24px; }
 }
-
-/* Try the projects (CLAUDE.md, "Homepage"): five cards, each with the action that opens the project. */
-.home-try { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 1120px) { .home-try { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .home-try { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .home-try { grid-template-columns: 1fr; } }
-.home-try__card { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--sy-rule-2); border-radius: 14px; }
-.home-try__card h3 { margin: 0; font: 600 20px/1.25 var(--sy-sans); letter-spacing: -.01em; color: var(--sy-vellum); }
-.home-try__card p { margin: 10px 0 0; color: var(--sy-body); font-size: 15px; line-height: 1.55; }
-.home-try__card .home-try__links { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: auto; padding-top: 20px; }
-.home-try__card .home-try__links { min-height: 104px; }
-.home-try__links .sy-btn { white-space: nowrap; }
-.home-try__links .pg-source { margin-left: 0; }
-.home-try__links .pg-source { font-size: 14px; }
