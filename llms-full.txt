@@ -113,6 +113,11 @@ Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pi
 - [Artificial life and adaptive computation](https://syberlabs.io/research/#artificial-life): Computational organisms, adaptive structures and hereditary representations.
 - [Human-computer symbiosis](https://syberlabs.io/research/#symbiosis): Interfaces between human intention, cognition and computational intelligence.
 
+## Products
+
+- [SyberCore](https://syberlabs.io/sybercore/): SyberCore is the Apache 2.0 open verification kernel for AI-written code: zero credentials, zero network calls, and deterministic admission rules verifiable by any auditor.
+- [Syber](https://syberlabs.io/syber/): Syber is the FSL-1.1 BYOC AI code control plane: benchmark agents on your pull requests, run builds in credential-blind sandboxes, meter every job, and keep human merge by default.
+
 ## Studio
 
 - [Studio](https://syberlabs.io/studio/): Games, generative tanks and tactile pieces made at SyberLabs. They run in your browser, on desktop or phone.
