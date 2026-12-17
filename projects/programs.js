@@ -52,7 +52,7 @@ export const programs = [
     alt: 'RISE: a line of a poem shown over moving violet light.',
     items: [
       { label: 'RISE', href: 'https://rise.syberlabs.io/', note: 'Shows text at a pace you set, with sound and moving visuals.' },
-      { label: 'Relay', href: 'https://github.com/SyberLabs/relay', note: 'Keeps job application facts, reviewed drafts and history in one place and carries them between AI tools. Early release, run from its repository; the pilot is by invitation.' },
+      { label: 'Relay', href: '/research/relay/', note: 'Keeps job application facts, reviewed drafts and history in one place and carries them between AI tools. The demo runs in your browser.', source: 'https://github.com/SyberLabs/relay' },
       { label: 'FLYSPACE (formerly OmniOS)', href: 'https://omni.syberlabs.io/', note: 'A canvas over live data: blocks pull real numbers and are wired together. Public preview; AI answers are off.', source: 'https://github.com/SyberLabs/Flyspace' },
       { label: 'OmniOS Agent', href: 'https://github.com/SyberLabs/omni-agent', note: 'A local HTTP surface where an agent finds named actions and controls disposable Chrome tabs, with no API key.' },
     ],
@@ -73,7 +73,7 @@ export const tryProjects = [
   { label: 'FLYSPACE (formerly OmniOS)', href: 'https://omni.syberlabs.io/', action: 'Open the preview', note: 'A canvas over live data: blocks pull real numbers and are wired together. Public preview; AI answers are off.', source: 'https://github.com/SyberLabs/Flyspace' },
   { label: 'Dynamic Circulator', href: '/research/dynamic-circulator/', action: 'Run the demo', note: 'An agent routes over a weighted graph, and each move changes its state. Runs in your browser.', source: 'https://github.com/SyberLabs/dynamic-circulator' },
   { label: 'SkyPredict V2', href: '/research/skypredict/', action: 'See the results', note: 'Flight delay prediction on 6.96M U.S. flights from 2024, using only what is known before departure. Recorded results.', source: 'https://github.com/SyberLabs/skypredict-v2' },
-  { label: 'Relay', href: 'https://github.com/SyberLabs/relay', action: 'Get the code', note: 'Keeps job application facts, reviewed drafts and history in one place and carries them between AI tools. Run it from its repository; the pilot is by invitation.' },
+  { label: 'Relay', href: '/research/relay/', action: 'Open the demo', note: 'Keeps job application facts, reviewed drafts and history in one place and carries them between AI tools. The demo runs in your browser.', source: 'https://github.com/SyberLabs/relay' },
 ];
 
 const EXTERNAL = /^https?:/;

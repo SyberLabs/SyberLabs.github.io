@@ -442,9 +442,9 @@ footer and, in this order:
 - Try the projects (`#try`), since December 16, 2026 by Seth's direction ("all of these should be live and fully usable
   from the syberlabs.io landing page"): five cards under the RISE card, from `tryProjects` in `projects/programs.js`:
   RISE (the app), FLYSPACE (its public preview), Dynamic Circulator (the demo on this site), SkyPredict V2 (its
-  recorded results) and Relay (its repository). Each card is the name, one line, the action that opens it and, where
-  the code is public, a Source link. Relay's card opens its repository because its deployment is an invited pilot
-  behind sign-in; give it an `Open` action only when a public deployment exists. The homepage is the second page
+  recorded results) and, since December 17, Relay (the demo on this site; its card opened the repository for a few
+  hours before that). Each card is the name, one line, the action that opens it and, where
+  the code is public, a Source link. The five sit on one row on a laptop. The homepage is the second page
   allowed to name FLYSPACE and link its preview ("FLYSPACE sunset"). CI requires the part and its five links.
 - Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
   (`projectRow` in `projects/project-template.js`): name, category and headline. The status badges ("Work in
@@ -517,8 +517,8 @@ page replaced the redirect from `/research/` to Driftbench, and the header's Res
 - Later on December 16, 2026, by Seth's direction ("all of these projects i named should be live on syberlabs.io so that
   people can actually use them and try them out"), each of those items opens something a visitor can use where one
   exists ("Project pages"): Dynamic Circulator and SkyPredict V2 link their pages on this site, FLYSPACE links its
-  public preview at omni.syberlabs.io, and an item may carry a second link, `source`, to its repository. Relay stays a
-  repository link: its deployment is an invited pilot behind sign-in, and opening it is the owner's decision.
+  public preview at omni.syberlabs.io, and an item may carry a second link, `source`, to its repository. Since
+  December 17 Relay links its demo on this site.
 - Each program's picture is a still of SyberLabs' own work in that program, in `research/img/`: the Line (from the
   homepage before December 7), SyberWork's recorded run with Attest's findings, Turritopsis, Elan (from its full-screen
   page before December 5) and RISE. They are images, not canvases, and each has alt text that says what it shows. No
@@ -528,7 +528,7 @@ page replaced the redirect from `/research/` to Driftbench, and the header's Res
 
 ## Project pages
 
-Since December 16, 2026, by Seth's direction, two projects have a page under `/research/`, each with the shared header
+Since December 16, 2026, by Seth's direction, three projects have a page under `/research/`, each with the shared header
 and footer, in `sitemap.xml`, and styled by `/research/driftbench/report.css` plus its own stylesheet. They use the
 site's default link preview.
 
@@ -545,7 +545,23 @@ site's default link preview.
   repository. The trained models are not published, and the page says so: "The trained models are not published, so
   this page cannot score a flight." CI fails if that sentence leaves the page. Do not add a form that appears to
   predict a flight unless a published model is behind it.
-- Neither page says who built the project. Credits for the founder are on `/mateo/` only ("The founder").
+- `/research/relay/` (December 17, 2026, by Seth's direction: "it should let you actually use it live in the browser")
+  is a Relay demo that runs in the visitor's browser: add a job, import a tracker CSV with column mapping and a
+  preview, review a draft and accept its exact wording, and record outcomes with receipts.
+  `research/relay/vendor/relay-core.js` is generated: Relay's own `lib/domain.ts`, `lib/first-job.ts`,
+  `lib/tracker-csv.ts` and `lib/outcomes.ts`, bundled with esbuild from SyberLabs/relay (the file's first line names
+  the commit) together with csv-parse. Never edit it. To regenerate, write an entry file in a checkout of Relay that
+  re-exports the names `store.js` and `relay.js` use, and run esbuild on it with `--bundle --format=esm
+  --platform=browser --legal-comments=inline` and the same banner. `store.js` holds the jobs in the page's memory and
+  does, for one visitor, the bookkeeping Relay's server does in SQL (`lib/import-upsert.ts`, `lib/job-review.ts`,
+  `app/api/outcomes/route.ts`); `relay.js` draws the page. `test/relay/store.test.mjs` checks the behaviour Relay's
+  README states, and CI runs it. The demo stores nothing: no cookie, no local storage, no request. If it ever keeps or
+  sends anything, `/privacy/` changes with it. The page lists what Relay has that the demo does not (accounts and a
+  database, the fact ledger, assistant connections, planning); keep that list true. Relay's own deployment is still an
+  invited pilot behind sign-in.
+- No project page says who built the project. Credits for the founder are on `/mateo/` only ("The founder").
+- A demo page says what it sends by naming the actor ("The demo sends nothing you do here to a server"), since
+  Cloudflare's analytics script is on every public page ("How the site is built").
 
 ## Studio
 

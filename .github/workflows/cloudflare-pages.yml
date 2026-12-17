@@ -52,6 +52,9 @@ jobs:
       - name: Dynamic Circulator demo against the Python kernel
         # The page's kernel (research/dynamic-circulator/kernel.js) must give kernel.py's numbers (test/circulator/).
         run: node --test test/circulator/kernel.test.mjs
+      - name: Relay demo store over Relay's bundled rules
+        # research/relay/store.js applies the rules in research/relay/vendor/relay-core.js (CLAUDE.md, "Project pages").
+        run: node --test test/relay/store.test.mjs
       - name: Prepare public site
         run: |
           pnpm build:site
@@ -154,11 +157,11 @@ jobs:
           grep -Fq 'href="https://omni.syberlabs.io/"' dist/research/index.html
           for f in $(grep -rliE 'omni\.syberlabs\.io' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js); do case "$f" in dist/research/index.html|dist/index.html) ;; *) echo "the FLYSPACE preview is linked from $f"; exit 1;; esac; done
           # The two project pages (CLAUDE.md, "Project pages"): the demo's page, script and kernel, and the results page.
-          for f in research/dynamic-circulator/index.html research/dynamic-circulator/circulator.js research/dynamic-circulator/kernel.js research/dynamic-circulator/adapters.js research/skypredict/index.html; do test -s "dist/$f"; done
+          for f in research/dynamic-circulator/index.html research/dynamic-circulator/circulator.js research/dynamic-circulator/kernel.js research/dynamic-circulator/adapters.js research/skypredict/index.html research/relay/index.html research/relay/relay.js research/relay/store.js research/relay/vendor/relay-core.js; do test -s "dist/$f"; done
           grep -Fq 'href="/research/dynamic-circulator/"' dist/research/index.html
           # The homepage's Try the projects part (CLAUDE.md, "Homepage"): the five projects, each with a way to open it.
           grep -Fq 'id="try"' dist/index.html
-          for href in 'https://rise.syberlabs.io/' 'https://omni.syberlabs.io/' '/research/dynamic-circulator/' '/research/skypredict/' 'https://github.com/SyberLabs/relay'; do grep -Fq "href=\"$href\"" dist/index.html; done
+          for href in 'https://rise.syberlabs.io/' 'https://omni.syberlabs.io/' '/research/dynamic-circulator/' '/research/skypredict/' '/research/relay/'; do grep -Fq "href=\"$href\"" dist/index.html; done
           grep -Fq 'href="/research/skypredict/"' dist/research/index.html
           grep -Fq 'The trained models are not published' dist/research/skypredict/index.html
           for f in $(grep -rliE 'flyspace|omnios' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js); do case "$f" in dist/research/index.html|dist/index.html|dist/llms.txt|dist/llms-full.txt) ;; *) echo "FLYSPACE returned to $f"; exit 1;; esac; done
