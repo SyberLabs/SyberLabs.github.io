@@ -108,7 +108,9 @@ const hero = () => `<section class="home-hero" aria-labelledby="home-title">
     <div class="home-hero__copy sy-wrap">
       <h1 id="home-title"><span class="home-hero__brand" data-text="SyberLabs">SyberLabs</span><span class="home-hero__line">Construct possibility.</span></h1>
     </div>
-    <nav class="home-hero__foot sy-wrap" aria-label="SyberLabs">
+    <nav id="try" class="home-hero__foot sy-wrap" aria-label="Projects">
+      <ul class="home-tiles">${homeTry()}
+      </ul>
       <ul class="home-triad"><li><a href="#products">Products</a></li><li><a href="/studio/">Studio</a></li><li><a href="/research/">Research</a></li></ul>
     </nav>
   </section>`;
@@ -117,12 +119,6 @@ export const renderHome = () => `${header('', '/')}
 <main id="main" class="home">
 ${hero()}
 ${riseInClaude()}
-  <section id="try" class="home-part sy-wrap" aria-labelledby="try-title">
-    <h2 id="try-title">Try the projects</h2>
-    <ul class="home-try">${homeTry()}
-    </ul>
-  </section>
-
   <section id="products" class="home-part sy-wrap" aria-labelledby="products-title">
     <h2 id="products-title">Products</h2>
     <ul class="sy-project-rows">${projects.map(projectRow).join('')}</ul>
