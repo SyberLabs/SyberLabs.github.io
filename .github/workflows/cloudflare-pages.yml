@@ -49,6 +49,10 @@ jobs:
           node --test workers/duel/brawl.test.mjs
       - name: Consultation form Worker tests
         run: node --test workers/consult/consult.test.mjs
+      - name: Interview booking Worker tests
+        # The hours, the calendar, the field rules the page shares, the emails and the four requests
+        # (CLAUDE.md, "The interview booking"). Quoted glob: node expands it.
+        run: node --test 'workers/interview/*.test.mjs'
       - name: Dynamic Circulator demo against the Python kernel
         # The page's kernel (research/dynamic-circulator/kernel.js) must give kernel.py's numbers (test/circulator/).
         run: node --test test/circulator/kernel.test.mjs
@@ -87,6 +91,14 @@ jobs:
           test -s dist/mateo/mateo.css
           test -s dist/mateo/mateo-robles-480.webp
           test -s dist/mateo/mateo.js
+          # The interview booking page, its cancel page and the files they load (CLAUDE.md, "The interview booking").
+          # Neither page is indexed, and the booking page takes no script from anywhere but this site.
+          for f in index.html cancel/index.html interview.css interview.js cancel.js fields.js event.js; do test -s "dist/mateo/interview/$f"; done
+          grep -Fq '<meta name="robots" content="noindex">' dist/mateo/interview/index.html
+          grep -Fq '<meta name="robots" content="noindex">' dist/mateo/interview/cancel/index.html
+          grep -Fq 'href="/privacy/#interview"' dist/mateo/interview/index.html
+          grep -Fq 'id="interview"' dist/privacy/index.html
+          if grep -Fq '/mateo/interview/' dist/sitemap.xml; then echo 'the booking page is in the sitemap'; exit 1; fi
           # The founder page links to five one-page résumés.
           test -s dist/mateo/resumes/mateo-robles-systems.pdf
           test -s dist/mateo/resumes/mateo-robles-software-product.pdf

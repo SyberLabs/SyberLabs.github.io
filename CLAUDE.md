@@ -178,6 +178,51 @@ contradicted each other. They did, and this is the reasoning, kept here so the n
   direction. `FOUNDER.open` and `FOUNDER.action` stay in `projects/site-data.js` for his page and are used nowhere
   else.
 
+## The interview booking
+
+Since December 17, 2026 the site can book an interview with the founder, by Seth's direction: "the interview mateo
+button should instead open up a calendly ... so they can book a time slot directly and save their name and company
+and linkedin link thats it", with the time taken so that nobody else can book it, and an email to the founder's own
+address and to his AI assistant's inbox. It is built into the site and is not Calendly, for two reasons kept here
+so the next agent does not swap it in: Calendly always asks the person booking for an email address, and its widget
+is a script from another origin, which the site does not load ("How the site is built").
+
+- The page is `/mateo/interview/` (`mateo/interview/index.html`, `interview.css`, `interview.js`), with the shared
+  header and footer. It shows the open days and times in the visitor's own time zone and asks for three things: a
+  name, a company and a LinkedIn profile. It asks for nothing else ("thats it"): no email address, no phone number
+  and no message. `Book this time` is the page's one orange. After a booking the page shows the time, a calendar
+  file, a Google Calendar link and a way to cancel. The page needs JavaScript; without it, it points to the email
+  address on the founder's page.
+- `/mateo/interview/cancel/` (`cancel.js`) is where the link in the founder's email goes, with the booking's time and
+  token after the `#`. Opening the page cancels nothing; its button does.
+- Both pages are `noindex` and are in neither `sitemap.xml` nor the Menu. They are part of `/mateo/`, the one place
+  the job search is said ("Where the job search is said, and why"), and CI's founder checks already leave that
+  folder out.
+- The Worker is `workers/interview/` (`syberlabs-interview`, on `/mateo/interview/api/*`); its README has the
+  mechanics. A time cannot be booked twice: one Durable Object holds the calendar in SQLite with the time as the key.
+  Each booking and each cancellation is emailed to the founder's own address (the one on his page) and to his
+  assistant's, which is a secret on the Worker (`TO_ASSISTANT`): the address of an inbox an AI reads is never written
+  in this public repository, on a page or in a commit message. If neither email can be sent, the booking is undone.
+- The name and company are typed by a stranger and read by a person and by an AI assistant. Keep the rules that
+  hold each to one line of letters (`mateo/interview/fields.js`) and the line that ends each email; do not add a
+  free-text field without the owner's direction.
+- The hours are in `workers/interview/config.js` and nowhere else; the page shows what the Worker offers. They are
+  the founder's to set (this file: "Do not invent ... availability"). Until he confirms them they are a placeholder,
+  and the Worker's README says so.
+- `mateo/interview/fields.js` (the rules for the three fields) and `mateo/interview/event.js` (the calendar file,
+  the Google Calendar link and how a time is written) are loaded by the page and bundled into the Worker, so a rule
+  is changed once.
+- `/privacy/` ("Interview booking") says what is sent, kept and for how long: a booking is stored until 30 days
+  after its time or until it is cancelled, and nothing is logged. A change to any of that changes the Worker, the
+  page and `/privacy/` together.
+- No CAPTCHA, for the consultation form's reason. The Worker caps the bookings made in an hour and in a day instead.
+- CI runs `node --test 'workers/interview/*.test.mjs'` and requires both pages in `dist/`.
+  `workers/interview/browser.mjs` runs the page in a browser against the Worker under `wrangler dev`, by hand.
+  `.github/workflows/interview-booking.yml` deploys the Worker.
+- The founder's page does not link the booking page yet: its `Interview Mateo` still opens an email. The switch
+  waits for the steps in the Worker's README ("Before the button is switched over"), because until the two
+  addresses are verified in Cloudflare no booking can be emailed, and the hours are his to confirm.
+
 ## December 4 cuts
 
 On December 4, 2026 the site was cut to what sells SyberLabs, by Seth's direction: "AGGRESSIVELY DELETE SHIT FROM

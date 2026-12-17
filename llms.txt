@@ -43,7 +43,7 @@ Product details reflect the repository revisions listed below. See the [full tex
 
 - [Consulting and partnerships](https://syberlabs.io/services/): AI consulting, custom agent systems and design partnerships. Get a written scope, price and test plan before the build.
 - [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, founder of SyberLabs. Selected projects, individual credits and résumés for full-time roles in the San Francisco Bay Area.
-- [Privacy](https://syberlabs.io/privacy/): How SyberLabs handles page views, consultation messages, staff accounts and optional app backups.
+- [Privacy](https://syberlabs.io/privacy/): How SyberLabs handles page views, consultation messages, interview bookings, staff accounts and optional app backups.
 
 ## How we build
 
