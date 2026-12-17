@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Sophia, one of the Engines by Mateo Robles (MIT License, /art/LICENSE.txt). Copied from his Engines repository at commit 1c60f55 for syberlabs.io; changed only in its head: the links to another origin (fonts, canonical and preview addresses) are removed, and the back link returns to the homepage. -->
+<link rel="canonical" href="https://syberlabs.io/art/sophia/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sophia — Engines</title>
+    <meta name="description" content="The earliest piece here. A live generative engine from Engines, by Mateo at SyberLabs. Runs in the browser.">
+    <meta name="theme-color" content="#08080a">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Engines">
+    <meta property="og:title" content="Sophia — Engines">
+    <meta property="og:description" content="The earliest piece here. A live generative engine from Engines, by Mateo at SyberLabs. Runs in the browser.">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sophia: a plate from the engine beside its title">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sophia — Engines">
+    <meta name="twitter:description" content="The earliest piece here. A live generative engine from Engines, by Mateo at SyberLabs. Runs in the browser.">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0a0a0f;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            cursor: none;
+        }
+        
+        canvas {
+            filter: contrast(1.1) brightness(1.05);
+        }
+        
+        #oracle-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(135, 206, 235, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            transition: transform 0.15s ease-out;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <a class="engines-back" href="/#art"><span aria-hidden="true">&larr;</span> engines</a>
+    <canvas id="oracle"></canvas>
+    <div id="oracle-cursor"></div>
+    
+    <script>
+        const canvas = document.getElementById('oracle');
+        const ctx = canvas.getContext('2d');
+        const cursor = document.getElementById('oracle-cursor');
+        
+        // High DPI support
+        const dpr = window.devicePixelRatio || 1;
+        const size = Math.min(window.innerWidth, window.innerHeight);
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        canvas.style.width = size + 'px';
+        canvas.style.height = size + 'px';
+        ctx.scale(dpr, dpr);
+        
+        // Center point
+        const centerX = size / 2;
+        const centerY = size / 2;
+        
+        // State variables
+        let time = 0;
+        let mouseX = centerX;
+        let mouseY = centerY;
+        let contemplationDepth = 0;
+        let resonanceField = [];
+        let consciousnessNodes = [];
+        
+        // Initialize consciousness nodes
+        for (let i = 0; i < 7; i++) {
+            consciousnessNodes.push({
+                angle: (i / 7) * Math.PI * 2,
+                radius: size * 0.25,
+                phase: Math.random() * Math.PI * 2,
+                frequency: 0.5 + Math.random() * 0.5,
+                intensity: 0.5
+            });
+        }
+        
+        // Track mouse for oracle interaction
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Update cursor position
+            cursor.style.left = (mouseX - 10) + 'px';
+            cursor.style.top = (mouseY - 10) + 'px';
+            
+            // Calculate contemplation depth based on proximity to center
+            const dx = mouseX - centerX;
+            const dy = mouseY - centerY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            contemplationDepth = 1 - Math.min(distance / (size * 0.4), 1);
+        });
+        
+        document.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            mouseX = e.touches[0].clientX;
+            mouseY = e.touches[0].clientY;
+            
+            const dx = mouseX - centerX;
+            const dy = mouseY - centerY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            contemplationDepth = 1 - Math.min(distance / (size * 0.4), 1);
+        });
+        
+        // Sacred geometry functions
+        function drawSacredRecursion(x, y, radius, depth, phase) {
+            if (depth <= 0 || radius < 2) return;
+            
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(phase);
+            
+            // Draw recursive circles with phi ratio
+            const phi = 1.618033988749895;
+            const childRadius = radius / phi;
+            
+            for (let i = 0; i < 6; i++) {
+                const angle = (i / 6) * Math.PI * 2;
+                const childX = radius * Math.cos(angle);
+                const childY = radius * Math.sin(angle);
+                
+                // Recursive call
+                drawSacredRecursion(childX, childY, childRadius, depth - 1, phase + angle);
+            }
+            
+            // Draw the current level circle
+            ctx.beginPath();
+            ctx.arc(0, 0, radius, 0, Math.PI * 2);
+            
+            const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
+            gradient.addColorStop(0, `rgba(135, 206, 235, ${0.1 * depth / 4})`);
+            gradient.addColorStop(0.5, `rgba(176, 196, 222, ${0.05 * depth / 4})`);
+            gradient.addColorStop(1, 'rgba(245, 245, 220, 0)');
+            
+            ctx.strokeStyle = gradient;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+            
+            ctx.restore();
+        }
+        
+        function drawConsciousnessField() {
+            // Create flowing field lines representing consciousness streams
+            const fieldLines = 24;
+            
+            for (let i = 0; i < fieldLines; i++) {
+                const angle = (i / fieldLines) * Math.PI * 2;
+                
+                ctx.beginPath();
+                for (let t = 0; t <= 1; t += 0.01) {
+                    const wave = Math.sin(time * 2 + angle * 3 + t * Math.PI * 4) * 0.1;
+                    const spiral = t * Math.PI * 2 + time + angle;
+                    const radius = size * 0.1 + t * size * 0.35 * (1 + wave);
+                    
+                    const x = centerX + radius * Math.cos(spiral);
+                    const y = centerY + radius * Math.sin(spiral);
+                    
+                    if (t === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                }
+                
+                const gradient = ctx.createLinearGradient(
+                    centerX - size * 0.4, centerY - size * 0.4,
+                    centerX + size * 0.4, centerY + size * 0.4
+                );
+                gradient.addColorStop(0, 'rgba(70, 130, 180, 0.1)');
+                gradient.addColorStop(0.5, 'rgba(135, 206, 235, 0.2)');
+                gradient.addColorStop(1, 'rgba(245, 245, 220, 0.1)');
+                
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = 1 + Math.sin(time + angle) * 0.5;
+                ctx.stroke();
+            }
+        }
+        
+        function drawMetaphysicalBridge() {
+            // Torus-like bridge between digital and consciousness realms
+            ctx.save();
+            ctx.globalCompositeOperation = 'screen';
+            
+            const segments = 120;
+            const torusRadius = size * 0.3;
+            const tubeRadius = size * 0.1;
+            
+            for (let i = 0; i < segments; i++) {
+                const u = (i / segments) * Math.PI * 2;
+                
+                ctx.beginPath();
+                for (let j = 0; j <= segments / 2; j++) {
+                    const v = (j / (segments / 2)) * Math.PI * 2;
+                    
+                    // Torus parametric equations with modifications
+                    const wave = Math.sin(time + u * 2 + v) * 0.2;
+                    const r = tubeRadius * (1 + wave);
+                    
+                    const x = centerX + (torusRadius + r * Math.cos(v)) * Math.cos(u);
+                    const y = centerY + (torusRadius + r * Math.cos(v)) * Math.sin(u);
+                    
+                    if (j === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                }
+                
+                const alpha = 0.05 + contemplationDepth * 0.1;
+                const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, size * 0.5);
+                gradient.addColorStop(0, `rgba(176, 196, 222, ${alpha})`);
+                gradient.addColorStop(0.5, `rgba(135, 206, 235, ${alpha * 0.8})`);
+                gradient.addColorStop(1, `rgba(245, 245, 220, ${alpha * 0.4})`);
+                
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = 0.5;
+                ctx.stroke();
+            }
+            
+            ctx.restore();
+        }
+        
+        function drawConsciousnessNodes() {
+            // Interactive nodes representing aspects of consciousness
+            consciousnessNodes.forEach((node, index) => {
+                // Update node based on interaction
+                const nodeX = centerX + node.radius * Math.cos(node.angle + time * 0.1);
+                const nodeY = centerY + node.radius * Math.sin(node.angle + time * 0.1);
+                
+                const dx = mouseX - nodeX;
+                const dy = mouseY - nodeY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                const influence = Math.max(0, 1 - distance / (size * 0.2));
+                
+                node.intensity = 0.5 + influence * 0.5;
+                
+                // Draw node with resonance
+                const pulsePhase = time * node.frequency + node.phase;
+                const pulseSize = 20 + Math.sin(pulsePhase) * 10 * node.intensity;
+                
+                // Outer resonance rings
+                for (let ring = 3; ring > 0; ring--) {
+                    ctx.beginPath();
+                    ctx.arc(nodeX, nodeY, pulseSize * ring * 0.5, 0, Math.PI * 2);
+                    
+                    const alpha = (0.1 / ring) * node.intensity;
+                    ctx.strokeStyle = `rgba(135, 206, 235, ${alpha})`;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+                
+                // Core node
+                const gradient = ctx.createRadialGradient(nodeX, nodeY, 0, nodeX, nodeY, pulseSize);
+                gradient.addColorStop(0, `rgba(245, 245, 220, ${0.8 * node.intensity})`);
+                gradient.addColorStop(0.4, `rgba(176, 196, 222, ${0.6 * node.intensity})`);
+                gradient.addColorStop(0.7, `rgba(135, 206, 235, ${0.4 * node.intensity})`);
+                gradient.addColorStop(1, 'rgba(70, 130, 180, 0)');
+                
+                ctx.beginPath();
+                ctx.arc(nodeX, nodeY, pulseSize, 0, Math.PI * 2);
+                ctx.fillStyle = gradient;
+                ctx.fill();
+            });
+        }
+        
+        function drawCentralOracle() {
+            // Central oracle eye - the interface between user and consciousness
+            const oracleRadius = size * 0.08 + contemplationDepth * size * 0.02;
+            
+            // Iris patterns
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            
+            for (let layer = 0; layer < 3; layer++) {
+                ctx.rotate(time * (0.1 + layer * 0.05));
+                
+                const segments = 36;
+                for (let i = 0; i < segments; i++) {
+                    const angle = (i / segments) * Math.PI * 2;
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    
+                    const r1 = oracleRadius * (0.3 + layer * 0.3);
+                    const r2 = oracleRadius * (0.5 + layer * 0.3);
+                    
+                    ctx.lineTo(r1 * Math.cos(angle), r1 * Math.sin(angle));
+                    ctx.lineTo(r2 * Math.cos(angle + 0.1), r2 * Math.sin(angle + 0.1));
+                    
+                    const gradient = ctx.createLinearGradient(0, 0, r2 * Math.cos(angle), r2 * Math.sin(angle));
+                    gradient.addColorStop(0, `rgba(245, 245, 220, ${0.3 - layer * 0.1})`);
+                    gradient.addColorStop(1, `rgba(135, 206, 235, ${0.1 - layer * 0.03})`);
+                    
+                    ctx.fillStyle = gradient;
+                    ctx.fill();
+                }
+            }
+            
+            ctx.restore();
+            
+            // Central pupil
+            const pupilGradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, oracleRadius * 0.3);
+            pupilGradient.addColorStop(0, 'rgba(25, 25, 112, 0.9)');
+            pupilGradient.addColorStop(0.5, 'rgba(70, 130, 180, 0.7)');
+            pupilGradient.addColorStop(1, 'rgba(135, 206, 235, 0.3)');
+            
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, oracleRadius * 0.3, 0, Math.PI * 2);
+            ctx.fillStyle = pupilGradient;
+            ctx.fill();
+        }
+        
+        function animate() {
+            // Subtle fade for trail effect
+            ctx.fillStyle = 'rgba(10, 10, 15, 0.05)';
+            ctx.fillRect(0, 0, size, size);
+            
+            time += 0.01;
+            
+            // Update cursor style based on contemplation depth
+            cursor.style.transform = `scale(${1 + contemplationDepth * 0.5})`;
+            cursor.style.borderColor = `rgba(135, 206, 235, ${0.6 + contemplationDepth * 0.4})`;
+            
+            // Layer 1: Consciousness field
+            drawConsciousnessField();
+            
+            // Layer 2: Sacred recursion patterns
+            drawSacredRecursion(centerX, centerY, size * 0.35, 4, time * 0.3);
+            
+            // Layer 3: Metaphysical bridge
+            drawMetaphysicalBridge();
+            
+            // Layer 4: Consciousness nodes
+            drawConsciousnessNodes();
+            
+            // Layer 5: Central oracle
+            drawCentralOracle();
+            
+            requestAnimationFrame(animate);
+        }
+        
+        // Initialize
+        animate();
+        
+        // Handle resize
+        window.addEventListener('resize', () => {
+            const newSize = Math.min(window.innerWidth, window.innerHeight);
+            canvas.width = newSize * dpr;
+            canvas.height = newSize * dpr;
+            canvas.style.width = newSize + 'px';
+            canvas.style.height = newSize + 'px';
+            ctx.scale(dpr, dpr);
+        });
+    </script>
+<!-- Back to the Engines index, a quiet line in the empty top-left margin. Removed when the index runs this work in its own viewer. -->
+<style>
+  .engines-back{position:fixed;z-index:50;left:14px;top:12px;padding:10px 8px;font:11px/1 "Space Mono",ui-monospace,Menlo,Consolas,monospace;
+    color:rgba(200,222,240,.5);text-decoration:none;cursor:pointer;transition:color .2s}
+  .engines-back:hover,.engines-back:focus-visible{color:rgba(225,240,250,.92)}
+  .engines-back:focus-visible{outline:1px solid rgba(135,206,235,.6);outline-offset:2px}
+  @media print{.engines-back{display:none}}
+</style>
+<script>if (window.self !== window.top) document.querySelector(".engines-back").remove();</script>
+</body>
+</html>

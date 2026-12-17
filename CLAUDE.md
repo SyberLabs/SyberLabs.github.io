@@ -466,12 +466,7 @@ footer and, in this order:
   fit two rows on a laptop's first screen the wordmark is a little smaller than before, the tiles show no one-line
   note, and their pictures are cropped wider on a short screen. Studio (`#studio`) moved up to follow the art, so the
   order under the hero is Art, Studio, RISE in Claude, Products and the rest. CI requires the ten pictures.
-- Art by Mateo Robles (`#art`), since December 17, 2026 by the same direction: four of his Engines plates (Gyre,
-  Ostensoria, Interferentia, Vestigia, from `mateo/work/`), large, right under the first screen, from `art` in
-  `projects/programs.js`. The line over them is his page's approved wording for Engines ("browser art drawn from
-  math, which he made with Claude"), and it says the hero's film is made from Gyre's math, as his career files ask.
-  The plates link `/mateo/#engines` (the address of Engines itself stays on his page). This is the exception to "The
-  gyre is the page's one piece of art" below. CI requires `#art`.
+- Art by Mateo Robles (`#art`) follows the first screen ("Art").
 - Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
   (`projectRow` in `projects/project-template.js`): name, category and headline. The status badges ("Work in
   progress", "Private source · early") are on the product pages, not on the first screen, by the owner's direction
@@ -594,6 +589,27 @@ site's default link preview.
 - No project page says who built the project. Credits for the founder are on `/mateo/` only ("The founder").
 - A demo page says what it sends by naming the actor ("The demo sends nothing you do here to a server"), since
   Cloudflare's analytics script is on every public page ("How the site is built").
+
+## Art
+
+Since December 17, 2026, by Seth's direction ("more artistic and psychedelic"), the homepage shows the founder's art
+with colour and motion, and his seven Engines run on this site.
+
+- `/art/<name>/` (Ostensoria, Gyre, Interferentia, Vestigia, Civitas, Sophia, Interpres) are his Engines: each a
+  self-contained page that draws on a canvas, copied from his public Engines repository at commit `1c60f55` (MIT
+  License; `art/LICENSE.txt` ships with them). The only changes are in each page's head: the links to another origin
+  (fonts, canonical and preview addresses) are removed so the site's privacy rule holds, and the back link returns to
+  `/#art`. Do not edit the pieces themselves; to update one, copy it again and make the same head changes. `/art/` is
+  a Studio directory for CI (canvases allowed, and the internal-names check skips it: a piece's own vocabulary
+  contains a word that matches a project name). They are in `sitemap.xml`. `art/plates/` holds one plate of each,
+  from the same repository.
+- The homepage's art band (`#art`, `artBand` in `src/home/page.js`, `art` in `projects/programs.js`) is a gallery of
+  the seven over a slow-drifting plate, with Interferentia largest. Each plate opens its piece. The band's lines are
+  the founder page's approved wording for Engines. It replaced the four-plate row of earlier that day.
+- The hero carries Interferentia's plate over the gyre (`.home-hero__psy`, blended and turning through the hues), the
+  line "Construct possibility." in shifting colour, and a spectrum border on a tile under the pointer. These are the
+  exceptions to "no gradient text" and "no glow" in "SyberLabs website design", on the homepage only. With reduced
+  motion nothing moves. Keep the tiles' text on its dark panel so it stays readable over the colour.
 
 ## Studio
 

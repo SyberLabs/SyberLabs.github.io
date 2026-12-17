@@ -41,13 +41,37 @@
 /* Ten tiles in two rows have to share the first screen with the wordmark, so the wordmark gives up some height. */
 @media (min-width: 601px) { .home-hero__brand { font-size: clamp(64px, 8vw, 132px); } .home-hero__line { margin-top: 10px; font-size: clamp(24px, 2.6vw, 40px); } }
 @media (min-width: 601px) and (max-height: 760px) { .home-tile img { aspect-ratio: 5 / 2; } }
-/* Art (CLAUDE.md, "Homepage"): the founder's Engines plates, large, right under the first screen. */
-.home-art { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.home-art a { display: block; color: var(--sy-vellum); text-decoration: none; }
-.home-art img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--sy-rule-2); border-radius: 14px; background: #000; }
-.home-art a:hover img, .home-art a:focus-visible img { border-color: var(--sy-electric); }
-.home-art span { display: block; margin-top: 10px; font: 500 13px/1 var(--sy-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--sy-body); }
-@media (max-width: 700px) { .home-art { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+/* The hero's colour (CLAUDE.md, "Art"): Interferentia's bands drift over the gyre, and the hues turn slowly. */
+.home-hero__psy { position: absolute; inset: -12%; z-index: -1; pointer-events: none; background: url(/art/plates/interferentia.webp) center / cover no-repeat; mix-blend-mode: screen; opacity: .62; animation: psy-drift 48s linear infinite; }
+@keyframes psy-drift { 0% { filter: hue-rotate(0deg) saturate(1.5); transform: scale(1.04) rotate(0deg); } 50% { filter: hue-rotate(180deg) saturate(1.7); transform: scale(1.2) rotate(5deg); } 100% { filter: hue-rotate(360deg) saturate(1.5); transform: scale(1.04) rotate(0deg); } }
+.home-hero__line { background: linear-gradient(90deg, #7df9ff, #c9a7ff 30%, #ff8ad8 55%, #ffd36e 78%, #7df9ff); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; animation: psy-line 14s linear infinite; }
+@keyframes psy-line { to { background-position: -220% 0; } }
+.home-tile { position: relative; }
+.home-tile::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: 13px; background: conic-gradient(from var(--psy, 0deg), #00e5ff, #7a5cff, #ff4fd8, #ffb347, #5dffb0, #00e5ff); opacity: 0; transition: opacity .25s ease; }
+.home-tile:hover::before, .home-tile:focus-visible::before { opacity: 1; }
+.home-tile:hover, .home-tile:focus-visible { border-color: transparent; }
+/* Art (CLAUDE.md, "Art"): the seven Engines as a gallery over one of them running live. */
+.home-art-band { position: relative; isolation: isolate; overflow: hidden; padding: clamp(64px, 9vw, 128px) 0; background: #000; border-top: 1px solid transparent; border-image: linear-gradient(90deg, #00e5ff, #7a5cff, #ff4fd8, #ffb347, #5dffb0) 1; }
+.home-art__live { position: absolute; inset: 0; z-index: -1; background: url(/art/plates/interferentia.webp) center / cover no-repeat; opacity: .5; animation: psy-drift 60s linear infinite; }
+.home-art-band::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 40%, rgba(0, 0, 0, .25), rgba(0, 0, 0, .82) 78%); pointer-events: none; }
+.home-art__in h2 { margin: 0; font: 600 clamp(40px, 6vw, 88px)/1 var(--sy-sans); letter-spacing: -.04em; background: linear-gradient(90deg, #7df9ff, #c9a7ff 30%, #ff8ad8 55%, #ffd36e 78%, #7df9ff); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: psy-line 18s linear infinite; }
+.home-art__lede { max-width: 62ch; margin: 20px 0 0; color: var(--sy-vellum); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.6; text-shadow: 0 1px 12px #000; }
+.home-art { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.home-art__piece { grid-column: span 3; }
+.home-art__piece:nth-child(2), .home-art__piece:nth-child(3) { grid-column: span 4; }
+.home-art__piece--lead { grid-column: span 8; grid-row: span 2; }
+.home-art__piece a { position: relative; display: block; height: 100%; min-height: 220px; overflow: hidden; color: #fff; text-decoration: none; border-radius: 16px; background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
+.home-art__piece img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease, filter 1.2s ease; }
+.home-art__piece a:hover img, .home-art__piece a:focus-visible img { transform: scale(1.08); filter: hue-rotate(70deg) saturate(1.5); }
+.home-art__piece a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, .82)); }
+.home-art__name, .home-art__line, .home-art__go { position: absolute; left: 18px; right: 18px; z-index: 1; }
+.home-art__name { bottom: 58px; font: 600 clamp(20px, 2vw, 28px)/1.1 var(--sy-sans); letter-spacing: -.02em; }
+.home-art__piece--lead .home-art__name { font-size: clamp(28px, 3.4vw, 48px); }
+.home-art__line { bottom: 36px; font-size: 14px; color: rgba(255, 255, 255, .78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home-art__go { bottom: 14px; font: 500 12px/1 var(--sy-mono); letter-spacing: .16em; text-transform: uppercase; color: #7df9ff; }
+.home-art__more { margin: 28px 0 0; font-size: 15px; }
+@media (max-width: 900px) { .home-art { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home-art__piece, .home-art__piece:nth-child(2), .home-art__piece:nth-child(3), .home-art__piece--lead { grid-column: span 1; grid-row: auto; } .home-art__piece--lead { grid-column: span 2; } .home-art__piece a { min-height: 200px; } .home-art__piece--lead a { min-height: 280px; } }
+@media (prefers-reduced-motion: reduce) { .home-hero__psy, .home-art__live, .home-hero__line, .home-art__in h2 { animation: none; } .home-art__piece img { transition: none; } }
 .home-triad { display: flex; flex-wrap: wrap; margin: 0; padding: 0 0 0 .2em; list-style: none; }
 .home-triad li + li::before { content: ""; display: inline-block; width: 3px; height: 3px; margin: 0 14px 3px; border-radius: 50%; background: var(--sy-cantaloupe); vertical-align: middle; }
 .home-triad a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sy-vellum); text-decoration: none; font: 500 13px/1 var(--sy-mono); letter-spacing: .22em; text-transform: uppercase; }

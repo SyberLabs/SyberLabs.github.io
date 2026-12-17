@@ -105,6 +105,7 @@ const hero = () => `<section class="home-hero" aria-labelledby="home-title">
       <source media="(max-width: 600px)" srcset="/hero/gyre-mobile.jpg">
       <img src="/hero/gyre.jpg" width="1280" height="720" alt="" fetchpriority="high">
     </picture>
+    <div class="home-hero__psy" aria-hidden="true"></div>
     <div class="home-hero__copy sy-wrap">
       <h1 id="home-title"><span class="home-hero__brand" data-text="SyberLabs">SyberLabs</span><span class="home-hero__line">Construct possibility.</span></h1>
     </div>
@@ -115,15 +116,22 @@ const hero = () => `<section class="home-hero" aria-labelledby="home-title">
     </nav>
   </section>`;
 
+// Art by Mateo Robles (CLAUDE.md, "Art"): the seven Engines over one of them running live.
+const artBand = () => `  <section id="art" class="home-art-band" aria-labelledby="art-title">
+    <div class="home-art__live" aria-hidden="true"></div>
+    <div class="sy-wrap home-art__in">
+      <h2 id="art-title">Art by Mateo Robles</h2>
+      <p class="home-art__lede">Engines: seven pieces of browser art drawn from math, which he made with Claude. One of them is Claude&rsquo;s self-portrait. Each runs live in your browser. The film at the top of this page is made from Gyre&rsquo;s math.</p>
+      <ul class="home-art">${homeArt()}
+      </ul>
+      <p class="home-art__more"><a href="/mateo/#engines">About Engines</a> &middot; <a href="/fishtanks/">Fishtanks</a> &middot; <a href="/studio/">All of Studio</a></p>
+    </div>
+  </section>`;
+
 export const renderHome = () => `${header('', '/')}
 <main id="main" class="home">
 ${hero()}
-  <section id="art" class="home-part sy-wrap" aria-labelledby="art-title">
-    <h2 id="art-title">Art by Mateo Robles</h2>
-    <p>Four of the seven Engines: browser art drawn from math, which he made with Claude. The film behind the top of this page is made from Gyre&rsquo;s math. <a href="/mateo/#engines">About Engines</a> &middot; <a href="/fishtanks/">Fishtanks</a></p>
-    <ul class="home-art">${homeArt()}
-    </ul>
-  </section>
+${artBand()}
   <section id="studio" class="home-part sy-wrap" aria-labelledby="studio-title">
     <h2 id="studio-title">Studio</h2>
     <p>Games, generative tanks and tactile pieces, made at SyberLabs. They run in your browser. <a href="/studio/">All of Studio</a></p>

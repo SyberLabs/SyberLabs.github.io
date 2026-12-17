@@ -78,7 +78,7 @@ jobs:
           # Pictures show the product (CLAUDE.md, "SyberLabs website design"): no video, framework, generated art or
           # canvas on any company page.
           # Studio pages (CLAUDE.md, "Studio") are exempt: they are pieces to play and watch, and carry their own canvas and film.
-          STUDIO='--exclude-dir=games --exclude-dir=psycho-syber --exclude-dir=tycoon --exclude-dir=syberverse --exclude-dir=fishtanks --exclude-dir=satisfactions --exclude-dir=live'
+          STUDIO='--exclude-dir=games --exclude-dir=psycho-syber --exclude-dir=tycoon --exclude-dir=syberverse --exclude-dir=fishtanks --exclude-dir=satisfactions --exclude-dir=live --exclude-dir=art'
           if grep -rqiE '<video|assets/react-|midjourney' dist --include='*.html' $STUDIO; then echo 'a video, framework or generated art returned'; exit 1; fi
           if grep -rqE '<canvas' dist --include='*.html' $STUDIO; then echo 'a canvas on a company page'; exit 1; fi
           # The site names one person: its founder, Mateo Robles, whose page is /mateo/ (CLAUDE.md, "The founder"). His page,
@@ -139,7 +139,7 @@ jobs:
           for slug in manufacturing verification creative-media artificial-life symbiosis; do grep -Fq "id=\"$slug\"" dist/research/index.html; grep -Fq "href=\"/research/#$slug\"" dist/index.html; done
           if grep -Fq '<!-- programs:body -->' dist/research/index.html; then echo 'the Programs page was not filled in'; exit 1; fi
           # Internal work is not named on the public site (CLAUDE.md, "Programs").
-          if grep -rliE 'MasterMind|Process Compiler|Botforce|Human Harness|Dynamic Kernel|\bLXIV\b|SyberZoo|Eidolon|Astroverse' dist --include='*.html' --include='*.txt' --include='*.xml' --exclude-dir=games --exclude-dir=psycho-syber --exclude-dir=tycoon --exclude-dir=syberverse --exclude-dir=fishtanks --exclude-dir=satisfactions --exclude-dir=live; then echo 'a public page names internal work'; exit 1; fi
+          if grep -rliE 'MasterMind|Process Compiler|Botforce|Human Harness|Dynamic Kernel|\bLXIV\b|SyberZoo|Eidolon|Astroverse' dist --include='*.html' --include='*.txt' --include='*.xml' --exclude-dir=games --exclude-dir=psycho-syber --exclude-dir=tycoon --exclude-dir=syberverse --exclude-dir=fishtanks --exclude-dir=satisfactions --exclude-dir=live --exclude-dir=art; then echo 'a public page names internal work'; exit 1; fi
           # Driftbench (CLAUDE.md, "Driftbench"); the other two reports were cut.
           test -s dist/research/driftbench/index.html
           test -s dist/research/driftbench/report.css
@@ -169,6 +169,10 @@ jobs:
           grep -Fq 'Prism has no public deployment' dist/research/prism/index.html
           grep -Fq 'Private repository; authorized access required.' dist/research/prism/index.html
           grep -Fq 'id="art"' dist/index.html
+          # The seven Engines run on this site (CLAUDE.md, "Art"): each page, its plate, and nothing from another origin.
+          for name in ostensoria gyre interferentia vestigia civitas sophia interpres; do test -s "dist/art/$name/index.html"; test -s "dist/art/plates/$name.webp"; grep -Fq "href=\"/art/$name/\"" dist/index.html; done
+          test -s dist/art/LICENSE.txt
+          if grep -rqE '(src|href)="https?://' dist/art --include='*.html' | grep -v 'syberlabs.io'; then echo 'an Engines page loads from another origin'; exit 1; fi
           for f in $(grep -rliE 'flyspace|omnios' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js); do case "$f" in dist/research/index.html|dist/index.html|dist/llms.txt|dist/llms-full.txt) ;; *) echo "FLYSPACE returned to $f"; exit 1;; esac; done
           for label in 'Relay' 'FLYSPACE (formerly OmniOS)' 'OmniOS Agent' 'SkyPredict V2' 'Dynamic Circulator'; do grep -Fq "$label" dist/research/index.html; done
           if grep -rqE 'href="/(elan|stack|overview|lacuna|projects/rise|rise-demo|research/sybershoke|research/jev-execution)/' dist --include='*.html'; then echo 'a page links a cut page'; exit 1; fi
