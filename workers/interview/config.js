@@ -13,7 +13,7 @@
 export const HOURS = {
   // His zone. Every time below is a clock time there, daylight saving included.
   timeZone: 'America/Los_Angeles',
-  // 0 is Sunday. Every day of the week, weekends included (Seth's direction, December 17, 2026).
+  // 0 is Sunday. Every day of the week, weekends included (the owner's direction, December 17, 2026).
   weekdays: [0, 1, 2, 3, 4, 5, 6],
   // The first call starts at `from`; the last one ends at `until` (when `until` is past midnight, it runs into the next morning).
   from: '10:00',

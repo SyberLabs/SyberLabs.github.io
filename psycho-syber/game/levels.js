@@ -319,7 +319,7 @@ function ship() {
   m.box(0, 13, 31, 16, 'M').box(0, 0, 0, 12, 'M').box(31, 0, 31, 12, 'M');
   m.put(3, 12, '@').hint(5, 11, 'The command ship. Walk up to each of the three.');
   m.put(11, 12, 'H', { name: 'Martian Mat', role: 'founder', lines: ['You found | the command ship.', 'Nothing leaves this deck | until a person approves it.', 'That is SyberWork.'] });
-  m.put(16, 12, 'H', { name: 'Seth', role: 'lead engineer', lines: ['I run every step | before I trust it.', 'Attest does that | to your docs.'] });
+  m.put(16, 12, 'H', { name: 'Verifier', role: 'lead engineer', lines: ['I run every step | before I trust it.', 'Attest does that | to your docs.'] });
   m.put(21, 12, 'H', { name: 'Ezel', role: 'creative director', lines: ['RISE shows you words | at the pace you set.', 'Lacuna keeps the Atlas | of what is missing.', 'Take a fifth life | down with you.'] });
   m.put(28, 12, 'X');
   return m.done();
