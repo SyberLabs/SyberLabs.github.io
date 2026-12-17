@@ -37,7 +37,7 @@ const RECEIPT = {
   floor: { computed: 'auto', gates_affected: [] },
   files: [{ path: 'calc.py', added: 7, removed: 0, class: 'auto' }, { path: 'tests/test_calc.py', added: 11, removed: 1, class: 'auto' }],
   checks: { tests: 'all_checks_passed', scope: '2 files matched', secret_scan: 'clean', self_merge: 'switched off' },
-  reviewed_by: 'sykosyber', merged_by: 'sykosyber', merged_by_human: true,
+  reviewed_by: 'Mateo Robles', merged_by: 'Mateo Robles', merged_by_human: true,
 };
 /** @type {Tab[]} */
 const RECEIPT_TABS = [
@@ -45,7 +45,7 @@ const RECEIPT_TABS = [
     ['Repo', '<code>SyberLabs/factory-demo</code> #1, commit <code>a81e410</code>'],
     ['Builder', 'Claude Code headless (no shell, key proxy)'],
     ['Computed floor', '<span class="floor-badge" data-class="auto">auto</span>'],
-    ['Reviewed &amp; merged by', '<code>sykosyber</code>'],
+    ['Reviewed &amp; merged by', 'Mateo Robles'],
     ['Build thread', '<code>d3c747a6</code>'],
     ['Candidate', '<code>c1 (bb68167d35)</code>'],
   ])],
