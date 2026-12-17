@@ -160,11 +160,15 @@ jobs:
           for f in research/dynamic-circulator/index.html research/dynamic-circulator/circulator.js research/dynamic-circulator/kernel.js research/dynamic-circulator/adapters.js research/skypredict/index.html research/relay/index.html research/relay/relay.js research/relay/store.js research/relay/vendor/relay-core.js; do test -s "dist/$f"; done
           grep -Fq 'href="/research/dynamic-circulator/"' dist/research/index.html
           # The five project tiles in the homepage's hero (CLAUDE.md, "Homepage"): each with a picture and a way to open it.
-          for name in rise flyspace circulator skypredict relay; do test -s "dist/hero/projects/$name.webp"; grep -Fq "/hero/projects/$name.webp" dist/index.html; done
+          for name in syberwork prism rise flyspace circulator skypredict relay; do test -s "dist/hero/projects/$name.webp"; grep -Fq "/hero/projects/$name.webp" dist/index.html; done
           grep -Fq 'id="try"' dist/index.html
           for href in 'https://rise.syberlabs.io/' 'https://omni.syberlabs.io/' '/research/dynamic-circulator/' '/research/skypredict/' '/research/relay/'; do grep -Fq "href=\"$href\"" dist/index.html; done
           grep -Fq 'href="/research/skypredict/"' dist/research/index.html
           grep -Fq 'The trained models are not published' dist/research/skypredict/index.html
+          # Prism's page says it is in development and names its private repository with the note; the homepage carries the art.
+          grep -Fq 'Prism has no public deployment' dist/research/prism/index.html
+          grep -Fq 'Private repository; authorized access required.' dist/research/prism/index.html
+          grep -Fq 'id="art"' dist/index.html
           for f in $(grep -rliE 'flyspace|omnios' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js); do case "$f" in dist/research/index.html|dist/index.html|dist/llms.txt|dist/llms-full.txt) ;; *) echo "FLYSPACE returned to $f"; exit 1;; esac; done
           for label in 'Relay' 'FLYSPACE (formerly OmniOS)' 'OmniOS Agent' 'SkyPredict V2' 'Dynamic Circulator'; do grep -Fq "$label" dist/research/index.html; done
           if grep -rqE 'href="/(elan|stack|overview|lacuna|projects/rise|rise-demo|research/sybershoke|research/jev-execution)/' dist --include='*.html'; then echo 'a page links a cut page'; exit 1; fi
