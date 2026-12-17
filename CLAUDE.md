@@ -5,9 +5,9 @@
 The direction is the Midnight theme, kept plain: Midnight Black `#02070A` surfaces, off-white text, Electric Blue
 `#0297DE` for links and focus, and Cantaloupe Orange `#FC734D` used a little (the one solid action button in a page's
 body, a live or rejected mark), with Instrument Sans headings, generous whitespace and sparse actions. Since December 5,
-2026, by Seth's direction ("ultra aggressive de sloppification of all public syberlabs.io pages and the look too"), the
+2026, by the owner's direction ("ultra aggressive de sloppification of all public syberlabs.io pages and the look too"), the
 site carries no decoration: no video, no generated or Midjourney art, no animated backdrop, no glow, no gradient text
-and no button lift ("December 5 cuts" below). Later that day Mateo found the result "way too plain", and Seth chose
+and no button lift ("December 5 cuts" below). Later that day Mateo found the result "way too plain", and the owner chose
 visuals that show the product: a picture on this site shows what a product does or what it found, drawn from the
 site's own data, and says so where it is an illustration ("Homepage"). Mateo's three computed pieces (Elan, the
 phase field and the Menu's attractors) and the homepage's animated Line were the site's art from December 5 to 7; they
@@ -21,50 +21,6 @@ Since December 2, 2026, by the owner's direction to be "very conscious about use
 The theme is defined once, in `src/styles/tokens.css`; pages do not carry their
 own colour blocks. The design kit `kit/v2/` that product apps vendor was
 unpublished on December 7, 2026 (SIMPLIFY.md); `/kit/*` redirects to the homepage and apps keep their copies.
-
-## December 2026 direction: SyberCore and Syber
-
-Since December 17, 2026 the company pages sell two products, **SyberCore** and **Syber**, by MasterMind RFC 0009
-(section 7, Site PR 1 and 2 and the product pages). This section supersedes "Homepage", "Art" (on the homepage), the
-"two products (SyberWork and Attest)" sentence below and the 2026-12-07 rule that Syber is internal and not named.
-
-- **SyberCore** is the verification kernel: `core.canonical.v1` (512 vectors), `core.floor.v1` (5,100), `core.event.v1`
-  (47) and `core.models.v1` (167), from `core/README.md` in SyberLabs/Syber. Its source is `core/` in that private
-  repository, so the site calls it "source not yet public", links nothing under it and carries `PRIVATE_NOTE`. When it
-  is extracted to a public repository, link it and change the tag, the "Not yet" line and this section the same day.
-- **Syber** is the sandboxed builder. Its page (`/syber/`) names the file in `lib/factory/` behind each security control,
-  as text with `PRIVATE_NOTE`. Attest is Syber's docs check (`/syber/#docs-check`, with the Kane CLI Hack Day result);
-  `/projects/attest/` stays as its page.
-- **SyberWork is deprecated.** `/projects/syberwork/` is a `noindex` notice (static HTML with the shared chrome): what
-  replaces each part, and the October 5 recorded run as earlier history. It is out of the homepage, the Menu,
-  `sitemap.xml` and `llms.txt`; `og/syberwork.png` is deleted. `scripts/qa.mjs` fails a company page that names
-  SyberWork, except the notice, `/sybercore/`, `/syber/` and `/mateo/` (his credit stays). Pointing the notice at
-  `/sybercore/#from-syberwork` with a 301, and archiving the repository, wait for the owner (RFC 0009, 2.2).
-- **Pages.** `src/home/page.js` (homepage), `src/products/sybercore.js` and `src/products/syber.js` write their pages at
-  build time through `vite.config.js` (`PAGES`, rollup inputs); `src/products/parts.js` holds what they share (the
-  first job's receipt, the floor's examples, the six steps, the limits, Attest's figure), read from `FIRST_JOB`,
-  `FLOOR_EXAMPLES`, `JOB_STEPS` and `LIMITS` in `projects/site-data.js`, so the pages cannot disagree.
-  `src/home/home.css` and `src/products/products.css` style them.
-- **Homepage**, in order: the hero (H1 "AI agents write the change. Your tests and a person decide if it merges.", what
-  each product does, the status line "December 2026. Tested on SyberLabs repositories. No team outside SyberLabs uses
-  Syber yet." and the receipt of the first job), Two products (`#products`), What the floor decides (`#floor`), How a
-  Syber job runs (`#how`, linking `/factory/`), Not yet (`#limits`) and Run a pilot (`#pilot`, the page's one orange
-  button). No video, canvas, picture or spectrum text: the gyre, the ten project tiles, the art band, the Studio strip,
-  the RISE card and the Programs list left it (their files stay; git history keeps the markup). `qa.mjs` `HOME_NEEDS`
-  and CI require each part.
-- **The first job's receipt** is read from the merge commit `a81e410` in the private test repository: work order
-  `WO-20261215-d91c6b4bab`, the two files and their line counts, merged by a person. Its caption is the claim's
-  ceiling: "One job, December 14, 2026, on a SyberLabs test repository." Do not add a cost, class, reviewer or test
-  count until the job's own record is exported and reviewed.
-- **Claims.** Do not publish the E9 or E10 numbers, and do not call a change "touched by a fix" (the SZZ label) a bug or
-  defect: the placebo check E13 has not run. The "Not yet" list (`LIMITS`) stays; a line leaves only when its fact
-  changes, recorded here.
-- **The action** is `Book a pilot` (`PILOT`, `/consult/?topic=pilot`) in the header and the homepage's pilot part. The
-  services page keeps its own `Book a consultation`.
-- **Navigation.** The header is SyberCore, Syber, Research, Founder. Studio is one link in every shared footer and one
-  item in the Menu's Company group. `/studio/`, `/games/`, `/art/` and the other Studio pages stay published until the
-  owner sets up `studio.syberlabs.io` (RFC 0009 Site PR 6).
-- **No em dash** (U+2014) on the homepage, `/sybercore/`, `/syber/`, the notice or `/factory/`: `qa.mjs` and CI fail on one.
 
 ## How the site is built
 
@@ -95,15 +51,16 @@ Since December 17, 2026 the company pages sell two products, **SyberCore** and *
   Do not colour a phrase in a title: on this site Electric Blue means a link.
 - Mono is for data (coordinates, hashes, commit references, status labels). Nothing is set below 12px.
 
-The site has two parts ("Studio" below). The company pages sell SyberLabs' two products (SyberCore and Syber; "December
-2026 direction") and its consulting and design partnerships. Studio holds the work made to be played and watched. Keep `Book a
-pilot` (the header and the homepage; "December 2026 direction") and, on the services page, `Book a consultation`,
-both of which open the consultation form ("The consultation form" below), as the conversion actions, and
+The site has two parts ("Studio" below). The company pages sell SyberLabs' two products (SyberWork and Attest)
+and its consulting and design partnerships. Studio holds the work made to be played and watched. Keep `Book a
+consultation`, which opens the consultation form ("The consultation form" below), as the one conversion action (header,
+the homepage, services and the factory page) and
 the single company inbox in `projects/site-data.js` (`EMAIL`). The site speaks
 as SyberLabs and names one person: its founder, Mateo Robles ("The founder"
 below). Do not name any other individual, anyone's employer or a phone number on
 any public page, and keep his own address, profiles and personal site on his
-page (CI fails on each). Keep copy as real HTML. Preserve menu, privacy and account access
+page (CI fails on each). The owner is never named anywhere on the site, Studio pages and games included, by the
+owner's direction of December 17, 2026; CI fails if the name appears in `dist/`. Keep copy as real HTML. Preserve menu, privacy and account access
 on mobile and desktop. Verify the rendered result at laptop and mobile widths. Do
 not invent product proof, customers, prices, response times or availability. Use
 plain punctuation without em dashes in new public copy.
@@ -157,7 +114,7 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   screen, by the owner's direction ("not as a huge card right next to my name"): it is one line in PorchLight's entry. The page's `<meta name="description">`,
   its link preview and the `description` in its structured data say the same in short: change them together.
 - The Work part ("Projects") has seven entries, strongest proof first: PorchLight, RISE Composer, SyberWork, Attest,
-  GitHits, Engines and, since December 16, 2026 by Seth's direction, Relay (his credit is the wording of C-090 and
+  GitHits, Engines and, since December 16, 2026 by the owner's direction, Relay (his credit is the wording of C-090 and
   C-092; the engineer who leads it is not named). The line under them links the homepage and `/research/`. Each is a tag, the name, what it is, its links, then his part as two bullets (since December 5,
   2026; three or four before) and,
   where there is one, a "Checked by" line. RISE's entry links the app itself (its product page was cut on December 5,
@@ -188,13 +145,10 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   write that he directed the agents that built it, and what he decided, reviewed and tested.
 - He is "Founder", the title his LinkedIn profile carries. The page names no other person and no employer, his own
   included: his LinkedIn profile carries his work history. It gives no date on which he can start.
-- The roles he is looking for are the ones in `truth/roles.md`. The page says "Open to full-time roles in the San
-  Francisco Bay Area" and nothing about why.
-- His page's action is `Interview Mateo`, a link that opens an email to the address he approved for hiring inquiries
-  (`hello.mateorobles@gmail.com`; it is also on his own site). A visitor without an email app has two more ways: a
-  link that opens a new message to him in Gmail, and `Copy address`, a button `mateo/mateo.js` shows when the
-  browser can copy (`/privacy/`, "Email", says so). That address, his LinkedIn and GitHub profiles and his own site
-  appear on `/mateo/` and on no other page: CI fails if they do. No phone number appears anywhere. `Book a consultation` stays the company's one conversion action on every other page.
+- The roles he is looking for are the ones in `truth/roles.md`. Since December 17, 2026, by the owner's direction ("Mateo
+  is open to any roles anywhere not just in the sf Bay Area"), the page says "Open to roles anywhere, remote or
+  on-site." and nothing about why; its descriptions, link preview and `llms.txt` say the same.
+- His page's action is `Book time with Mateo` (`/mateo/interview/`). Since December 17, 2026, by the owner's direction, the entire site pushes directly to Mateo's calendar (`/mateo/interview/`) instead of email links or consultation forms: header (`Book with Mateo`), homepage hero and footer CTA, Menu, footer, products, services, factory, studio, research, and `/mateo/`. `/consult/`, `/book`, and `/call` 301-redirect to `/mateo/interview/`. That address, his LinkedIn and GitHub profiles and his own site appear on `/mateo/` and on no other page: CI fails if they do. No phone number appears anywhere.
 - The page is written in the third person, as SyberLabs, and follows Wording.
 - When he has taken a role, change the line and the Roles part on his page and the link preview's line, and keep his
   name and the credits. No other page says he is looking.
@@ -223,9 +177,55 @@ contradicted each other. They did, and this is the reasoning, kept here so the n
   direction. `FOUNDER.open` and `FOUNDER.action` stay in `projects/site-data.js` for his page and are used nowhere
   else.
 
+## The interview booking
+
+Since December 17, 2026 the site can book an interview with the founder, by the owner's direction: "the interview mateo
+button should instead open up a calendly ... so they can book a time slot directly and save their name and company
+and linkedin link thats it", with the time taken so that nobody else can book it, and an email to the founder's own
+address and to his AI assistant's inbox. It is built into the site and is not Calendly, for two reasons kept here
+so the next agent does not swap it in: Calendly always asks the person booking for an email address, and its widget
+is a script from another origin, which the site does not load ("How the site is built").
+
+- The page is `/mateo/interview/` (`mateo/interview/index.html`, `interview.css`, `interview.js`, `month.js`), with the
+  shared header and footer. Since December 17, 2026, by the owner's direction (weekends, "more seamless and reactive",
+  "book months in advance"), it is a month calendar with previous and next month, the chosen day's times beside it, a
+  soonest-time shortcut, arrow-key moves between open dates, and a refresh every minute and on returning to the tab so
+  a time someone else takes disappears. It shows the open days and times in the visitor's own time zone and asks for three things: a
+  name, a company and a LinkedIn profile. It asks for nothing else ("thats it"): no email address, no phone number
+  and no message. `Book this time` is the page's one orange. After a booking the page shows the time, a calendar
+  file, a Google Calendar link and a way to cancel. The page needs JavaScript; without it, it points to the email
+  address on the founder's page.
+- `/mateo/interview/cancel/` (`cancel.js`) is where the link in the founder's email goes, with the booking's time and
+  token after the `#`. Opening the page cancels nothing; its button does.
+- `/mateo/interview/` is the site's primary booking page (indexed and in `sitemap.xml`, linked from the sticky header, Menu, footer, homepage, products, services, factory, studio, research, and `/mateo/`). `/mateo/interview/cancel/` stays `noindex` and out of `sitemap.xml`. `/consult/`, `/book`, and `/call` 301-redirect to `/mateo/interview/`.
+- The Worker is `workers/interview/` (`syberlabs-interview`, on `/mateo/interview/api/*`); its README has the
+  mechanics. A time cannot be booked twice: one Durable Object holds the calendar in SQLite with the time as the key.
+  Each booking and each cancellation is emailed to the founder's own address (the one on his page) and to his
+  assistant's, which is a secret on the Worker (`TO_ASSISTANT`): the address of an inbox an AI reads is never written
+  in this public repository, on a page or in a commit message. If neither email can be sent, the booking is undone.
+- The name and company are typed by a stranger and read by a person and by an AI assistant. Keep the rules that
+  hold each to one line of letters (`mateo/interview/fields.js`) and the line that ends each email; do not add a
+  free-text field without the owner's direction.
+- The hours are in `workers/interview/config.js` and nowhere else; the page shows what the Worker offers. They are
+  the founder's to set (this file: "Do not invent ... availability"). Until he confirms them they are a placeholder,
+  and the Worker's README says so.
+- `mateo/interview/fields.js` (the rules for the three fields) and `mateo/interview/event.js` (the calendar file,
+  the Google Calendar link and how a time is written) are loaded by the page and bundled into the Worker, so a rule
+  is changed once.
+- `/privacy/` ("Interview booking") says what is sent, kept and for how long: a booking is stored until 30 days
+  after its time or until it is cancelled, and nothing is logged. A change to any of that changes the Worker, the
+  page and `/privacy/` together.
+- No CAPTCHA, for the consultation form's reason. The Worker caps the bookings made in an hour and in a day instead.
+- CI runs `node --test 'workers/interview/*.test.mjs'` and requires both pages in `dist/`.
+  `workers/interview/browser.mjs` runs the page in a browser against the Worker under `wrangler dev`, by hand.
+  `.github/workflows/interview-booking.yml` deploys the Worker.
+- The founder's page links the booking page only once the steps in the Worker's README ("Before the button is
+  switched over") are done: until the two addresses are verified in Cloudflare no booking can be emailed, so every
+  booking is undone, and the hours are his to confirm. "The founder" says what the page's buttons open.
+
 ## December 4 cuts
 
-On December 4, 2026 the site was cut to what sells SyberLabs, by Seth's direction: "AGGRESSIVELY DELETE SHIT FROM
+On December 4, 2026 the site was cut to what sells SyberLabs, by the owner's direction: "AGGRESSIVELY DELETE SHIT FROM
 SYBERLABS.IO FOLLOWING ELON PRINCIPLES GOAL IS TO GROW SYBERLABS.IO AS MUCH AS POSSIBLE AND LOOK LIKE A LEGIT
 BUSINESSS". The test for each page or part: does a prospective client, partner or hiring manager need it to decide?
 What failed it was deleted, and its address redirects (`_redirects`, "December 4, 2026" block). Git history keeps all
@@ -245,7 +245,7 @@ of it, so any cut can be restored.
 - `/research/decision-arena/` goes to `/research/`: a draft report whose only results were baselines with no model in
   them. Its export script and CI check went with it.
 - `/lacuna/` and everything under it go to the homepage: the Lacuna Atlas, its share pages and the Paracas bundles
-  dataset, with the fonts only they used. Seth stopped the Lacuna work on December 3, and an atlas of mysteries does
+  dataset, with the fonts only they used. The owner stopped the Lacuna work on December 3, and an atlas of mysteries does
   not sell an AI lab. `lacunainstitute.org` and `lacunainstitute.com` still forward to `/lacuna/`, so they land on the
   homepage. The Atlas's sources stay in `src/lacuna/`, unpublished, because PSYCHO SYBER's marks are checked against
   them. The game keeps THE RECORD stage and its marks, as plain names with no links.
@@ -260,7 +260,7 @@ rise.syberlabs.io.
 
 ## FLYSPACE sunset
 
-On December 5, 2026 FLYSPACE (formerly OmniOS) was taken off the site, by Seth's direction: "sunset flyspace
+On December 5, 2026 FLYSPACE (formerly OmniOS) was taken off the site, by the owner's direction: "sunset flyspace
 completely from syberlabs.io". It had been the fourth product, in the overview page's Studio beside RISE.
 
 - Deleted: `/projects/flyspace/` and its entry in `projects/site-data.js`, the Menu's entry, its film (`omni-demo/`),
@@ -279,12 +279,12 @@ completely from syberlabs.io". It had been the fourth product, in the overview p
   production probe was cut on December 7, 2026 (SIMPLIFY.md). Retiring the app itself, and deciding
   what happens to backups people saved, is the owner's decision; remove these then.
 - CI fails if a page, card, film or snapshot for FLYSPACE is in `dist/` again, or if a public page other than
-  `/research/` links omni.syberlabs.io (`/research/` links the preview since later on December 16, 2026). Since December 16, 2026, by Seth's direction, `/research/` names FLYSPACE (formerly OmniOS) and
+  `/research/` links omni.syberlabs.io (`/research/` links the preview since later on December 16, 2026). Since December 16, 2026, by the owner's direction, `/research/` names FLYSPACE (formerly OmniOS) and
   OmniOS Agent and links their public repositories ("Programs"); no other public page names them, and CI checks that.
 
 ## December 5 cuts
 
-On December 5, 2026, after FLYSPACE, the site was cut to its core and stripped of decoration, by Seth's direction:
+On December 5, 2026, after FLYSPACE, the site was cut to its core and stripped of decoration, by the owner's direction:
 "sunset other projects according to first principles too we want to focus syberlabs on simplicity with more depth and
 less slop", then "ultra aggressive de sloppification of all public syberlabs.io pages and the look too". He chose each
 cut from a proposed list. The test: does a prospective client, partner or hiring manager need it to decide whether to
@@ -322,7 +322,7 @@ old address on.
 CI fails if a cut page is in `dist/` again, if a page links one, or if a company page carries a video, React or a
 canvas. Restoring any of it is the owner's decision.
 
-Later that evening Seth asked for another pass ("aggressively remove and target more of the slop text for aggressive
+Later that evening the owner asked for another pass ("aggressively remove and target more of the slop text for aggressive
 deletion on all pages"). It cut: the product pages' second paragraph under the intro (`summary`), one of the two
 "Why" paragraphs on each, two of SyberWork's six "How it is built" items (the core and app split, the rule compiler);
 the factory page's note on evolutionary search, its "Metrics for each work item" entry and a repeated GitHits line;
@@ -352,13 +352,13 @@ where, for how long, by whom, the cookies and their lifetimes; only the note abo
 left), shortened SyberWork's recorded-run caption, and cut GrokCell Execution's abstract and Sybershoke's "One bug is
 invisible to the combined campaign" finding. The founder's page is still as it was.
 
-A sixth pass, chosen by Seth from a proposed list plus "more aggression": the research index and two of its three
+A sixth pass, chosen by the owner from a proposed list plus "more aggression": the research index and two of its three
 reports, Sybershoke and GrokCell Execution, were cut (`/research/`, `/research/sybershoke/` and
 `/research/jev-execution/` redirect to `/research/driftbench/`); Driftbench lost its two tables and its planted-defect
 section; and the founder's page lost its Method part and kept two bullets of credit per project, every remaining word
 his approved wording.
 
-A seventh pass ("MORE"), after Seth's own pass that evening (pull request 297, which introduced the agent projects
+A seventh pass ("MORE"), after the owner's own pass that evening (pull request 297, which introduced the agent projects
 and cut Driftbench's agenda): SyberWork's Use section (the Build Thread guide its third button links to says the same)
 and its timing measurements; the Status row in both product pages' Facts (the hero's badge says it); the boilerplate
 after each page's `Reflects` line; the note over Attest's Use steps (the Technology fact says it); the homepage's
@@ -454,98 +454,43 @@ material stays out of it.
 
 ## Homepage
 
-Superseded on December 17, 2026 by "December 2026 direction: SyberCore and Syber"; kept as history.
+Since December 17, 2026, by the owner's direction ("THE WEBSITE LOOKS LIKE SHIT ITS FILLED WITH SLOP OVERHAUL IT AGAIN"),
+the homepage (`src/home/page.js`, `src/home/data.js`, `src/home/home.css`, `src/home/hero.js`) is one designed system,
+built and checked in a browser by one author: the founder's Engines are the only imagery, one spectrum is the only
+emphasis colour, every heading is large, tight Instrument Sans, and JetBrains Mono is for data only. What it replaced,
+kept here so the next agent does not bring it back: eight stacked bordered boxes with tabs, mono labels and JSON
+dumps (a developer console, not a company), the art buried at the fifth screen, and a dimmed Gyre hero.
 
-Since December 5, 2026 the homepage is the company's front page (`src/home/page.js`, `src/home/home.css`), by Seth's direction to de-slop the site ("December 5 cuts"). The same evening Mateo said it looked
-"way too plain", and Seth chose visuals that show the product over the old decoration. It has the shared header and
-footer and, in this order:
+The sections, in order:
 
-- The hero (`.home-hero`), since December 7, 2026 by the owner's direction ("the blue text with the full size visual
-  was the best it's been"): the gyre full bleed behind the heading, as on the November 15 homepage. The heading is the
-  SyberLabs wordmark in chromatic blue (`.home-hero__brand`, as wide as the screen allows) over the line "Construct
-  possibility.", and nothing else but three small links at the hero's foot, Products, Studio and Research
-  (`.home-triad` in `.home-hero__foot`, after November 15's Factory, Studio and Liminal). The owner asked for "the most
-  premium approach" ("Too much text here"), so the description line and the hero's own `Book a consultation` came out
-  the same day: the header carries `Book a consultation` on every screen, and the products say what SyberLabs makes.
-  Do not add copy or buttons to the hero. The hero is a little shorter than the screen on a laptop; on a phone (600px
-  and narrower) it is a banner over about two thirds of the screen, so the Products part shows below it (the owner's
-  direction of December 7: "the banner is at the top of screen"). The page loads the still (`hero/gyre.jpg`, about 150 KB, or
-  `hero/gyre-mobile.jpg` on a phone, a 3:4 cut of the portrait clip); `src/home/hero.js` lays the looping clip
-  (`hero/gyre.mp4`, about 1.5 MB, or `hero/gyre-mobile.mp4`, about 1.1 MB) over it, and only when the visitor allows motion and has no data saver on. The clip pauses off screen and in a
-  hidden tab; on any error or blocked autoplay the still stays. The wordmark's colour and its one sheen are the
-  owner's exception to "Do not colour a phrase in a title". CI checks the hero, keeps each clip under 2 MB and fails
-  if the clip is used on any other page. From December 6 to 7 the heading was "Construct possibility." alone; until
-  December 6 it was Seth's mission line ("Give everyone the power to build what they imagine."), with an orange button.
-- RISE in Claude (`#rise`), since December 16, 2026 by the owner's direction ("put in a RISE MCP now in Claude card
-  with the link to it on directory"): one card under the hero, `riseInClaude` in `src/home/page.js`. RISE's connector
-  was approved for Claude's connector directory on December 11, 2026 and published by SyberLabs that day. The card is
-  a badge ("Now in Claude", the orange dot of a live mark), the name, one line, `Add RISE in Claude` (a line button to
-  the listing, `RISE_IN_CLAUDE.directory` in `projects/site-data.js`), a link to the app, and the three steps of a
-  reading (Claude, RISE, You) in the homepage's colours. On a phone (600px and narrower) the card ends at its two
-  links, by the owner's direction ("Entire card should fit comfortably on screen"): the steps and tool names are hidden. Every line comes from the connector's own tool description
-  and RISE's privacy notice ("RISE inside ChatGPT or Claude"); change them from there. This is not the RISE product
-  page cut on December 5 ("December 5 cuts"): `/projects/rise/` stays cut and still redirects to rise.syberlabs.io.
-  The listing's address may ask a signed-out visitor to sign in to Claude first.
-- The five projects (`#try`), in the hero since December 17, 2026 by Seth's direction ("all of these 5 projects should
-  be visible in a nice visual way directly on the landing page at the top... since that's what's on his resume"): a row
-  of five tiles at the foot of the first screen, above the three small links, from `tryProjects` in
-  `projects/programs.js`: RISE (the app), OmniOS (FLYSPACE) (its public preview), Dynamic Circulator and Relay (their
-  demos on this site) and SkyPredict V2 (its recorded results). Each tile is a picture, the name, one line and the
-  action that opens it; the whole tile is the link. This is the exception to "Do not add copy or buttons to the hero"
-  above: the wordmark and the line stay as they are, and nothing else joins them. The pictures are screenshots of the
-  projects themselves, 640 by 360, in `hero/projects/`: RISE from `research/img/symbiosis.webp`; FLYSPACE from the app
-  run locally from its repository; the other three from their pages on this site. Retake one when its project's
-  screen changes; no generated or stock picture goes here. On a phone the tiles are two to a row under the wordmark,
-  and the one-line notes are hidden below 1100px. From December 16 to 17 the five were cards in a part of their own
-  under the RISE card. The homepage is the second page allowed to name FLYSPACE and link its preview ("FLYSPACE
-  sunset"). CI requires `#try`, its five links and the five pictures.
-- Later on December 17, by Seth's direction ("now incorporate Prism and Syber / SyberWork (the main SyberFactory
-  software factory) here along with some of Mateo's more impressive visual art on this very landing page"), the row
-  has seven tiles: SyberWork (the factory page; its picture is the Line from `research/img/manufacturing.webp`) and
-  Prism (`/research/prism/`; its picture is a diagram drawn for the site from Prism's README, and its alt text says it
-  is a diagram) come first. The tile says SyberWork, the public product; the internal name the owner took off the site
-  on December 7 ("Programs") is not used. Below 1500px the tiles show no one-line note.
-- Later still on December 17, by Seth's direction ("also integrate PorchLight and GitHits partnership and the games
-  and the artwork"), the hero holds ten tiles in two rows of five: SyberWork, Prism, PorchLight (links its entry on
-  `/mateo/`; its picture is the mark from the project's own repository), GitHits partnership (links
-  `/services/#partnerships`; its picture is a diagram drawn for the site that states the stand-in limit), RISE,
-  OmniOS (FLYSPACE), Dynamic Circulator, SkyPredict V2, Relay and Games (`/games/`, with Studio's games picture). To
-  fit two rows on a laptop's first screen the wordmark is a little smaller than before, the tiles show no one-line
-  note, and their pictures are cropped wider on a short screen. Studio (`#studio`) moved up to follow the art, so the
-  order under the hero is Art, Studio, RISE in Claude, Products and the rest. CI requires the ten pictures.
-- Art by Mateo Robles (`#art`) follows the first screen ("Art").
-- Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
-  (`projectRow` in `projects/project-template.js`): name, category and headline. The status badges ("Work in
-  progress", "Private source · early") are on the product pages, not on the first screen, by the owner's direction
-  of December 6.
-- How SyberWork handles a change (`#how`): the five steps (Propose, Check, Review, Approve, Publish) as a numbered
-  list in the factory page's words, and a link to `/factory/`. Until December 7, 2026 this was the Line, an animated
-  illustration with an `Approve` button; the list is what it showed without JavaScript.
-- Test results (`#proof`): SyberWork's recorded run drawn as two flows, one per proposed change (what the
-  model claimed, what SyberWork's checks found, accepted or rejected), read from `run` in `projects/site-data.js` so
-  the picture and the product page cannot disagree; then Attest's outdated text from Kane CLI Hack Day (what the docs
-  said, what the product shows) and its five marks, every word from Attest's intro and evidence rows; then the GitHits
-  design partnership (`#partners`) in one line. Its limits (a local API fixture, live impact unmeasured) are on the
-  services page, not the homepage, since December 6.
-- Programs (`#programs`): the five programs ("Programs"), each its name, linking to its row on `/research/`, and its
-  line, from `programs` in `projects/programs.js`. Text only. Until December 7, 2026 this part was Agent projects
-  (Syber, Bus and Botforce); they are internal and no longer named ("Programs").
-- Studio (`#studio`): one line and the three Studio cards (`studioCard`, from `studio` in `projects/site-data.js`),
-  linking Games, Fishtanks, Satisfactions and `/studio/` ("Studio").
-- Contact (`#contact`): the heading "Build what you imagine.", the line "We'll help you ship it.", `Book a
-  consultation` as a line button and the company inbox.
+- Hero (`#top`): full-bleed Interferentia plate (pointer parallax, slow hue drift), the headline `AI agents write the
+  change.` with `You decide what ships.` in the spectrum, `Book time with Mateo`, and one strip with the recorded job
+  `WO-20261215-d91c6b4bab`.
+- Products (`#products`): four flagship panels, each with its four parts as rows and no tabs: SyberCore (Sophia
+  plate), Syber (Civitas), Prism (Ostensoria; "In development", lines from `/research/prism/` only) and SyberWork, the
+  factory (Vestigia; lines from `/factory/`). Prism became a flagship on December 17, 2026 by the owner's direction (the
+  founder's top product priority beside SyberCore, Syber and the factory); the Menu lists it under Products.
+- Live projects (`#work`), by the owner's direction of December 17, 2026 (the founder's résumés name these projects and an
+  interviewer must find them from the homepage): Relay, OmniOS (FLYSPACE), Dynamic Circulator and SkyPredict V2, read
+  from `tryProjects` in `projects/programs.js`, each opening its demo, preview or results with its public source. The
+  header's `Projects` item links here (it replaced `Floor`). CI requires `#work` and the four links. The cards say what
+  each project is, not who built it; credits stay on `/mateo/` ("The founder").
+- Floor (`#floor`): the live `core.floor.v1` playground: presets, any path, a large verdict and the three-class scale.
+- Size (`#size`): the size-v1 chart (97,693 changes) with spectrum bars and the selected band as a large number.
+- How (`#how`): the six steps all visible on one spectrum line, with a link to `/factory/`.
+- Art (`#art`): the seven Engines as a full-bleed reel; each opens its piece; links `/studio/`.
+- Evidence (`#evidence`): SyberWork's run (`.run-flows`) and Attest's findings (`.attest-found`), from site data.
+- Not yet (`#limits`), then the pilot (`#pilot`) over the Gyre plate.
 
 Rules:
 
-- Each product is described by its own data; do not restate a product in the page's own words beyond the opening
-  paragraph. Add a product to the page by adding it to `projects` in `projects/site-data.js`.
-- Every picture below the hero shows the product or what it found. The gyre is the page's one piece of art; do not add
-  another image, canvas, clip or motto. Three colours:
-  blue is the model and its checks, green what passed, was approved or is published, orange what was stopped or
-  returned; the run's flows and Attest's figure use them.
-- `scripts/qa.mjs` fails the build if the heading (the wordmark and "Construct possibility."), the links to both products, `Book a consultation`, the founder's
-  name or the link to his page is missing outside the Menu. CI also requires the header, the five steps, the run's flows,
-  Attest's figure, `#products`, `#partners`, `#contact` and a link to each program's row on `/research/`.
+- No tabs, JSON dumps or box-in-box on the homepage. A section is a heading, one lede and one thing to look at or use.
+- Imagery is the founder's Engines plates only (`/art/plates/`). No video and no canvas on the homepage.
+- All motion stops under `prefers-reduced-motion`; no text animates in.
+- `scripts/qa.mjs` and CI keep their homepage requirements (headline, `SyberCore`, the work order, `Book time with
+  Mateo`, the SyberWork and Attest links, the founder, the section ids including `#art`, `.run-flows`,
+  `.attest-found`, `/studio/`).
+- Check every change by screenshots at 1440px and 390px before opening a pull request.
 
 The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
 each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.
@@ -564,10 +509,8 @@ company pages, fails if it autoplays, mutes or loops, and keeps the file under 1
   poster is `factory/media/first-run.jpg`, the recording's title card at 1.5 seconds.
 - The element has `controls`, `playsinline`, `preload="metadata"` and the poster, and a download link for a browser
   without video. Nothing loads past the metadata until the visitor presses play.
-- The recording shows the reviewer's GitHub handle on screen. The page does not repeat it ("The founder"). Since
-  December 17, 2026 the page names Syber ("December 2026 direction"), is titled "The first Syber job, from request to
-  merge", has the six steps of a Syber job and Syber's limits, and the recording's section is `#first-run`, which the
-  homepage and `/syber/` link.
+- The recording shows the app under its working name and the reviewer's GitHub handle on screen. The page's own words
+  say "the app" and do not repeat either name ("Programs"; "The founder").
 - The caption states only what the recording shows: the job, the pull request in under a minute, a person's review,
   CI, and a person's merge with self-merge switched off. Change it if the recording is replaced.
 
@@ -596,14 +539,14 @@ page replaced the redirect from `/research/` to Driftbench, and the header's Res
   listed internal names under each program, and they came off the same day. CI fails if a public page names one of
   the internal projects in its list. Each item's line is a
   fact from that item's own page, repository README or the site's data.
-- Since December 16, 2026, by Seth's direction ("put all these back onto syberlabs.io"; the founder's résumés name
+- Since December 16, 2026, by the owner's direction ("put all these back onto syberlabs.io"; the founder's résumés name
   these projects, and a reader must be able to open each one from the site), the symbiosis program also lists Relay,
   FLYSPACE (formerly OmniOS) and OmniOS Agent, and an "Other public work" list under the five programs (`otherWork` in
   `projects/programs.js`, `#other`) carries SkyPredict V2. Each links its public repository, read without credentials
   on that day. The lines say what each project is and nothing about who built it: credits for the founder stay on
   `/mateo/` and come from his career files ("The founder"). The FLYSPACE product page, film and preview link stay cut
   ("FLYSPACE sunset"). CI requires the five labels on `/research/`.
-- Later on December 16, 2026, by Seth's direction ("all of these projects i named should be live on syberlabs.io so that
+- Later on December 16, 2026, by the owner's direction ("all of these projects i named should be live on syberlabs.io so that
   people can actually use them and try them out"), each of those items opens something a visitor can use where one
   exists ("Project pages"): Dynamic Circulator and SkyPredict V2 link their pages on this site, FLYSPACE links its
   public preview at omni.syberlabs.io, and an item may carry a second link, `source`, to its repository. Since
@@ -617,7 +560,7 @@ page replaced the redirect from `/research/` to Driftbench, and the header's Res
 
 ## Project pages
 
-Since December 16, 2026, by Seth's direction, four projects have a page under `/research/`, each with the shared header
+Since December 16, 2026, by the owner's direction, four projects have a page under `/research/`, each with the shared header
 and footer, in `sitemap.xml`, and styled by `/research/driftbench/report.css` plus its own stylesheet. They use the
 site's default link preview.
 
@@ -634,7 +577,7 @@ site's default link preview.
   repository. The trained models are not published, and the page says so: "The trained models are not published, so
   this page cannot score a flight." CI fails if that sentence leaves the page. Do not add a form that appears to
   predict a flight unless a published model is behind it.
-- `/research/relay/` (December 17, 2026, by Seth's direction: "it should let you actually use it live in the browser")
+- `/research/relay/` (December 17, 2026, by the owner's direction: "it should let you actually use it live in the browser")
   is a Relay demo that runs in the visitor's browser: add a job, import a tracker CSV with column mapping and a
   preview, review a draft and accept its exact wording, and record outcomes with receipts.
   `research/relay/vendor/relay-core.js` is generated: Relay's own `lib/domain.ts`, `lib/first-job.ts`,
@@ -658,12 +601,38 @@ site's default link preview.
 - A demo page says what it sends by naming the actor ("The demo sends nothing you do here to a server"), since
   Cloudflare's analytics script is on every public page ("How the site is built").
 
+## SyberCore and Syber pages
+
+Since December 17, 2026 (RFC 0009), `/sybercore/` and `/syber/` are hand-written pages styled by
+`sybercore/product.css`, with the shared header and footer (`scripts/site-chrome.mjs`). The homepage ("Homepage") is
+the owner's design and is not changed by work on these pages.
+
+- size-v1 is advisory review priority, never a gate and never a defect predictor. The registered placebo check (E13)
+  came back unclear, so no page, card or llms file says SyberCore (or anything else here) predicts defects or catches
+  bugs. SZZ labels are "changes later touched by a fix", not bugs. `scripts/qa.mjs` fails on "predicts defects",
+  "predicts bugs", "catches bugs" and the like on every company page and in `llms.txt` / `llms-full.txt`.
+- No em dash on the homepage, `/sybercore/`, `/syber/`, `/projects/syberwork/` or `/factory/` (`scripts/qa.mjs`).
+- `/syber/#security` lists each control with the file in SyberLabs/Syber that implements it (`.control-files`), read at
+  the commit the page names. The repository is private: the page names files as text, links nothing under it, and
+  says "Private repository; authorized access required." When a control's file moves, update the list.
+- `/syber/#limits` stays true: Syber's live floor is still its earlier floor, not `core.floor.v1`, and its production
+  builder runs SyberWork's Build Thread at a pinned commit. Each line leaves only when its fact changes.
+- `/sybercore/#from-syberwork` is the migration note the SyberWork notice links.
+
+## SyberWork's deprecation notice
+
+SyberWork is deprecated (RFC 0009). `/projects/syberwork/` is still prerendered from `projects/site-data.js`, but the
+project carries `deprecated` (what replaces each part), so the page reads as a notice: "SyberWork is deprecated", the
+replacement table, then the October 5 recorded run as "Earlier result". Its shell has `<meta name="robots"
+content="noindex">` and no canonical link. It is out of `sitemap.xml`, `llms.txt` and `llms-full.txt` (`scripts/llms.mjs`
+skips deprecated projects and their Menu entries); `scripts/qa.mjs` fails if the sitemap lists any noindex page or the
+notice loses its noindex. The homepage's Evidence section still reads SyberWork's `run` and links the page, by the
+owner's homepage design. The notice promises no security-fix end date and no final tag; neither exists. A 301 to
+`/sybercore/#from-syberwork` and archiving the repository wait for the owner.
+
 ## Art
 
-The homepage's art band left with "December 2026 direction"; the Engines' pages stay under `/art/`, and their back
-link goes to the founder's Engines entry (`/mateo/#engines`).
-
-Since December 17, 2026, by Seth's direction ("more artistic and psychedelic"), the homepage shows the founder's art
+Since December 17, 2026, by the owner's direction ("more artistic and psychedelic"), the homepage shows the founder's art
 with colour and motion, and his seven Engines run on this site.
 
 - `/art/<name>/` (Ostensoria, Gyre, Interferentia, Vestigia, Civitas, Sophia, Interpres) are his Engines: each a

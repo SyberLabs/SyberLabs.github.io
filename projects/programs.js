@@ -1,6 +1,6 @@
 // @ts-check
 // The five programs: SyberLabs' areas of research and product work (CLAUDE.md, "Programs"). /research/ shows each with
-// its picture, its line and what a visitor can open.
+// its picture, its line and what a visitor can open; the homepage's Programs part lists the names and lines.
 // Every item is something a signed-out visitor can open. Internal work is not named on the site.
 import { esc } from './project-template.js';
 
@@ -14,18 +14,17 @@ export const programs = [
     line: 'Machinery that coordinates AI agents to produce and inspect software changes, and holds each change until a person approves it.',
     alt: 'The Line: a small network proposes changes that pass Propose, Check and Review and wait at Approve.',
     items: [
-      { label: 'SyberCore', href: '/sybercore/', note: 'Computes which AI-written changes a person must approve, from the files they touch, and keeps a record any reader can check.' },
-      { label: 'Syber', href: '/syber/', note: 'Builds each coding job in a sandbox, runs the repository’s tests on that exact code and waits for a person to merge.' },
-      { label: 'The first job', href: '/factory/', note: 'A recording of one Syber job from request to merge.' },
+      { label: 'SyberWork', href: '/projects/syberwork/', note: 'Tests every AI-written code change before a person approves it.' },
+      { label: 'The factory', href: '/factory/', note: 'The six steps from a proposed change to an approved one.' },
       { label: 'Prism', href: '/research/prism/', note: 'Routes each task to an agent the organization may use, chosen by measured outcomes. In development.' },
     ],
   },
   {
     slug: 'verification', name: 'Computational verification', image: '/research/img/verification.webp',
     line: 'Evidence, provenance, reproducibility and execution constraints for software that AI agents write and document.',
-    alt: "A recorded run and Attest's findings: what was claimed beside what the check found.",
+    alt: "SyberWork's recorded run and Attest's findings: what was claimed beside what the check found.",
     items: [
-      { label: 'Attest', href: '/projects/attest/', note: 'Runs every step in your docs and marks the ones that fail. Syber’s docs check.' },
+      { label: 'Attest', href: '/projects/attest/', note: 'Runs every step in your docs and marks the ones that fail.' },
       { label: 'Driftbench', href: '/research/driftbench/', note: 'Documentation repair tasks for AI coding agents, graded by fixed rules.' },
     ],
   },
@@ -67,6 +66,23 @@ export const otherWork = [
   { label: 'SkyPredict V2', href: '/research/skypredict/', note: 'Predicts U.S. domestic flight delays before departure from 6.96M BTS 2024 flight records, with checks that no feature uses data from after departure. Recorded results.', source: 'https://github.com/SyberLabs/skypredict-v2' },
 ];
 
+// The homepage's "Try the projects" part (CLAUDE.md, "Homepage"): the five projects a visitor can open from the first
+// page, each with the action that opens it and, where the code is public, its repository.
+/** @typedef {ProgramItem & { action: string, image: string, alt: string }} TryProject */
+/** @type {TryProject[]} */
+export const tryProjects = [
+  { label: 'SyberWork', href: '/factory/', action: 'See the factory', image: 'syberwork', alt: 'SyberWork: a network proposes changes that pass Propose, Check and Review on the way to Approve.', note: 'The SyberLabs software factory: AI agents write each change, and tests and a person decide what ships.', source: 'https://github.com/SyberLabs/SyberWork' },
+  { label: 'Prism', href: '/research/prism/', action: 'Read about Prism', image: 'prism', alt: 'Diagram of Prism: a task enters the router, which reads the ledger, picks one of three agents and writes an audit record.', note: 'Routes each task to an agent the organization may use, chosen by measured outcomes. In development.' },
+  { label: 'PorchLight', href: '/mateo/#porchlight', action: 'Read about it', image: 'porchlight', alt: 'PorchLight’s mark: a small robot under a porch light.', note: 'Drop a pin on a neighborhood problem and it finds which San Francisco agency fixes it. Third place at a hackathon.' },
+  { label: 'GitHits partnership', href: '/services/#partnerships', action: 'Read about it', image: 'githits', alt: 'Diagram: Claude Code asks the SyberLabs client, which calls GitHits code search and returns an example.', note: 'A Python client and a Claude Code integration for GitHits code search. Live measurement is pending.' },
+  { label: 'RISE', href: 'https://rise.syberlabs.io/', action: 'Open RISE', image: 'rise', alt: 'RISE: a line of a poem shown over moving violet light.', note: 'Shows text at a pace you set, with sound and moving visuals.' },
+  { label: 'OmniOS (FLYSPACE)', href: 'https://omni.syberlabs.io/', action: 'Open the preview', image: 'flyspace', alt: 'FLYSPACE: a list of live data blocks beside an empty canvas.', note: 'A canvas over live data. Public preview; AI answers are off.', source: 'https://github.com/SyberLabs/Flyspace' },
+  { label: 'Dynamic Circulator', href: '/research/dynamic-circulator/', action: 'Run the demo', image: 'circulator', alt: 'Dynamic Circulator: five nodes of a graph, with the chance of each next move from the Lobby.', note: 'An agent routes over a weighted graph, and each move changes its state.', source: 'https://github.com/SyberLabs/dynamic-circulator' },
+  { label: 'SkyPredict V2', href: '/research/skypredict/', action: 'See the results', image: 'skypredict', alt: 'SkyPredict V2: a table of three model stages with their scores.', note: 'Flight delay prediction on 6.96M U.S. flights from 2024. Recorded results.', source: 'https://github.com/SyberLabs/skypredict-v2' },
+  { label: 'Relay', href: '/research/relay/', action: 'Open the demo', image: 'relay', alt: 'Relay: a list of three jobs beside one job with its research and an accepted draft.', note: 'Job application work that carries between AI tools. The demo runs in your browser.', source: 'https://github.com/SyberLabs/relay' },
+  { label: 'Games', href: '/games/', action: 'Play', image: 'games', alt: 'Escaped Specimens: the SyberLabs browser games.', note: 'Escaped Specimens: the browser games that got out of SyberLabs.' },
+];
+
 const EXTERNAL = /^https?:/;
 
 /** @param {ProgramItem} item */
@@ -98,7 +114,16 @@ export const renderPrograms = () => `<main id="main">
       <h2 id="other-title">Other public work</h2>
       <ul class="pg-items">${otherWork.map(openItem).join('')}</ul>
     </section>
+    <section id="book" class="pg-other sy-wrap" aria-labelledby="book-title">
+      <h2 id="book-title">Work with Mateo</h2>
+      <p class="pg-lede">Want to build on any of this or collaborate directly? Pick a time on Mateo&rsquo;s calendar.</p>
+      <p><a class="sy-btn sy-btn--solid" href="/mateo/interview/">Book time with Mateo</a></p>
+    </section>
   </main>`;
+
+// The homepage's Programs part: each program's name, linking to its row on /research/, and its line.
+export const homePrograms = () => programs.map(p => `
+      <li><a href="/research/#${p.slug}"><strong>${esc(p.name)}</strong></a><span>${esc(p.line)}</span></li>`).join('');
 
 const MARKER = '<!-- programs:body -->';
 /** @param {string} html */
@@ -106,3 +131,29 @@ export const programsHtml = html => {
   if (!html.includes(MARKER)) throw new Error(`research/index.html has no ${MARKER} marker`);
   return html.replace(MARKER, renderPrograms);
 };
+
+// One tile in the homepage hero: a picture of the project, its name, one line and the action that opens it.
+/** @param {TryProject} item */
+const tryTile = item => `
+        <li><a class="home-tile" href="${item.href}"${EXTERNAL.test(item.href) ? ' rel="noopener"' : ''}>
+          <img src="/hero/projects/${item.image}.webp" width="640" height="360" alt="${esc(item.alt)}" decoding="async">
+          <span class="home-tile__name">${esc(item.label)}</span><span class="home-tile__note">${esc(item.note)}</span><span class="home-tile__go">${esc(item.action)}</span></a></li>`;
+
+// The five project tiles at the foot of the homepage's hero (CLAUDE.md, "Homepage").
+export const homeTry = () => tryProjects.map(tryTile).join('');
+
+// Art on the homepage (CLAUDE.md, "Art"): the founder's seven Engines. Each plate is a still of the piece, and each
+// links the piece itself, which runs on this site under /art/.
+/** @type {{ slug: string, name: string, alt: string, line: string }[]} */
+export const art = [
+  { slug: 'interferentia', name: 'Interferentia', alt: 'Interferentia: bands of colour bending where waves cross', line: 'Waves crossing, drawn on the graphics card.' },
+  { slug: 'ostensoria', name: 'Ostensoria', alt: 'Ostensoria: an eight-pointed figure in many colours, like a rose window', line: 'A figure folded into symmetry.' },
+  { slug: 'gyre', name: 'Gyre', alt: 'Gyre: pink and gold trails of light wound into a sphere', line: 'Trails of light around two centres.' },
+  { slug: 'civitas', name: 'Civitas', alt: 'Civitas: glowing figures crossing a square at night under lit towers', line: 'A crowd crossing a city at night.' },
+  { slug: 'vestigia', name: 'Vestigia', alt: 'Vestigia: white veins branching out from a centre', line: 'Veins branching from a centre.' },
+  { slug: 'sophia', name: 'Sophia', alt: 'Sophia: a fine mesh wrapped around a bright eye, with lights orbiting it', line: 'A mesh around one bright eye.' },
+  { slug: 'interpres', name: 'Interpres', alt: 'Interpres: copper threads tangled into a hanging shape', line: 'Claude’s self-portrait.' },
+];
+
+export const homeArt = () => art.map((piece, i) => `
+      <li class="home-art__piece${i === 0 ? ' home-art__piece--lead' : ''}"><a href="/art/${piece.slug}/"><img src="/art/plates/${piece.slug}.webp" width="1280" height="800" loading="lazy" decoding="async" alt="${esc(piece.alt)}"><span class="home-art__name">${esc(piece.name)}</span><span class="home-art__line">${esc(piece.line)}</span><span class="home-art__go">Run it live</span></a></li>`).join('');

@@ -10,10 +10,9 @@ import { pathToFileURL } from 'node:url';
 import { header, footer } from '../projects/project-template.js';
 import { nav } from '../projects/site-data.js';
 
-const pages = ['404.html', 'mateo/index.html', 'factory/index.html', 'privacy/index.html',
+const pages = ['404.html', 'sybercore/index.html', 'syber/index.html', 'mateo/index.html', 'mateo/interview/index.html', 'mateo/interview/cancel/index.html', 'factory/index.html', 'privacy/index.html',
   'services/index.html',
-  'research/index.html', 'research/driftbench/index.html', 'research/dynamic-circulator/index.html', 'research/skypredict/index.html', 'research/relay/index.html', 'research/prism/index.html', 'studio/index.html', 'psycho-syber/index.html', 'psycho-syber/arena/index.html', 'tycoon/orientation/index.html',
-  'consult/index.html', 'consult/sent/index.html', 'projects/syberwork/index.html'];
+  'research/index.html', 'research/driftbench/index.html', 'research/dynamic-circulator/index.html', 'research/skypredict/index.html', 'research/relay/index.html', 'research/prism/index.html', 'studio/index.html', 'psycho-syber/index.html', 'psycho-syber/arena/index.html', 'tycoon/orientation/index.html'];
 
 const HEADER = /<a class="sy-skip" href="#(\w+)">Skip to content<\/a>\s*<header class="sy-header[\s\S]*?<\/header>(?:\s*<script type="module" src="\/syberlabs\.js(?:\?[^\"]*)?"><\/script>)?/;
 const FOOTER = /<footer class="sy-footer[\s\S]*?<\/footer>/;
@@ -24,10 +23,10 @@ function applyChrome(html, file) {
   if (!head || !FOOTER.test(html)) throw new Error(`site-chrome: ${file} needs a skip link, header and footer`);
   const self = file.endsWith('/index.html') ? `/${file.slice(0, -'index.html'.length)}` : `/${file}`;
   // Generated markup is output, never the source of routing state. Local nav URLs
-  // own their route trees.
+  // own their route trees; Products is anchored on the overview page and needs its own tree.
   const current = nav.find(item => item.href.startsWith('/') && !item.href.includes('#')
     && (self === item.href || self.startsWith(item.href)))?.id
-    || '';
+    || (self.startsWith('/projects/') ? 'products' : '');
   return html
     .replace(HEADER, () => header(current, self).replace('href="#main"', `href="#${head[1]}"`))
     .replace(FOOTER, () => footer(self));

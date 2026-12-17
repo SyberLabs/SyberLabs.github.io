@@ -3,7 +3,9 @@
    into the static pages. */
 
 /* ---------- header ---------- */
-.sy-header { position: fixed; inset: 0 0 auto; z-index: 50; background: rgba(2, 7, 10, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--sy-rule); }
+.sy-header { position: fixed; inset: 0 0 auto; z-index: 50; background: rgba(2, 7, 10, .78); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); border-bottom: 1px solid var(--sy-rule); }
+/* One static spectrum hairline under the header on every page. Hidden while the Menu is open (below). */
+.sy-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--sy-spectrum); opacity: .55; pointer-events: none; }
 .sy-header--sticky { position: sticky; top: 0; }
 .sy-header__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--sy-header-h); max-width: var(--sy-max); margin: 0 auto; padding: 0 var(--sy-gutter); }
 .sy-lockup { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; color: var(--sy-vellum); text-decoration: none; font: 600 14px/1 var(--sy-sans); letter-spacing: .22em; text-transform: uppercase; white-space: nowrap; }
@@ -11,7 +13,7 @@
 .sy-lockup img, .sy-lockup svg { width: 22px; height: auto; flex: none; }
 .sy-header .sy-lockup { font-size: 17px; font-weight: 500; letter-spacing: 0; }
 
-/* The row: section links on wide screens, and the one action, Book a consultation, at every width. */
+/* The row: section links on wide screens, and the direct calendar booking action at every width. */
 .sy-nav { margin-left: auto; }
 .sy-nav ul { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
 .sy-nav ul a { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--sy-mist); text-decoration: none; font-size: 15px; transition: color var(--sy-t-hover) var(--sy-ease); }
@@ -19,10 +21,10 @@
 .sy-nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: var(--sy-electric); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--sy-t-enter) var(--sy-ease); }
 .sy-nav ul a:hover::after, .sy-nav ul a[aria-current]::after { transform: scaleX(1); }
 .sy-nav ul a .sy-icon { width: 12px; height: 12px; margin-left: 4px; color: var(--sy-dim); }
-/* The header's one action is outlined: the page's own solid button, lower down, is the one orange on the screen. */
-.sy-nav ul a.sy-nav__cta { white-space: nowrap; min-height: 36px; padding: 0 16px; border: 1px solid rgba(241, 246, 249, .42); border-radius: var(--sy-r-pill); background: rgba(2, 7, 10, .4); color: var(--sy-vellum); font-weight: 500; font-size: 14px; }
+/* The header's primary action is solid Cantaloupe Orange so booking with Mateo is one click from any screen. */
+.sy-nav ul a.sy-nav__cta { white-space: nowrap; min-height: 36px; padding: 0 16px; border: 1px solid var(--sy-cantaloupe); border-radius: var(--sy-r-pill); background: var(--sy-cantaloupe); color: var(--sy-midnight); font-weight: 600; font-size: 14px; transition: background-color var(--sy-t-hover) var(--sy-ease), border-color var(--sy-t-hover) var(--sy-ease); }
 .sy-nav ul a.sy-nav__cta::after { display: none; }
-.sy-nav ul a.sy-nav__cta:hover { color: #fff; border-color: var(--sy-electric); background: rgba(2, 151, 222, .16); }
+.sy-nav ul a.sy-nav__cta:hover { color: var(--sy-midnight); border-color: var(--sy-cantaloupe-hi); background: var(--sy-cantaloupe-hi); }
 
 /* ---------- Menu: <details class="sy-menu">, so it opens and closes without JavaScript ---------- */
 .sy-menu { display: block; position: relative; margin-left: 24px; }
@@ -61,6 +63,7 @@
 html.sy-atlas-open, html.sy-atlas-open body { overflow: hidden; }
 /* backdrop-filter would make the header the containing block of the fixed map, so it comes off while the map is open */
 .sy-header:has(.sy-menu[open]), html.sy-atlas-open .sy-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: transparent; border-bottom-color: transparent; box-shadow: none; }
+.sy-header:has(.sy-menu[open])::after, html.sy-atlas-open .sy-header::after { display: none; }
 /* Without JavaScript (or until it boots) the map is a plain <details>: Menu stays above the panel, so the same button
    closes it, and the panel starts below the header row. The close button and the key hints need src/site/nav.js. */
 html:not(.sy-js) .sy-menu[open] > summary { position: relative; z-index: 91; }

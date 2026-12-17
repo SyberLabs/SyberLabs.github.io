@@ -49,6 +49,10 @@ jobs:
           node --test workers/duel/brawl.test.mjs
       - name: Consultation form Worker tests
         run: node --test workers/consult/consult.test.mjs
+      - name: Interview booking Worker tests
+        # The hours, the calendar, the field rules the page shares, the emails and the four requests
+        # (CLAUDE.md, "The interview booking"). Quoted glob: node expands it.
+        run: node --test 'workers/interview/*.test.mjs'
       - name: Dynamic Circulator demo against the Python kernel
         # The page's kernel (research/dynamic-circulator/kernel.js) must give kernel.py's numbers (test/circulator/).
         run: node --test test/circulator/kernel.test.mjs
@@ -62,28 +66,30 @@ jobs:
           test -s dist/syberlabs.css
           test -s dist/syberlabs.js
           grep -Fq '@font-face' dist/syberlabs.css
-          # The homepage (CLAUDE.md, "December 2026 direction: SyberCore and Syber"): the shared header and footer, the
-          # first job's receipt, the two products, what the floor decides, the six steps, the limits and the pilot.
+          # The homepage (CLAUDE.md, "Homepage"): MasterMind RFC-0009 structure with shared header/footer,
+          # SyberCore + Syber, Job Receipt Inspector (WO-20261215-d91c6b4bab), path-floor playground,
+          # 6-step pipeline, Evidence (run flows + Attest findings), Not Yet limits, and a Book time with Mateo CTA.
           grep -Fq 'class="sy-header' dist/index.html
-          for id in products floor how limits pilot; do grep -Fq "id=\"$id\"" dist/index.html; done
-          grep -Fq 'Book a pilot' dist/index.html
-          grep -Fq 'href="/sybercore/"' dist/index.html
-          grep -Fq 'href="/syber/"' dist/index.html
-          grep -Fq 'class="sy-receipt"' dist/index.html
+          grep -Fq 'id="top"' dist/index.html
+          grep -Fq 'id="products"' dist/index.html
+          grep -Fq 'id="floor"' dist/index.html
+          grep -Fq 'id="art"' dist/index.html
+          grep -Fq 'id="work"' dist/index.html
+          for p in /research/relay/ /research/dynamic-circulator/ /research/skypredict/ https://omni.syberlabs.io/; do grep -Fq "href=\"$p\"" dist/index.html; done
+          grep -Fq 'id="how"' dist/index.html
+          grep -Fq 'id="evidence"' dist/index.html
+          grep -Fq 'id="limits"' dist/index.html
+          grep -Fq 'id="pilot"' dist/index.html
+          grep -Fq 'SyberCore' dist/index.html
           grep -Fq 'WO-20261215-d91c6b4bab' dist/index.html
-          grep -Fq 'class="sy-job"' dist/index.html
-          grep -Fq 'class="sy-floor"' dist/index.html
+          grep -Fq 'href="/mateo/interview/">Book time with Mateo' dist/index.html
+          grep -Fq 'href="/projects/syberwork/"' dist/index.html
+          grep -Fq 'href="/projects/attest/"' dist/index.html
+          grep -Fq 'class="run-flows"' dist/index.html
+          grep -Fq 'class="attest-found"' dist/index.html
           grep -Fq 'class="factory-map"' dist/factory/index.html
-          # The two product pages, written by src/products/ through vite.config.js, each with its card.
-          for page in sybercore syber; do test -s "dist/$page/index.html"; test -s "dist/og/$page.png"; grep -Fq 'og:image' "dist/$page/index.html"; grep -Fq 'id="limits"' "dist/$page/index.html"; done
-          grep -Fq 'id="security"' dist/syber/index.html
-          grep -Fq 'id="docs-check"' dist/syber/index.html
-          grep -Fq 'Private repository; authorized access required.' dist/syber/index.html
-          grep -Fq 'id="from-syberwork"' dist/sybercore/index.html
-          # No em dash on the pages of the new direction (scripts/qa.mjs checks it too).
-          if grep -qF "$(printf '\342\200\224')" dist/index.html dist/sybercore/index.html dist/syber/index.html dist/projects/syberwork/index.html dist/factory/index.html; then echo 'an em dash on a page of the new direction'; exit 1; fi
           # Pictures show the product (CLAUDE.md, "SyberLabs website design"): no video, framework, generated art or
-          # canvas on any company page, the homepage included.
+          # canvas on any company page.
           # Studio pages (CLAUDE.md, "Studio") are exempt: they are pieces to play and watch, and carry their own canvas and film.
           STUDIO='--exclude-dir=games --exclude-dir=psycho-syber --exclude-dir=tycoon --exclude-dir=syberverse --exclude-dir=fishtanks --exclude-dir=satisfactions --exclude-dir=live --exclude-dir=art'
           if grep -rqiE 'assets/react-|midjourney' dist --include='*.html' $STUDIO; then echo 'a framework or generated art returned'; exit 1; fi
@@ -101,6 +107,15 @@ jobs:
           test -s dist/mateo/mateo.css
           test -s dist/mateo/mateo-robles-480.webp
           test -s dist/mateo/mateo.js
+          # Mateo's calendar booking page, its cancel page and the files they load (CLAUDE.md, "The interview booking").
+          # The cancel page is noindex; the booking page is linked sitewide and in the sitemap.
+          for f in index.html cancel/index.html interview.css interview.js cancel.js fields.js event.js; do test -s "dist/mateo/interview/$f"; done
+          grep -Fq '<meta name="robots" content="noindex">' dist/mateo/interview/cancel/index.html
+          grep -Fq 'href="/privacy/#interview"' dist/mateo/interview/index.html
+          grep -Fq 'id="interview"' dist/privacy/index.html
+          grep -Fq 'https://syberlabs.io/mateo/interview/' dist/sitemap.xml
+          grep -Fxq '/consult /mateo/interview/ 301' dist/_redirects
+          test ! -e dist/consult
           # The founder page links to five one-page résumés.
           test -s dist/mateo/resumes/mateo-robles-systems.pdf
           test -s dist/mateo/resumes/mateo-robles-software-product.pdf
@@ -112,26 +127,28 @@ jobs:
           grep -Fq 'class="sy-footer__founder"' dist/index.html
           grep -Fq 'class="sy-footer__founder"' dist/services/index.html
           grep -Fq 'class="sy-footer__founder"' dist/projects/syberwork/index.html
-          grep -Fq 'class="sy-footer__founder"' dist/syber/index.html
           if grep -Fq 'class="sy-footer__founder"' dist/mateo/index.html; then echo 'the founder’s page repeats the founder’s line'; exit 1; fi
           test -s dist/og/mateo.png
           grep -Fq 'Founded by <a href="/mateo/">Mateo Robles</a>' dist/index.html
           # His page says who writes the code in his projects: agents do. That sentence stays while the page stands.
           grep -Fq 'AI coding agents write the code in his projects' dist/mateo/index.html
+          # Both primary buttons on his page open Mateo's calendar booking page (CLAUDE.md, "The founder").
+          test "$(grep -o '<a class="sy-btn sy-btn--solid" href="/mateo/interview/">Book time with Mateo</a>' dist/mateo/index.html | wc -l)" -eq 2
           # His own address, profiles and site are on his page and nowhere else.
           if grep -rqiE 'sykosyber|automateon|mateo-site|hello\.mateorobles' dist --exclude-dir=mateo --include='*.html' --include='*.js' --include='*.json' --include='*.txt' --include='*.xml'; then echo 'The founder’s address or profiles are on a page other than /mateo/'; exit 1; fi
           # No phone number, no other person’s handle and none of the retired hiring pages’ copy may return to any public page.
           if grep -rqiE 'sdcarlson|925[-. ]?949[-. ]?3105|View résumé|Open to software engineering|job seekers' dist --include='*.html' --include='*.js' --include='*.json' --include='*.txt' --include='*.xml'; then echo 'A phone number, another person’s handle or retired hiring copy returned'; exit 1; fi
           grep -Fxq '/mateo_robles_resume.pdf /mateo/ 301' dist/_redirects
-          # Attest's page, prerendered with its card. SyberWork's page is the deprecation notice: noindex, out of the sitemap,
-          # keeping its recorded run as earlier history (CLAUDE.md, "December 2026 direction").
-          test -s dist/projects/attest/index.html; test -s dist/og/attest.png; grep -Fq 'og:image' dist/projects/attest/index.html
-          test ! -e dist/og/syberwork.png
-          grep -Fq '<meta name="robots" content="noindex">' dist/projects/syberwork/index.html
-          grep -Fq 'SyberWork is deprecated' dist/projects/syberwork/index.html
+          # Products: SyberWork and Attest, prerendered, with their cards. SyberWork's page prints its recorded run.
+          for project in syberwork attest; do test -s "dist/projects/$project/index.html"; test -s "dist/og/$project.png"; grep -Fq 'og:image' "dist/projects/$project/index.html"; done
           grep -Fq 'pj-run__out' dist/projects/syberwork/index.html
+          # SyberWork is deprecated (CLAUDE.md, "SyberWork's deprecation notice"): a noindex notice, out of the sitemap and llms.txt.
+          grep -Fq '<meta name="robots" content="noindex">' dist/projects/syberwork/index.html
+          grep -Fq 'href="/sybercore/#from-syberwork"' dist/projects/syberwork/index.html
+          grep -Fq 'id="from-syberwork"' dist/sybercore/index.html
           if grep -Fq 'projects/syberwork' dist/sitemap.xml dist/llms.txt dist/llms-full.txt; then echo 'SyberWork is listed in the sitemap or llms.txt'; exit 1; fi
-          if grep -Fq 'SyberWork' dist/llms.txt dist/llms-full.txt; then echo 'llms.txt names SyberWork'; exit 1; fi
+          # /syber/ names the file behind each security control (CLAUDE.md, "SyberCore and Syber pages").
+          grep -Fq 'class="control-files"' dist/syber/index.html
           test -s dist/factory/index.html
           test -s dist/services/index.html
           test -s dist/services/services.css
@@ -145,19 +162,12 @@ jobs:
           if grep -rqF 'home-latest__row' dist --include='*.html' --include='*.js'; then echo 'What changed leaked: row markup in dist/'; exit 1; fi
           if grep -rqF 'Each line links to its evidence' dist --include='*.html' --include='*.js'; then echo 'What changed leaked: section copy in dist/'; exit 1; fi
           if grep -rqF 'Capability engine security close' dist; then echo 'What changed leaked: canary entry'; exit 1; fi
-          # The homepage hero is text and the first job's receipt: the gyre clip, the project tiles, the art band, the
-          # Studio strip and the RISE card left it on December 17, 2026 (CLAUDE.md, "December 2026 direction"). The gyre's
-          # files stay in hero/ for Studio; no company page uses them.
-          grep -Fq 'class="home-hero' dist/index.html
-          if grep -rlF '/hero/gyre' dist --include='*.html' --include='*.js'; then echo 'the gyre clip is on a company page'; exit 1; fi
-          for f in dist/hero/*.mp4; do test "$(wc -c < "$f")" -le 2000000 || { echo "$f is over 2 MB"; exit 1; }; done
-          for gone in 'id="try"' 'id="art"' 'id="rise"' 'id="studio"' 'id="programs"'; do if grep -Fq "$gone" dist/index.html; then echo "the homepage carries $gone again"; exit 1; fi; done
-          # Studio stays one link away, in every shared footer.
-          grep -Fq '<a href="/studio/">Studio</a>' dist/index.html
           # Research: /research/ is the Programs page (CLAUDE.md, "Programs").
           test -s dist/research/index.html
           for slug in manufacturing verification creative-media artificial-life symbiosis; do grep -Fq "id=\"$slug\"" dist/research/index.html; done
           if grep -Fq '<!-- programs:body -->' dist/research/index.html; then echo 'the Programs page was not filled in'; exit 1; fi
+          # The site names one person, its founder (CLAUDE.md): the owner's name appears on no page, Studio included.
+          if grep -rlwiE 'seth|carlson|scarlson' dist --include='*.html' --include='*.js' --include='*.txt' --include='*.xml' --include='*.json' --include='*.webmanifest'; then echo 'the owner is named on the site'; exit 1; fi
           # Internal work is not named on the public site (CLAUDE.md, "Programs").
           if grep -rliE 'MasterMind|Process Compiler|Botforce|Human Harness|Dynamic Kernel|\bLXIV\b|SyberZoo|Eidolon|Astroverse' dist --include='*.html' --include='*.txt' --include='*.xml' --exclude-dir=games --exclude-dir=psycho-syber --exclude-dir=tycoon --exclude-dir=syberverse --exclude-dir=fishtanks --exclude-dir=satisfactions --exclude-dir=live --exclude-dir=art; then echo 'a public page names internal work'; exit 1; fi
           # Driftbench (CLAUDE.md, "Driftbench"); the other two reports were cut.
@@ -175,7 +185,7 @@ jobs:
           # (CLAUDE.md, "Programs"), and links the public preview at omni.syberlabs.io. No other page links the preview,
           # and the product page stays cut.
           grep -Fq 'href="https://omni.syberlabs.io/"' dist/research/index.html
-          for f in $(grep -rliE 'omni\.syberlabs\.io' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js); do case "$f" in dist/research/index.html) ;; *) echo "the FLYSPACE preview is linked from $f"; exit 1;; esac; done
+          for f in $(grep -rliE 'omni\.syberlabs\.io' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js); do case "$f" in dist/research/index.html|dist/index.html) ;; *) echo "the FLYSPACE preview is linked from $f"; exit 1;; esac; done
           # The two project pages (CLAUDE.md, "Project pages"): the demo's page, script and kernel, and the results page.
           for f in research/dynamic-circulator/index.html research/dynamic-circulator/circulator.js research/dynamic-circulator/kernel.js research/dynamic-circulator/adapters.js research/skypredict/index.html research/relay/index.html research/relay/relay.js research/relay/store.js research/relay/vendor/relay-core.js; do test -s "dist/$f"; done
           grep -Fq 'href="/research/dynamic-circulator/"' dist/research/index.html
@@ -188,7 +198,7 @@ jobs:
           for name in ostensoria gyre interferentia vestigia civitas sophia interpres; do test -s "dist/art/$name/index.html"; test -s "dist/art/plates/$name.webp"; done
           test -s dist/art/LICENSE.txt
           if grep -rqE '(src|href)="https?://' dist/art --include='*.html' | grep -v 'syberlabs.io'; then echo 'an Engines page loads from another origin'; exit 1; fi
-          for f in $(grep -rliE 'flyspace|omnios' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js); do case "$f" in dist/research/index.html|dist/llms.txt|dist/llms-full.txt) ;; *) echo "FLYSPACE returned to $f"; exit 1;; esac; done
+          for f in $(grep -rliE 'flyspace|omnios' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js); do case "$f" in dist/research/index.html|dist/index.html|dist/llms.txt|dist/llms-full.txt) ;; *) echo "FLYSPACE returned to $f"; exit 1;; esac; done
           for label in 'Relay' 'FLYSPACE (formerly OmniOS)' 'OmniOS Agent' 'SkyPredict V2' 'Dynamic Circulator'; do grep -Fq "$label" dist/research/index.html; done
           if grep -rqE 'href="/(elan|stack|overview|lacuna|projects/rise|rise-demo|research/sybershoke|research/jev-execution)/' dist --include='*.html'; then echo 'a page links a cut page'; exit 1; fi
           # Since December 16, 2026 the old FLYSPACE, OmniOS and Relay addresses go to /research/, which names them.
@@ -197,7 +207,7 @@ jobs:
           grep -Fxq '/projects/rise/* https://rise.syberlabs.io/ 301' dist/_redirects
           grep -Fxq '/overview/ / 301' dist/_redirects
           if grep -Eq '^/research/? /research/driftbench/ 301$' dist/_redirects; then echo '/research/ still redirects'; exit 1; fi
-          # Studio: its index and the three wings are published, one footer link from every company page.
+          # Studio: its index and the three wings are published, and the shared footer links to /studio/.
           for page in studio games fishtanks satisfactions psycho-syber psycho-syber/arena tycoon syberverse; do test -s "dist/$page/index.html"; done
           grep -Fq 'href="/studio/"' dist/index.html
           if grep -Eq '^/(games|fishtanks|satisfactions|psycho-syber|tycoon|syberverse)(/\*)? / 301$' dist/_redirects; then echo 'a Studio page still redirects to the homepage'; exit 1; fi

@@ -1,52 +1,12 @@
 # SyberLabs
 
-> SyberLabs makes SyberCore and Syber. SyberCore computes which AI-written changes need a person. Syber builds each job in a sandbox, runs your tests on that exact code and waits for a person to merge.
+> SyberCore computes which AI-written changes need a person from the files they touch. Syber benchmarks coding agents on your pull requests, builds in a sandbox, runs your tests and records who reviewed and merged.
 
 Product details reflect the repository revisions listed below. See the [full text](https://syberlabs.io/llms-full.txt) for test results and limits.
 
 # Products
 
-- [SyberCore](https://syberlabs.io/sybercore/): Computes who must approve an AI-written change from the files it touches, and writes a record any reader can check. No dependencies.
-  - Status: Verification kernel · source not yet public
-  - core.canonical.v1 · 512 vectors; core.floor.v1 · 5,100 vectors; core.event.v1 · 47 vectors; core.models.v1 · 167 vectors
-- [Syber](https://syberlabs.io/syber/): Hand Syber a coding job. It builds the change in a sandbox with a per-job token, runs your tests on that exact code, asks a model from a different lab to review it and waits for a person to merge.
-  - Status: Sandboxed builder · private source · pilots
-  - sandbox; per-job token; egress allowlist; cross-platform review; private-repo bench; merged by a person
-  - Source: github.com/SyberLabs/Syber. Private repository; authorized access required.
-
-## The first job
-
-One job, December 14, 2026, on a SyberLabs test repository. Work order WO-20261215-d91c6b4bab, request "Add divide to calc", merge commit a81e4101, files calc.py +7, tests/test_calc.py +11 -1. Merged by a person on GitHub; self-merge is off.
-
-## What the floor decides
-
-- calc.py: auto. No protected surface touched.
-- pyproject.toml: direction. CI and the supply chain: what runs with the repository’s secrets, or arrives from outside it.
-- KEY.PEM: keys. Credentials, money, legal identity, licensing, a production deploy. Matches **/*.pem when case is ignored.
-
-## How a Syber job runs
-
-- Request (A person): A person writes the job in Syber’s control room or from Claude Code.
-- Plan check (Rules): Fixed rules check the job’s plan before any code is written.
-- Build (A model): A model writes the change in a fresh worktree inside a sandbox. Its token works only for this job, up to a cap.
-- Test (Syber): Syber runs the repository’s own tests on the exact commit. The model’s own report that tests pass is not counted.
-- Review (A model from another lab): A model from a different lab reviews the change. Syber computes its class from the paths it touches.
-- Merge (A person): A person merges on GitHub. The record keeps the pull request, the merge commit, who reviewed and who merged.
-
-## Not yet
-
-- Syber has run on SyberLabs repositories only. No team outside SyberLabs uses it yet.
-- Syber meters model spend for Anthropic calls only. Other providers are designed and not built.
-- Syber’s sandbox needs Linux (bubblewrap).
-- SyberCore’s floor ships in JavaScript. Python repositories call it through Node.
-- Syber still computes a change’s class with its earlier floor. Moving it onto SyberCore’s floor is in progress.
-- Cost per merged change is modeled and has not been measured. The first pilot measures it.
-- A registered placebo check (E13) on SyberLabs’ change-risk data has not run, so no risk result is published here.
-- SyberCore’s source is in the private Syber repository until it is extracted to a public one.
-
-Reflects SyberLabs/Syber@461c80e · read 2026-12-17.
-
-## Attest: Docs check for Syber
+## Attest: Documentation testing
 
 Page: https://syberlabs.io/projects/attest/
 Status: Private source · early
@@ -58,7 +18,7 @@ Page title: Attest: Runs Every Step in Your Docs
 
 Headline: Runs every step in your docs and marks the ones that fail.
 
-Primary link: [Discuss a pilot](https://syberlabs.io/consult/?topic=pilot)
+Primary link: [Book time with Mateo](https://syberlabs.io/mateo/interview/)
 
 Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pilot)
 
@@ -80,7 +40,7 @@ Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pi
 
 - Stage: Command-line tool, version 0.1.0
 - Technology: Python 3.11+, OpenAI structured outputs, Kane CLI and Chrome
-- Works with: [Syber, as its docs check](https://syberlabs.io/syber/#docs-check)
+- Works with: [Syber](https://syberlabs.io/syber/)
 - License: MIT, declared in pyproject.toml
 - Source: github.com/SyberLabs/attest. Private repository; authorized access required.
 
@@ -92,6 +52,19 @@ Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pi
 - [Artificial life and adaptive computation](https://syberlabs.io/research/#artificial-life): Computational organisms, adaptive structures and hereditary representations.
 - [Human-computer symbiosis](https://syberlabs.io/research/#symbiosis): Interfaces between human intention, cognition and computational intelligence.
 
+## Products
+
+- [SyberCore](https://syberlabs.io/sybercore/): SyberCore is the Apache 2.0 open verification kernel for AI-written code: zero credentials, zero network calls, and deterministic admission rules verifiable by any auditor.
+- [Syber](https://syberlabs.io/syber/): Syber is the FSL-1.1 BYOC AI code control plane: benchmark agents on your pull requests, run builds in credential-blind sandboxes, meter every job, and keep human merge by default.
+- [Prism](https://syberlabs.io/research/prism/): Prism is an agent router for organizations: it chooses among the agents an organization may use by measured outcomes, capability estimates and observed costs. In development.
+
+## Studio
+
+- [Studio](https://syberlabs.io/studio/): Games, generative tanks and tactile pieces made at SyberLabs. They run in your browser, on desktop or phone.
+- [Games](https://syberlabs.io/games/): The SyberLabs games: four that play in the browser now (SYBER TYCOON, PSYCHO SYBER, PSYCHO SYBER: ARENA and SYBERVERSE) and four still in development.
+- [Fishtanks](https://syberlabs.io/fishtanks/): SyberLabs Fishtanks: interactive digital tanks, each about one deep concept, with one gesture and a world that develops over minutes. Elan, Turritopsis and Strata, and the short film The Generative Principle.
+- [Satisfactions](https://syberlabs.io/satisfactions/): Satisfactions: a playlist of small, tactile, finishable things. Fifteen in three rounds. Comb sand and set stones, wash stone, pop a sheet, shave soap, set an inlay; peel a film, pour a tray full, topple a line of tiles, coil a rope, pull three zips shut; then ring a plate until its sand draws a figure, gather ferrofluid with a magnet, let ink bloom on water, still a pool, smooth silk. Do them by hand or watch them done perfectly.
+
 ## Research
 
 - [Programs](https://syberlabs.io/research/): The five areas SyberLabs works in: autonomous software manufacturing, computational verification, creative computational media, artificial life and human-computer symbiosis.
@@ -99,14 +72,14 @@ Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pi
 
 ## Company
 
+- [Book time with Mateo](https://syberlabs.io/mateo/interview/): Book a 30-minute call directly on Mateo Robles's calendar: pick a time and leave your name, company and LinkedIn profile.
 - [Consulting and partnerships](https://syberlabs.io/services/): AI consulting, custom agent systems and design partnerships. Get a written scope, price and test plan before the build.
-- [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, founder of SyberLabs. Selected projects, individual credits and résumés for full-time roles in the San Francisco Bay Area.
-- [Studio](https://syberlabs.io/studio/): Games, generative tanks and tactile pieces made at SyberLabs. They run in your browser, on desktop or phone.
-- [Privacy](https://syberlabs.io/privacy/): How SyberLabs handles page views, consultation messages, staff accounts and optional app backups.
+- [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, founder of SyberLabs. Selected projects, individual credits and résumés for roles anywhere, remote or on-site.
+- [Privacy](https://syberlabs.io/privacy/): How SyberLabs handles page views, consultation messages, interview bookings, staff accounts and optional app backups.
 
-## The first job
+## How we build
 
-- [The first Syber job](https://syberlabs.io/factory/): The first Syber job from request to merge, recorded: a model builds the change in a sandbox, the tests run on that exact code and a person merges.
+- [The factory](https://syberlabs.io/factory/): How SyberWork takes a proposed Git commit through tests, review, approval and publication.
 
 ## Full text
 

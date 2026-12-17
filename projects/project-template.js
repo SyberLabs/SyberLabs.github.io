@@ -1,7 +1,7 @@
 // @ts-check
 // The product page template and the header and footer every page shares. Pure module: used at build time by
 // scripts/prerender.mjs, src/home/page.js and scripts/site-chrome.mjs, and by the staff pages (server/views/).
-import { projects, nav, footerLinks, siteMap, workWithUs, FOUNDER } from './site-data.js';
+import { projects, nav, footerLinks, siteMap, workWithUs, BOOK, FOUNDER } from './site-data.js';
 export { projects };
 
 /** @typedef {import('./site-data.js').Project} Project */
@@ -55,7 +55,7 @@ export const header = (section, here) => `<a class="sy-skip" href="#main">Skip t
 /** @param {string} [here] */
 export const footer = (here = '') => `<footer class="sy-footer">
 <div class="sy-footer__in">${here === FOUNDER.href ? '' : `
-  <p class="sy-footer__founder">Founded by <a href="${FOUNDER.href}">${FOUNDER.name}</a>.</p>`}
+  <p class="sy-footer__founder">Founded by <a href="${FOUNDER.href}">${FOUNDER.name}</a>.${here === BOOK ? '' : ` <a href="${BOOK}">Book time on his calendar</a>.`}</p>`}
   <div class="sy-footer__bar">
     <a class="sy-lockup" href="/"><img src="/syber-logo-96.png" alt="" width="18" height="20">SyberLabs</a>
     <nav aria-label="Footer">${footerLinks.map(link => `<a href="${link.href}"${current(link, here)}>${link.label}${externalMark(link)}</a>`).join('')}</nav>
@@ -100,13 +100,26 @@ const evidenceSection = p => `
 const runSection = p => (p.run ? `
 <section class="pj-section pj-run sy-container" aria-labelledby="run-title">
   <div class="pj-split">
-    <h2 id="run-title" class="sy-eyebrow">Recorded run</h2>
+    <h2 id="run-title" class="sy-eyebrow">${p.deprecated ? 'Earlier result' : 'Recorded run'}</h2>
     <div class="pj-split__main"><p class="sy-title">${esc(p.run.title)}</p><p class="sy-small pj-split__note">${esc(p.run.note)}</p></div>
   </div>
   <figure class="pj-run__figure">
     <div class="pj-run__box"><p class="pj-run__cmd sy-label">${esc(p.run.command)}</p><pre class="pj-run__out"><code>${esc(p.run.output)}</code></pre></div>
     <figcaption class="sy-small pj-run__caption">${esc(p.run.caption)}</figcaption>
   </figure>
+</section>` : '');
+
+// A deprecated product's notice (CLAUDE.md, "SyberWork's deprecation notice"): what replaces each part, as fact rows.
+/** @param {Project} p */
+const deprecatedSection = p => (p.deprecated ? `
+<section id="replaced" class="pj-section sy-container" aria-labelledby="replaced-title">
+  <div class="pj-split pj-split--facts">
+    <h2 id="replaced-title" class="sy-eyebrow pj-facts__label">${esc(p.deprecated.title)}</h2>
+    <div class="pj-split__main">
+      <dl class="pj-facts">${p.deprecated.map.map(([was, now]) => `<div><dt>${esc(was)}</dt><dd>${esc(now)}</dd></div>`).join('')}</dl>
+      <p class="sy-small pj-evidence__ref">${esc(p.deprecated.note)}</p>
+    </div>
+  </div>
 </section>` : '');
 
 /** @param {string | Link} v */
@@ -120,6 +133,20 @@ const facts = p => `
     <dl class="pj-facts pj-split__main">${p.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${k === 'Technology' ? `<span class="pj-facts__tech">${factValue(v)}</span>` : factValue(v)}</dd></div>`).join('')}</dl>
   </div>
 </section>`;
+
+/** @param {Project} item */
+export const projectRow = item => `<li><a class="sy-project-row" href="/projects/${item.slug}/" style="--sy-accent:${item.accent}">
+    <span class="sy-project-row__name"><span class="sy-project-row__title">${esc(item.name)}</span><span class="sy-project-row__cat">${esc(item.category)}</span></span>
+    <span class="sy-project-row__body"><span class="sy-project-row__headline">${esc(item.headline)}</span></span>
+    <svg class="sy-project-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS.arrow}</svg>
+  </a></li>`;
+
+/** @param {(typeof import('./site-data.js').studio)[number]} w */
+export const studioCard = w => `<li class="sy-studio-card"><a href="${w.href}">
+      <img src="${w.image}" alt="" loading="lazy" decoding="async" width="960" height="600">
+      <h3 class="sy-studio-card__name">${esc(w.name)}</h3>
+      <span class="sy-studio-card__note">${esc(w.note)}</span>
+    </a></li>`;
 
 /** @param {Project} p */
 export const renderProject = p => ({
@@ -137,7 +164,7 @@ export const renderProject = p => ({
       <div>${actions(p)}</div>
     </div>
   </section>
-  ${runSection(p)}${useSection(p)}${evidenceSection(p)}${facts(p)}
+  ${deprecatedSection(p)}${runSection(p)}${useSection(p)}${evidenceSection(p)}${facts(p)}
 </main>
 ${footer()}`,
 });

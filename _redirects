@@ -97,3 +97,11 @@
 # The design kit v2 (kit/v2/) is no longer published; apps that vendor it keep their copies.
 /kit / 301
 /kit/* / 301
+# December 17, 2026: sitewide conversion goes directly to Mateo's calendar (CLAUDE.md, "The interview booking").
+/consult /mateo/interview/ 301
+/consult/ /mateo/interview/ 301
+/consult/* /mateo/interview/ 301
+/book /mateo/interview/ 301
+/book/ /mateo/interview/ 301
+/call /mateo/interview/ 301
+/call/ /mateo/interview/ 301
