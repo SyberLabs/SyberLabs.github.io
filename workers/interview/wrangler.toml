@@ -1,0 +1,54 @@
+# The interview booking's Worker (CLAUDE.md, "The interview booking"; README.md here). It sits beside the Pages
+# project on one path of the same site, so the booking page talks to syberlabs.io only. It writes no log (no
+# observability block). Deployed with `wrangler deploy` from this folder, by
+# .github/workflows/interview-booking.yml or by hand.
+name = "syberlabs-interview"
+main = "index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "syberlabs.io/mateo/interview/api/*", zone_name = "syberlabs.io" }]
+
+[vars]
+# The pages that may book or cancel. A request to do either from any other origin is refused before anything is read.
+ORIGINS = "https://syberlabs.io"
+# Where the links in the emails point.
+SITE = "https://syberlabs.io"
+# The sender must be an address on a domain with Cloudflare Email Routing turned on (syberlabs.io).
+FROM = "interview@syberlabs.io"
+# The founder's own address, the one on his page. It must be a verified destination address in Email Routing.
+TO = "hello.mateorobles@gmail.com"
+# His assistant's address is a secret, TO_ASSISTANT, set on the Worker in Cloudflare and never written in this
+# public repository (README.md, "Before the button is switched over"). Until it is set, only TO is emailed.
+
+# The binding names no destination, because one of the two is a secret. On the plan this account is on, Cloudflare
+# delivers only to destination addresses verified in Email Routing, whatever the code asks for.
+[[send_email]]
+name = "EMAIL"
+
+# The calendar: one Durable Object that holds the booked times.
+[[durable_objects.bindings]]
+name = "CALENDAR"
+class_name = "InterviewCalendar"
+
+# A Durable Object class on the free plan must be declared SQLite-backed.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["InterviewCalendar"]
+
+# Per network address, at each Cloudflare location, in one minute: looks at the times, and bookings or cancellations.
+[[ratelimits]]
+name = "SLOTS"
+namespace_id = "22401"
+
+  [ratelimits.simple]
+  limit = 60
+  period = 60
+
+[[ratelimits]]
+name = "BOOKS"
+namespace_id = "22402"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
