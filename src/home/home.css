@@ -122,7 +122,7 @@
 .product-card .home-actions { margin-top: auto; }
 
 /* Path floor */
-.floor-shell { gap: 0;  }
+.floor-shell { gap: 0; }
 .floor-shell > * { min-width: 0; padding: var(--panel-pad); }
 .floor-shell > .floor-output { background: var(--sy-ink-3); border-left: 1px solid var(--sy-rule-2); }
 .home [data-floor-preset][aria-pressed="true"] { border-color: var(--sy-electric); color: var(--sy-electric-hi); background: var(--sy-ink-3); }
@@ -139,7 +139,7 @@
 .home [data-class="direction"] { --floor: var(--sy-electric-hi); }
 .home [data-class="keys"] { --floor: var(--sy-cantaloupe); }
 .home .floor-badge, .home .floor-shell span[data-class] { display: inline-block; color: var(--floor); border: 1px solid color-mix(in srgb, currentColor 45%, transparent); background: color-mix(in srgb, currentColor 6%, transparent); border-radius: var(--sy-r-pill); font: var(--technical); padding: 2px 7px; }
-.home [data-floor-verdict] { font-size: 20px; padding: 4px 12px; }
+.home .floor-shell span[data-floor-verdict] { font-size: 20px; padding: 4px 12px; }
 [data-floor-gate] { color: var(--sy-vellum); margin: 14px 0 20px; }
 .home [data-floor-json] { max-height: 280px; font-size: 12px; border: 1px solid var(--sy-rule); white-space: pre-wrap; }
 
