@@ -170,7 +170,7 @@ ${riseInClaude()}
 
   <section id="contact" class="home-contact" aria-labelledby="contact-title">
     <div class="home-contact__copy sy-wrap">
-      <h2 id="contact-title">Build what you imagine.</h2>
+      <h2 id="contact-title" class="sy-h2--close">Build what you imagine.</h2>
       <p class="home-contact__lede">We&rsquo;ll help you ship it.</p>
       <p class="home-actions"><a class="sy-btn sy-btn--line" href="${CONSULT}">Book a consultation</a><a class="home-more" href="${CONTACT}">${EMAIL}</a></p>
     </div>

@@ -78,9 +78,7 @@ main.pj-page {
 .pj-page .pj-section { padding-top: clamp(64px, 8vw, 112px); }
 .pj-page .pj-split { grid-template-columns: minmax(140px, 1fr) minmax(0, 4fr); gap: 32px; }
 .pj-page .pj-split__main { grid-column: 2; padding-left: 0; }
-.pj-page .sy-eyebrow { font-family: var(--sy-sans); letter-spacing: .1em; }
 .pj-page :focus-visible { outline: 2px solid var(--sy-accent); outline-offset: 4px; }
-.pj-page .sy-btn { border-radius: 4px; }
 .pj-page .sy-btn--line { color: var(--sy-vellum); border-color: var(--sy-rule-2); background: transparent; }
 .pj-page .sy-badge { background: transparent; }
 .pj-page .sy-badge::before, .pj-page .pj-evidence__state i { box-shadow: none; }

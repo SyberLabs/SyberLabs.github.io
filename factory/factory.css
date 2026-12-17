@@ -2,7 +2,7 @@
    One column of reading, a numbered line for the Build Thread, a grid of guarantees, and an honest list of limits. */
 body.syber-factory { background:var(--sy-ink); }
 .factory { padding-bottom:40px; }
-.factory h2 { margin:0 0 14px; font:500 clamp(28px,3.4vw,44px)/1.1 var(--sy-sans); letter-spacing:-.03em; color:var(--sy-vellum); }
+.factory h2 { margin:0 0 14px; }
 .factory h3 { margin:0; font:500 20px/1.3 var(--sy-sans); letter-spacing:-.015em; color:var(--sy-vellum); }
 .factory p { color:var(--sy-mist); }
 .factory a:not(.sy-btn) { color:var(--sy-ice); text-underline-offset:4px; }
@@ -13,7 +13,7 @@ body.syber-factory { background:var(--sy-ink); }
 .factory-hero h1 { max-width:14ch; margin:16px 0 22px; }
 .factory-lede { max-width:52ch; margin:0; font-size:clamp(18px,1.6vw,21px); line-height:1.55; color:var(--sy-body) !important; }
 .factory-links { display:flex; flex-wrap:wrap; align-items:center; gap:10px 24px; margin:28px 0 0; }
-.factory-links .sy-btn { min-height:44px; padding:0 20px; border-radius:2px; font-size:14px; }
+.factory-links .sy-btn { min-height:44px; padding:0 20px; font-size:14px; }
 .factory-links a:not(.sy-btn) { display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:15px; }
 
 
