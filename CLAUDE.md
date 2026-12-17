@@ -14,7 +14,8 @@ phase field and the Menu's attractors) and the homepage's animated Line were the
 were cut on December 7, 2026 by the owner's approval of the simplification pass (SIMPLIFY.md), and the tag
 `archive/animated-visuals-2026-12-07` (or commit `1c19885`) keeps them. Nothing else is decoration on the company pages.
 CI fails if a company page carries a `<video>` or a `<canvas>`. Studio pages are exempt ("Studio"), and so is the
-homepage's hero, the gyre, by the owner's decision of December 7, 2026 ("Homepage").
+homepage's hero, the gyre, by the owner's decision of December 7, 2026 ("Homepage"), and the factory page's recording
+of the first end-to-end run, by the owner's direction of December 17, 2026 ("The factory page's recording").
 Since December 2, 2026, by the owner's direction to be "very conscious about use of red", the header's
 `Book a consultation` is outlined in off-white and turns Electric Blue on hover.
 The theme is defined once, in `src/styles/tokens.css`; pages do not carry their
@@ -502,6 +503,25 @@ Rules:
 
 The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
 each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.
+
+## The factory page's recording
+
+Since December 17, 2026, by the owner's direction ("open up a pr on the website embed this into the page", with his
+recording of the first end-to-end run attached), the factory page carries one video under its opening part
+(`.factory-demo` in `factory/index.html`): the run from request to merge, 67 seconds, no sound. It is the one exception
+to "CI fails if a company page carries a `<video>`": CI allows a `<video>` on `/factory/` and nowhere else on the
+company pages, fails if it autoplays, mutes or loops, and keeps the file under 15 MB.
+
+- The file is `factory/media/first-run.mp4` (H.264 High, 1920 by 1080, no audio track, `moov` at the front so it can
+  start before it has all loaded), re-encoded from the owner's file with `ffmpeg -c:v libx264 -preset slow -crf 23
+  -tune stillimage -an -movflags +faststart`: about 10.6 MB from 17.8 MB, with the screen text as sharp as before. The
+  poster is `factory/media/first-run.jpg`, the recording's title card at 1.5 seconds.
+- The element has `controls`, `playsinline`, `preload="metadata"` and the poster, and a download link for a browser
+  without video. Nothing loads past the metadata until the visitor presses play.
+- The recording shows the app under its working name and the reviewer's GitHub handle on screen. The page's own words
+  say "the app" and do not repeat either name ("Programs"; "The founder").
+- The caption states only what the recording shows: the job, the pull request in under a minute, a person's review,
+  CI, and a person's merge with self-merge switched off. Change it if the recording is replaced.
 
 From November 25 to December 5, 2026 the homepage was a threshold: Elan (a canvas of dots that built a branching
 figure), the name, "Construct possibility." and the word Enter, leading to an overview page at `/overview/` with a hero
