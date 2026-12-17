@@ -74,6 +74,8 @@ jobs:
           grep -Fq 'id="products"' dist/index.html
           grep -Fq 'id="floor"' dist/index.html
           grep -Fq 'id="art"' dist/index.html
+          grep -Fq 'id="work"' dist/index.html
+          for p in /research/relay/ /research/dynamic-circulator/ /research/skypredict/ https://omni.syberlabs.io/; do grep -Fq "href=\"$p\"" dist/index.html; done
           grep -Fq 'id="how"' dist/index.html
           grep -Fq 'id="evidence"' dist/index.html
           grep -Fq 'id="limits"' dist/index.html

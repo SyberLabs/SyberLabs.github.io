@@ -462,6 +462,11 @@ The sections, in order:
   change.` with `You decide what ships.` in the spectrum, `Book time with Mateo`, and one strip with the recorded job
   `WO-20261215-d91c6b4bab`.
 - Products (`#products`): SyberCore (Sophia plate) and Syber (Civitas plate), each with its four parts as rows. No tabs.
+- Live projects (`#work`), by Seth's direction of December 17, 2026 (the founder's résumés name these projects and an
+  interviewer must find them from the homepage): Relay, OmniOS (FLYSPACE), Dynamic Circulator and SkyPredict V2, read
+  from `tryProjects` in `projects/programs.js`, each opening its demo, preview or results with its public source. The
+  header's `Projects` item links here (it replaced `Floor`). CI requires `#work` and the four links. The cards say what
+  each project is, not who built it; credits stay on `/mateo/` ("The founder").
 - Floor (`#floor`): the live `core.floor.v1` playground: presets, any path, a large verdict and the three-class scale.
 - Size (`#size`): the size-v1 chart (97,693 changes) with spectrum bars and the selected band as a large number.
 - How (`#how`): the six steps all visible on one spectrum line, with a link to `/factory/`.
