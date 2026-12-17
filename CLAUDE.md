@@ -439,6 +439,13 @@ footer and, in this order:
   and RISE's privacy notice ("RISE inside ChatGPT or Claude"); change them from there. This is not the RISE product
   page cut on December 5 ("December 5 cuts"): `/projects/rise/` stays cut and still redirects to rise.syberlabs.io.
   The listing's address may ask a signed-out visitor to sign in to Claude first.
+- Try the projects (`#try`), since December 16, 2026 by Seth's direction ("all of these should be live and fully usable
+  from the syberlabs.io landing page"): five cards under the RISE card, from `tryProjects` in `projects/programs.js`:
+  RISE (the app), FLYSPACE (its public preview), Dynamic Circulator (the demo on this site), SkyPredict V2 (its
+  recorded results) and Relay (its repository). Each card is the name, one line, the action that opens it and, where
+  the code is public, a Source link. Relay's card opens its repository because its deployment is an invited pilot
+  behind sign-in; give it an `Open` action only when a public deployment exists. The homepage is the second page
+  allowed to name FLYSPACE and link its preview ("FLYSPACE sunset"). CI requires the part and its five links.
 - Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
   (`projectRow` in `projects/project-template.js`): name, category and headline. The status badges ("Work in
   progress", "Private source · early") are on the product pages, not on the first screen, by the owner's direction
