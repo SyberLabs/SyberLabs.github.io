@@ -43,3 +43,9 @@ body.syber-factory { background:var(--sy-ink); }
   .factory-map li { border-top:0; border-left:2px solid var(--d); padding:4px 0 18px 20px; }
   .factory-map li::before { top:4px; left:-7px; }
 }
+
+/* The first end-to-end run (index.html, .factory-demo): one recording, owner's exception to "no video on a company
+   page" (CLAUDE.md, "The factory page's recording"). It plays only when the visitor presses play. */
+.factory-demo__film { margin:24px 0 0; }
+.factory-demo video { display:block; width:100%; height:auto; aspect-ratio:16 / 9; background:var(--sy-ink); border:1px solid var(--sy-rule); border-radius:2px; }
+.factory-demo figcaption { margin-top:14px; max-width:70ch; color:var(--sy-mist); font-size:14px; line-height:1.6; }
