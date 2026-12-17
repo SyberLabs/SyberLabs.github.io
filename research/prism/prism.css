@@ -1,0 +1,8 @@
+/* Prism's page. Layout, hero and type come from /research/driftbench/report.css. */
+.pr-layout { grid-template-columns: minmax(0, 860px); }
+.pr-dot { background: #0297DE; }
+.pr-figure { margin: 0 0 var(--space-6); }
+.pr-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
+.pr-figure figcaption { margin-top: 10px; font-size: 13px; color: var(--text-2); }
+.pr-list { margin: 0; padding-left: 20px; display: grid; gap: 12px; font-size: 16px; line-height: 26px; color: var(--text-2); }
+.pr-list b { color: var(--text); font-weight: 600; }

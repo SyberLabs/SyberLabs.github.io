@@ -452,6 +452,18 @@ footer and, in this order:
   and the one-line notes are hidden below 1100px. From December 16 to 17 the five were cards in a part of their own
   under the RISE card. The homepage is the second page allowed to name FLYSPACE and link its preview ("FLYSPACE
   sunset"). CI requires `#try`, its five links and the five pictures.
+- Later on December 17, by Seth's direction ("now incorporate Prism and Syber / SyberWork (the main SyberFactory
+  software factory) here along with some of Mateo's more impressive visual art on this very landing page"), the row
+  has seven tiles: SyberWork (the factory page; its picture is the Line from `research/img/manufacturing.webp`) and
+  Prism (`/research/prism/`; its picture is a diagram drawn for the site from Prism's README, and its alt text says it
+  is a diagram) come first. The tile says SyberWork, the public product; the internal name the owner took off the site
+  on December 7 ("Programs") is not used. Below 1500px the tiles show no one-line note.
+- Art by Mateo Robles (`#art`), since December 17, 2026 by the same direction: four of his Engines plates (Gyre,
+  Ostensoria, Interferentia, Vestigia, from `mateo/work/`), large, right under the first screen, from `art` in
+  `projects/programs.js`. The line over them is his page's approved wording for Engines ("browser art drawn from
+  math, which he made with Claude"), and it says the hero's film is made from Gyre's math, as his career files ask.
+  The plates link `/mateo/#engines` (the address of Engines itself stays on his page). This is the exception to "The
+  gyre is the page's one piece of art" below. CI requires `#art`.
 - Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
   (`projectRow` in `projects/project-template.js`): name, category and headline. The status badges ("Work in
   progress", "Private source · early") are on the product pages, not on the first screen, by the owner's direction
@@ -534,7 +546,7 @@ page replaced the redirect from `/research/` to Driftbench, and the header's Res
 
 ## Project pages
 
-Since December 16, 2026, by Seth's direction, three projects have a page under `/research/`, each with the shared header
+Since December 16, 2026, by Seth's direction, four projects have a page under `/research/`, each with the shared header
 and footer, in `sitemap.xml`, and styled by `/research/driftbench/report.css` plus its own stylesheet. They use the
 site's default link preview.
 
@@ -565,6 +577,12 @@ site's default link preview.
   sends anything, `/privacy/` changes with it. The page lists what Relay has that the demo does not (accounts and a
   database, the fact ledger, assistant connections, planning); keep that list true. Relay's own deployment is still an
   invited pilot behind sign-in.
+- `/research/prism/` (December 17, 2026) says what Prism is, from the README of the private repository
+  SyberLabs/prism: an agent router for organizations, its five implemented parts and what is not built yet. It runs
+  nothing and says so ("Prism has no public deployment and nothing on this page runs it."); CI fails if that sentence
+  or the private-repository note leaves the page. It links nothing under the repository. Its figure is a diagram drawn
+  for the site, and the caption says so. Keep the page to what the README's opening states; the repository's
+  internals, engine names and experiments stay out. Taking Prism off the public site is the owner's call at any time.
 - No project page says who built the project. Credits for the founder are on `/mateo/` only ("The founder").
 - A demo page says what it sends by naming the actor ("The demo sends nothing you do here to a server"), since
   Cloudflare's analytics script is on every public page ("How the site is built").

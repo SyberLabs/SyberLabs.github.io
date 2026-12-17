@@ -41,6 +41,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://syberlabs.io/research/prism/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://syberlabs.io/factory/</loc>
     <lastmod>2026-12-05</lastmod>
     <priority>0.6</priority>

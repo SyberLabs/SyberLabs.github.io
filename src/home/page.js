@@ -3,7 +3,7 @@
 // src/home/main.js starts the three visuals. CLAUDE.md ("Homepage") has the rules for each part.
 import { esc, header, footer, icon, projectRow, studioCard } from '../../projects/project-template.js';
 import { CONSULT, CONTACT, EMAIL, RISE_IN_CLAUDE, projects, studio } from '../../projects/site-data.js';
-import { homePrograms, homeTry } from '../../projects/programs.js';
+import { homeArt, homePrograms, homeTry } from '../../projects/programs.js';
 
 const syberwork = projects.find(p => p.slug === 'syberwork');
 if (!syberwork) throw new Error('homepage: no SyberWork in projects/site-data.js');
@@ -118,6 +118,12 @@ const hero = () => `<section class="home-hero" aria-labelledby="home-title">
 export const renderHome = () => `${header('', '/')}
 <main id="main" class="home">
 ${hero()}
+  <section id="art" class="home-part sy-wrap" aria-labelledby="art-title">
+    <h2 id="art-title">Art by Mateo Robles</h2>
+    <p>Four of the seven Engines: browser art drawn from math, which he made with Claude. The film behind the top of this page is made from Gyre&rsquo;s math. <a href="/mateo/#engines">About Engines</a> &middot; <a href="/fishtanks/">Fishtanks</a></p>
+    <ul class="home-art">${homeArt()}
+    </ul>
+  </section>
 ${riseInClaude()}
   <section id="products" class="home-part sy-wrap" aria-labelledby="products-title">
     <h2 id="products-title">Products</h2>

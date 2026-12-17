@@ -27,7 +27,7 @@
 /* The three ways in sit at the foot of the hero, like a caption. */
 .home-hero__foot { position: relative; width: 100%; padding-bottom: clamp(8px, 2vh, 20px); }
 /* The five projects, at the foot of the first screen: a picture of each, its name and the action that opens it. */
-.home-tiles { list-style: none; margin: 0 0 6px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.home-tiles { list-style: none; margin: 0 0 6px; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
 .home-tile { display: grid; grid-template-rows: auto auto 1fr auto; height: 100%; overflow: hidden; color: var(--sy-vellum); text-decoration: none; background: rgba(2, 7, 10, .78); border: 1px solid var(--sy-rule-2); border-radius: 12px; }
 .home-tile:hover, .home-tile:focus-visible { border-color: var(--sy-electric); }
 .home-tile img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--sy-rule-2); background: #0a1014; }
@@ -35,7 +35,15 @@
 .home-tile__note { padding: 4px 14px 0; color: var(--sy-body); font-size: 13px; line-height: 1.45; }
 .home-tile__go { padding: 10px 14px 13px; color: var(--sy-electric); font-size: 14px; font-weight: 500; }
 .home-tile__go::after { content: " \2192"; }
-@media (max-width: 1100px) { .home-tile__note { display: none; } }
+@media (max-width: 1500px) { .home-tile__note { display: none; } .home-tile__name { font-size: 15px; } }
+@media (max-width: 1000px) { .home-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Art (CLAUDE.md, "Homepage"): the founder's Engines plates, large, right under the first screen. */
+.home-art { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.home-art a { display: block; color: var(--sy-vellum); text-decoration: none; }
+.home-art img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--sy-rule-2); border-radius: 14px; background: #000; }
+.home-art a:hover img, .home-art a:focus-visible img { border-color: var(--sy-electric); }
+.home-art span { display: block; margin-top: 10px; font: 500 13px/1 var(--sy-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--sy-body); }
+@media (max-width: 700px) { .home-art { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 .home-triad { display: flex; flex-wrap: wrap; margin: 0; padding: 0 0 0 .2em; list-style: none; }
 .home-triad li + li::before { content: ""; display: inline-block; width: 3px; height: 3px; margin: 0 14px 3px; border-radius: 50%; background: var(--sy-cantaloupe); vertical-align: middle; }
 .home-triad a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sy-vellum); text-decoration: none; font: 500 13px/1 var(--sy-mono); letter-spacing: .22em; text-transform: uppercase; }

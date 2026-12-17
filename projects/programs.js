@@ -16,6 +16,7 @@ export const programs = [
     items: [
       { label: 'SyberWork', href: '/projects/syberwork/', note: 'Tests every AI-written code change before a person approves it.' },
       { label: 'The factory', href: '/factory/', note: 'The six steps from a proposed change to an approved one.' },
+      { label: 'Prism', href: '/research/prism/', note: 'Routes each task to an agent the organization may use, chosen by measured outcomes. In development.' },
     ],
   },
   {
@@ -70,6 +71,8 @@ export const otherWork = [
 /** @typedef {ProgramItem & { action: string, image: string, alt: string }} TryProject */
 /** @type {TryProject[]} */
 export const tryProjects = [
+  { label: 'SyberWork', href: '/factory/', action: 'See the factory', image: 'syberwork', alt: 'SyberWork: a network proposes changes that pass Propose, Check and Review on the way to Approve.', note: 'The SyberLabs software factory: AI agents write each change, and tests and a person decide what ships.', source: 'https://github.com/SyberLabs/SyberWork' },
+  { label: 'Prism', href: '/research/prism/', action: 'Read about Prism', image: 'prism', alt: 'Diagram of Prism: a task enters the router, which reads the ledger, picks one of three agents and writes an audit record.', note: 'Routes each task to an agent the organization may use, chosen by measured outcomes. In development.' },
   { label: 'RISE', href: 'https://rise.syberlabs.io/', action: 'Open RISE', image: 'rise', alt: 'RISE: a line of a poem shown over moving violet light.', note: 'Shows text at a pace you set, with sound and moving visuals.' },
   { label: 'OmniOS (FLYSPACE)', href: 'https://omni.syberlabs.io/', action: 'Open the preview', image: 'flyspace', alt: 'FLYSPACE: a list of live data blocks beside an empty canvas.', note: 'A canvas over live data. Public preview; AI answers are off.', source: 'https://github.com/SyberLabs/Flyspace' },
   { label: 'Dynamic Circulator', href: '/research/dynamic-circulator/', action: 'Run the demo', image: 'circulator', alt: 'Dynamic Circulator: five nodes of a graph, with the chance of each next move from the Lobby.', note: 'An agent routes over a weighted graph, and each move changes its state.', source: 'https://github.com/SyberLabs/dynamic-circulator' },
@@ -130,3 +133,15 @@ const tryTile = item => `
 
 // The five project tiles at the foot of the homepage's hero (CLAUDE.md, "Homepage").
 export const homeTry = () => tryProjects.map(tryTile).join('');
+
+// Art on the homepage (CLAUDE.md, "Homepage"): four of the founder's Engines plates and Elan, each a still of the piece.
+/** @type {{ name: string, src: string, alt: string }[]} */
+export const art = [
+  { name: 'Gyre', src: '/mateo/work/engines-gyre.webp', alt: 'Gyre: a teal trail of light looping around two centres' },
+  { name: 'Ostensoria', src: '/mateo/work/engines-ostensoria.webp', alt: 'Ostensoria: a blue symmetric figure like a rose window' },
+  { name: 'Interferentia', src: '/mateo/work/engines-interferentia.webp', alt: 'Interferentia: brown rings where waves cross' },
+  { name: 'Vestigia', src: '/mateo/work/engines-vestigia.webp', alt: 'Vestigia: white veins branching out from a centre' },
+];
+
+export const homeArt = () => art.map(piece => `
+      <li><a href="/mateo/#engines"><img src="${piece.src}" width="480" height="480" loading="lazy" decoding="async" alt="${esc(piece.alt)}"><span>${esc(piece.name)}</span></a></li>`).join('');
