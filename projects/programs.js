@@ -137,14 +137,18 @@ const tryTile = item => `
 // The five project tiles at the foot of the homepage's hero (CLAUDE.md, "Homepage").
 export const homeTry = () => tryProjects.map(tryTile).join('');
 
-// Art on the homepage (CLAUDE.md, "Homepage"): four of the founder's Engines plates and Elan, each a still of the piece.
-/** @type {{ name: string, src: string, alt: string }[]} */
+// Art on the homepage (CLAUDE.md, "Art"): the founder's seven Engines. Each plate is a still of the piece, and each
+// links the piece itself, which runs on this site under /art/.
+/** @type {{ slug: string, name: string, alt: string, line: string }[]} */
 export const art = [
-  { name: 'Gyre', src: '/mateo/work/engines-gyre.webp', alt: 'Gyre: a teal trail of light looping around two centres' },
-  { name: 'Ostensoria', src: '/mateo/work/engines-ostensoria.webp', alt: 'Ostensoria: a blue symmetric figure like a rose window' },
-  { name: 'Interferentia', src: '/mateo/work/engines-interferentia.webp', alt: 'Interferentia: brown rings where waves cross' },
-  { name: 'Vestigia', src: '/mateo/work/engines-vestigia.webp', alt: 'Vestigia: white veins branching out from a centre' },
+  { slug: 'interferentia', name: 'Interferentia', alt: 'Interferentia: bands of colour bending where waves cross', line: 'Waves crossing, drawn on the graphics card.' },
+  { slug: 'ostensoria', name: 'Ostensoria', alt: 'Ostensoria: an eight-pointed figure in many colours, like a rose window', line: 'A figure folded into symmetry.' },
+  { slug: 'gyre', name: 'Gyre', alt: 'Gyre: pink and gold trails of light wound into a sphere', line: 'Trails of light around two centres.' },
+  { slug: 'civitas', name: 'Civitas', alt: 'Civitas: glowing figures crossing a square at night under lit towers', line: 'A crowd crossing a city at night.' },
+  { slug: 'vestigia', name: 'Vestigia', alt: 'Vestigia: white veins branching out from a centre', line: 'Veins branching from a centre.' },
+  { slug: 'sophia', name: 'Sophia', alt: 'Sophia: a fine mesh wrapped around a bright eye, with lights orbiting it', line: 'A mesh around one bright eye.' },
+  { slug: 'interpres', name: 'Interpres', alt: 'Interpres: copper threads tangled into a hanging shape', line: 'Claude’s self-portrait.' },
 ];
 
-export const homeArt = () => art.map(piece => `
-      <li><a href="/mateo/#engines"><img src="${piece.src}" width="480" height="480" loading="lazy" decoding="async" alt="${esc(piece.alt)}"><span>${esc(piece.name)}</span></a></li>`).join('');
+export const homeArt = () => art.map((piece, i) => `
+      <li class="home-art__piece${i === 0 ? ' home-art__piece--lead' : ''}"><a href="/art/${piece.slug}/"><img src="/art/plates/${piece.slug}.webp" width="1280" height="800" loading="lazy" decoding="async" alt="${esc(piece.alt)}"><span class="home-art__name">${esc(piece.name)}</span><span class="home-art__line">${esc(piece.line)}</span><span class="home-art__go">Run it live</span></a></li>`).join('');
