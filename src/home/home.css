@@ -157,3 +157,12 @@
 @media (max-width: 860px) {
   .home-rise { grid-template-columns: 1fr; }
 }
+/* On a phone the card ends at its two links, so the whole card fits on one screen (the owner's direction of
+   December 16, 2026); the three steps and the tool names show from 601px up. */
+@media (max-width: 600px) {
+  .home-rise { padding: 22px 20px 24px; }
+  .home-rise__fig { display: none; }
+  .home-part .home-rise h2 { margin-top: 16px; font-size: 40px; }
+  .home-part .home-rise__lede { margin-top: 12px; font-size: 17px; }
+  .home-rise .home-actions { margin-top: 20px; gap: 8px 24px; }
+}

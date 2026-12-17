@@ -434,7 +434,8 @@ footer and, in this order:
   was approved for Claude's connector directory on December 11, 2026 and published by SyberLabs that day. The card is
   a badge ("Now in Claude", the orange dot of a live mark), the name, one line, `Add RISE in Claude` (a line button to
   the listing, `RISE_IN_CLAUDE.directory` in `projects/site-data.js`), a link to the app, and the three steps of a
-  reading (Claude, RISE, You) in the homepage's colours. Every line comes from the connector's own tool description
+  reading (Claude, RISE, You) in the homepage's colours. On a phone (600px and narrower) the card ends at its two
+  links, by the owner's direction ("Entire card should fit comfortably on screen"): the steps and tool names are hidden. Every line comes from the connector's own tool description
   and RISE's privacy notice ("RISE inside ChatGPT or Claude"); change them from there. This is not the RISE product
   page cut on December 5 ("December 5 cuts"): `/projects/rise/` stays cut and still redirects to rise.syberlabs.io.
   The listing's address may ask a signed-out visitor to sign in to Claude first.
