@@ -144,8 +144,9 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   write that he directed the agents that built it, and what he decided, reviewed and tested.
 - He is "Founder", the title his LinkedIn profile carries. The page names no other person and no employer, his own
   included: his LinkedIn profile carries his work history. It gives no date on which he can start.
-- The roles he is looking for are the ones in `truth/roles.md`. The page says "Open to full-time roles in the San
-  Francisco Bay Area" and nothing about why.
+- The roles he is looking for are the ones in `truth/roles.md`. Since December 17, 2026, by Seth's direction ("Mateo
+  is open to any roles anywhere not just in the sf Bay Area"), the page says "Open to roles anywhere, remote or
+  on-site." and nothing about why; its descriptions, link preview and `llms.txt` say the same.
 - His page's action is `Book time with Mateo` (`/mateo/interview/`). Since December 17, 2026, by Seth's direction, the entire site pushes directly to Mateo's calendar (`/mateo/interview/`) instead of email links or consultation forms: header (`Book with Mateo`), homepage hero and footer CTA, Menu, footer, products, services, factory, studio, research, and `/mateo/`. `/consult/`, `/book`, and `/call` 301-redirect to `/mateo/interview/`. That address, his LinkedIn and GitHub profiles and his own site appear on `/mateo/` and on no other page: CI fails if they do. No phone number appears anywhere.
 - The page is written in the third person, as SyberLabs, and follows Wording.
 - When he has taken a role, change the line and the Roles part on his page and the link preview's line, and keep his
@@ -464,7 +465,10 @@ The sections, in order:
 - Hero (`#top`): full-bleed Interferentia plate (pointer parallax, slow hue drift), the headline `AI agents write the
   change.` with `You decide what ships.` in the spectrum, `Book time with Mateo`, and one strip with the recorded job
   `WO-20261215-d91c6b4bab`.
-- Products (`#products`): SyberCore (Sophia plate) and Syber (Civitas plate), each with its four parts as rows. No tabs.
+- Products (`#products`): four flagship panels, each with its four parts as rows and no tabs: SyberCore (Sophia
+  plate), Syber (Civitas), Prism (Ostensoria; "In development", lines from `/research/prism/` only) and SyberWork, the
+  factory (Vestigia; lines from `/factory/`). Prism became a flagship on December 17, 2026 by Seth's direction (the
+  founder's top product priority beside SyberCore, Syber and the factory); the Menu lists it under Products.
 - Live projects (`#work`), by Seth's direction of December 17, 2026 (the founder's résumés name these projects and an
   interviewer must find them from the homepage): Relay, OmniOS (FLYSPACE), Dynamic Circulator and SkyPredict V2, read
   from `tryProjects` in `projects/programs.js`, each opening its demo, preview or results with its public source. The

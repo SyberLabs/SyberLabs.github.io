@@ -32,6 +32,7 @@ Product details reflect the repository revisions listed below. See the [full tex
 
 - [SyberCore](https://syberlabs.io/sybercore/): SyberCore is the Apache 2.0 open verification kernel for AI-written code: zero credentials, zero network calls, and deterministic admission rules verifiable by any auditor.
 - [Syber](https://syberlabs.io/syber/): Syber is the FSL-1.1 BYOC AI code control plane: benchmark agents on your pull requests, run builds in credential-blind sandboxes, meter every job, and keep human merge by default.
+- [Prism](https://syberlabs.io/research/prism/): Prism is an agent router for organizations: it chooses among the agents an organization may use by measured outcomes, capability estimates and observed costs. In development.
 
 ## Studio
 
@@ -49,7 +50,7 @@ Product details reflect the repository revisions listed below. See the [full tex
 
 - [Book time with Mateo](https://syberlabs.io/mateo/interview/): Book a 30-minute call directly on Mateo Robles's calendar: pick a time and leave your name, company and LinkedIn profile.
 - [Consulting and partnerships](https://syberlabs.io/services/): AI consulting, custom agent systems and design partnerships. Get a written scope, price and test plan before the build.
-- [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, founder of SyberLabs. Selected projects, individual credits and résumés for full-time roles in the San Francisco Bay Area.
+- [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, founder of SyberLabs. Selected projects, individual credits and résumés for roles anywhere, remote or on-site.
 - [Privacy](https://syberlabs.io/privacy/): How SyberLabs handles page views, consultation messages, interview bookings, staff accounts and optional app backups.
 
 ## How we build

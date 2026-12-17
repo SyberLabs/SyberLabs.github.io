@@ -36,7 +36,7 @@ export const FOUNDER = {
   name: 'Mateo Robles',
   role: 'Founder',
   href: '/mateo/',
-  open: 'Open to full-time roles in the San Francisco Bay Area',
+  open: 'Open to roles anywhere, remote or on-site',
   action: 'Interview Mateo',
 };
 // Private repositories that public pages name. A page linking one carries PRIVATE_NOTE, and its product is not
@@ -145,6 +145,7 @@ export const siteMap = [
   { title: 'Products', items: [
     { label: 'SyberCore', note: 'Apache 2.0 open verification kernel, offline and deterministic', href: '/sybercore/' },
     { label: 'Syber', note: 'BYOC AI code control plane with sandboxed builds and proof', href: '/syber/' },
+    { label: 'Prism', note: 'Routes work to agents by measured outcomes. In development', href: '/research/prism/' },
     { label: 'SyberWork', note: 'Tests AI-written code before a person approves it', href: '/projects/syberwork/' },
     { label: 'Attest', note: 'Runs every step in your docs', href: '/projects/attest/' },
     { label: 'The factory', note: 'How SyberWork handles one code change', href: '/factory/' },

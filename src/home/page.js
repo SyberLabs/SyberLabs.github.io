@@ -68,6 +68,28 @@ const PRODUCTS = [
     ],
     href: '/syber/', more: 'Explore the Syber platform',
   },
+  {
+    id: 'prism', name: 'Prism', art: 'ostensoria', tag: 'In development · agent router',
+    line: 'Chooses among the agents an organization may use by measured outcomes and observed costs, rather than only the skills they advertise.',
+    parts: [
+      ['Ledger', 'A Bayesian estimate of what each agent can do, updated from opinions and outcomes.'],
+      ['Router', 'Checks which agents are permitted for the task, chooses by outcomes, and checks again at dispatch.'],
+      ['Engines', 'Adapters let the router ask one of four decision engines for the choice.'],
+      ['Audit', 'Every event can be replayed; audit records are hash-chained and backed up.'],
+    ],
+    href: '/research/prism/', more: 'Read about Prism',
+  },
+  {
+    id: 'syberwork', name: 'SyberWork', art: 'vestigia', tag: 'The factory · Apache 2.0',
+    line: 'Tests every AI-written change before a person approves it.',
+    parts: [
+      ['Build Thread', 'Tracks one proposed change from its starting commit to publication, in a signed hash chain.'],
+      ['Propose', 'The model submits a commit on a separate ref. Your branches do not move.'],
+      ['Check', 'SyberWork tests the commit, and a reviewer can block it.'],
+      ['Approve', 'A person accepts the change. Pushing and publishing each need separate permission.'],
+    ],
+    href: '/factory/', more: 'See the factory run',
+  },
 ];
 const productCard = (/** @type {Product} */ p) => `
       <article class="product" data-spotlight aria-labelledby="${p.id}-name">
@@ -80,7 +102,7 @@ const productCard = (/** @type {Product} */ p) => `
           <a class="arrow-link" href="${p.href}">${p.more}</a>
         </div>
       </article>`;
-const products = () => `  <section id="products" class="part sy-wrap" aria-labelledby="products-title">${head(['products', 'Products', 'One company. Two products.', 'An open kernel that decides which changes need a person, and a control plane that runs agents in your cloud under that decision.'])}
+const products = () => `  <section id="products" class="part sy-wrap" aria-labelledby="products-title">${head(['products', 'Products', 'Four products. One standard of proof.', 'An open kernel that decides which changes need a person, a control plane that runs agents in your cloud, a router that picks agents by measured results, and the factory where every AI-written change is tested before a person approves it.'])}
     <div class="products">${PRODUCTS.map(productCard).join('')}
     </div>
   </section>`;
