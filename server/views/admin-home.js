@@ -25,7 +25,7 @@ export async function adminHome(ctx) {
   const body = `<div class="portal">
     <section class="portal-hero" aria-labelledby="portal-title">
       <div class="portal-hero__copy"><p class="portal-kicker"><span></span> SYBERLABS / PRIVATE WORKSPACE</p>
-        <h1 id="portal-title">Your <em>launchpad.</em></h1>
+        <h1 id="portal-title">Your launchpad.</h1>
         <p class="portal-intro">Welcome back, <strong>${esc(identityName(ctx.user))}</strong>.<br>Open a tool or find your saved things.</p>
       </div>
     </section>

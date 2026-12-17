@@ -4,7 +4,7 @@
 .hero { padding-top: var(--space-9); padding-bottom: var(--space-7); }
 .meta { display: flex; justify-content: space-between; gap: var(--space-4); padding-bottom: var(--space-5); border-bottom: 1px solid var(--line);
   font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
-.hero h1 { margin: 0; }
+.hero h1 { margin: var(--space-5) 0 0; }
 .dek { max-width: 720px; margin: var(--space-6) 0 var(--space-7); font-size: 18px; line-height: 28px; color: var(--text-2); }
 
 .status { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); padding-top: var(--space-4); padding-bottom: var(--space-4); font-size: 14px;
