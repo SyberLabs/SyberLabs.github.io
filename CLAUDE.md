@@ -466,6 +466,12 @@ footer and, in this order:
   fit two rows on a laptop's first screen the wordmark is a little smaller than before, the tiles show no one-line
   note, and their pictures are cropped wider on a short screen. Studio (`#studio`) moved up to follow the art, so the
   order under the hero is Art, Studio, RISE in Claude, Products and the rest. CI requires the ten pictures.
+- On December 17, 2026, by the owner's direction, factory-core joined the hero as the second tile, after SyberWork:
+  SyberLabs' open research lab for the factory, linking its public repository. Its picture is a chart drawn for the
+  site from `results/e4_oss_validation.json` in that repository (pooled `E4a_szz_src`: kernel recall 0.611, floor
+  0.151, budget share 0.204), and its alt text says it is a chart. With eleven tiles the row is six columns wide on a
+  laptop. It is also an item of the manufacturing program on `/research/`. Merge only after the repository is public
+  ("Sources a reader can open").
 - Art by Mateo Robles (`#art`) follows the first screen ("Art").
 - Products (`#products`, the header's Products link): one row per product from `projects/site-data.js`
   (`projectRow` in `projects/project-template.js`): name, category and headline. The status badges ("Work in
