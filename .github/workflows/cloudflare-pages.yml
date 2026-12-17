@@ -73,6 +73,7 @@ jobs:
           grep -Fq 'id="top"' dist/index.html
           grep -Fq 'id="products"' dist/index.html
           grep -Fq 'id="floor"' dist/index.html
+          grep -Fq 'id="art"' dist/index.html
           grep -Fq 'id="how"' dist/index.html
           grep -Fq 'id="evidence"' dist/index.html
           grep -Fq 'id="limits"' dist/index.html
