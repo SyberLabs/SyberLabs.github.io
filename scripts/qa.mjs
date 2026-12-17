@@ -13,10 +13,8 @@ import { pathToFileURL } from 'node:url';
 
 const root = resolve(process.argv[2] || 'dist');
 const ORIGIN = 'https://syberlabs.io';
-// consult/sent/ is the form's confirmation (noindex): a visitor reaches it only by sending the form. The interview
-// booking page and its cancel page are noindex too: the first is reached from the founder's page, the second from
-// the link in a booking's email.
-const SITEMAP_EXEMPT = new Set(['404.html', 'consult/sent/index.html', 'mateo/interview/index.html', 'mateo/interview/cancel/index.html']);
+// mateo/interview/cancel/ is noindex: it is reached only from a booking's cancellation link.
+const SITEMAP_EXEMPT = new Set(['404.html', 'mateo/interview/cancel/index.html']);
 
 /** @typedef {{ name: string, raw: string, attrs: Record<string, string>, index: number }} Tag */
 /** @typedef {{ rel: string, html: string, list: Tag[] }} Page */
@@ -187,7 +185,7 @@ const HOME_NEEDS = [
   ['the headline', /<h1[^>]*>.*AI agents write the change\./s],
   ['SyberCore', /SyberCore/],
   ['the recorded job receipt (WO-20261215-d91c6b4bab)', /WO-20261215-d91c6b4bab/],
-  ['Book a pilot', /href="\/consult\/\?topic=pilot"[^>]*>Book a pilot</],
+  ['Book time with Mateo', /href="\/mateo\/interview\/"[^>]*>Book time with Mateo</],
   ['a link to SyberWork', /href="\/projects\/syberwork\/"/],
   ['a link to Attest', /href="\/projects\/attest\/"/],
   ['the founder’s name', /Founded by (?:<a [^>]*>)?Mateo Robles/],

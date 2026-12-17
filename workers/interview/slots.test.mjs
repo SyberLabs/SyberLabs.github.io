@@ -48,24 +48,31 @@ test('the first time on offer is a full notice ahead, inside the hours', () => {
   assert.equal(local(starts[0], { hour: '2-digit', minute: '2-digit' }), '10:00');
 });
 
-test('every time on offer is on a weekday, inside the hours, off the closed dates, and in order', () => {
+test('every time on offer is inside the hours, off the closed dates, and in order', () => {
   const starts = offered(NOW, HOURS);
-  // Dec 18, Dec 21 to 24, Dec 28 to 31 and Jan 4 to 6: twelve days of fourteen half hours. Dec 25 and Jan 1 are closed.
-  assert.equal(starts.length, 12 * 14);
+  // Dec 18, Dec 21 to 24, Dec 28 to 31 and Jan 4 to 6: 10:00 to 01:00 Pacific (30 half hours per weekday,
+  // minus 2 post-midnight slots on Dec 25 and 2 on Jan 1 because both dates are closed).
+  assert.equal(starts.length, 12 * 30 - 4);
   assert.deepEqual([...starts].sort((a, b) => a - b), starts);
   assert.equal(new Set(starts).size, starts.length);
+  const from = minutesOf(HOURS.from);
+  const until = minutesOf(HOURS.until);
   for (const start of starts) {
     const date = dateIn(start, LA);
-    assert.ok(HOURS.weekdays.includes(weekday(date)), `${date} is a weekday`);
     assert.ok(!HOURS.closed.includes(date), `${date} is not closed`);
     const [hour, minute] = local(start, { hour: '2-digit', minute: '2-digit' }).split(':').map(Number);
     const minutes = hour * 60 + minute;
-    assert.ok(minutes >= minutesOf(HOURS.from) && minutes + HOURS.minutes <= minutesOf(HOURS.until), `${minutes} is inside the hours`);
+    const afterMidnight = until <= from && minutes + HOURS.minutes <= until;
+    const shiftDate = afterMidnight ? addDays(date, -1) : date;
+    assert.ok(HOURS.weekdays.includes(weekday(shiftDate)), `${shiftDate} is a weekday`);
+    assert.ok(afterMidnight || minutes >= from, `${minutes} is inside the hours`);
     assert.ok(start >= NOW + HOURS.noticeHours * 3_600_000);
     assert.ok(start <= NOW + HOURS.aheadDays * 86_400_000);
   }
   const dates = new Set(starts.map(start => dateIn(start, LA)));
-  assert.ok(!dates.has('2026-12-25') && !dates.has('2027-01-01') && !dates.has('2026-12-19') && !dates.has('2026-12-20'));
+  assert.ok(!dates.has('2026-12-25') && !dates.has('2027-01-01') && !dates.has('2026-12-20'));
+  assert.ok(starts.includes(at('2026-12-19T08:30:00Z')), 'Friday night includes 00:30 PST (ending 01:00 PST)');
+  assert.ok(!starts.includes(at('2026-12-19T09:00:00Z')), '01:00 PST is not offered');
 });
 
 test('the notice cuts into the first day', () => {

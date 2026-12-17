@@ -63,8 +63,14 @@ export function instant(date, minutes, timeZone) {
 /** @param {string} date @param {Hours} hours @returns {number[]} every start time on one date in the founder's zone */
 function startsOn(date, hours) {
   if (!hours.weekdays.includes(weekday(date)) || hours.closed.includes(date)) return [];
+  const from = minutesOf(hours.from);
+  let until = minutesOf(hours.until);
+  if (until <= from) until += 24 * 60;
   const starts = [];
-  for (let at = minutesOf(hours.from); at + hours.minutes <= minutesOf(hours.until); at += hours.minutes) starts.push(instant(date, at, hours.timeZone));
+  for (let at = from; at + hours.minutes <= until; at += hours.minutes) {
+    const start = instant(date, at, hours.timeZone);
+    if (!hours.closed.includes(dateIn(start, hours.timeZone))) starts.push(start);
+  }
   return starts;
 }
 
@@ -76,7 +82,7 @@ export function offered(now, hours) {
   const last = now + hours.aheadDays * DAY;
   const today = dateIn(now, hours.timeZone);
   const starts = [];
-  for (let day = 0; day <= hours.aheadDays + 1; day++) starts.push(...startsOn(addDays(today, day), hours));
+  for (let day = -1; day <= hours.aheadDays + 1; day++) starts.push(...startsOn(addDays(today, day), hours));
   return starts.filter(start => start >= first && start <= last);
 }
 

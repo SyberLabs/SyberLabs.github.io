@@ -19,12 +19,12 @@
  * }} Project
  */
 
-// The company inbox, the one contact everywhere.
+// The company inbox, kept for legal/privacy notices. Primary conversion across the site is Mateo's calendar.
 export const EMAIL = 'syberlabs.support@gmail.com';
 export const CONTACT = `mailto:${EMAIL}`;
-// Book a consultation opens the consultation form (consult/, workers/consult/).
-export const CONSULT = '/consult/';
-const CONSULT_PILOT = '/consult/?topic=pilot';
+// Book time with Mateo opens the live calendar booking page (mateo/interview/, workers/interview/).
+export const BOOK = '/mateo/interview/';
+export const CONSULT = BOOK;
 // RISE in Claude (CLAUDE.md, "Homepage"): its listing in Claude's connector directory, published by SyberLabs on
 // December 11, 2026, and the app itself.
 export const RISE_IN_CLAUDE = {
@@ -44,7 +44,7 @@ export const FOUNDER = {
 export const PRIVATE_REPOS = ['attest', 'syber', 'bus', 'botforce'];
 export const PRIVATE_NOTE = 'Private repository; authorized access required.';
 
-// The header row (MasterMind RFC-0009 IA): SyberCore, Syber, Floor, Evidence, Research, and one direct pilot CTA.
+// The header row (MasterMind RFC-0009 IA): SyberCore, Syber, Floor, Evidence, Research, and one direct CTA: book time with Mateo.
 // Studio and Founder remain accessible in the footer and the Menu.
 
 export const nav = [
@@ -66,13 +66,13 @@ export const studio = [
     note: 'Fifteen small things that can be finished, in three rounds of five. Sound on.' },
 ];
 
-export const workWithUs = { label: 'Book a pilot', href: CONSULT_PILOT };
+export const workWithUs = { label: 'Book with Mateo', href: BOOK };
 
 /** @type {Link[]} */
 export const footerLinks = [
   { label: 'Studio', href: '/studio/' },
   { label: 'Founder', href: FOUNDER.href },
-  { label: 'Contact', href: CONTACT },
+  { label: 'Book a call', href: BOOK },
   { label: 'Services', href: '/services/' },
   { label: 'GitHub', href: 'https://github.com/SyberLabs', external: true },
   { label: 'Privacy', href: '/privacy/' },
@@ -89,7 +89,7 @@ export const projects = [
     intro: 'An open-source Python runtime. Agents propose Git commits. SyberWork tests each commit, records the result and waits for a named reviewer to accept it.',
     status: { kind: 'wip', label: 'Work in progress' },
     primary: { label: 'View source', href: 'https://github.com/SyberLabs/SyberWork', external: true },
-    secondary: { label: 'Discuss a pilot', href: CONSULT_PILOT },
+    secondary: { label: 'Book time with Mateo', href: BOOK },
     ghost: { label: 'Build Thread in ten minutes', href: 'https://github.com/SyberLabs/SyberWork/blob/main/docs/BUILD_THREAD.md' },
     run: { title: 'SyberWork rejected a patch that claimed to pass.',
       note: 'Build Thread example, 5 October 2026. Python 3.11 and Git, offline, without a model.',
@@ -114,7 +114,7 @@ export const projects = [
     headline: 'Runs every step in your docs and marks the ones that fail.',
     intro: 'Attest runs shell commands and browser steps from a README or spec. It marks each step proven, stale, broken, unverifiable or skipped and shows the evidence.',
     status: { kind: 'wip', label: 'Private source · early' },
-    primary: { label: 'Discuss a pilot', href: CONSULT_PILOT },
+    primary: { label: 'Book time with Mateo', href: BOOK },
     secondary: { label: 'What the pilot covers', href: '/services/#attest-pilot' },
     use: { title: 'Four ways to use it',
       steps: [
@@ -160,9 +160,9 @@ export const siteMap = [
     { label: 'Driftbench', note: '25 documentation repair tasks', href: '/research/driftbench/' },
   ] },
   { title: 'Company', items: [
+    { label: 'Book time with Mateo', note: 'Pick a 30-minute slot directly on Mateo’s calendar', href: BOOK },
     { label: 'Consulting and partnerships', note: 'Builds, pilots and terms', href: '/services/' },
     { label: FOUNDER.name, note: `${FOUNDER.role}. Credits for his projects`, href: FOUNDER.href },
-    { label: 'Email', note: EMAIL, href: CONTACT },
     { label: 'Privacy', note: 'Data collection and retention', href: '/privacy/' },
   ] },
 ];

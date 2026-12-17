@@ -4,10 +4,9 @@
 // DOM contract with hero.js: [data-tabs] > [role=tab][data-tab] + [role=tabpanel][data-panel]; [data-copy="#id"];
 // #floor[data-floor-playground] with [data-floor-preset|form|input|reset|files|verdict|gate|json].
 import { esc, header, footer } from '../../projects/project-template.js';
-import { EMAIL, CONTACT, projects } from '../../projects/site-data.js';
+import { BOOK, projects } from '../../projects/site-data.js';
 import { sizeSection, artSection } from './data.js';
 
-const PILOT = '/consult/?topic=pilot';
 const syberwork = projects.find(p => p.slug === 'syberwork');
 if (!syberwork) throw new Error('homepage: no SyberWork in projects/site-data.js');
 
@@ -72,7 +71,7 @@ const hero = () => `<section id="top" class="home-hero" aria-labelledby="home-ti
         <p class="sy-eyebrow">AI code admission and verification</p>
         <h1 id="home-title">AI agents write the change. Your tests and a person <em class="sy-spectrum">decide if it merges.</em></h1>
         <p class="hero-lede">SyberCore computes which changes need a person, from the files they touch. Syber benchmarks agents on your pull requests, builds each job in a sandbox, runs your tests on that exact code, and records who reviewed and who merged.</p>
-        <p class="hero-actions"><a class="sy-btn sy-btn--solid" href="${PILOT}">Book a pilot</a><a class="sy-btn sy-btn--line" href="#floor">Try the path floor</a><a class="home-more" href="/sybercore/">Explore SyberCore</a></p>
+        <p class="hero-actions"><a class="sy-btn sy-btn--solid" href="${BOOK}">Book time with Mateo</a><a class="sy-btn sy-btn--line" href="#floor">Try the path floor</a><a class="home-more" href="/sybercore/">Explore SyberCore</a></p>
       </div>
       <article class="receipt-card" data-spotlight data-tabs aria-labelledby="receipt-title">
         <header class="receipt-card__head">
@@ -269,7 +268,7 @@ const pilot = () => `  <section id="pilot" class="home-contact" aria-labelledby=
     <div class="home-contact__copy sy-wrap">
       <h2 id="contact-title" class="sy-h2--close">Benchmark agents on your own pull requests.</h2>
       <p class="home-contact__lede">Run a scoped two-week Syber Proof pilot inside your environment with your own tests and keys.</p>
-      <p class="home-actions"><a class="sy-btn sy-btn--solid" href="${PILOT}">Book a pilot</a><a class="home-more" href="${CONTACT}">${EMAIL}</a></p>
+      <p class="home-actions"><a class="sy-btn sy-btn--solid" href="${BOOK}">Book time with Mateo</a><a class="home-more" href="/mateo/">About Mateo Robles</a></p>
     </div>
   </section>`;
 

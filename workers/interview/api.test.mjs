@@ -52,7 +52,7 @@ test('the times on offer are listed, and the answer is not cached', async () => 
   assert.equal(body.open, true);
   assert.equal(body.minutes, HOURS.minutes);
   assert.equal(body.timeZone, 'America/Los_Angeles');
-  assert.equal(body.slots.length, 12 * 14);
+  assert.equal(body.slots.length, 12 * 30 - 4);
   assert.equal(body.slots[0], SLOT);
 });
 
@@ -75,7 +75,7 @@ test('a booking holds the time, emails both addresses and gives the visitor a wa
     assert.equal(mail.attachments[0].filename, 'interview.ics');
   }
   assert.ok(!(await slotsOf(context)).includes(SLOT));
-  assert.equal((await slotsOf(context)).length, 12 * 14 - 1);
+  assert.equal((await slotsOf(context)).length, 12 * 30 - 5);
   assert.deepEqual(context.calendar.find(SLOT, body.cancel), { start: SLOT, name: 'Ada Lovelace', company: 'Engines Ltd', linkedin: 'https://www.linkedin.com/in/ada-lovelace', token: body.cancel, made: NOW });
 });
 

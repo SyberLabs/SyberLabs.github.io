@@ -68,7 +68,7 @@ jobs:
           grep -Fq '@font-face' dist/syberlabs.css
           # The homepage (CLAUDE.md, "Homepage"): MasterMind RFC-0009 structure with shared header/footer,
           # SyberCore + Syber, Job Receipt Inspector (WO-20261215-d91c6b4bab), path-floor playground,
-          # 6-step pipeline, Evidence (run flows + Attest findings), Not Yet limits, and Run a Pilot CTA.
+          # 6-step pipeline, Evidence (run flows + Attest findings), Not Yet limits, and a Book time with Mateo CTA.
           grep -Fq 'class="sy-header' dist/index.html
           grep -Fq 'id="top"' dist/index.html
           grep -Fq 'id="products"' dist/index.html
@@ -79,7 +79,7 @@ jobs:
           grep -Fq 'id="pilot"' dist/index.html
           grep -Fq 'SyberCore' dist/index.html
           grep -Fq 'WO-20261215-d91c6b4bab' dist/index.html
-          grep -Fq 'Book a pilot' dist/index.html
+          grep -Fq 'href="/mateo/interview/">Book time with Mateo' dist/index.html
           grep -Fq 'href="/projects/syberwork/"' dist/index.html
           grep -Fq 'href="/projects/attest/"' dist/index.html
           grep -Fq 'class="run-flows"' dist/index.html
@@ -104,14 +104,15 @@ jobs:
           test -s dist/mateo/mateo.css
           test -s dist/mateo/mateo-robles-480.webp
           test -s dist/mateo/mateo.js
-          # The interview booking page, its cancel page and the files they load (CLAUDE.md, "The interview booking").
-          # Neither page is indexed, and the booking page takes no script from anywhere but this site.
+          # Mateo's calendar booking page, its cancel page and the files they load (CLAUDE.md, "The interview booking").
+          # The cancel page is noindex; the booking page is linked sitewide and in the sitemap.
           for f in index.html cancel/index.html interview.css interview.js cancel.js fields.js event.js; do test -s "dist/mateo/interview/$f"; done
-          grep -Fq '<meta name="robots" content="noindex">' dist/mateo/interview/index.html
           grep -Fq '<meta name="robots" content="noindex">' dist/mateo/interview/cancel/index.html
           grep -Fq 'href="/privacy/#interview"' dist/mateo/interview/index.html
           grep -Fq 'id="interview"' dist/privacy/index.html
-          if grep -Fq '/mateo/interview/' dist/sitemap.xml; then echo 'the booking page is in the sitemap'; exit 1; fi
+          grep -Fq 'https://syberlabs.io/mateo/interview/' dist/sitemap.xml
+          grep -Fxq '/consult /mateo/interview/ 301' dist/_redirects
+          test ! -e dist/consult
           # The founder page links to five one-page résumés.
           test -s dist/mateo/resumes/mateo-robles-systems.pdf
           test -s dist/mateo/resumes/mateo-robles-software-product.pdf
@@ -128,6 +129,8 @@ jobs:
           grep -Fq 'Founded by <a href="/mateo/">Mateo Robles</a>' dist/index.html
           # His page says who writes the code in his projects: agents do. That sentence stays while the page stands.
           grep -Fq 'AI coding agents write the code in his projects' dist/mateo/index.html
+          # Both primary buttons on his page open Mateo's calendar booking page (CLAUDE.md, "The founder").
+          test "$(grep -o '<a class="sy-btn sy-btn--solid" href="/mateo/interview/">Book time with Mateo</a>' dist/mateo/index.html | wc -l)" -eq 2
           # His own address, profiles and site are on his page and nowhere else.
           if grep -rqiE 'sykosyber|automateon|mateo-site|hello\.mateorobles' dist --exclude-dir=mateo --include='*.html' --include='*.js' --include='*.json' --include='*.txt' --include='*.xml'; then echo 'The founder’s address or profiles are on a page other than /mateo/'; exit 1; fi
           # No phone number, no other person’s handle and none of the retired hiring pages’ copy may return to any public page.

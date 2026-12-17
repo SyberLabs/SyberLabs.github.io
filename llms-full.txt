@@ -21,7 +21,7 @@ Headline: Tests every AI-written code change before a person approves it.
 
 Primary link: [View source](https://github.com/SyberLabs/SyberWork)
 
-Secondary link: [Discuss a pilot](https://syberlabs.io/consult/?topic=pilot)
+Secondary link: [Book time with Mateo](https://syberlabs.io/mateo/interview/)
 
 Also: [Build Thread in ten minutes](https://github.com/SyberLabs/SyberWork/blob/main/docs/BUILD_THREAD.md)
 
@@ -79,7 +79,7 @@ Page title: Attest: Runs Every Step in Your Docs
 
 Headline: Runs every step in your docs and marks the ones that fail.
 
-Primary link: [Discuss a pilot](https://syberlabs.io/consult/?topic=pilot)
+Primary link: [Book time with Mateo](https://syberlabs.io/mateo/interview/)
 
 Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pilot)
 
@@ -132,6 +132,7 @@ Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pi
 
 ## Company
 
+- [Book time with Mateo](https://syberlabs.io/mateo/interview/): Book a 30-minute call directly on Mateo Robles's calendar: pick a time and leave your name, company and LinkedIn profile.
 - [Consulting and partnerships](https://syberlabs.io/services/): AI consulting, custom agent systems and design partnerships. Get a written scope, price and test plan before the build.
 - [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, founder of SyberLabs. Selected projects, individual credits and résumés for full-time roles in the San Francisco Bay Area.
 - [Privacy](https://syberlabs.io/privacy/): How SyberLabs handles page views, consultation messages, interview bookings, staff accounts and optional app backups.

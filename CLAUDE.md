@@ -146,11 +146,7 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   included: his LinkedIn profile carries his work history. It gives no date on which he can start.
 - The roles he is looking for are the ones in `truth/roles.md`. The page says "Open to full-time roles in the San
   Francisco Bay Area" and nothing about why.
-- His page's action is `Interview Mateo`, a link that opens an email to the address he approved for hiring inquiries
-  (`hello.mateorobles@gmail.com`; it is also on his own site). A visitor without an email app has two more ways: a
-  link that opens a new message to him in Gmail, and `Copy address`, a button `mateo/mateo.js` shows when the
-  browser can copy (`/privacy/`, "Email", says so). That address, his LinkedIn and GitHub profiles and his own site
-  appear on `/mateo/` and on no other page: CI fails if they do. No phone number appears anywhere. `Book a consultation` stays the company's one conversion action on every other page.
+- His page's action is `Book time with Mateo` (`/mateo/interview/`). Since December 17, 2026, by Seth's direction, the entire site pushes directly to Mateo's calendar (`/mateo/interview/`) instead of email links or consultation forms: header (`Book with Mateo`), homepage hero and footer CTA, Menu, footer, products, services, factory, studio, research, and `/mateo/`. `/consult/`, `/book`, and `/call` 301-redirect to `/mateo/interview/`. That address, his LinkedIn and GitHub profiles and his own site appear on `/mateo/` and on no other page: CI fails if they do. No phone number appears anywhere.
 - The page is written in the third person, as SyberLabs, and follows Wording.
 - When he has taken a role, change the line and the Roles part on his page and the link preview's line, and keep his
   name and the credits. No other page says he is looking.
@@ -196,9 +192,7 @@ is a script from another origin, which the site does not load ("How the site is 
   address on the founder's page.
 - `/mateo/interview/cancel/` (`cancel.js`) is where the link in the founder's email goes, with the booking's time and
   token after the `#`. Opening the page cancels nothing; its button does.
-- Both pages are `noindex` and are in neither `sitemap.xml` nor the Menu. They are part of `/mateo/`, the one place
-  the job search is said ("Where the job search is said, and why"), and CI's founder checks already leave that
-  folder out.
+- `/mateo/interview/` is the site's primary booking page (indexed and in `sitemap.xml`, linked from the sticky header, Menu, footer, homepage, products, services, factory, studio, research, and `/mateo/`). `/mateo/interview/cancel/` stays `noindex` and out of `sitemap.xml`. `/consult/`, `/book`, and `/call` 301-redirect to `/mateo/interview/`.
 - The Worker is `workers/interview/` (`syberlabs-interview`, on `/mateo/interview/api/*`); its README has the
   mechanics. A time cannot be booked twice: one Durable Object holds the calendar in SQLite with the time as the key.
   Each booking and each cancellation is emailed to the founder's own address (the one on his page) and to his
@@ -455,23 +449,23 @@ material stays out of it.
 
 ## Homepage
 
-Since December 17, 2026 the homepage (`src/home/page.js`, `src/home/home.css`) follows the MasterMind RFC-0009 alignment. It uses the shared header (nav: `SyberCore`, `Syber`, `Floor`, `Evidence`, `Research`, plus `Book a pilot` linking `/consult/?topic=pilot`) and shared footer (which keeps `Studio` and `Founder` accessible alongside the Menu). Studio (`/studio/`), Art (`/art/*`), and Research (`/research/*`) remain published on their own routes.
+Since December 17, 2026 the homepage (`src/home/page.js`, `src/home/home.css`) follows the MasterMind RFC-0009 alignment. It uses the shared header (nav: `SyberCore`, `Syber`, `Floor`, `Evidence`, `Research`, plus `Book with Mateo` linking `/mateo/interview/`) and shared footer (which keeps `Studio` and `Founder` accessible alongside the Menu). Studio (`/studio/`), Art (`/art/*`), and Research (`/research/*`) remain published on their own routes.
 
 The homepage sections, in order:
 
-- Hero (`#top`): headline `AI agents write the change.` and the interactive Job Receipt Inspector for the recorded run `WO-20261215-d91c6b4bab`, with `Book a pilot` (`/consult/?topic=pilot`).
+- Hero (`#top`): headline `AI agents write the change.` and the interactive Job Receipt Inspector for the recorded run `WO-20261215-d91c6b4bab`, with `Book time with Mateo` (`/mateo/interview/`).
 - Products (`#products`): `SyberCore` (the enforcement and verification core) and `Syber` (the job runtime), alongside links to the product pages `/projects/syberwork/` and `/projects/attest/`.
 - Floor (`#floor`): interactive `core.floor.v1` path-floor playground showing how protected paths and policy boundaries are enforced before changes land.
 - How it works (`#how`): the 6-step Syber Job pipeline from work order to verified merge, with a link to `/factory/`.
 - Evidence (`#evidence`): SyberWork's recorded run drawn as two flows (`.run-flows`, read from `run` in `projects/site-data.js`) and Attest's outdated labels from Kane CLI Hack Day (`.attest-found`, read from Attest's intro and evidence rows).
 - Not yet (`#limits`): explicit current limits and unverified claims, stated plainly.
-- Run a pilot (`#pilot`): direct pilot CTA (`Book a pilot`, `/consult/?topic=pilot`) and the company inbox.
+- Run a pilot (`#pilot`): `Book time with Mateo` (`/mateo/interview/`) and a link to `/mateo/`.
 
 Rules:
 
 - Every visual on the homepage shows the product, a recorded run, or an interactive policy/receipt inspection. No decorative video, canvas, or generated art.
-- `scripts/qa.mjs` fails the build if the headline (`AI agents write the change.`), `SyberCore`, `WO-20261215-d91c6b4bab`, `Book a pilot` (`/consult/?topic=pilot`), the links to `/projects/syberwork/` and `/projects/attest/`, the founder's name, or the link to `/mateo/` is missing outside the Menu.
-- CI also requires the shared header, `#top`, `#products`, `#floor`, `#how`, `#evidence`, `#limits`, `#pilot`, `SyberCore`, `WO-20261215-d91c6b4bab`, `Book a pilot`, `.run-flows`, `.attest-found`, `/projects/syberwork/`, `/projects/attest/`, and `/studio/`.
+- `scripts/qa.mjs` fails the build if the headline (`AI agents write the change.`), `SyberCore`, `WO-20261215-d91c6b4bab`, `Book time with Mateo` (`/mateo/interview/`), the links to `/projects/syberwork/` and `/projects/attest/`, the founder's name, or the link to `/mateo/` is missing outside the Menu.
+- CI also requires the shared header, `#top`, `#products`, `#floor`, `#how`, `#evidence`, `#limits`, `#pilot`, `SyberCore`, `WO-20261215-d91c6b4bab`, `Book time with Mateo`, `.run-flows`, `.attest-found`, `/projects/syberwork/`, `/projects/attest/`, and `/studio/`.
 
 The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
 each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.
