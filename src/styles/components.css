@@ -12,7 +12,7 @@
 .sy-btn--solid:hover { color: var(--sy-midnight); background: var(--sy-cantaloupe-hi); }
 .sy-btn--solid:active { background: var(--sy-cantaloupe-deep); }
 .sy-btn--line { color: var(--sy-vellum); border-color: var(--sy-rule-2); background: rgba(2, 7, 10, .4); }
-.sy-btn--line:hover { color: #fff; border-color: var(--sy-electric); }
+.sy-btn--line:hover, .sy-btn--line:focus-visible { color: #fff; border-color: var(--sy-accent); background: color-mix(in srgb, var(--sy-accent) 14%, var(--sy-ink)); }
 .sy-btn--light { color: var(--sy-midnight); background: var(--sy-vellum); font-weight: 600; }
 .sy-btn--light:hover { color: var(--sy-midnight); background: #fff; }
 .sy-btn--ghost { color: var(--sy-mist); padding: 0 6px; }
@@ -96,17 +96,3 @@ textarea.sy-input { padding: 12px 14px; min-height: 110px; resize: vertical; }
 .sy-studio-card__name { margin: 18px 20px 6px; font: 500 20px/1.2 var(--sy-sans); letter-spacing: -.01em; color: var(--sy-vellum); }
 .sy-studio-card__note { margin: 0 20px 20px; color: var(--sy-body); font-size: 15px; line-height: 1.5; }
 @media (max-width: 860px) { .sy-studio-cards { grid-template-columns: 1fr; } }
-
-/* The site's colour (CLAUDE.md, "Art"): every company page opens on the founder's Interferentia, turning through the
-   hues, with its title in shifting colour and a spectrum line under the header and over the footer. The homepage
-   (main.home) carries its own, larger version; the signed-in staff pages (main.staff) stay plain. */
-@keyframes sy-hue { from { filter: hue-rotate(0deg) saturate(1.5); } to { filter: hue-rotate(360deg) saturate(1.5); } }
-@keyframes sy-line { to { background-position: -220% 0; } }
-.sy-header { border-image: linear-gradient(90deg, #00e5ff, #7a5cff, #ff4fd8, #ffb347, #5dffb0) 1; }
-.sy-header:has(.sy-menu[open]), html.sy-atlas-open .sy-header { border-image: none; }
-.sy-footer { border-image: linear-gradient(90deg, #5dffb0, #ffb347, #ff4fd8, #7a5cff, #00e5ff) 1; }
-main:not(.home):not(.staff):not(.ps) { position: relative; isolation: isolate; }
-main:not(.home):not(.staff):not(.ps)::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: min(86vh, 760px); pointer-events: none; background: url(/art/plates/interferentia.webp) center / cover no-repeat; opacity: .4; -webkit-mask-image: linear-gradient(#000, transparent 92%); mask-image: linear-gradient(#000, transparent 92%); animation: sy-hue 60s linear infinite; }
-main:not(.home):not(.staff):not(.ps) h1 { background: linear-gradient(90deg, #7df9ff, #c9a7ff 30%, #ff8ad8 55%, #ffd36e 78%, #7df9ff); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: sy-line 18s linear infinite; }
-.sy-btn--line:hover, .sy-btn--line:focus-visible { border-color: transparent; background: linear-gradient(#02070a, #02070a) padding-box, linear-gradient(90deg, #00e5ff, #7a5cff, #ff4fd8, #ffb347, #5dffb0) border-box; }
-@media (prefers-reduced-motion: reduce) { main:not(.home):not(.staff):not(.ps)::before, main:not(.home):not(.staff):not(.ps) h1 { animation: none; } }
