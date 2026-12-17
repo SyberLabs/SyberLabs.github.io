@@ -41,7 +41,7 @@ const pages = [
     line: 'A studio for AI software and generative worlds.', seed: 'syberlabs', accent: ICE },
   // The founder's card carries his photograph in the plate in place of a sigil (`photo`, with its caption in `name`).
   { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Founder', headline: 'Mateo Robles',
-    line: 'Projects, credits and résumés for full-time roles in the San Francisco Bay Area.', seed: 'mateo', accent: ICE,
+    line: 'Projects, credits and résumés for roles anywhere, remote or on-site.', seed: 'mateo', accent: ICE,
     photo: 'mateo/mateo-robles-640.webp', name: 'Founder of SyberLabs' },
   { slug: 'factory', path: '/factory/', eyebrow: 'SyberLabs · The factory', headline: 'How SyberWork checks a change',
     line: 'Follow one Git commit through tests, review and approval.', seed: 'syberwork', accent: ICE },
