@@ -151,7 +151,9 @@ jobs:
           for f in $(grep -rliE 'flyspace|omnios' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js); do case "$f" in dist/research/index.html|dist/llms.txt|dist/llms-full.txt) ;; *) echo "FLYSPACE returned to $f"; exit 1;; esac; done
           for label in 'Relay' 'FLYSPACE (formerly OmniOS)' 'OmniOS Agent' 'SkyPredict V2' 'Dynamic Circulator'; do grep -Fq "$label" dist/research/index.html; done
           if grep -rqE 'href="/(elan|stack|overview|lacuna|projects/rise|rise-demo|research/sybershoke|research/jev-execution)/' dist --include='*.html'; then echo 'a page links a cut page'; exit 1; fi
-          grep -Fxq '/projects/flyspace/* / 301' dist/_redirects
+          # Since December 16, 2026 the old FLYSPACE, OmniOS and Relay addresses go to /research/, which names them.
+          grep -Fxq '/projects/flyspace/* /research/ 301' dist/_redirects
+          grep -Fxq '/projects/relay/* /research/ 301' dist/_redirects
           grep -Fxq '/projects/rise/* https://rise.syberlabs.io/ 301' dist/_redirects
           grep -Fxq '/overview/ / 301' dist/_redirects
           if grep -Eq '^/research/? /research/driftbench/ 301$' dist/_redirects; then echo '/research/ still redirects'; exit 1; fi

@@ -111,8 +111,9 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   then four facts (education, coursework, tools, his role at SyberLabs). The hackathon placing stays out of the first
   screen, by the owner's direction ("not as a huge card right next to my name"): it is one line in PorchLight's entry. The page's `<meta name="description">`,
   its link preview and the `description` in its structured data say the same in short: change them together.
-- The Work part ("Projects") has six entries, strongest proof first: PorchLight, RISE Composer, SyberWork, Attest,
-  GitHits and Engines. Each is a tag, the name, what it is, its links, then his part as two bullets (since December 5,
+- The Work part ("Projects") has seven entries, strongest proof first: PorchLight, RISE Composer, SyberWork, Attest,
+  GitHits, Engines and, since December 16, 2026 by Seth's direction, Relay (his credit is the wording of C-090 and
+  C-092; the engineer who leads it is not named). The line under them links the homepage and `/research/`. Each is a tag, the name, what it is, its links, then his part as two bullets (since December 5,
   2026; three or four before) and,
   where there is one, a "Checked by" line. RISE's entry links the app itself (its product page was cut on December 5,
   2026) and carries a still (`mateo/work/rise-composer.webp`), and Engines four
@@ -220,6 +221,8 @@ completely from syberlabs.io". It had been the fourth product, in the overview p
 - Deleted: `/projects/flyspace/` and its entry in `projects/site-data.js`, the Menu's entry, its film (`omni-demo/`),
   its link preview (`og/flyspace.png`), its system map (`src/system-maps/systems/omnios.jsx` and its outcomes), its
   GitHits dependency snapshot and target, and its line in `sitemap.xml`, `llms.txt` and the meta descriptions.
+- Since December 16, 2026 `/projects/flyspace/`, `/projects/omnios/`, `/flyspace`, `/omni`, `/omnios` and
+  `/projects/relay/` redirect to `/research/`, which names those projects ("Programs"). Before that:
 - `/projects/flyspace/`, `/projects/omnios/`, `/flyspace`, `/omni`, `/omnios` and `/omni-demo/*` redirect to the
   homepage (`_redirects`; to `/overview/` until the overview page was merged into the homepage the same day). Until that day the short addresses forwarded to the preview at omni.syberlabs.io; no
   public page points there now.
