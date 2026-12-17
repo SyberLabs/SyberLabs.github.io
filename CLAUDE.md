@@ -610,6 +610,15 @@ with colour and motion, and his seven Engines run on this site.
   line "Construct possibility." in shifting colour, and a spectrum border on a tile under the pointer. These are the
   exceptions to "no gradient text" and "no glow" in "SyberLabs website design", on the homepage only. With reduced
   motion nothing moves. Keep the tiles' text on its dark panel so it stays readable over the colour.
+- Later on December 17, 2026, by Seth's direction ("make all of the other pages on syberlabs.io/* follow this same
+  visual theme and style"), every company page carries the same colour, from the shared stylesheet (the end of
+  `src/styles/components.css`): Interferentia's plate behind the top of `main`, fading out and turning through the
+  hues; the page's title in shifting colour; a spectrum line under the header and over the footer; and a spectrum
+  border on a line button under the pointer. This overrides "Do not colour a phrase in a title" and the no-gradient
+  rule on those pages. The homepage (`main.home`) keeps its own version, the signed-in staff pages (`main.staff`) and
+  PSYCHO SYBER's pages (`main.ps`) are left out, and the Studio wings with their own stylesheets keep their own look.
+  With reduced motion nothing moves. The plate is at low opacity so body text stays readable; check that after any
+  change. The staff pages' stylesheet token changed with it ("How the site is built").
 
 ## Studio
 
