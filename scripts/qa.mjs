@@ -13,8 +13,10 @@ import { pathToFileURL } from 'node:url';
 
 const root = resolve(process.argv[2] || 'dist');
 const ORIGIN = 'https://syberlabs.io';
-// consult/sent/ is the form's confirmation (noindex): a visitor reaches it only by sending the form.
-const SITEMAP_EXEMPT = new Set(['404.html', 'consult/sent/index.html']);
+// consult/sent/ is the form's confirmation (noindex): a visitor reaches it only by sending the form. The interview
+// booking page and its cancel page are noindex too: the first is reached from the founder's page, the second from
+// the link in a booking's email.
+const SITEMAP_EXEMPT = new Set(['404.html', 'consult/sent/index.html', 'mateo/interview/index.html', 'mateo/interview/cancel/index.html']);
 
 /** @typedef {{ name: string, raw: string, attrs: Record<string, string>, index: number }} Tag */
 /** @typedef {{ rel: string, html: string, list: Tag[] }} Page */

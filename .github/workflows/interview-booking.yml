@@ -1,0 +1,89 @@
+name: Interview booking
+
+# Deploys workers/interview/, the interview booking's Worker, as `syberlabs-interview` on
+# syberlabs.io/mateo/interview/api/* (CLAUDE.md, "The interview booking"; workers/interview/README.md). It is a
+# workflow of its own so that a Worker that cannot deploy never holds back the site: the Pages workflow does not
+# wait for it.
+#
+# The deploy job needs a token that may edit Workers scripts and Workers routes on the syberlabs.io zone, the same
+# one the duel relay and the consultation form use.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'workers/interview/**'
+      # The two files the Worker shares with the booking page.
+      - 'mateo/interview/fields.js'
+      - 'mateo/interview/event.js'
+      - 'deploy/package.json'
+      - 'deploy/package-lock.json'
+      - '.github/workflows/interview-booking.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: interview-booking
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test the booking's rules
+        run: node --test 'workers/interview/*.test.mjs'
+      - name: Bundle the Worker
+        # No Cloudflare token in this job. The bundle made here is the one the deploy job ships (--no-bundle),
+        # by the same lockfile-pinned wrangler (RFC-0002 D12). The output path is absolute: wrangler reads a
+        # relative --outdir from the config file's directory.
+        run: |
+          npm ci --prefix deploy
+          deploy/node_modules/.bin/wrangler deploy --config workers/interview/wrangler.toml --dry-run --outdir "$GITHUB_WORKSPACE/interview-build"
+          test -s interview-build/index.js
+          grep -Fq 'InterviewCalendar' interview-build/index.js
+      - uses: actions/upload-artifact@v4
+        with:
+          # The deploy job has no checkout: it gets the bundle, the Worker's config and the locked deploy tools from here.
+          name: interview-booking-${{ github.sha }}
+          path: |
+            interview-build/index.js
+            workers/interview/wrangler.toml
+            deploy/package.json
+            deploy/package-lock.json
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: interview-booking-${{ github.sha }}
+          path: .
+      - name: Install the pinned wrangler
+        # No Cloudflare token in this step's environment, and no install script runs in a job that will hold it.
+        run: npm ci --prefix deploy --ignore-scripts
+      - name: Publish the Worker
+        run: deploy/node_modules/.bin/wrangler deploy interview-build/index.js --config workers/interview/wrangler.toml --no-bundle
+        env:
+          CLOUDFLARE_ACCOUNT_ID: 1080d513988ebb38f832ce7cbea7ab1d
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: What to do if the Worker did not publish
+        if: failure()
+        run: |
+          echo '::error::The interview booking Worker was not published. The site itself is not affected; the booking page says the times could not be loaded and points to the email address on the founder’s page.'
+          echo 'If the error above is about authentication or permissions, the token lacks "Workers Scripts: Edit" (account) or "Workers Routes: Edit" (zone syberlabs.io). If it is about send_email, Email Routing is off on syberlabs.io. See workers/interview/README.md.' >> "$GITHUB_STEP_SUMMARY"
