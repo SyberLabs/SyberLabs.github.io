@@ -3,7 +3,7 @@
 // src/home/main.js starts the three visuals. CLAUDE.md ("Homepage") has the rules for each part.
 import { esc, header, footer, icon, projectRow, studioCard } from '../../projects/project-template.js';
 import { CONSULT, CONTACT, EMAIL, RISE_IN_CLAUDE, projects, studio } from '../../projects/site-data.js';
-import { homePrograms } from '../../projects/programs.js';
+import { homePrograms, homeTry } from '../../projects/programs.js';
 
 const syberwork = projects.find(p => p.slug === 'syberwork');
 if (!syberwork) throw new Error('homepage: no SyberWork in projects/site-data.js');
@@ -117,6 +117,12 @@ export const renderHome = () => `${header('', '/')}
 <main id="main" class="home">
 ${hero()}
 ${riseInClaude()}
+  <section id="try" class="home-part sy-wrap" aria-labelledby="try-title">
+    <h2 id="try-title">Try the projects</h2>
+    <ul class="home-try">${homeTry()}
+    </ul>
+  </section>
+
   <section id="products" class="home-part sy-wrap" aria-labelledby="products-title">
     <h2 id="products-title">Products</h2>
     <ul class="sy-project-rows">${projects.map(projectRow).join('')}</ul>

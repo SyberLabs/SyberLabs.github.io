@@ -65,6 +65,17 @@ export const otherWork = [
   { label: 'SkyPredict V2', href: '/research/skypredict/', note: 'Predicts U.S. domestic flight delays before departure from 6.96M BTS 2024 flight records, with checks that no feature uses data from after departure. Recorded results.', source: 'https://github.com/SyberLabs/skypredict-v2' },
 ];
 
+// The homepage's "Try the projects" part (CLAUDE.md, "Homepage"): the five projects a visitor can open from the first
+// page, each with the action that opens it and, where the code is public, its repository.
+/** @type {(ProgramItem & { action: string })[]} */
+export const tryProjects = [
+  { label: 'RISE', href: 'https://rise.syberlabs.io/', action: 'Open RISE', note: 'Shows text at a pace you set, with sound and moving visuals.' },
+  { label: 'FLYSPACE (formerly OmniOS)', href: 'https://omni.syberlabs.io/', action: 'Open the preview', note: 'A canvas over live data: blocks pull real numbers and are wired together. Public preview; AI answers are off.', source: 'https://github.com/SyberLabs/Flyspace' },
+  { label: 'Dynamic Circulator', href: '/research/dynamic-circulator/', action: 'Run the demo', note: 'An agent routes over a weighted graph, and each move changes its state. Runs in your browser.', source: 'https://github.com/SyberLabs/dynamic-circulator' },
+  { label: 'SkyPredict V2', href: '/research/skypredict/', action: 'See the results', note: 'Flight delay prediction on 6.96M U.S. flights from 2024, using only what is known before departure. Recorded results.', source: 'https://github.com/SyberLabs/skypredict-v2' },
+  { label: 'Relay', href: 'https://github.com/SyberLabs/relay', action: 'Get the code', note: 'Keeps job application facts, reviewed drafts and history in one place and carries them between AI tools. Run it from its repository; the pilot is by invitation.' },
+];
+
 const EXTERNAL = /^https?:/;
 
 /** @param {ProgramItem} item */
@@ -108,3 +119,11 @@ export const programsHtml = html => {
   if (!html.includes(MARKER)) throw new Error(`research/index.html has no ${MARKER} marker`);
   return html.replace(MARKER, renderPrograms);
 };
+
+/** @param {ProgramItem & { action: string }} item */
+const tryCard = item => `
+      <li class="home-try__card"><h3>${esc(item.label)}</h3><p>${esc(item.note)}</p>
+        <p class="home-try__links"><a class="sy-btn sy-btn--line" href="${item.href}"${EXTERNAL.test(item.href) ? ' rel="noopener"' : ''}>${esc(item.action)}</a>${sourceLink(item)}</p></li>`;
+
+// The homepage's Try the projects part.
+export const homeTry = () => tryProjects.map(tryCard).join('');

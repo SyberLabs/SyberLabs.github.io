@@ -166,3 +166,11 @@
   .home-part .home-rise__lede { margin-top: 12px; font-size: 17px; }
   .home-rise .home-actions { margin-top: 20px; gap: 8px 24px; }
 }
+
+/* Try the projects (CLAUDE.md, "Homepage"): five cards, each with the action that opens the project. */
+.home-try { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(216px, 1fr)); gap: 16px; }
+.home-try__card { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--sy-rule-2); border-radius: 14px; }
+.home-try__card h3 { margin: 0; font: 600 20px/1.25 var(--sy-sans); letter-spacing: -.01em; color: var(--sy-vellum); }
+.home-try__card p { margin: 10px 0 0; color: var(--sy-body); font-size: 15px; line-height: 1.55; }
+.home-try__card .home-try__links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: auto; padding-top: 20px; }
+.home-try__links .pg-source { font-size: 14px; }
