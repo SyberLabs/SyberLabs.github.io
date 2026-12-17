@@ -145,10 +145,12 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   included: his LinkedIn profile carries his work history. It gives no date on which he can start.
 - The roles he is looking for are the ones in `truth/roles.md`. The page says "Open to full-time roles in the San
   Francisco Bay Area" and nothing about why.
-- His page's action is `Interview Mateo`, a link that opens an email to the address he approved for hiring inquiries
-  (`hello.mateorobles@gmail.com`; it is also on his own site). A visitor without an email app has two more ways: a
-  link that opens a new message to him in Gmail, and `Copy address`, a button `mateo/mateo.js` shows when the
-  browser can copy (`/privacy/`, "Email", says so). That address, his LinkedIn and GitHub profiles and his own site
+- His page's action is `Interview Mateo`. Since December 17, 2026, by Seth's direction, both buttons open the booking
+  page at `/mateo/interview/` ("The interview booking"); until then they opened an email, and CI now requires the
+  link. Email is the second way, under the lower button: a link that opens an email to the address he approved for
+  hiring inquiries (`hello.mateorobles@gmail.com`; it is also on his own site), a link that opens a new message to
+  him in Gmail, and `Copy address`, a button `mateo/mateo.js` shows when the browser can copy (`/privacy/`, "Email",
+  says so). If booking ever stops working the page says so and those links still work. That address, his LinkedIn and GitHub profiles and his own site
   appear on `/mateo/` and on no other page: CI fails if they do. No phone number appears anywhere. `Book a consultation` stays the company's one conversion action on every other page.
 - The page is written in the third person, as SyberLabs, and follows Wording.
 - When he has taken a role, change the line and the Roles part on his page and the link preview's line, and keep his
