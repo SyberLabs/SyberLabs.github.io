@@ -145,7 +145,11 @@ jobs:
             projects/flyspace projects/omnios omni-demo projects/rise rise-demo elan stack overview \
             projects/relay projects/osahr commons projects/commons media duel workers src research/sybershoke research/jev-execution; do test ! -e "dist/$cut"; done
           test ! -e dist/og/flyspace.png
-          if grep -rqiE 'flyspace|omni\.syberlabs\.io|omnios' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js; then echo 'FLYSPACE returned to a public page'; exit 1; fi
+          # Since December 16, 2026 /research/ names FLYSPACE and OmniOS Agent and links their public repositories
+          # (CLAUDE.md, "Programs"). No page links the preview at omni.syberlabs.io, and the product page stays cut.
+          if grep -rqiE 'omni\.syberlabs\.io' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js; then echo 'a public page points at the FLYSPACE preview'; exit 1; fi
+          for f in $(grep -rliE 'flyspace|omnios' dist --include='*.html' --include='*.txt' --include='*.xml' --include='*.json' --include='*.js' --exclude-dir=_worker.js); do case "$f" in dist/research/index.html|dist/llms.txt|dist/llms-full.txt) ;; *) echo "FLYSPACE returned to $f"; exit 1;; esac; done
+          for label in 'Relay' 'FLYSPACE (formerly OmniOS)' 'OmniOS Agent' 'SkyPredict V2' 'Dynamic Circulator'; do grep -Fq "$label" dist/research/index.html; done
           if grep -rqE 'href="/(elan|stack|overview|lacuna|projects/rise|rise-demo|research/sybershoke|research/jev-execution)/' dist --include='*.html'; then echo 'a page links a cut page'; exit 1; fi
           grep -Fxq '/projects/flyspace/* / 301' dist/_redirects
           grep -Fxq '/projects/rise/* https://rise.syberlabs.io/ 301' dist/_redirects

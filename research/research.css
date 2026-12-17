@@ -2,7 +2,10 @@
 .pg-intro { padding-top: clamp(48px, 7vw, 104px); padding-bottom: clamp(24px, 3vw, 40px); }
 .pg-intro h1 { margin: 0; }
 .pg-lede { max-width: 60ch; margin: 18px 0 0; color: var(--sy-body); font-size: 18px; line-height: 1.6; }
-.pg-programs { padding-bottom: clamp(56px, 7vw, 96px); }
+.pg-programs { padding-bottom: 0; }
+.pg-other { padding-top: clamp(32px, 4vw, 56px); padding-bottom: clamp(56px, 7vw, 96px); border-top: 1px solid var(--sy-rule); scroll-margin-top: 88px; }
+.pg-other h2 { margin: 0; font: 500 clamp(24px, 2.4vw, 32px)/1.15 var(--sy-sans); letter-spacing: -.015em; color: var(--sy-vellum); }
+.pg-other .pg-items { max-width: 760px; }
 .pg-program { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding: clamp(32px, 4vw, 56px) 0; border-top: 1px solid var(--sy-rule); scroll-margin-top: 88px; }
 .pg-program img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--sy-rule); border-radius: 14px; background: #0a1014; }
 .pg-program h2 { margin: 0; font: 500 clamp(24px, 2.4vw, 32px)/1.15 var(--sy-sans); letter-spacing: -.015em; color: var(--sy-vellum); }
