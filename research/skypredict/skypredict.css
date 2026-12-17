@@ -1,0 +1,14 @@
+/* SkyPredict V2's recorded results. Layout, hero and type come from /research/driftbench/report.css. */
+.sp-layout { grid-template-columns: minmax(0, 860px); }
+.sp-scroll { overflow-x: auto; margin: var(--space-5) 0; }
+.sp-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; }
+.sp-table caption { padding-bottom: var(--space-3); text-align: left; color: var(--text-2); }
+.sp-table th, .sp-table td { padding: 12px 8px; border-top: 1px solid var(--line); text-align: left; font-weight: 400; color: var(--text); vertical-align: middle; }
+.sp-table thead th { border-top: 0; font-size: 12px; color: var(--text-2); }
+.sp-table tbody th span { display: block; font-size: 13px; color: var(--text-2); }
+.sp-table td:nth-child(3) { width: 30%; }
+.sp-num { font-family: var(--font-mono); font-size: 13px; text-align: right !important; white-space: nowrap; }
+.sp-bar { display: block; height: 8px; border-radius: 4px; background: #0297DE; }
+.sp-list { margin: var(--space-4) 0; padding-left: 20px; display: grid; gap: 10px; font-size: 16px; line-height: 26px; color: var(--text-2); }
+article code { font-family: var(--font-mono); font-size: 13px; color: var(--text); }
+.sp-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

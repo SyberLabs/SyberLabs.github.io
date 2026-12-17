@@ -1,0 +1,43 @@
+/* The Dynamic Circulator demo. Layout, hero and type come from /research/driftbench/report.css. */
+.dc-layout { grid-template-columns: minmax(0, 860px); }
+.dc { display: grid; gap: var(--space-5); }
+.dc-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-6); }
+.dc-field { display: grid; gap: var(--space-2); font-size: 14px; color: var(--text-2); }
+.dc-field output { font-family: var(--font-mono); font-size: 13px; color: var(--text); }
+.dc-field select { padding: 10px 12px; font: inherit; color: var(--text); background: #0a1014; border: 1px solid var(--line); border-radius: 8px; }
+.dc-field input[type="range"] { width: 100%; accent-color: #0297DE; }
+.dc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.dc-chip, .dc-button { padding: 8px 14px; font: inherit; font-size: 14px; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.dc-chip[aria-pressed="true"] { border-color: #0297DE; color: #0297DE; }
+.dc-chip:hover, .dc-button:hover { border-color: var(--text-2); }
+.dc-button--main { background: #FC734D; border-color: #FC734D; color: #02070A; font-weight: 600; }
+.dc-button--main:hover { border-color: #FC734D; filter: brightness(1.08); }
+.dc article p.dc-description, article p.dc-description { margin: 0; font-size: 14px; line-height: 22px; }
+.dc-graph { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; background: #0a1014; }
+.dc-edge { stroke: #24313a; stroke-width: 1; }
+.dc-edge--live { stroke: #0297DE; stroke-linecap: round; opacity: .85; }
+.dc-node { fill: #0a1014; stroke: #7d8b94; stroke-width: 1.5; }
+.dc-node--here { fill: #0297DE; stroke: #0297DE; }
+.dc-label { fill: #e8eef1; font-size: 14px; text-anchor: middle; }
+.dc-p { fill: #0297DE; font-family: var(--font-mono); font-size: 12px; text-anchor: middle; }
+.dc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+article p.dc-status { margin: 0 0 0 6px; font-size: 14px; line-height: 20px; }
+.dc-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.dc-table caption { padding-bottom: var(--space-3); text-align: left; color: var(--text-2); }
+.dc-table th, .dc-table td { padding: 10px 8px; border-top: 1px solid var(--line); text-align: left; font-weight: 400; color: var(--text); }
+.dc-table thead th { border-top: 0; font-size: 12px; color: var(--text-2); }
+.dc-table td:nth-child(2) { width: 34%; }
+.dc-num { font-family: var(--font-mono); font-size: 13px; text-align: right !important; white-space: nowrap; }
+.dc-bar { display: block; height: 8px; min-width: 0; border-radius: 4px; background: #0297DE; }
+.dc-here { margin-left: 8px; font-size: 12px; color: #0297DE; white-space: nowrap; }
+.dc-sub { margin: var(--space-3) 0 0; font-size: 16px; font-weight: 600; color: var(--text); }
+.dc-telemetry { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14px; color: var(--text-2); }
+.dc-telemetry li { display: grid; grid-template-columns: minmax(110px, 9rem) minmax(0, 1fr) 4rem; align-items: center; gap: 12px; }
+.dc-track { display: block; height: 8px; border-radius: 4px; background: #16212a; }
+@media (max-width: 640px) {
+  .dc-controls { grid-template-columns: 1fr; }
+  .dc-table td:nth-child(2), .dc-table th:nth-child(2) { display: none; }
+  .dc-label { font-size: 17px; }
+  .dc-p { font-size: 15px; }
+}
+.dc-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
