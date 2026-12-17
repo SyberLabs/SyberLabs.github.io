@@ -124,6 +124,13 @@ ${hero()}
     <ul class="home-art">${homeArt()}
     </ul>
   </section>
+  <section id="studio" class="home-part sy-wrap" aria-labelledby="studio-title">
+    <h2 id="studio-title">Studio</h2>
+    <p>Games, generative tanks and tactile pieces, made at SyberLabs. They run in your browser. <a href="/studio/">All of Studio</a></p>
+    <ul class="sy-studio-cards">${studio.map(w => studioCard(w)).join('')}
+    </ul>
+  </section>
+
 ${riseInClaude()}
   <section id="products" class="home-part sy-wrap" aria-labelledby="products-title">
     <h2 id="products-title">Products</h2>
@@ -153,12 +160,7 @@ ${riseInClaude()}
   </section>
 
 
-  <section id="studio" class="home-part sy-wrap" aria-labelledby="studio-title">
-    <h2 id="studio-title">Studio</h2>
-    <p>Games, generative tanks and tactile pieces, made at SyberLabs. They run in your browser. <a href="/studio/">All of Studio</a></p>
-    <ul class="sy-studio-cards">${studio.map(w => studioCard(w)).join('')}
-    </ul>
-  </section>
+
 
   <section id="contact" class="home-contact" aria-labelledby="contact-title">
     <div class="home-contact__copy sy-wrap">
