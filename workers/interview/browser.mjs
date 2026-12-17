@@ -133,6 +133,7 @@ async function book(page, { tag, start }) {
   check(`${tag}: a profile that is not LinkedIn is refused in the page`, await page.isVisible('#b-linkedin-e'));
   await page.screenshot({ path: join(out, `${tag}-2-refused.png`), fullPage: true });
   await fill(page, GOOD);
+  check(`${tag}: the error and the line beside Book go once the field is right`, !(await page.isVisible('#b-linkedin-e')) && (await page.textContent('[data-status]')) === '');
   await page.click('button[type="submit"]');
   await page.waitForFunction(() => !document.querySelector('[data-done]').hidden || document.querySelector('[data-status]').textContent);
   const through = await page.isVisible('[data-done]');
