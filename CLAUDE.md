@@ -219,9 +219,9 @@ is a script from another origin, which the site does not load ("How the site is 
 - CI runs `node --test 'workers/interview/*.test.mjs'` and requires both pages in `dist/`.
   `workers/interview/browser.mjs` runs the page in a browser against the Worker under `wrangler dev`, by hand.
   `.github/workflows/interview-booking.yml` deploys the Worker.
-- The founder's page does not link the booking page yet: its `Interview Mateo` still opens an email. The switch
-  waits for the steps in the Worker's README ("Before the button is switched over"), because until the two
-  addresses are verified in Cloudflare no booking can be emailed, and the hours are his to confirm.
+- The founder's page links the booking page only once the steps in the Worker's README ("Before the button is
+  switched over") are done: until the two addresses are verified in Cloudflare no booking can be emailed, so every
+  booking is undone, and the hours are his to confirm. "The founder" says what the page's buttons open.
 
 ## December 4 cuts
 
