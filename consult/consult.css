@@ -21,7 +21,7 @@
 .consult__status a { text-decoration: underline; }
 .consult__note { max-width: 560px; margin-top: var(--space-6); color: var(--sy-mist); }
 .consult__note a { text-decoration: underline; }
-.consult__done h2 { margin: 0; font: 500 clamp(28px, 3vw, 40px)/1.1 var(--sy-sans); letter-spacing: -.03em; color: var(--sy-vellum); }
+.consult__done h2 { margin: 0; }
 .consult__done p { margin: var(--space-4) 0 0; max-width: 46ch; color: var(--sy-body); }
 .consult__next { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-7); }
 @media (max-width: 640px) {
