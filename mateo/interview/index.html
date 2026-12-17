@@ -41,7 +41,7 @@
   <main id="main" class="book sy-container">
     <nav class="sy-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SyberLabs</a></li><li><a href="/mateo/">Mateo Robles</a></li><li><span aria-current="page">Book a call</span></li></ol></nav>
     <h1>Book time with Mateo</h1>
-    <p class="sy-body-lg book__lede">Pick a <span data-minutes>30</span>-minute call with Mateo Robles, founder of SyberLabs &mdash; to work together, talk AI systems or pilots, or interview him. Times are in your time zone<span data-zone></span>.</p>
+    <p class="sy-body-lg book__lede">Pick a <span data-minutes>30</span>-minute call with Mateo Robles, founder of SyberLabs: to work together, talk about AI systems or a pilot, or interview him. Any day of the week, up to six months ahead. Times are in your time zone<span data-zone></span>.</p>
 
     <noscript><p class="sy-alert book__notice">Choosing a time needs JavaScript. Visit <a href="/mateo/">Mateo&rsquo;s page</a> for his LinkedIn and GitHub.</p></noscript>
 
@@ -49,12 +49,20 @@
 
     <div class="book__app" data-book hidden>
       <div class="book__pick">
-        <section aria-labelledby="book-day">
-          <h2 id="book-day">Day</h2>
-          <ul class="book__days" data-days></ul>
+        <section class="book__cal" aria-labelledby="book-month">
+          <div class="book__cal-head">
+            <h2 id="book-month" data-month aria-live="polite">Day</h2>
+            <div class="book__cal-nav">
+              <button class="book__nav" type="button" data-prev aria-label="Previous month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="book__nav" type="button" data-next aria-label="Next month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+            </div>
+          </div>
+          <div class="book__week" data-week aria-hidden="true"></div>
+          <div class="book__grid" data-grid></div>
+          <button class="book__soonest" type="button" data-soonest hidden></button>
         </section>
-        <section aria-labelledby="book-time">
-          <h2 id="book-time">Time</h2>
+        <section class="book__day" aria-labelledby="book-time">
+          <h2 id="book-time" data-day-title>Time</h2>
           <ul class="book__times" data-times></ul>
         </section>
       </div>

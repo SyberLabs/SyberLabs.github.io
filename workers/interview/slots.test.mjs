@@ -50,9 +50,9 @@ test('the first time on offer is a full notice ahead, inside the hours', () => {
 
 test('every time on offer is inside the hours, off the closed dates, and in order', () => {
   const starts = offered(NOW, HOURS);
-  // Dec 18, Dec 21 to 24, Dec 28 to 31 and Jan 4 to 6: 10:00 to 01:00 Pacific (30 half hours per weekday,
-  // minus 2 post-midnight slots on Dec 25 and 2 on Jan 1 because both dates are closed).
-  assert.equal(starts.length, 12 * 30 - 4);
+  // Every day from Dec 18 to Jun 17 (182 days, weekends included) but the closed Dec 25 and Jan 1: 10:00 to 01:00
+  // Pacific, 30 half hours a day, minus the 2 post-midnight slots that fall on each closed date.
+  assert.equal(starts.length, 180 * 30 - 4);
   assert.deepEqual([...starts].sort((a, b) => a - b), starts);
   assert.equal(new Set(starts).size, starts.length);
   const from = minutesOf(HOURS.from);
@@ -70,7 +70,10 @@ test('every time on offer is inside the hours, off the closed dates, and in orde
     assert.ok(start <= NOW + HOURS.aheadDays * 86_400_000);
   }
   const dates = new Set(starts.map(start => dateIn(start, LA)));
-  assert.ok(!dates.has('2026-12-25') && !dates.has('2027-01-01') && !dates.has('2026-12-20'));
+  assert.ok(!dates.has('2026-12-25') && !dates.has('2027-01-01'));
+  assert.ok(dates.has('2026-12-19') && dates.has('2026-12-20'), 'weekends are open');
+  // The spring clock change (March 14, 2027) is inside the horizon: that day's times are still on the hour in Los Angeles.
+  assert.ok(starts.includes(instant('2027-03-14', 600, LA)) && starts.includes(instant('2027-03-15', 30, LA)));
   assert.ok(starts.includes(at('2026-12-19T08:30:00Z')), 'Friday night includes 00:30 PST (ending 01:00 PST)');
   assert.ok(!starts.includes(at('2026-12-19T09:00:00Z')), '01:00 PST is not offered');
 });
@@ -90,7 +93,7 @@ test('other hours give other times', () => {
 test('only a time on offer can be booked', () => {
   const good = at('2026-12-18T18:00:00Z');
   assert.ok(isOffered(good, NOW, HOURS));
-  for (const bad of [good + 1, good + 60_000, at('2026-12-17T18:00:00Z'), at('2026-12-19T18:00:00Z'), at('2026-12-25T18:00:00Z'), at('2027-03-01T18:00:00Z'), NaN, 0, 18.5, Infinity]) {
+  for (const bad of [good + 1, good + 60_000, at('2026-12-17T18:00:00Z'), at('2026-12-19T16:00:00Z'), at('2026-12-25T18:00:00Z'), at('2027-07-01T18:00:00Z'), NaN, 0, 18.5, Infinity]) {
     assert.ok(!isOffered(bad, NOW, HOURS), `${bad} is refused`);
   }
 });

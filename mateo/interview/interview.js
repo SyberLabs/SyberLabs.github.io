@@ -4,6 +4,7 @@
 // and no local storage. The token that lets the visitor cancel is held in this page until the tab closes.
 import { RULES } from './fields.js';
 import { when, icsFile, googleLink } from './event.js';
+import { dayOf, noonOf, monthOf, byDay, firstOpenIn, nextMonth, step, weekHeads, monthCells, refill, zoneWords } from './month.js';
 
 const API = '/mateo/interview/api/';
 const HIS_PAGE = '<a href="/mateo/">his page</a>';
@@ -29,7 +30,7 @@ const form = $('[data-form]');
 const notice = $('[data-notice]');
 const done = $('[data-done]');
 const button = form.querySelector('button[type="submit"]');
-const state = { slots: [], minutes: 30, day: '', start: 0, token: '', sending: false };
+const state = { slots: [], byDay: new Map(), minutes: 30, month: '', day: '', start: 0, token: '', sending: false };
 
 // A GET, or a POST when there are fields. Returns the Worker's answer, or null when there is none to read.
 async function ask(path, fields) {
@@ -43,22 +44,6 @@ async function ask(path, fields) {
 }
 
 const label = (ms, options) => new Intl.DateTimeFormat(undefined, options).format(ms);
-// The visitor's own calendar date for a time, as 2026-12-18: a time late in the founder's day can be tomorrow here.
-const dayOf = ms => {
-  const date = new Date(ms);
-  return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(part => String(part).padStart(2, '0')).join('-');
-};
-
-// The zone's everyday name, such as Pacific Time. An older browser may only know the dated one, or none.
-function zoneWords(ms) {
-  for (const timeZoneName of ['longGeneric', 'long']) {
-    try {
-      const part = new Intl.DateTimeFormat(undefined, { timeZoneName }).formatToParts(ms).find(item => item.type === 'timeZoneName');
-      if (part) return part.value;
-    } catch { /* this browser does not know that style */ }
-  }
-  return '';
-}
 
 function tell(target, html, error = false) {
   target.innerHTML = html;
@@ -72,52 +57,99 @@ function settle(...asked) {
   if (asked.includes(status.textContent)) tell(status, '');
 }
 
-// One choice in a list: a button that says whether it is the chosen one.
-function chip({ value, text, small, pick }) {
+const timeText = start => label(start, { hour: 'numeric', minute: '2-digit' });
+const dayText = day => label(noonOf(day), { weekday: 'long', month: 'long', day: 'numeric' });
+const narrow = () => matchMedia('(max-width: 1100px)').matches;
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// One time of the chosen day: a button that says whether it is the chosen one.
+function chip(start) {
   const item = document.createElement('li');
-  const choice = document.createElement('button');
-  choice.type = 'button';
-  choice.className = 'book__chip';
-  choice.value = value;
-  choice.setAttribute('aria-pressed', 'false');
-  if (small) choice.append(Object.assign(document.createElement('small'), { textContent: small }));
-  choice.append(Object.assign(document.createElement('span'), { textContent: text }));
-  choice.addEventListener('click', pick);
+  const choice = Object.assign(document.createElement('button'), { type: 'button', className: 'book__chip', value: String(start), textContent: timeText(start) });
+  choice.setAttribute('aria-pressed', String(start === state.start));
+  choice.disabled = state.sending;
+  choice.addEventListener('click', () => pickTime(start, true));
   item.append(choice);
   return item;
 }
 
-function press(list, value) {
-  for (const choice of list.querySelectorAll('button')) choice.setAttribute('aria-pressed', String(choice.value === value));
+// A time picked by hand moves the visitor straight on to the first empty field (and, on a phone, scrolls to it).
+function moveOn() {
+  if (narrow()) form.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
+  ['name', 'company', 'linkedin'].map(field).find(input => !input.value)?.focus({ preventScroll: true });
 }
 
-function pickTime(start) {
+function pickTime(start, byHand = false) {
   if (state.sending) return;
   state.start = start;
-  press($('[data-times]'), String(start));
+  for (const choice of $('[data-times]').querySelectorAll('button')) choice.setAttribute('aria-pressed', String(choice.value === String(start)));
   form.elements.namedItem('start').value = start ? String(start) : '';
   const chosen = $('[data-chosen]');
   chosen.textContent = start ? when(start, state.minutes) : WORDS.choose;
   chosen.classList.toggle('is-set', Boolean(start));
   button.disabled = !start;
-  if (start) settle(WORDS.choose, WORDS.taken, WORDS.gone);
+  if (!start) return;
+  settle(WORDS.choose, WORDS.taken, WORDS.gone);
+  if (byHand) moveOn();
 }
 
-function pickDay(day) {
+function pickDay(day, keep = false) {
   if (state.sending) return;
   state.day = day;
-  press($('[data-days]'), day);
-  const starts = state.slots.filter(start => dayOf(start) === day);
-  $('[data-times]').replaceChildren(...starts.map(start => chip({ value: String(start), text: label(start, { hour: 'numeric', minute: '2-digit' }), pick: () => pickTime(start) })));
-  pickTime(0);
+  state.month = monthOf(day);
+  drawMonth();
+  const starts = state.byDay.get(day) || [];
+  refill($('[data-times]'), starts.map(chip), keep);
+  $('[data-day-title]').textContent = `${dayText(day)} · ${starts.length} open`;
+  pickTime(keep && starts.includes(state.start) ? state.start : 0);
 }
 
-// Draws the days that have an open time, and the times of the day that was chosen (or of the first day).
+function drawMonth() {
+  const [year = 0, month = 1] = state.month.split('-').map(Number);
+  $('[data-month]').textContent = label(new Date(year, month - 1, 1, 12).getTime(), { month: 'long', year: 'numeric' });
+  $('[data-grid]').replaceChildren(...monthCells(state.month, { days: state.byDay, chosen: state.day, today: dayOf(Date.now()), off: state.sending, name: dayText, pick: day => pickDay(day) }));
+  $('[data-prev]').disabled = state.sending || !nextMonth(state.byDay, state.month, -1);
+  $('[data-next]').disabled = state.sending || !nextMonth(state.byDay, state.month, 1);
+}
+
+function goMonth(by) {
+  const month = nextMonth(state.byDay, state.month, by);
+  if (month) pickDay(firstOpenIn(state.byDay, month));
+}
+$('[data-prev]').addEventListener('click', () => goMonth(-1));
+$('[data-next]').addEventListener('click', () => goMonth(1));
+
+// Arrow keys move between open dates, across months.
+const ARROWS = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+$('[data-grid]').addEventListener('keydown', event => {
+  const next = event.key in ARROWS && event.target.value ? step(state.byDay, event.target.value, ARROWS[event.key]) : '';
+  if (!next) return;
+  event.preventDefault();
+  pickDay(next);
+  $(`[data-grid] button[value="${next}"]`)?.focus();
+});
+
+$('[data-soonest]').addEventListener('click', () => {
+  const [start] = state.slots;
+  if (!start) return;
+  pickDay(dayOf(start));
+  pickTime(start, true);
+});
+
+function drawSoonest() {
+  const [start] = state.slots;
+  const soonest = $('[data-soonest]');
+  soonest.replaceChildren('Soonest open time: ', Object.assign(document.createElement('b'), { textContent: `${label(start, { weekday: 'short', month: 'short', day: 'numeric' })}, ${timeText(start)}` }));
+  soonest.hidden = false;
+}
+
+// Groups the open times by the visitor's own date and shows the chosen day (or the first open one).
 function draw() {
-  const days = [...new Set(state.slots.map(dayOf))];
-  const firstOf = day => state.slots.find(start => dayOf(start) === day);
-  $('[data-days]').replaceChildren(...days.map(day => chip({ value: day, small: label(firstOf(day), { weekday: 'short' }), text: label(firstOf(day), { month: 'short', day: 'numeric' }), pick: () => pickDay(day) })));
-  pickDay(days.includes(state.day) ? state.day : days[0]);
+  state.byDay = byDay(state.slots);
+  const keep = state.byDay.has(state.day);
+  $('[data-week]').replaceChildren(...weekHeads(label));
+  drawSoonest();
+  pickDay(keep ? state.day : state.byDay.keys().next().value, keep);
 }
 
 // Asks for the open times and shows them, or says why there are none to show. Returns whether there are any.
@@ -152,7 +184,8 @@ function badFields() {
 function busy(on) {
   state.sending = on;
   button.disabled = on || !state.start;
-  for (const choice of app.querySelectorAll('.book__chip')) choice.disabled = on;
+  for (const choice of app.querySelectorAll('.book__chip, .book__soonest')) choice.disabled = on;
+  drawMonth();
   if (on) button.setAttribute('aria-busy', 'true');
   else button.removeAttribute('aria-busy');
 }
@@ -245,6 +278,22 @@ cancel.addEventListener('click', async () => {
   status.hidden = true;
   done.focus();
 });
+
+// The open times stay current while the page is open: every minute, and whenever the visitor comes back to the tab.
+// A time someone else books disappears; if it was the chosen one, the line beside Book says so.
+const idle = () => !state.sending && done.hidden && !document.hidden && !app.hidden;
+const fresh = data => Boolean(data?.ok && data.slots?.length) && idle();
+async function refresh() {
+  if (!idle()) return;
+  const had = state.start;
+  const data = await ask('slots');
+  if (!fresh(data)) return;
+  state.slots = data.slots;
+  draw();
+  if (had && !state.start) tell($('[data-status]'), WORDS.gone, true);
+}
+setInterval(refresh, 60_000);
+document.addEventListener('visibilitychange', refresh);
 
 tell(notice, WORDS.loading);
 load();
