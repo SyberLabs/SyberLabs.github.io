@@ -1,53 +1,36 @@
-# SyberLabs homepage
+# syberlabs.io
 
-Company site for [syberlabs.io](https://syberlabs.io/). SyberCore checks review rules. Syber connects a proposed change with tests and review.
+This repository builds the [SyberLabs website](https://syberlabs.io/). Visitors can see how a code change gets reviewed, explore previous work and book a conversation.
 
-## How it is built
+- [SyberCore](sybercore/index.html) explains how the files in a change determine who needs to review it.
+- [Syber](syber/index.html) shows how a coding job moves from a request to a checked change. The [walkthrough](syber/how/index.html) shows what a reviewer can inspect.
+- The [homepage](src/home/page.js) describes **Syber Proof**, a proposed paid comparison of coding agents on a team’s own tasks. The [booking page](book/index.html) handles enquiries.
 
-Static pages on Cloudflare Pages, built with Vite. `pnpm install` and `pnpm build:site` write the whole site to `dist/`;
-`pnpm dev` serves it for work on the homepage and the shared styles.
+## Run locally
 
-- **Homepage.** Vite renders the homepage from `src/home/page.js` and `src/home/home.css`. The policy examples use native disclosures.
-- **Shared stylesheet.** `/syberlabs.css` is `fonts/site.css` followed by `src/styles/` (`tokens`, `base`, `type`,
-  `chrome`, `components`). The Midnight theme is defined once, in `tokens.css`. Each static page links it and, where it
-  needs one, its own small stylesheet.
-- **Shared script.** `/syberlabs.js` (`src/site/`) adds the Menu's keyboard and focus behaviour and a back-to-top button.
-  The Menu is the full-screen site map behind the header's Menu button (also `/` on the keyboard). It is a `<details>`,
-  so it opens and closes without JavaScript and marks the current page in its markup.
-- **Header and footer.** `projects/project-template.js` holds the markup. `node scripts/site-chrome.mjs` writes it into
-  the static pages; CI runs it with `--check`, so a page whose chrome has drifted fails the build. Navigation and
-  product data live in `projects/site-data.js`.
-- **Product pages.** `/sybercore/` and `/syber/` link to `/syber/how/` and `/syber/security/`.
-  `projects/receipts.js` supplies the six steps to the homepage, walkthrough and full text index.
-  `/projects/syberwork/` keeps the earlier recorded run as a noindex migration notice.
-  The old factory and Attest URLs redirect to the walkthrough and the documentation check.
-- **Fonts.** Every typeface is a file in `fonts/` (`fonts/README.md`). No page loads anything from another origin.
-- **Cache.** `scripts/stamp.mjs` adds each local stylesheet's and script's content hash to its links in `dist/`, and
-  `_headers` lets browsers keep `/assets/` and `/fonts/v1/` for a year.
-- **Checks.** `node scripts/qa.mjs` sweeps the built site (links, headings, metadata, the banned word).
-  `node scripts/shoot.mjs <dir>` screenshots every page at desktop and phone widths (headless Chromium). Every page
-  carries Open Graph and Twitter card tags pointing at a committed 1200×630 card in `og/`; `node scripts/og-cards.mjs`
-  regenerates the cards after a headline, intro or status changes.
+Use the pnpm version in [package.json](package.json). The development server previews the site. Booking and other server functions have separate configuration.
 
-## What was cut, and where it went
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-Git history keeps every cut page; `_redirects` sends each old address to the nearest page that stays.
+## Edit the right file
 
-- **2026-12-07, round 2 of the simplification pass** (SIMPLIFY.md): the homepage's animated canvases (Elan, the Line,
-  the phase field) and the Menu's attractor field, the design kit at `/kit/v2/`, the GitHits dependency snapshots at
-  `/githits/`, and the staff pages Mission Control and What changed with the production probe.
-- **2026-12-05, the focus cuts** (CLAUDE.md, "December 5 cuts"): RISE's product page and demo films (the app keeps
-  running at rise.syberlabs.io, and `/projects/rise/` sends readers there), the games hub and its four games (PSYCHO
-  SYBER, PSYCHO SYBER: ARENA with its duel relay, SYBER TYCOON, SYBERVERSE), `/elan/`, `/stack/`, the overview page
-  (merged into the homepage), the two working-paper cards on the research index, the system maps and React, and every
-  decorative visual: Elan, the overview's clip and canvases (the Line came back to the homepage that evening), the Menu's attractor field, the product sigils and the
-  Midjourney art.
-- **2026-12-05, FLYSPACE** (CLAUDE.md, "FLYSPACE sunset"): its page, film, card, system map and dependency snapshot.
-- **2026-12-04** (CLAUDE.md, "December 4 cuts"): `/vertical/`, `/approach/`, `/kev/`, `/jev/`, `/plus/`,
-  `/satisfactions/`, `/fishtanks/`, `/research/decision-arena/` and Lacuna Institute's pages.
-- **Earlier:** Relay and OSAHR (2026-11-05) and Commons (2026-10-05).
+| Change | Source |
+| --- | --- |
+| Homepage copy and layout | [Page](src/home/page.js) and [styles](src/home/home.css) |
+| Shared review steps | [Walkthrough data](projects/receipts.js) |
+| Navigation, header and footer | [Site data](projects/site-data.js) and [template](projects/project-template.js) |
+| Shared appearance and behavior | [Styles](src/styles/) and [scripts](src/site/) |
+| Old URLs | [Redirects](_redirects) |
 
-## Research
+After changing the header or footer, run `node scripts/site-chrome.mjs`. Keep fonts local. Edit source files directly. The build regenerates `dist/` for Cloudflare Pages.
 
-Driftbench's research note at `research/driftbench/` is the site's one research page (CLAUDE.md, "Driftbench").
-`/research/` and the cut reports (Sybershoke, GrokCell Execution) redirect to it.
+## Check before opening a pull request
+
+```sh
+node scripts/site-chrome.mjs --check
+pnpm build:site
+node scripts/qa.mjs
+```
