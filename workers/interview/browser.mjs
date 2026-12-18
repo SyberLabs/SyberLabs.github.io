@@ -87,8 +87,8 @@ async function startWorker(site, port) {
   return { child, mail: () => (log.match(/send_email binding called/g) || []).length, log: () => log };
 }
 
-async function open(browser, url, viewport) {
-  const context = await browser.newContext({ viewport, deviceScaleFactor: 1, timezoneId: 'America/New_York', locale: 'en-US' });
+async function open(browser, url, { viewport, timeZone = 'America/New_York' }) {
+  const context = await browser.newContext({ viewport, deviceScaleFactor: 1, timezoneId: timeZone, locale: 'en-US' });
   const page = await context.newPage();
   page.errors = [];
   page.outside = [];
@@ -115,21 +115,24 @@ async function fill(page, fields) {
   for (const [name, value] of Object.entries(fields)) await page.fill(`[name="${name}"]`, value);
 }
 
-// The test's browsers are in New York: the page must show the founder's Pacific hours in Eastern time.
-const EAST = { locale: 'en-US', timeZone: 'America/New_York' };
-const clock = ms => new Intl.DateTimeFormat('en-US', { timeZone: EAST.timeZone, hour: 'numeric', minute: '2-digit' }).format(ms);
+// The same instant can fall on different calendar dates for the two visitors.
+const clock = (ms, place) => new Intl.DateTimeFormat(place.locale, { timeZone: place.timeZone, hour: 'numeric', minute: '2-digit' }).format(ms);
 const firstOpen = async site => (await (await fetch(`${site}${API}slots`)).json()).slots[0];
 
 // Chooses the first open time, sends a profile that is not LinkedIn, corrects it and books.
-async function book(page, { tag, start }) {
+async function book(page, { tag, start, place, zone }) {
   await page.waitForSelector('[data-book]:not([hidden]) [data-times] button');
   const lede = await page.textContent('.book__lede');
-  check(`${tag}: the visitor's zone is named`, /Eastern (Standard |Daylight )?Time/.test(lede), lede.trim());
+  const shown = await page.innerText('.book__day [data-zone]');
+  check(`${tag}: the introduction applies in any zone`, lede.includes('device’s time zone') && !lede.includes(shown));
+  check(`${tag}: the visitor's zone appears beside the times`, zone.test(shown), shown);
+  const date = new Intl.DateTimeFormat('sv-SE', { timeZone: place.timeZone }).format(start);
+  check(`${tag}: the calendar selects the visitor's date`, await page.getAttribute('[data-grid] [aria-pressed="true"]', 'value') === date, date);
   check(`${tag}: Book is off until a time is chosen`, await page.isDisabled('button[type="submit"]'));
   await page.screenshot({ path: join(out, `${tag}-1-open.png`), fullPage: true });
-  check(`${tag}: the first time is shown on the visitor's clock`, (await page.textContent('[data-times] li:first-child button')) === clock(start));
+  check(`${tag}: the first time is shown on the visitor's clock`, (await page.textContent('[data-times] li:first-child button')) === clock(start, place));
   await page.click('[data-times] li:first-child button');
-  check(`${tag}: the chosen time is written out in full`, (await page.textContent('[data-chosen]')) === when(start, 30, EAST));
+  check(`${tag}: the chosen time is written out in full`, (await page.textContent('[data-chosen]')) === when(start, 30, place));
   await fill(page, { ...GOOD, linkedin: 'https://example.com/in/ada' });
   await page.click('button[type="submit"]');
   check(`${tag}: a profile that is not LinkedIn is refused in the page`, await page.isVisible('#b-linkedin-e'));
@@ -140,7 +143,7 @@ async function book(page, { tag, start }) {
   await page.waitForFunction(() => !document.querySelector('[data-done]').hidden || document.querySelector('[data-status]').textContent);
   const through = await page.isVisible('[data-done]');
   check(`${tag}: the booking went through`, through, through ? '' : `${await page.textContent('[data-status]')} ${page.answers.join(' ')}`);
-  check(`${tag}: the confirmation gives the time`, (await page.textContent('[data-done-when]')) === when(start, 30, EAST));
+  check(`${tag}: the confirmation gives the time`, (await page.textContent('[data-done-when]')) === when(start, 30, place));
   check(`${tag}: the confirmation has the keyboard's focus`, await page.evaluate(() => document.activeElement?.hasAttribute('data-done')));
   const google = await page.getAttribute('[data-google]', 'href');
   check(`${tag}: both calendar links are filled in`, google.startsWith('https://calendar.google.com/calendar/render?') && (await page.getAttribute('[data-ics]', 'href')).startsWith('blob:'));
@@ -148,7 +151,7 @@ async function book(page, { tag, start }) {
 }
 
 // From the confirmation: two presses cancel, and the time is offered again.
-async function cancelFromPage(page, { tag, start }) {
+async function cancelFromPage(page, { tag, start, place }) {
   await page.click('[data-cancel]');
   check(`${tag}: the first press only asks`, (await page.textContent('[data-cancel]')) === 'Yes, cancel it');
   await page.click('[data-cancel]');
@@ -156,7 +159,7 @@ async function cancelFromPage(page, { tag, start }) {
   await page.screenshot({ path: join(out, `${tag}-4-cancelled.png`), fullPage: true });
   await page.click('[data-done-actions] a');
   await page.waitForSelector('[data-times] button');
-  check(`${tag}: the cancelled time is open again`, (await page.textContent('[data-times] li:first-child button')) === clock(start));
+  check(`${tag}: the cancelled time is open again`, (await page.textContent('[data-times] li:first-child button')) === clock(start, place));
 }
 
 const post = (site, path, fields) => fetch(`${site}${API}${path}`, { method: 'POST', headers: { Origin: site, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fields) }).then(res => res.json());
@@ -176,7 +179,7 @@ async function race(site) {
 // The link in the founder's email: opening it changes nothing; the button cancels; the link works once.
 async function cancelFromLink(browser, site, key) {
   const link = `${site}/mateo/interview/cancel/#${key.start}.${key.token}`;
-  const page = await open(browser, link, { width: 390, height: 844 });
+  const page = await open(browser, link, { viewport: { width: 390, height: 844 } });
   await page.waitForSelector('[data-actions]:not([hidden])');
   check('cancel page: names the booking', (await page.textContent('[data-title]')).startsWith('Racer '));
   await layout(page, 'cancel page');
@@ -195,9 +198,9 @@ async function cancelFromLink(browser, site, key) {
   await page.context().close();
 }
 
-async function visit(browser, site, [tag, viewport]) {
-  const run = { tag, start: await firstOpen(site) };
-  const page = await open(browser, `${site}/mateo/interview/`, viewport);
+async function visit(browser, site, { tag, viewport, timeZone, zone }) {
+  const run = { tag, start: await firstOpen(site), place: { locale: 'en-US', timeZone }, zone };
+  const page = await open(browser, `${site}/mateo/interview/`, { viewport, timeZone });
   await book(page, run);
   check(`${tag}: the booked time is no longer offered`, (await firstOpen(site)) !== run.start);
   await layout(page, tag);
@@ -213,7 +216,8 @@ const site = `http://127.0.0.1:${server.address().port}`;
 const worker = await startWorker(site, port);
 const browser = await chromium.launch({ executablePath: process.env.PW_EXECUTABLE || undefined, args: ['--no-sandbox'] });
 try {
-  for (const size of [['laptop', { width: 1440, height: 900 }], ['phone', { width: 390, height: 844 }]]) await visit(browser, site, size);
+  await visit(browser, site, { tag: 'laptop', viewport: { width: 1440, height: 900 }, timeZone: 'America/New_York', zone: /^Eastern (Standard |Daylight )?Time$/ });
+  await visit(browser, site, { tag: 'phone', viewport: { width: 390, height: 844 }, timeZone: 'Asia/Tokyo', zone: /^Japan (Standard )?Time$/ });
   const key = await race(site);
   await cancelFromLink(browser, site, key);
   // Two visits, each a booking and a cancellation; the race's one booking; the link's cancellation: six events, two emails each.
