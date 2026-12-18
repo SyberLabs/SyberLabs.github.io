@@ -16,7 +16,7 @@ const META = /** @type {const} */ ([
 /** @param {string} html @param {import('../projects/site-data.js').Project} p */
 export function productHtml(html, p) {
   if (!html.includes('<div id="app"></div>')) throw new Error(`prerender: no <div id="app"></div> in ${p.slug}`);
-  const page = { ...renderProject(p), image: `https://syberlabs.io/og/${p.slug}.png?v=20261205c` };
+  const page = { ...renderProject(p), image: `https://syberlabs.io/og/${p.slug}.png?v=20261218a` };
   return META.reduce((out, [attr, key]) => out.replace(new RegExp(`<meta ${attr} content="[^"]*">`), () => `<meta ${attr} content="${esc(page[key])}">`), html)
     .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(page.title)}</title>`)
     .replace('<html lang="en">', `<html lang="en" style="--accent:${p.accent};--sy-accent:${p.accent}">`)
