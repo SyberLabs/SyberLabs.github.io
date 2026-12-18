@@ -182,12 +182,13 @@ for (const page of parsed.values()) for (const check of [checkMetadata, checkBan
 // (CLAUDE.md, "Homepage"), outside the Menu so the Menu's links do not satisfy it.
 /** @type {[string, RegExp][]} */
 const HOME_NEEDS = [
-  ['the headline', /<h1[^>]*>Test AI-written code <em>before you merge\.<\/em><\/h1>/],
-  ['SyberCore', /SyberCore/],
-  ['the recorded job receipt (WO-20261215-d91c6b4bab)', /WO-20261215-d91c6b4bab/],
-  ['Book time with Mateo', /href="\/mateo\/interview\/"[^>]*>Book time with Mateo</],
+  ['the RISE headline', /<h1[^>]*>RISE <em>in Claude<\/em><\/h1>/],
+  ['the Claude directory listing', /href="https:\/\/claude\.ai\/directory\/2dbae130-b638-4b54-9876-ce2899814324"/],
+  ['the RISE app', /href="https:\/\/rise\.syberlabs\.io\/"/],
+  ['a prompt to try', /id="prompt-text">[^<]*RISE/],
+  ['an interview link', /href="\/mateo\/interview\/"/],
   ['a link to SyberWork', /href="\/projects\/syberwork\/"/],
-  ['a link to Attest', /href="\/projects\/attest\/"/],
+  ['a link to paid evaluations', /href="\/services\/"/],
   ['the founder’s name', /Founded by (?:<a [^>]*>)?Mateo Robles/],
   ['a link to the founder’s page', /href="\/mateo\/"/],
 ];

@@ -37,9 +37,9 @@ const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // One entry per page. `seed` names the sigil (projects use their slug, so the card carries the same
 // mark as the page); `line` is the single sentence under the headline.
 const pages = [
-  { slug: 'home', path: '/', eyebrow: 'Code review', headline: 'Test AI-written code before you merge.',
-    line: 'Test a commit locally or run coding agents in your cloud.', seed: 'syberlabs', accent: ICE,
-    photo: 'art/plates/gyre.webp', name: 'Gyre by Mateo Robles' },
+  { slug: 'home', path: '/', eyebrow: 'SyberLabs', headline: 'RISE in Claude and SyberWork',
+    line: 'Play a reading in Claude or test an agent’s code locally.', seed: 'syberlabs', accent: ICE,
+    photo: 'mateo/work/rise-composer.webp', name: 'RISE Composer' },
   // The founder's card carries his photograph in the plate in place of a sigil (`photo`, with its caption in `name`).
   { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Santa Clara CS 2026', headline: 'Mateo Robles',
     line: 'Software engineering and forward deployed engineering. Open to roles anywhere, remote or on-site.', seed: 'mateo', accent: ICE,
@@ -58,7 +58,7 @@ const pages = [
   { slug: 'driftbench', path: '/research/driftbench/', eyebrow: 'Research · Revision 2', headline: 'Driftbench',
     line: '25 documentation repair tasks. Every reference fix passed and every scripted cheat failed.', seed: 'driftbench', accent: RESEARCH },
   { slug: 'services', path: '/services/', eyebrow: 'SyberLabs · Consulting and partnerships', headline: 'Work with SyberLabs',
-    line: 'Consulting, custom builds and design partnerships.', seed: 'services', accent: ICE },
+    line: 'Coding agent evaluations and custom Claude connectors.', seed: 'services', accent: ICE },
   { slug: 'privacy', path: '/privacy/', eyebrow: 'SyberLabs · Privacy', headline: 'Privacy',
     line: 'Page views, consultation messages, staff accounts and app backups.', seed: 'privacy', accent: ICE },
 ];

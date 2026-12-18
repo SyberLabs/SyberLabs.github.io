@@ -44,15 +44,11 @@ export const FOUNDER = {
 export const PRIVATE_REPOS = ['attest', 'syber', 'bus', 'botforce'];
 export const PRIVATE_NOTE = 'Private repository; authorized access required.';
 
-// Start with a task. Product names are explained in the menu and the comparison on the homepage.
-// Studio and Founder remain accessible in the footer and the Menu.
-
 export const nav = [
-  { id: 'products', label: 'Tools', href: '/#products' },
-  { id: 'floor', label: 'Review demo', href: '/#floor' },
-  { id: 'work', label: 'Projects', href: '/#work' },
-  { id: 'evidence', label: 'Results', href: '/#evidence' },
-  { id: 'research', label: 'Research', href: '/research/' },
+  { id: 'rise', label: 'RISE', href: '/#rise' },
+  { id: 'products', label: 'SyberWork', href: '/projects/syberwork/' },
+  { id: 'services', label: 'Services', href: '/services/' },
+  { id: 'mateo', label: 'Mateo’s résumés', href: FOUNDER.href },
 ];
 
 // Studio: the work SyberLabs makes to be played and looked at (CLAUDE.md, "Studio"). Each wing keeps its own page and
@@ -71,7 +67,7 @@ export const workWithUs = { label: 'Book with Mateo', href: BOOK };
 /** @type {Link[]} */
 export const footerLinks = [
   { label: 'Studio', href: '/studio/' },
-  { label: 'Founder', href: FOUNDER.href },
+  { label: 'Mateo’s résumés', href: FOUNDER.href },
   { label: 'Book a call', href: BOOK },
   { label: 'Services', href: '/services/' },
   { label: 'GitHub', href: 'https://github.com/SyberLabs', external: true },
@@ -89,7 +85,7 @@ export const projects = [
     intro: 'SyberWork is a Python tool you run on your own machine. It checks out an agent’s commit in a temporary Git worktree, runs your tests and waits for you to approve it. The worktree shares your machine’s permissions. Run untrusted code in a separate sandbox.',
     status: { kind: 'wip', label: 'Work in progress' },
     primary: { label: 'View source', href: 'https://github.com/SyberLabs/SyberWork', external: true },
-    secondary: { label: 'Book time with Mateo', href: BOOK },
+    secondary: { label: 'Plan a paid evaluation', href: '/services/#partnerships' },
     ghost: { label: 'Setup guide', href: 'https://github.com/SyberLabs/SyberWork/blob/main/docs/BUILD_THREAD.md' },
     run: { title: 'A patch failed despite a reported pass.',
       note: 'SyberWork tested two sample patches offline on October 5, 2026. The example used Python and Git without a live model.',
@@ -105,7 +101,7 @@ export const projects = [
       ['Technology', 'Python 3.11+, SQLite and pytest'],
       ['License', 'Apache 2.0'],
       ['Demo', { label: 'Watch a local test run', href: '/factory/' }],
-      ['Cloud builds', { label: 'Run agents in Linux sandboxes with Syber', href: '/syber/' }],
+      ['Test selection', 'Review the suggested test command against your CI. A passing check only covers the tests that ran.'],
       ['Source', { label: 'github.com/SyberLabs/SyberWork', href: 'https://github.com/SyberLabs/SyberWork' }],
     ],
   },
@@ -117,7 +113,7 @@ export const projects = [
     intro: 'Attest runs shell commands and browser steps from a README or spec. It marks each step proven, stale, broken, unverifiable or skipped and shows the evidence.',
     status: { kind: 'wip', label: 'Private source · early' },
     primary: { label: 'Book time with Mateo', href: BOOK },
-    secondary: { label: 'What the pilot covers', href: '/services/#attest-pilot' },
+    secondary: { label: 'Explore Driftbench', href: '/research/driftbench/' },
     use: { title: 'Four ways to use it',
       steps: [
         ['01 / Prove', 'Test a doc', 'Run attest prove on Markdown. Commands run in a scratch directory and browser steps run in Chrome.'],
@@ -145,13 +141,10 @@ export const projects = [
 /** @type {{ title: string, items: MenuItem[] }[]} */
 export const siteMap = [
   { title: 'Products', items: [
-    { label: 'Compare tools', note: 'Find the right tool for your workflow', href: '/#products' },
-    { label: 'Cloud runs', note: 'Syber runs and compares coding agents in your cloud', href: '/syber/' },
-    { label: 'Local testing', note: 'SyberWork tests a Git commit on your machine', href: '/projects/syberwork/' },
-    { label: 'Review rules', note: 'SyberCore checks which files need approval', href: '/sybercore/' },
-    { label: 'Agent selection', note: 'Prism ranks approved agents by results and cost. In development', href: '/research/prism/' },
-    { label: 'Documentation checks', note: 'Attest follows your instructions and flags outdated steps', href: '/projects/attest/' },
-    { label: 'Demo recording', note: 'Watch SyberWork check a change in 67 seconds', href: '/factory/' },
+    { label: 'RISE in Claude', note: 'Add the audiovisual reader to Claude', href: RISE_IN_CLAUDE.directory, external: true },
+    { label: 'RISE web app', note: 'Read on the web with sound and visuals', href: RISE_IN_CLAUDE.app, external: true },
+    { label: 'SyberWork', note: 'Test a proposed commit on your machine', href: '/projects/syberwork/' },
+    { label: 'SyberWork demo', note: 'Watch a local check in 67 seconds', href: '/factory/' },
   ] },
   { title: 'Studio', items: [
     { label: 'Studio', note: 'Games, Fishtanks and Satisfactions', href: '/studio/' },
@@ -166,7 +159,7 @@ export const siteMap = [
   { title: 'Company', items: [
     { label: 'Book time with Mateo', note: 'Pick a 30-minute slot directly on Mateo’s calendar', href: BOOK },
     { label: 'Consulting and partnerships', note: 'Builds, pilots and terms', href: '/services/' },
-    { label: FOUNDER.name, note: `${FOUNDER.role}. Credits for his projects`, href: FOUNDER.href },
+    { label: FOUNDER.name, note: 'Engineering projects and both résumés', href: FOUNDER.href },
     { label: 'Privacy', note: 'Data collection and retention', href: '/privacy/' },
   ] },
 ];

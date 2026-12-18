@@ -449,20 +449,12 @@ material stays out of it.
 
 ## Homepage
 
-The homepage explains each tool by the task it handles. Keep the repository names and URLs consistent across
-the comparison, menu, product pages and demo. Syber runs agents in Linux sandboxes in the customer's cloud.
-SyberWork tests commits locally in a temporary Git worktree without a sandbox. SyberCore is the offline library
-that checks rules and records. Attest checks documentation. Prism is in development.
-
-- The homepage uses Instrument Sans, a single Instrument Serif phrase and the founder's Gyre plate, separate
-  from the title. The art links to its live piece. Keep animations off the reading surface.
-- `#products` compares tools. `#floor` demonstrates simplified file rules, shared between the initial HTML and
-  interactive updates in `src/home/rules.js`. It does not run the real library or send paths to a server.
-- `#how` covers the cloud workflow and recorded job. `#evidence` shows the local SyberWork example and Attest
-  findings. `#size` shows later fixes by change size. Keep pilot limits visible beside booking.
-- The header links to `#work` for Relay, OmniOS (FLYSPACE), Dynamic Circulator and SkyPredict V2.
-  Keep demo links and public sources from `tryProjects`. The seven art pieces in `#art` link to their live pages.
-- Check desktop (1440px) and phone (390px) screenshots, `scripts/qa.mjs` and the homepage checks in CI.
+The homepage features RISE and SyberWork. Keep the Claude directory link and the standalone reader
+separate. Use a real RISE screenshot, a copyable prompt and a working text fallback. The SyberWork
+table reads the offline example on its product page. Keep the sandbox caveat next to the local workflow.
+The founder section links to Mateo’s profile, both résumés via that profile, and his calendar.
+Other projects stay accessible by their existing addresses and through the research and studio pages.
+Run the homepage checks in CI and inspect desktop (1440px) and phone (390px) screenshots.
 
 The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
 each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.

@@ -139,7 +139,7 @@ export const studioCard = w => `<li class="sy-studio-card"><a href="${w.href}">
 export const renderProject = p => ({
   title: `${p.pageTitle} | SyberLabs`,
   description: p.intro,
-  body: `${header('products', `/projects/${p.slug}/`)}
+  body: `${header(p.slug === 'syberwork' ? 'products' : '', `/projects/${p.slug}/`)}
 <main id="main" class="pj-page">
   <section class="pj-hero sy-container" aria-labelledby="project-title">
     <div class="pj-hero__copy">
