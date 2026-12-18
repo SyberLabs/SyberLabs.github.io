@@ -37,8 +37,16 @@
 /projects/osahr / 301
 /projects/osahr/* / 301
 /relay-demo/* / 301
-/impact /projects/attest/ 301
-/impact/* /projects/attest/ 301
+# Preserve direct media paths under /factory/media/.
+/factory /syber/how/ 301
+/factory/ /syber/how/ 301
+/factory/index.html /syber/how/ 301
+/projects/attest /syber/#docs-check 301
+/projects/attest/ /syber/#docs-check 301
+/projects/attest/index.html /syber/#docs-check 301
+/projects/attest/* /syber/#docs-check 301
+/impact /syber/#docs-check 301
+/impact/* /syber/#docs-check 301
 /play /psycho-syber/ 301
 /game /games/ 301
 /parade /games/ 301

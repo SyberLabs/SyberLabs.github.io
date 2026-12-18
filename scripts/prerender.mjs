@@ -5,6 +5,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { esc, projects, renderProject } from '../projects/project-template.js';
+import { walkthroughHtml } from '../projects/receipts.js';
 import { programsHtml } from '../projects/programs.js';
 
 const META = /** @type {const} */ ([
@@ -24,6 +25,8 @@ export function productHtml(html, p) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const how = 'dist/syber/how/index.html';
+  await writeFile(how, walkthroughHtml(await readFile(how, 'utf8')));
   for (const p of projects) {
     const file = `dist/projects/${p.slug}/index.html`;
     await writeFile(file, productHtml(await readFile(file, 'utf8'), p));

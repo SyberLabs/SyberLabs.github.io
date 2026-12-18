@@ -43,8 +43,14 @@ const pages = [
   { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Santa Clara CS 2026', headline: 'Mateo Robles',
     line: 'Software engineering and forward deployed engineering. Open to roles anywhere, remote or on-site.', seed: 'mateo', accent: ICE,
     photo: 'mateo/mateo-robles-640.webp', name: 'Co-founder of SyberLabs' },
-  { slug: 'factory', path: '/factory/', eyebrow: 'SyberWork · Local testing', headline: 'How SyberWork tests a commit locally',
-    line: 'Follow one Git commit through tests, review and approval.', seed: 'syberwork', accent: ICE },
+  { slug: 'syber', path: '/syber/', eyebrow: 'SyberLabs · Syber', headline: 'Review an agent’s changes',
+    line: 'Follow a coding task through a Linux sandbox, tests and review.', seed: 'syber', accent: ICE },
+  { slug: 'sybercore', path: '/sybercore/', eyebrow: 'SyberLabs · SyberCore', headline: 'Check review rules offline',
+    line: 'See which file paths need extra approval before a change can land.', seed: 'sybercore', accent: ICE },
+  { slug: 'how', path: '/syber/how/', eyebrow: 'Syber · Walkthrough', headline: 'How to review an agent’s pull request',
+    line: 'Six questions to ask before merging a change.', seed: 'how', accent: ICE },
+  { slug: 'security', path: '/syber/security/', eyebrow: 'Syber · Security', headline: 'What the sandbox protects',
+    line: 'Explore workspace isolation, network rules and temporary credentials.', seed: 'security', accent: ICE },
   ...projects.map(p => ({
     slug: p.slug, path: `/projects/${p.slug}/`, eyebrow: `Project ${p.number} · ${p.category}`, headline: p.headline,
     // the whole intro when it fits four lines, otherwise its first sentence

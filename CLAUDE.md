@@ -13,11 +13,8 @@ site's own data, and says so where it is an illustration ("Homepage"). Mateo's t
 phase field and the Menu's attractors) and the homepage's animated Line were the site's art from December 5 to 7; they
 were cut on December 7, 2026 by the owner's approval of the simplification pass (SIMPLIFY.md), and the tag
 `archive/animated-visuals-2026-12-07` (or commit `1c19885`) keeps them. Nothing else is decoration on the company pages.
-CI fails if a company page carries a `<video>` or a `<canvas>`. Studio pages are exempt ("Studio"), and so is the
-homepage's hero, the gyre, by the owner's decision of December 7, 2026 ("Homepage"), and the factory page's recording
-of the first end-to-end run, by the owner's direction of December 17, 2026 ("The factory page's recording").
-Since December 2, 2026, by the owner's direction to be "very conscious about use of red", the header's
-`Book a consultation` is outlined in off-white and turns Electric Blue on hover.
+Company pages contain no video or canvas. Studio pages are exempt.
+The company header links to the proposed pilot scope on the homepage.
 The theme is defined once, in `src/styles/tokens.css`; pages do not carry their
 own colour blocks. The design kit `kit/v2/` that product apps vendor was
 unpublished on December 7, 2026 (SIMPLIFY.md); `/kit/*` redirects to the homepage and apps keep their copies.
@@ -139,7 +136,7 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   write that he directed the agents that built it, and what he decided, reviewed and tested.
 - Use co-founder (career claim C-008), no other person's name and no start date. The two focus roles reflect
   the December 17 search update. He remains open to roles anywhere, remote or on-site.
-- His page's action is `Book time with Mateo` (`/mateo/interview/`). Since December 17, 2026, by the owner's direction, the entire site pushes directly to Mateo's calendar (`/mateo/interview/`) instead of email links or consultation forms: header (`Book with Mateo`), homepage hero and footer CTA, Menu, footer, products, services, factory, studio, research, and `/mateo/`. `/consult/`, `/book`, and `/call` 301-redirect to `/mateo/interview/`. That address, his LinkedIn and GitHub profiles and his own site appear on `/mateo/` and on no other page: CI fails if they do. No phone number appears anywhere.
+- His page's action is `Book time with Mateo` (`/mateo/interview/`). The company header and footer keep hiring separate. The legacy /consult/, /book and /call addresses still reach his calendar until dedicated intake is ready. Keep phone numbers off the site.
 - The page is written in the third person, as SyberLabs, and follows Wording.
 - When he has taken a role, change the line and the Roles part on his page and the link preview's line, and keep his
   name and the credits. No other page says he is looking.
@@ -282,8 +279,7 @@ cut from a proposed list. The test: does a prospective client, partner or hiring
 buy software that checks AI's work? Git history keeps everything; `_redirects` ("December 5, 2026" block) sends each
 old address on.
 
-- **RISE** is no longer a SyberLabs product on this site. Since December 16, 2026 the homepage carries one card for its Claude connector
-  ("Homepage", RISE in Claude), by the owner's direction; the product page stays cut. `/projects/rise/`, `/rise-demo/` and their films, card and
+- **RISE** runs independently. Its former homepage feature and product page are retired. `/projects/rise/`, `/rise-demo/` and their films, card and
   dependency snapshot are deleted, and both addresses redirect to the app at rise.syberlabs.io, which keeps running from
   its own repository. The founder's page keeps RISE Composer as a credit, linking the app. The research notes that
   name RISE as their subject (Sybershoke) keep doing so: it is a fact about the experiment.
@@ -305,10 +301,7 @@ old address on.
   went with the last page that mounted one.
 - **"Construct possibility."** left with these cuts. The owner brought it back as the homepage's headline on
   December 6 ("Studio").
-- The Menu lists Products (SyberWork, Attest, the factory), Research (the index, Driftbench) and Company (services, the
-  founder, email, privacy).
-- Kept: the homepage, the two product pages, `/factory/`, `/services/`, `/consult/`, `/mateo/`, `/privacy/`, the
-  research index and its three reports, the 404 page, `/kit/v2/` and the staff pages.
+- The current Menu comes from projects/site-data.js. Keep the legacy URLs in _redirects.
 
 CI fails if a cut page is in `dist/` again, if a page links one, or if a company page carries a video, React or a
 canvas. Restoring any of it is the owner's decision.
@@ -447,31 +440,15 @@ material stays out of it.
 
 The homepage shows one policy’s review examples, both products, the six steps, limits and a proposed pilot. Keep the main journey usable without scripts. Never send pilot links to an interview calendar. Use working anchors until dedicated pages exist. Check desktop and phone layouts and regenerate link previews when copy changes.
 
-The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
-each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.
+## Product walkthrough and security
 
-## The factory page's recording
+Use `projects/receipts.js` for the six review questions on `/syber/how/`. These examples are a field guide.
+No real job data is exported. Keep `/syber/security/` scoped to the reviewed configuration, including limits.
+Recheck the referenced source revision before changing a security claim. Keep secrets and customer material out of the repository.
 
-Since December 17, 2026, by the owner's direction ("open up a pr on the website embed this into the page", with his
-recording of the first end-to-end run attached), the factory page carries one video under its opening part
-(`.factory-demo` in `factory/index.html`): the run from request to merge, 67 seconds, no sound. It is the one exception
-to "CI fails if a company page carries a `<video>`": CI allows a `<video>` on `/factory/` and nowhere else on the
-company pages, fails if it autoplays, mutes or loops, and keeps the file under 15 MB.
-
-- The file is `factory/media/first-run.mp4` (H.264 High, 1920 by 1080, no audio track, `moov` at the front so it can
-  start before it has all loaded), re-encoded from the owner's file with `ffmpeg -c:v libx264 -preset slow -crf 23
-  -tune stillimage -an -movflags +faststart`: about 10.6 MB from 17.8 MB, with the screen text as sharp as before. The
-  poster is `factory/media/first-run.jpg`, the recording's title card at 1.5 seconds.
-- The element has `controls`, `playsinline`, `preload="metadata"` and the poster, and a download link for a browser
-  without video. Nothing loads past the metadata until the visitor presses play.
-- The recording shows the app under its working name and the reviewer's GitHub handle on screen. The page's own words
-  say "the app" and do not repeat either name ("Programs"; "The founder").
-- The caption states only what the recording shows: the job, the pull request in under a minute, a person's review,
-  CI, and a person's merge with self-merge switched off. Change it if the recording is replaced.
-
-From November 25 to December 5, 2026 the homepage was a threshold: Elan (a canvas of dots that built a branching
-figure), the name, "Construct possibility." and the word Enter, leading to an overview page at `/overview/` with a hero
-clip, a factory canvas, the Line and the product rows. Git history keeps both; restoring either is the owner's decision.
+The factory and Attest landing pages are retired. Their URLs redirect in `_redirects` to the walkthrough and
+`/syber/#docs-check` respectively. Keep the direct `/factory/media/` URLs and the recording download working.
+Do not copy the old HTML to the public build. The SyberWork notice remains separate.
 
 ## Programs
 

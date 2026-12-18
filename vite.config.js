@@ -14,6 +14,24 @@ const sharedCss = () => SHARED_CSS.map(path => readFileSync(file(path), 'utf8'))
 const HOME = normalizePath(file('./index.html'));
 const MARKER = '<!-- home:body -->';
 
+/** @param {import('vite').ViteDevServer} s */
+function productRedirects(s) {
+  // Match Pages at the retired landing pages. Preserve unrelated paths such as the original MP4.
+  const redirects = new Map();
+  for (const line of readFileSync(file('./_redirects'), 'utf8').split('\n')) {
+    const [from, to, code] = line.trim().split(/\s+/);
+    if (from && to && code === '301' && /^\/(factory|projects\/attest)(\/|$)/.test(from)) redirects.set(from, to);
+  }
+  s.middlewares.use((req, res, next) => {
+    const url = new URL(req.url || '/', 'http://localhost');
+    const target = redirects.get(url.pathname);
+    if (!target) return next();
+    const dest = new URL(target, url);
+    res.writeHead(302, { Location: dest.pathname + url.search + dest.hash });
+    res.end();
+  });
+}
+
 /** @returns {import('vite').Plugin} */
 function site() {
   /** @type {import('vite').ViteDevServer | undefined} */
@@ -22,6 +40,7 @@ function site() {
   const load = path => (server ? server.ssrLoadModule(path) : import(new URL(`.${path}`, import.meta.url).href));
   /** @param {string} html @param {string} path */
   const devPage = async (html, path) => {
+    if (path.endsWith('/syber/how/index.html')) return (await load('/projects/receipts.js')).walkthroughHtml(html);
     if (path.endsWith('/research/index.html')) return (await load('/projects/programs.js')).programsHtml(html);
     const slug = /\/projects\/([\w-]+)\/index\.html$/.exec(path)?.[1];
     if (!slug) return html;
@@ -33,13 +52,10 @@ function site() {
     name: 'syberlabs-site',
     configureServer(s) {
       server = s;
+      productRedirects(s);
       s.middlewares.use('/syberlabs.css', (_req, res) => {
         res.setHeader('Content-Type', 'text/css; charset=utf-8');
         res.end(sharedCss());
-      });
-      s.middlewares.use('/syberlabs.js', (_req, res) => {
-        res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
-        res.end(`import '/src/site/boot.js';`);
       });
     },
     async generateBundle() {
@@ -65,6 +81,7 @@ function site() {
 export default defineConfig({
   base: '/',
   publicDir: false,
+  resolve: { alias: { '/syberlabs.js': file('./src/site/boot.js') } },
   plugins: [site()],
   build: {
     modulePreload: { polyfill: false },
