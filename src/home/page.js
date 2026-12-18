@@ -16,6 +16,7 @@ const hero = () => `  <section id="top" class="hero sy-wrap" aria-labelledby="ho
       <div class="sy-actions">
         <a class="sy-btn sy-btn--light" href="#floor">Try the review demo <span aria-hidden="true">↓</span></a>
         <a class="arrow-link" href="/factory/#demo-title">Watch a run (67s)</a>
+        <a class="arrow-link" href="/mateo/">Mateo’s work &amp; résumés</a>
       </div>
     </div>
     <a class="hero__art" href="/art/gyre/">
@@ -174,7 +175,7 @@ const pilot = () => `  <section id="pilot" class="part pilot sy-wrap" aria-label
     <div>
       <h2 id="contact-title">Try Syber on past pull requests</h2>
       <p>Compare coding agents on 30 to 60 merged pull requests in a two-week pilot.</p>
-      <div class="sy-actions"><a class="sy-btn sy-btn--solid" href="${BOOK}">Book time with Mateo</a><a class="arrow-link" href="/mateo/">About Mateo</a></div>
+      <div class="sy-actions"><a class="sy-btn sy-btn--solid" href="${BOOK}">Book time with Mateo</a><a class="arrow-link" href="/mateo/">Mateo’s work &amp; résumés</a></div>
     </div>
     <section id="limits" aria-labelledby="limits-title">
       <h3 id="limits-title">Current limits</h3>
