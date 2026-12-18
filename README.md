@@ -1,17 +1,13 @@
 # SyberLabs homepage
 
-Company site for [syberlabs.io](https://syberlabs.io/). It sells two products, SyberWork and Attest, and SyberLabs'
-consulting and design partnerships. `CLAUDE.md` has the rules for its copy and look.
+Company site for [syberlabs.io](https://syberlabs.io/). SyberCore checks review rules. Syber connects a proposed change with tests and review.
 
 ## How it is built
 
 Static pages on Cloudflare Pages, built with Vite. `pnpm install` and `pnpm build:site` write the whole site to `dist/`;
 `pnpm dev` serves it for work on the homepage and the shared styles.
 
-- **Homepage.** `src/home/page.js` renders it to HTML at build time (Vite writes it into `index.html`): what SyberLabs
-  makes, the products, the five steps of how SyberWork handles a change, SyberWork's recorded run as two flows,
-  Attest's findings, the GitHits partnership, the agent projects and contact, inside the shared header and footer.
-  `src/home/home.css` styles it. No framework and no script of its own.
+- **Homepage.** Vite renders the homepage from `src/home/page.js` and `src/home/home.css`. The policy examples use native disclosures.
 - **Shared stylesheet.** `/syberlabs.css` is `fonts/site.css` followed by `src/styles/` (`tokens`, `base`, `type`,
   `chrome`, `components`). The Midnight theme is defined once, in `tokens.css`. Each static page links it and, where it
   needs one, its own small stylesheet.
@@ -21,10 +17,10 @@ Static pages on Cloudflare Pages, built with Vite. `pnpm install` and `pnpm buil
 - **Header and footer.** `projects/project-template.js` holds the markup. `node scripts/site-chrome.mjs` writes it into
   the static pages; CI runs it with `--check`, so a page whose chrome has drifted fails the build. Navigation and
   product data live in `projects/site-data.js`.
-- **Product pages.** `/projects/syberwork/` and `/projects/attest/` are rendered from `projects/site-data.js` through
-  `projects/project-template.js` by `scripts/prerender.mjs`: the hero, a recorded run where there is one, then Use
-  where there is one, Evidence and Facts. Every evidence row carries the state it has reached (implemented, tested, measured,
-  deployed, not yet) and the page names the commit it reflects.
+- **Product pages.** `/sybercore/` and `/syber/` link to `/syber/how/` and `/syber/security/`.
+  `projects/receipts.js` supplies the six steps to the homepage, walkthrough and full text index.
+  `/projects/syberwork/` keeps the earlier recorded run as a noindex migration notice.
+  The old factory and Attest URLs redirect to the walkthrough and the documentation check.
 - **Fonts.** Every typeface is a file in `fonts/` (`fonts/README.md`). No page loads anything from another origin.
 - **Cache.** `scripts/stamp.mjs` adds each local stylesheet's and script's content hash to its links in `dist/`, and
   `_headers` lets browsers keep `/assets/` and `/fonts/v1/` for a year.

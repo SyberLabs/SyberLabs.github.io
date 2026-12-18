@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#02070a">
-  <meta name="description" content="Syber is the FSL-1.1 BYOC AI code control plane: benchmark agents on your pull requests, run builds in credential-blind sandboxes, meter every job, and keep human merge by default.">
+  <meta name="description" content="Inspect how Syber runs a coding task on a test repository, which checks run and who reviews the result. See the proposed comparison pilot.">
   <link rel="canonical" href="https://syberlabs.io/syber/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Syber | BYOC AI Code Control Plane">
-  <meta property="og:description" content="Syber is the FSL-1.1 BYOC AI code control plane: benchmark agents on your pull requests, run builds in credential-blind sandboxes, meter every job, and keep human merge by default.">
+  <meta property="og:title" content="Syber | Review an agent’s changes">
+  <meta property="og:description" content="Inspect how Syber runs a coding task on a test repository, which checks run and who reviews the result. See the proposed comparison pilot.">
   <meta property="og:url" content="https://syberlabs.io/syber/">
-  <meta property="og:image" content="https://syberlabs.io/og/home.png?v=20261217a">
+  <meta property="og:image" content="https://syberlabs.io/og/syber.png?v=20261218d">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Syber | BYOC AI Code Control Plane">
-  <meta name="twitter:description" content="Syber is the FSL-1.1 BYOC AI code control plane: benchmark agents on your pull requests, run builds in credential-blind sandboxes, meter every job, and keep human merge by default.">
-  <meta name="twitter:image" content="https://syberlabs.io/og/home.png?v=20261217a">
+  <meta name="twitter:title" content="Syber | Review an agent’s changes">
+  <meta name="twitter:description" content="Inspect how Syber runs a coding task on a test repository, which checks run and who reviews the result. See the proposed comparison pilot.">
+  <meta name="twitter:image" content="https://syberlabs.io/og/syber.png?v=20261218d">
   <link rel="icon" href="/favicon-32x32.png?v=prism" type="image/png" sizes="32x32">
   <link rel="preload" href="/fonts/v1/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/syberlabs.css">
   <link rel="stylesheet" href="/sybercore/product.css">
-  <title>Syber | BYOC AI Code Control Plane</title>
+  <title>Syber | Review an agent’s changes</title>
 </head>
 <body class="syber-product">
 <!--email_off-->
@@ -27,158 +27,75 @@
 <a class="sy-skip" href="#main">Skip to content</a>
 <header class="sy-header sy-header--sticky"><div class="sy-header__in">
   <a class="sy-lockup" href="/" aria-label="SyberLabs home"><img src="/syber-logo-96.png" alt="" width="22" height="24">SYBERLABS</a>
-  <nav class="sy-nav" aria-label="Primary"><ul><li><a href="/sybercore/">SyberCore</a></li><li><a href="/syber/" aria-current="page">Syber</a></li><li><a href="/#work">Projects</a></li><li><a href="/#evidence">Evidence</a></li><li><a href="/research/">Research</a></li><li class="sy-nav__cta-item"><a class="sy-nav__cta" href="/mateo/interview/">Book with Mateo</a></li></ul></nav>
+  <nav class="sy-nav" aria-label="Primary"><ul><li><a href="/sybercore/">SyberCore</a></li><li><a href="/syber/" aria-current="page">Syber</a></li><li><a href="/#evidence">Evidence</a></li><li><a href="/#company">Company</a></li><li class="sy-nav__cta-item"><a class="sy-nav__cta" href="/#pilot">Pilot scope</a></li></ul></nav>
   <details class="sy-menu"><summary aria-label="Menu" aria-controls="sy-atlas"><svg class="sy-icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Menu</span></summary><div class="sy-atlas" id="sy-atlas" role="dialog" aria-label="Site map">
   <span class="sy-atlas__backdrop" aria-hidden="true"></span>
   <div class="sy-atlas__panel">
     <div class="sy-atlas__head"><p class="sy-eyebrow">SyberLabs / Site map</p><button class="sy-atlas__close" type="button" aria-label="Close menu"><svg class="sy-icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <nav class="sy-atlas__groups" aria-label="Explore"><section class="sy-atlas__group" aria-labelledby="atlas-products"><h2 id="atlas-products" class="sy-atlas__title">Products</h2><ul><li><a href="/sybercore/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">SyberCore</span><span class="sy-atlas__note">Apache 2.0 open verification kernel, offline and deterministic</span></a></li><li><a href="/syber/" aria-current="page"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Syber</span><span class="sy-atlas__note">BYOC AI code control plane with sandboxed builds and proof</span></a></li><li><a href="/research/prism/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Prism</span><span class="sy-atlas__note">Routes work to agents by measured outcomes. In development</span></a></li><li><a href="/projects/syberwork/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">SyberWork</span><span class="sy-atlas__note">Tests AI-written code before a person approves it</span></a></li><li><a href="/projects/attest/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Attest</span><span class="sy-atlas__note">Runs every step in your docs</span></a></li><li><a href="/factory/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">The factory</span><span class="sy-atlas__note">How SyberWork handles one code change</span></a></li></ul></section><section class="sy-atlas__group" aria-labelledby="atlas-studio"><h2 id="atlas-studio" class="sy-atlas__title">Studio</h2><ul><li><a href="/studio/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Studio</span><span class="sy-atlas__note">Games, Fishtanks and Satisfactions</span></a></li><li><a href="/games/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Games</span><span class="sy-atlas__note">Escaped Specimens: browser games</span></a></li><li><a href="/fishtanks/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Fishtanks</span><span class="sy-atlas__note">Interactive tanks and a short film</span></a></li><li><a href="/satisfactions/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Satisfactions</span><span class="sy-atlas__note">Fifteen tactile scenes with sound</span></a></li></ul></section><section class="sy-atlas__group" aria-labelledby="atlas-research"><h2 id="atlas-research" class="sy-atlas__title">Research</h2><ul><li><a href="/research/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Programs</span><span class="sy-atlas__note">The five areas SyberLabs works in</span></a></li><li><a href="/research/driftbench/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Driftbench</span><span class="sy-atlas__note">25 documentation repair tasks</span></a></li></ul></section><section class="sy-atlas__group" aria-labelledby="atlas-company"><h2 id="atlas-company" class="sy-atlas__title">Company</h2><ul><li><a href="/mateo/interview/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Book time with Mateo</span><span class="sy-atlas__note">Pick a 30-minute slot directly on Mateo’s calendar</span></a></li><li><a href="/services/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Consulting and partnerships</span><span class="sy-atlas__note">Builds, pilots and terms</span></a></li><li><a href="/mateo/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Mateo Robles</span><span class="sy-atlas__note">Founder. Credits for his projects</span></a></li><li><a href="/privacy/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Privacy</span><span class="sy-atlas__note">Data collection and retention</span></a></li></ul></section></nav>
+    <nav class="sy-atlas__groups" aria-label="Explore"><section class="sy-atlas__group" aria-labelledby="atlas-products"><h2 id="atlas-products" class="sy-atlas__title">Products</h2><ul><li><a href="/sybercore/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">SyberCore</span><span class="sy-atlas__note">Check file paths against review rules</span></a></li><li><a href="/syber/" aria-current="page"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Syber</span><span class="sy-atlas__note">Follow an agent’s change through testing</span></a></li><li><a href="/#evidence"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Evidence</span><span class="sy-atlas__note">Inspect three review examples</span></a></li><li><a href="/#pilot"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Pilot scope</span><span class="sy-atlas__note">Compare agents on past pull requests</span></a></li></ul></section><section class="sy-atlas__group" aria-labelledby="atlas-research"><h2 id="atlas-research" class="sy-atlas__title">Research</h2><ul><li><a href="/research/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Programs</span><span class="sy-atlas__note">The five areas SyberLabs works in</span></a></li><li><a href="/research/driftbench/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Driftbench</span><span class="sy-atlas__note">25 documentation repair tasks</span></a></li></ul></section><section class="sy-atlas__group" aria-labelledby="atlas-company"><h2 id="atlas-company" class="sy-atlas__title">Company</h2><ul><li><a href="/#company"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">About SyberLabs</span><span class="sy-atlas__note">Why we build review tools</span></a></li><li><a href="/services/#inquiry"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Evaluation method</span><span class="sy-atlas__note">How we compare coding agents</span></a></li><li><a href="/privacy/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Privacy</span><span class="sy-atlas__note">Data collection and retention</span></a></li></ul></section></nav>
   </div>
 </div></details>
 </div></header>
 <script type="module" src="/syberlabs.js"></script>
 <!-- /site-chrome:header -->
 
-<main id="main" class="prod-page">
-  <section class="prod-hero" aria-labelledby="syber-title">
-    <div class="sy-wrap prod-hero__in">
-      <p class="sy-eyebrow">FSL-1.1 · BYOC commercial control plane</p>
-      <h1 id="syber-title">Benchmark agents on your code. Then run them <em class="sy-spectrum">with proof.</em></h1>
-      <p class="prod-hero__lede">Runs inside your cloud with credential-blind sandboxes, per-job metering, cross-platform review, and human merge by default.</p>
-      <div class="sy-actions prod-hero__actions">
-        <a class="sy-btn sy-btn--solid" href="/mateo/interview/">Book time with Mateo</a>
-        <a class="sy-btn sy-btn--line" href="/factory/">Watch a recorded run</a>
-      </div>
+<main id="main" class="prod-page sy-wrap">
+  <header class="prod-hero">
+    <p class="sy-eyebrow">Syber</p>
+    <h1 id="syber-title">Review an agent’s changes</h1>
+    <p>Syber runs a coding task in a Linux sandbox and prepares a tested commit for review. We are testing it on our own repositories.</p>
+    <div class="sy-actions">
+      <a class="sy-btn sy-btn--solid" href="/#pilot">See the pilot scope</a>
+      <a class="sy-btn sy-btn--line" href="/syber/how/">Inspect a job</a>
     </div>
+  </header>
+
+  <section id="stages" aria-labelledby="stages-title">
+    <h2 id="stages-title">Proposed pilot</h2>
+    <dl>
+      <div><dt>Choose examples</dt><dd>Pick 30 to 60 merged pull requests from a private repository. Over two weeks, compare how different agents handle those tasks using your tests and review criteria.</dd></div>
+      <div><dt>Compare results</dt><dd>See which changes passed, which failed and what reviewers decided. Repeat the same tasks when a model or prompt changes.</dd></div>
+      <div><dt>After the pilot</dt><dd>Review failed attempts, costs and coverage before deciding whether to expand the evaluation.</dd></div>
+    </dl>
   </section>
 
-  <section id="stages" class="prod-section sy-wrap" aria-labelledby="stages-title">
-    <div class="prod-section__head">
-      <p class="sy-eyebrow">Commercial progression</p>
-      <h2 id="stages-title">Four commercial stages</h2>
-      <p class="prod-section__lede">Start with a scoped bake-off on your own historical pull requests before putting any agent in a recurring workflow.</p>
-    </div>
-    <ol class="ladder-grid">
-      <li class="stage-card">
-        <span class="stage-card__num">01 / Stage</span>
-        <h3>Proof</h3>
-        <p>A two-week BYOC private-repository agent bake-off on 30 to 60 of your merged pull requests, graded against your real test suite and review standards.</p>
-        <p class="stage-card__scope">2-week BYOC bake-off · 30 to 60 merged PRs</p>
-      </li>
-      <li class="stage-card">
-        <span class="stage-card__num">02 / Stage</span>
-        <h3>Watch</h3>
-        <p>Recurring release-triggered reruns as models and prompts change, paired with an append-only outcome ledger recording every build, test verdict, and review.</p>
-        <p class="stage-card__scope">Release-triggered reruns · outcome ledger</p>
-      </li>
-      <li class="stage-card">
-        <span class="stage-card__num">03 / Stage</span>
-        <h3>Line</h3>
-        <p>Sandboxed builder, provider-neutral metering, cross-platform review routing, human merge by default, and verifiable change-evidence export for audits.</p>
-        <p class="stage-card__scope">Sandboxed line · evidence export</p>
-      </li>
-      <li class="stage-card">
-        <span class="stage-card__num">04 / Stage</span>
-        <h3>Sovereign</h3>
-        <p>Air-gapped deployment with local weights inside your own network boundary. Code, model weights, keys, and verification records never leave your environment.</p>
-        <p class="stage-card__scope">Air-gapped · local weights</p>
-      </li>
-    </ol>
+  <section id="security" aria-labelledby="security-title">
+    <h2 id="security-title">What happens on a new job</h2>
+    <dl>
+      <div><dt>Review rules</dt><dd>Syber uses <a href="/sybercore/">SyberCore</a> to classify each change by its file paths. For example, a change to a GitHub Actions workflow, <code>package.json</code> or a <code>.env</code> file is classed as needing a person.</dd></div>
+      <div><dt>Isolation</dt><dd>In the sandboxed configuration, a Linux workspace separates the agent from the model key. <a href="/syber/security/">Review the security boundaries</a> and remaining risks.</dd></div>
+      <div><dt>Tests</dt><dd>Syber runs your tests on the proposed change and rejects one that edits too many files or is too large. It also refuses a commit that contains its own model key. If no proposal passes, Syber pushes nothing.</dd></div>
+      <div><dt>Approval</dt><dd>Self-merge is off for these jobs. A person reviews the proposed change before merging. The job record includes the commit, test results, reviewer and person who merged it.</dd></div>
+    </dl>
   </section>
 
-  <hr class="prod-divider sy-wrap">
-
-  <section id="security" class="prod-section sy-wrap" aria-labelledby="security-title">
-    <div class="prod-section__head">
-      <p class="sy-eyebrow">Trust boundaries</p>
-      <h2 id="security-title">Security and isolation architecture</h2>
-      <p class="prod-section__lede">Every Syber job assumes the coding agent is untrusted until the exact tree passes your tests and a named reviewer accepts it.</p>
-    </div>
-    <ul class="spec-grid">
-      <li class="spec-card">
-        <div class="spec-card__head">
-          <span class="spec-card__id">Credential-blind builder</span>
-          <span class="spec-card__meta">Key proxy</span>
-        </div>
-        <h3>API keys stay outside the sandbox</h3>
-        <p>Model and repository credentials sit behind a proxy and never enter the build container. A compromised prompt or tool call inside the sandbox cannot read or exfiltrate secrets.</p>
-      </li>
-      <li class="spec-card">
-        <div class="spec-card__head">
-          <span class="spec-card__id">Exact-tree test execution</span>
-          <span class="spec-card__meta">Candidate SHA</span>
-        </div>
-        <h3>Checks run on the candidate commit</h3>
-        <p>Your test suite, scope check, and secret scan execute against the exact candidate tree, never on the agent's self-reported summary. Failing candidates are discarded without touching your branches.</p>
-      </li>
-      <li class="spec-card">
-        <div class="spec-card__head">
-          <span class="spec-card__id">Fail-closed path floors</span>
-          <span class="spec-card__meta">core.floor.v1</span>
-        </div>
-        <h3>Paths set the required gate</h3>
-        <p>Powered by <a href="/sybercore/">SyberCore</a>, the admission floor is computed offline from the files touched. Protected workflows escalate to human direction and secret or key paths block automatically.</p>
-      </li>
-      <li class="spec-card">
-        <div class="spec-card__head">
-          <span class="spec-card__id">Human-merge default</span>
-          <span class="spec-card__meta">Named reviewer</span>
-        </div>
-        <h3>A person merges every change</h3>
-        <p>Every job records the reviewer and the person who merged in a hash-chained receipt. Self-merge for the <code>auto</code> class is switched off by default and never enabled silently.</p>
-      </li>
-    </ul>
+  <section id="docs-check" aria-labelledby="docs-title">
+    <h2 id="docs-title">Documentation checks</h2>
+    <dl>
+      <div><dt>Attest</dt><dd>Our earlier command-line tool runs instructions from a README in a scratch checkout. It records the command or browser action, the expected result and what actually happened.</dd></div>
+      <div><dt>Read the evidence</dt><dd>Separate a broken instruction from one that was skipped or could not be verified. For example, a missing credential can prevent a check from running. That step remains unverified.</dd></div>
+      <div><dt>Limits</dt><dd>Attest can execute commands with local permissions. Use an isolated environment for untrusted instructions. Integration into Syber is planned. <a href="/research/driftbench/">See the documentation tasks</a>.</dd></div>
+    </dl>
   </section>
 
-  <hr class="prod-divider sy-wrap">
-
-  <section id="limits" class="prod-section sy-wrap" aria-labelledby="limits-title">
-    <div class="prod-section__head">
-      <p class="sy-eyebrow">Honesty ledger</p>
-      <h2 id="limits-title">Not yet</h2>
-      <p class="prod-section__lede">Every limit below stays on this page until the underlying engineering fact changes.</p>
-    </div>
-    <ul class="limits-grid">
-      <li>
-        <b>SyberLabs repositories only today</b>
-        <span>Syber has run jobs on SyberLabs repositories only. External customer repositories begin with the first Proof pilot.</span>
-      </li>
-      <li>
-        <b>Anthropic-only metering today</b>
-        <span>Per-job usage metering covers Anthropic models today. Metering for other model providers is not wired yet.</span>
-      </li>
-      <li>
-        <b>Linux sandbox only</b>
-        <span>Builder jobs execute inside a Linux sandbox. macOS and Windows build environments are not supported yet.</span>
-      </li>
-      <li>
-        <b>Modeled inference economics</b>
-        <span>Inference cost per job is modeled rather than measured on external repositories. It stays unmeasured until a pilot runs.</span>
-      </li>
-    </ul>
-  </section>
-
-  <section class="sy-wrap" aria-labelledby="syber-cta-title">
-    <div class="prod-cta">
-      <div class="prod-cta__copy">
-        <h2 id="syber-cta-title">Start with a scoped Proof pilot.</h2>
-        <p>Run agents against 30 to 60 of your own merged pull requests inside your cloud before committing to a line.</p>
-      </div>
-      <div class="sy-actions">
-        <a class="sy-btn sy-btn--solid" href="/mateo/interview/">Book time with Mateo</a>
-        <a class="sy-btn sy-btn--line" href="/sybercore/">Inspect SyberCore</a>
-      </div>
-    </div>
+  <section id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Current limits</h2>
+    <dl>
+      <div><dt>Track record</dt><dd>So far, we have run jobs only on SyberLabs repositories. We have yet to measure the cost per job on customer repositories.</dd></div>
+      <div><dt>Usage and platforms</dt><dd>Usage tracking covers Anthropic models only. Builds require Linux.</dd></div>
+      <div><dt>Builder</dt><dd>Syber still builds with <a href="/projects/syberwork/">SyberWork</a>, our deprecated Python tool, pinned to one commit inside the sandbox. We are building a replacement.</dd></div>
+      <div><dt>License</dt><dd>Syber has no license yet. We have proposed FSL-1.1, and that choice is not final.</dd></div>
+    </dl>
   </section>
 </main>
 
 <!-- site-chrome:footer -->
 <footer class="sy-footer">
 <div class="sy-footer__in">
-  <p class="sy-footer__founder">Founded by <a href="/mateo/">Mateo Robles</a>. <a href="/mateo/interview/">Book time on his calendar</a>.</p>
+  <p class="sy-footer__founder">Founded by <a href="/mateo/">Mateo Robles</a>.</p>
   <div class="sy-footer__bar">
     <a class="sy-lockup" href="/"><img src="/syber-logo-96.png" alt="" width="18" height="20">SyberLabs</a>
-    <nav aria-label="Footer"><a href="/studio/">Studio</a><a href="/mateo/">Founder</a><a href="/mateo/interview/">Book a call</a><a href="/services/">Services</a><a href="https://github.com/SyberLabs">GitHub <svg class="sy-icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a><a href="/privacy/">Privacy</a><a href="/admin/">Staff sign in</a></nav>
+    <nav aria-label="Footer"><a href="/studio/">Studio</a><a href="/#pilot">Pilot scope</a><a href="https://github.com/SyberLabs">GitHub <svg class="sy-icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a><a href="/privacy/">Privacy</a><a href="/admin/">Staff sign in</a></nav>
     <span class="sy-footer__copy">© 2026 SyberLabs</span>
   </div>
 </div></footer>

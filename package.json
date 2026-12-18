@@ -9,7 +9,7 @@
     "build:site": "pnpm build && sh scripts/assemble-dist.sh",
     "dev": "vite --host 127.0.0.1",
     "preview": "vite preview --host 127.0.0.1",
-    "lint": "eslint . && tsc -p tsconfig.json"
+    "lint": "eslint . && tsc -p tsconfig.json && node --test 'test/porchlight/*.test.mjs'"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

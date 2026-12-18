@@ -13,11 +13,8 @@ site's own data, and says so where it is an illustration ("Homepage"). Mateo's t
 phase field and the Menu's attractors) and the homepage's animated Line were the site's art from December 5 to 7; they
 were cut on December 7, 2026 by the owner's approval of the simplification pass (SIMPLIFY.md), and the tag
 `archive/animated-visuals-2026-12-07` (or commit `1c19885`) keeps them. Nothing else is decoration on the company pages.
-CI fails if a company page carries a `<video>` or a `<canvas>`. Studio pages are exempt ("Studio"), and so is the
-homepage's hero, the gyre, by the owner's decision of December 7, 2026 ("Homepage"), and the factory page's recording
-of the first end-to-end run, by the owner's direction of December 17, 2026 ("The factory page's recording").
-Since December 2, 2026, by the owner's direction to be "very conscious about use of red", the header's
-`Book a consultation` is outlined in off-white and turns Electric Blue on hover.
+Company pages contain no video or canvas. Studio pages are exempt.
+The company header links to the proposed pilot scope on the homepage.
 The theme is defined once, in `src/styles/tokens.css`; pages do not carry their
 own colour blocks. The design kit `kit/v2/` that product apps vendor was
 unpublished on December 7, 2026 (SIMPLIFY.md); `/kit/*` redirects to the homepage and apps keep their copies.
@@ -51,11 +48,7 @@ unpublished on December 7, 2026 (SIMPLIFY.md); `/kit/*` redirects to the homepag
   Do not colour a phrase in a title: on this site Electric Blue means a link.
 - Mono is for data (coordinates, hashes, commit references, status labels). Nothing is set below 12px.
 
-The site has two parts ("Studio" below). The company pages sell SyberLabs' two products (SyberWork and Attest)
-and its consulting and design partnerships. Studio holds the work made to be played and watched. Keep `Book a
-consultation`, which opens the consultation form ("The consultation form" below), as the one conversion action (header,
-the homepage, services and the factory page) and
-the single company inbox in `projects/site-data.js` (`EMAIL`). The site speaks
+The company site features SyberCore and Syber. The pilot link opens the proposed scope on the homepage. Keep hiring links on the founder’s profile. The consultation and booking sections below describe separate systems. The site speaks
 as SyberLabs and names one person: its founder, Mateo Robles ("The founder"
 below). Do not name any other individual, anyone's employer or a phone number on
 any public page, and keep his own address, profiles and personal site on his
@@ -109,20 +102,15 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
 - Since December 4, 2026 the page is laid out for a hiring manager who skims, by the owner's direction to revamp it
   ("not useful or informative or interesting" lines out). It opens as a staff profile: his photograph, his name,
   "Founder of SyberLabs", one sentence on what he does (`.founder-lede`), the line that says he is open to roles and
-  the ways to reach him. Then three facts at a glance (`.founder-proof`): since December 17, 2026 the first opens the
-  PorchLight demo ("The PorchLight demo") and says what PorchLight does, without the placing; the other two link the
-  part of the page that shows them. Then two facts (education, with the month he graduated, and tools; the owner cut
-  the coursework and SyberLabs-role facts on December 5, 2026). The count of agent-written commits, a card in that row
-  until December 17, is the second sentence under the Projects heading. The hackathon placing stays out of the first
+  the ways to reach him. Then three facts at a glance (`.founder-proof`), the first opening the PorchLight demo and the others linking to their sections,
+  then four facts (education, coursework, tools, his role at SyberLabs). The hackathon placing stays out of the first
   screen, by the owner's direction ("not as a huge card right next to my name"): it is one line in PorchLight's entry. The page's `<meta name="description">`,
   its link preview and the `description` in its structured data say the same in short: change them together.
 - The Work part ("Projects") has seven entries, strongest proof first: PorchLight, RISE Composer, SyberWork, Attest,
   GitHits, Engines and, since December 16, 2026 by the owner's direction, Relay (his credit is the wording of C-090 and
   C-092; the engineer who leads it is not named). The line under them links the homepage and `/research/`. Each is a tag, the name, what it is, its links, then his part as two bullets (since December 5,
   2026; three or four before) and,
-  where there is one, a "Checked by" line. PorchLight's entry says what it does in the full wording of C-032 and
-  C-033, links its demo on this site first and carries a still of the demo (`mateo/work/porchlight-demo.webp`), which
-  opens it. RISE's entry links the app itself (its product page was cut on December 5,
+  where there is one, a "Checked by" line. RISE's entry links the app itself (its product page was cut on December 5,
   2026) and carries a still (`mateo/work/rise-composer.webp`), and Engines four
   of its plates (`mateo/work/`, cropped from the plates in sykosyber/engines). Lines that state nothing a reader can
   use ("No placing is recorded", the on-screen-marker example) were taken off on that day; the GitHits entry keeps
@@ -134,12 +122,10 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   page; his own page leaves the line out, and the homepage carries it as every page does) and an entry in the Menu's
   Company group (note: "Founder. Credits for his projects"). The homepage's organization data names him as `founder`. The footer's line is in `/syberlabs.css`: when it changes, change the
   staff pages' token too ("How the site is built").
-- The Roles section starts with Mateo’s August 2026 systems engineering résumé and the archived October 2026
-  software and product engineering résumé. The other four role cards link to three PDFs from his own site, built in
-  SyberLabs/mateo-career on October 27, 2026; replace all three together when they are rebuilt there. They say
-  "Co-founder", as the career files do.
+- The homepage links directly to Mateo’s work and résumés. His profile offers one current PDF each for
+  software engineering and forward deployed engineering. Keep older PDF addresses working via _redirects.
 - The page prints: saved as a PDF from the browser it is black on white, without the header, footer and buttons, and
-  with each link's address beside it. It is three pages on Letter (the PorchLight and RISE stills are left off paper); check the count after a change to the page.
+  with each link's address beside it. It is three pages on Letter (the RISE still is left off paper); check the count after a change to the page.
 - Every sentence about him comes from the private repository SyberLabs/mateo-career (`truth/claims.md`: rows marked
   `keep`, and the plain-English text of rows marked `rewrite`; `truth/projects.md`; `truth/roles.md`) or from his own
   published site, https://syberlabs.space/mateo-site/, which is built from the same files. Do not add a claim about
@@ -148,12 +134,9 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   projects." CI fails if that sentence leaves the page. Each project is laid out as credits: the problem, what he
   did, what the agents did, how it was checked, the result. Do not write that he built, developed or coded a thing;
   write that he directed the agents that built it, and what he decided, reviewed and tested.
-- He is "Founder", the title his LinkedIn profile carries. The page names no other person and no employer, his own
-  included: his LinkedIn profile carries his work history. It gives no date on which he can start.
-- The roles he is looking for are the ones in `truth/roles.md`. Since December 17, 2026, by the owner's direction ("Mateo
-  is open to any roles anywhere not just in the sf Bay Area"), the page says "Open to roles anywhere, remote or
-  on-site." and nothing about why; its descriptions, link preview and `llms.txt` say the same.
-- His page's action is `Book time with Mateo` (`/mateo/interview/`). Since December 17, 2026, by the owner's direction, the entire site pushes directly to Mateo's calendar (`/mateo/interview/`) instead of email links or consultation forms: header (`Book with Mateo`), homepage hero and footer CTA, Menu, footer, products, services, factory, studio, research, and `/mateo/`. `/consult/`, `/book`, and `/call` 301-redirect to `/mateo/interview/`. That address, his LinkedIn and GitHub profiles and his own site appear on `/mateo/` and on no other page: CI fails if they do. No phone number appears anywhere.
+- Use co-founder (career claim C-008), no other person's name and no start date. The two focus roles reflect
+  the December 17 search update. He remains open to roles anywhere, remote or on-site.
+- His page's action is `Book time with Mateo` (`/mateo/interview/`). The company header and footer keep hiring separate. The legacy /consult/, /book and /call addresses still reach his calendar until dedicated intake is ready. Keep phone numbers off the site.
 - The page is written in the third person, as SyberLabs, and follows Wording.
 - When he has taken a role, change the line and the Roles part on his page and the link preview's line, and keep his
   name and the credits. No other page says he is looking.
@@ -228,46 +211,6 @@ is a script from another origin, which the site does not load ("How the site is 
   switched over") are done: until the two addresses are verified in Cloudflare no booking can be emailed, so every
   booking is undone, and the hours are his to confirm. "The founder" says what the page's buttons open.
 
-## The PorchLight demo
-
-Since December 17, 2026 PorchLight, the founder's hackathon project, has a demo at `/mateo/porchlight/`, by the owner's
-direction to improve the founder's chances with a hiring manager for a software engineering role: a reader should see
-his lead project work in under a minute, and until then the site gave it one paragraph and a link to its code. It is
-under `/mateo/` and not `/research/` for two reasons: it links the project's repository, which is on his own GitHub
-account, and his profiles may appear on his pages only ("The founder"); and its last section credits him, in his
-approved wording (C-030, C-031), which no page under `/research/` does ("Project pages").
-
-- The page (`mateo/porchlight/index.html`, `porchlight.css`, `porchlight.js`) has the shared header and footer, is in
-  `sitemap.xml`, uses `/research/driftbench/report.css` as the project pages do and the site's default link preview.
-  It replays seven recorded reports: five that PorchLight routed, one it stopped as a possible emergency and one it
-  left for a person. On a routed report the visitor can change the recorded card (a made-up reporting link, a source
-  the search never returned) and watch the source check refuse it.
-- `vendor/recorded.js` and `test/porchlight/fixtures.json` are generated by `test/porchlight/make-fixtures.py`, which
-  imports PorchLight's own Python from a checkout of sykosyber/porchlight (MIT License; `LICENSE.txt` ships with the
-  page) and writes out its committed demo cache and what its rules return. Never edit either by hand. To regenerate,
-  copy the checkout to a scratch directory (the pipeline cases write `data/pins.json`), install pydantic,
-  python-dotenv and httpx, and run `python make-fixtures.py <scratch copy> <this repository> <commit>`. No API key is
-  needed or read.
-- `rules.js` is a JavaScript copy of four of PorchLight's rules (the emergency keywords, the removal of personal
-  details, the source check and the rule-based fallback card), and `replay.js` applies them in the order of
-  PorchLight's pipeline. CI runs `node --test 'test/porchlight/*.test.mjs'`: the copy must agree with the Python on
-  every fixture case, and four reports must match the app's own run of them. The page states the number of cases
-  (280), and a test fails if the page and the fixtures differ. Never change a rule to behave better than the project
-  does: when the Python changes, regenerate the fixtures and make the copy pass.
-- The page has no box for a new report, and CI fails if one appears. A new report needs PorchLight's live search and
-  model, which the page does not call. Judged by the keyword rules alone some reports would get a wrong answer, and a
-  wrong answer about an emergency must not be on the founder's page. Adding a box is the owner's decision.
-- Three recorded drafts (pothole, graffiti, branch) were written under an earlier version of the model's instructions
-  and carry a mistake: a "[date of report]" placeholder, or a date the report never gave. The page shows them as
-  recorded and says so under each. Do not tidy them.
-- The words on a pin's card are PorchLight's own (its routing card and its interface's labels). The classifier model
-  behind the second emergency check is not named on the page.
-- The demo stores nothing and sends nothing: no cookie, no local storage, no request. The page says so by naming the
-  actor ("The demo sends nothing you do here to a server"), and CI fails if that sentence leaves it. If the demo ever
-  keeps or sends anything, `/privacy/` changes with it.
-- The two pictures of it (`mateo/work/porchlight-demo.webp` on the founder's page, `hero/projects/porchlight.webp` on
-  the homepage) are one screenshot of the demo's first report. Retake both when the demo's look changes.
-
 ## December 4 cuts
 
 On December 4, 2026 the site was cut to what sells SyberLabs, by the owner's direction: "AGGRESSIVELY DELETE SHIT FROM
@@ -336,8 +279,7 @@ cut from a proposed list. The test: does a prospective client, partner or hiring
 buy software that checks AI's work? Git history keeps everything; `_redirects` ("December 5, 2026" block) sends each
 old address on.
 
-- **RISE** is no longer a SyberLabs product on this site. Since December 16, 2026 the homepage carries one card for its Claude connector
-  ("Homepage", RISE in Claude), by the owner's direction; the product page stays cut. `/projects/rise/`, `/rise-demo/` and their films, card and
+- **RISE** runs independently. Its former homepage feature and product page are retired. `/projects/rise/`, `/rise-demo/` and their films, card and
   dependency snapshot are deleted, and both addresses redirect to the app at rise.syberlabs.io, which keeps running from
   its own repository. The founder's page keeps RISE Composer as a credit, linking the app. The research notes that
   name RISE as their subject (Sybershoke) keep doing so: it is a fact about the experiment.
@@ -359,10 +301,7 @@ old address on.
   went with the last page that mounted one.
 - **"Construct possibility."** left with these cuts. The owner brought it back as the homepage's headline on
   December 6 ("Studio").
-- The Menu lists Products (SyberWork, Attest, the factory), Research (the index, Driftbench) and Company (services, the
-  founder, email, privacy).
-- Kept: the homepage, the two product pages, `/factory/`, `/services/`, `/consult/`, `/mateo/`, `/privacy/`, the
-  research index and its three reports, the 404 page, `/kit/v2/` and the staff pages.
+- The current Menu comes from projects/site-data.js. Keep the legacy URLs in _redirects.
 
 CI fails if a cut page is in `dist/` again, if a page links one, or if a company page carries a video, React or a
 canvas. Restoring any of it is the owner's decision.
@@ -497,74 +436,61 @@ git history keeps the pages and, since December 5, their sources (`src/lacuna/`)
 page links `/lacuna/`. Publishing Lacuna again is the owner's decision. This repository is public: unpublished Lacuna
 material stays out of it.
 
+## The PorchLight demo
+
+Since December 17, 2026 PorchLight, the founder's hackathon project, has a demo at `/mateo/porchlight/`, by the owner's
+direction to improve the founder's chances with a hiring manager for a software engineering role: a reader should see
+his lead project work in under a minute, and until then the site gave it one paragraph and a link to its code. It is
+under `/mateo/` and not `/research/` for two reasons: it links the project's repository, which is on his own GitHub
+account, and his profiles may appear on his pages only ("The founder"); and its last section credits him, in his
+approved wording (C-030, C-031), which no page under `/research/` does ("Project pages").
+
+- The page (`mateo/porchlight/index.html`, `porchlight.css`, `porchlight.js`) has the shared header and footer, is in
+  `sitemap.xml`, uses `/research/driftbench/report.css` as the project pages do and the site's default link preview.
+  It replays seven recorded reports: five that PorchLight routed, one it stopped as a possible emergency and one it
+  left for a person. On a routed report the visitor can change the recorded card (a made-up reporting link, a source
+  the search never returned) and watch the source check refuse it.
+- `vendor/recorded.js` and `test/porchlight/fixtures.json` are generated by `test/porchlight/make-fixtures.py`, which
+  imports PorchLight's own Python from a checkout of sykosyber/porchlight (MIT License; `LICENSE.txt` ships with the
+  page) and writes out its committed demo cache and what its rules return. Never edit either by hand. To regenerate,
+  copy the checkout to a scratch directory (the pipeline cases write `data/pins.json`), install pydantic,
+  python-dotenv and httpx, and run `python make-fixtures.py <scratch copy> <this repository> <commit>`. No API key is
+  needed or read.
+- `rules.js` is a JavaScript copy of four of PorchLight's rules (the emergency keywords, the removal of personal
+  details, the source check and the rule-based fallback card), and `replay.js` applies them in the order of
+  PorchLight's pipeline. CI runs `node --test 'test/porchlight/*.test.mjs'`: the copy must agree with the Python on
+  every fixture case, and four reports must match the app's own run of them. The page states the number of cases
+  (280), and a test fails if the page and the fixtures differ. Never change a rule to behave better than the project
+  does: when the Python changes, regenerate the fixtures and make the copy pass.
+- The page has no box for a new report, and CI fails if one appears. A new report needs PorchLight's live search and
+  model, which the page does not call. Judged by the keyword rules alone some reports would get a wrong answer, and a
+  wrong answer about an emergency must not be on the founder's page. Adding a box is the owner's decision.
+- Three recorded drafts (pothole, graffiti, branch) were written under an earlier version of the model's instructions
+  and carry a mistake: a "[date of report]" placeholder, or a date the report never gave. The page shows them as
+  recorded and says so under each. Do not tidy them.
+- The words on a pin's card are PorchLight's own (its routing card and its interface's labels). The classifier model
+  behind the second emergency check is not named on the page.
+- The demo stores nothing and sends nothing: no cookie, no local storage, no request. The page says so by naming the
+  actor ("The demo sends nothing you do here to a server"), and CI fails if that sentence leaves it. If the demo ever
+  keeps or sends anything, `/privacy/` changes with it.
+- The two pictures of it (`mateo/work/porchlight-demo.webp` on the founder's page, `hero/projects/porchlight.webp` on
+  the homepage) are one screenshot of the demo's first report. Retake both when the demo's look changes.
+
 ## Homepage
 
-Since December 17, 2026, by the owner's direction ("THE WEBSITE LOOKS LIKE SHIT ITS FILLED WITH SLOP OVERHAUL IT AGAIN"),
-the homepage (`src/home/page.js`, `src/home/data.js`, `src/home/home.css`, `src/home/hero.js`) is one designed system,
-built and checked in a browser by one author: the founder's Engines are the only imagery, one spectrum is the only
-emphasis colour, every heading is large, tight Instrument Sans, and JetBrains Mono is for data only. What it replaced,
-kept here so the next agent does not bring it back: eight stacked bordered boxes with tabs, mono labels and JSON
-dumps (a developer console, not a company), the art buried at the fifth screen, and a dimmed Gyre hero.
+By owner direction on December 18, 2026, keep SyberWork off the homepage. Do not restore its section, title or description without owner approval.
 
-The sections, in order:
+The homepage shows one policy’s review examples, both products, the six steps, limits and a proposed pilot. Keep the main journey usable without scripts. Never send pilot links to an interview calendar. Use working anchors until dedicated pages exist. Check desktop and phone layouts and regenerate link previews when copy changes.
 
-- Hero (`#top`): full-bleed Interferentia plate (pointer parallax, slow hue drift), the headline `AI agents write the
-  change.` with `You decide what ships.` in the spectrum, `Book time with Mateo`, and one strip with the recorded job
-  `WO-20261215-d91c6b4bab`.
-- Products (`#products`): four flagship panels, each with its four parts as rows and no tabs: SyberCore (Sophia
-  plate), Syber (Civitas), Prism (Ostensoria; "In development", lines from `/research/prism/` only) and SyberWork, the
-  factory (Vestigia; lines from `/factory/`). Prism became a flagship on December 17, 2026 by the owner's direction (the
-  founder's top product priority beside SyberCore, Syber and the factory); the Menu lists it under Products.
-- Live projects (`#work`), by the owner's direction of December 17, 2026 (the founder's résumés name these projects and an
-  interviewer must find them from the homepage): Relay, OmniOS (FLYSPACE), Dynamic Circulator and SkyPredict V2, read
-  from `tryProjects` in `projects/programs.js`, each opening its demo, preview or results with its public source. The
-  header's `Projects` item links here (it replaced `Floor`). Since later that day PorchLight is first, as a card that
-  takes the full row (`.work-card--wide`) and opens its demo ("The PorchLight demo"): it is the lead project on the
-  founder's résumés and the one demo a visitor can finish in under a minute. Its card links the demo and not the
-  repository, because the founder's GitHub account stays on his pages. CI requires `#work` and the five links. The cards say what
-  each project is, not who built it; credits stay on `/mateo/` ("The founder").
-- Floor (`#floor`): the live `core.floor.v1` playground: presets, any path, a large verdict and the three-class scale.
-- Size (`#size`): the size-v1 chart (97,693 changes) with spectrum bars and the selected band as a large number.
-- How (`#how`): the six steps all visible on one spectrum line, with a link to `/factory/`.
-- Art (`#art`): the seven Engines as a full-bleed reel; each opens its piece; links `/studio/`.
-- Evidence (`#evidence`): SyberWork's run (`.run-flows`) and Attest's findings (`.attest-found`), from site data.
-- Not yet (`#limits`), then the pilot (`#pilot`) over the Gyre plate.
+## Product walkthrough and security
 
-Rules:
+Use `projects/receipts.js` for the six review questions on `/syber/how/`. These examples are a field guide.
+No real job data is exported. Keep `/syber/security/` scoped to the reviewed configuration, including limits.
+Recheck the referenced source revision before changing a security claim. Keep secrets and customer material out of the repository.
 
-- No tabs, JSON dumps or box-in-box on the homepage. A section is a heading, one lede and one thing to look at or use.
-- Imagery is the founder's Engines plates only (`/art/plates/`). No video and no canvas on the homepage.
-- All motion stops under `prefers-reduced-motion`; no text animates in.
-- `scripts/qa.mjs` and CI keep their homepage requirements (headline, `SyberCore`, the work order, `Book time with
-  Mateo`, the SyberWork and Attest links, the founder, the section ids including `#art`, `.run-flows`,
-  `.attest-found`, `/studio/`).
-- Check every change by screenshots at 1440px and 390px before opening a pull request.
-
-The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
-each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.
-
-## The factory page's recording
-
-Since December 17, 2026, by the owner's direction ("open up a pr on the website embed this into the page", with his
-recording of the first end-to-end run attached), the factory page carries one video under its opening part
-(`.factory-demo` in `factory/index.html`): the run from request to merge, 67 seconds, no sound. It is the one exception
-to "CI fails if a company page carries a `<video>`": CI allows a `<video>` on `/factory/` and nowhere else on the
-company pages, fails if it autoplays, mutes or loops, and keeps the file under 15 MB.
-
-- The file is `factory/media/first-run.mp4` (H.264 High, 1920 by 1080, no audio track, `moov` at the front so it can
-  start before it has all loaded), re-encoded from the owner's file with `ffmpeg -c:v libx264 -preset slow -crf 23
-  -tune stillimage -an -movflags +faststart`: about 10.6 MB from 17.8 MB, with the screen text as sharp as before. The
-  poster is `factory/media/first-run.jpg`, the recording's title card at 1.5 seconds.
-- The element has `controls`, `playsinline`, `preload="metadata"` and the poster, and a download link for a browser
-  without video. Nothing loads past the metadata until the visitor presses play.
-- The recording shows the app under its working name and the reviewer's GitHub handle on screen. The page's own words
-  say "the app" and do not repeat either name ("Programs"; "The founder").
-- The caption states only what the recording shows: the job, the pull request in under a minute, a person's review,
-  CI, and a person's merge with self-merge switched off. Change it if the recording is replaced.
-
-From November 25 to December 5, 2026 the homepage was a threshold: Elan (a canvas of dots that built a branching
-figure), the name, "Construct possibility." and the word Enter, leading to an overview page at `/overview/` with a hero
-clip, a factory canvas, the Line and the product rows. Git history keeps both; restoring either is the owner's decision.
+The factory and Attest landing pages are retired. Their URLs redirect in `_redirects` to the walkthrough and
+`/syber/#docs-check` respectively. Keep the direct `/factory/media/` URLs and the recording download working.
+Do not copy the old HTML to the public build. The SyberWork notice remains separate.
 
 ## Programs
 
@@ -648,6 +574,32 @@ site's default link preview.
 - No project page says who built the project. Credits for the founder are on `/mateo/` only ("The founder").
 - A demo page says what it sends by naming the actor ("The demo sends nothing you do here to a server"), since
   Cloudflare's analytics script is on every public page ("How the site is built").
+
+## SyberCore and Syber pages
+
+`/sybercore/` and `/syber/` are hand-written pages styled by `sybercore/product.css`, with the shared header and footer
+(`scripts/site-chrome.mjs`). Each line on them is true of the main branch of SyberLabs/Syber, where SyberCore is the
+`core/` folder. An open pull request is "in development" or left out. Last read at `461c80e` on December 17, 2026:
+
+- SyberCore has no release, no published package and no public repository. `/sybercore/` says so until one exists.
+- Neither product has a license file. Apache 2.0 for SyberCore and FSL-1.1 for Syber are proposals that the owner has
+  not decided, so no page states either as the license.
+- SyberCore does not check test results or score a change by size (`size-v1`) yet.
+- Syber computes a change's class with `core.floor.v1`. Its builder runs SyberWork's Build Thread at a pinned commit.
+- `size-v1` would suggest what to review first. It is never a gate and never predicts defects. The study counts changes
+  later touched by a fix, not bugs. `scripts/qa.mjs` fails on "predicts defects", "catches bugs" and the like on every
+  company page and in `llms.txt` / `llms-full.txt`.
+- No em dash on the homepage, `/sybercore/`, `/syber/`, `/projects/syberwork/` or `/factory/` (`scripts/qa.mjs`).
+
+## SyberWork's deprecation notice
+
+SyberWork is deprecated (RFC 0009). `/projects/syberwork/` is still prerendered from `projects/site-data.js`, but the
+project carries `deprecated` (what replaces each part), so the page reads as a notice: "SyberWork is deprecated", the
+replacement table, then the October 5 recorded run as "Earlier result". It links `/sybercore/#from-syberwork`, and its
+shell has `<meta name="robots" content="noindex">` and no canonical link. It is out of `sitemap.xml`, `llms.txt` and
+`llms-full.txt` (`scripts/llms.mjs` skips deprecated projects and their Menu entries). `scripts/qa.mjs` fails if the
+sitemap lists any noindex page or the notice loses its noindex. The homepage and navigation omit SyberWork. The notice promises no security-fix end date and no final tag; neither exists. A
+301 to `/sybercore/#from-syberwork` and archiving the repository wait for the owner.
 
 ## Art
 

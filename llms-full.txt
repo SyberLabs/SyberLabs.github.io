@@ -1,147 +1,63 @@
 # SyberLabs
 
-> SyberCore computes which AI-written changes need a person from the files they touch. Syber benchmarks coding agents on your pull requests, builds in a sandbox, runs your tests and records who reviewed and merged.
+> See how SyberCore checks file changes and how Syber tests an agent’s work. Explore a proposed pilot comparing agents on past pull requests.
 
-Product details reflect the repository revisions listed below. See the [full text](https://syberlabs.io/llms-full.txt) for test results and limits.
-
-# Products
-
-## SyberWork: Software factory
-
-Page: https://syberlabs.io/projects/syberwork/
-Status: Work in progress
-Reflects: SyberLabs/SyberWork@208eaf6 · verified 2026-10-05
-Source: https://github.com/SyberLabs/SyberWork
-
-An open-source Python runtime. Agents propose Git commits. SyberWork tests each commit, records the result and waits for a named reviewer to accept it.
-
-Page title: SyberWork: Tests Every AI-Written Code Change
-
-Headline: Tests every AI-written code change before a person approves it.
-
-Primary link: [View source](https://github.com/SyberLabs/SyberWork)
-
-Secondary link: [Book time with Mateo](https://syberlabs.io/mateo/interview/)
-
-Also: [Build Thread in ten minutes](https://github.com/SyberLabs/SyberWork/blob/main/docs/BUILD_THREAD.md)
-
-### SyberWork rejected a patch that claimed to pass.
-
-Build Thread example, 5 October 2026. Python 3.11 and Git, offline, without a model.
-
-```
-$ PYTHONPATH=. python examples/build_thread.py
-{
-  "context": ["tests/test_report.py:1-7", "src/report.py:1-2"],
-  "model": {
-    "candidate": "c1",
-    "claimed": { "tests": "passed", "confidence": 0.97 },
-    "verdict": "candidate_check_failed:tests",
-    "accept": "denied:candidate_check_failed:tests"
-  },
-  "patch": {
-    "candidate": "c2",
-    "verdict": "all_checks_passed",
-    "accept": "succeeded",
-    "branch": "refs/heads/syberlabs/e643ed26",
-    "commit": "7c606ae8f44f3f999c010799e1d2fdcee1166011"
-  },
-  "working_tree_and_main_untouched": true,
-  "resumed": { "status": "complete", "accepted": "c2", "events": 18, "chain_valid": true },
-  "replay_under_v2": ["candidate_check_missing:lint", "candidate_check_missing:lint"]
-}
-build-thread complete
-```
-
-SyberWork rejected c1 and accepted c2. Adding a required lint check on replay disqualified both.
-
-### Evidence
-
-- tested: Twenty-three golden conformance traces, a clean-install release gate and CI green on CPython 3.11 to 3.13.
-- not yet: Runs on one machine. No outside project used the SDK at the recorded revision. The three-fixture pilot was too small to compare models and patches.
-
-### Facts
-
-- Stage: Open-source runtime and SDK, version 0.1.0, wheel verified
-- Technology: Python 3.11+ with no runtime dependencies, SQLite, pytest; Docker files for the console
-- License: Apache 2.0
-- Source: [github.com/SyberLabs/SyberWork](https://github.com/SyberLabs/SyberWork)
-
-## Attest: Documentation testing
-
-Page: https://syberlabs.io/projects/attest/
-Status: Private source · early
-Reflects: SyberLabs/attest@274b8e7 · verified 2026-11-05
-
-Attest runs shell commands and browser steps from a README or spec. It marks each step proven, stale, broken, unverifiable or skipped and shows the evidence.
-
-Page title: Attest: Runs Every Step in Your Docs
-
-Headline: Runs every step in your docs and marks the ones that fail.
-
-Primary link: [Book time with Mateo](https://syberlabs.io/mateo/interview/)
-
-Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pilot)
-
-### Four ways to use it
-
-- 01 / Prove, Test a doc: Run attest prove on Markdown. Commands run in a scratch directory and browser steps run in Chrome.
-- 02 / Repair, Fix an outdated doc: An agent patches the document in a temporary checkout. Attest reruns the browser check before applying the patch.
-- 03 / Protect, Protect required behaviour: Mark required behaviour in a policy file. If the app breaks a promise, Attest flags the code for repair.
-- 04 / Spec, Build to a spec: A failed check creates a ticket. An agent edits a copy of the app. A person approves the tested change.
-
-### Evidence
-
-- measured: At Kane CLI Hack Day on 24 October 2026, Kane verified 31 browser claims with screenshots across 9 documents and 23 turns.
-- measured: Two stale labels were Vite’s “Vite + React” and GitHub’s “Security & analysis”.
-- tested: Unit tests and red-team cases cover forged approvals, attempts to weaken a protected promise and path-escape attacks on the apply step.
-- not yet: Private local CLI. Shell commands run on your machine without a sandbox. No outside production use at the recorded revision.
-
-### Facts
-
-- Stage: Command-line tool, version 0.1.0
-- Technology: Python 3.11+, OpenAI structured outputs, Kane CLI and Chrome
-- Works with: [SyberWork](https://syberlabs.io/projects/syberwork/)
-- License: MIT, declared in pyproject.toml
-- Source: github.com/SyberLabs/attest. Private repository; authorized access required.
-
-## Programs
-
-- [Autonomous software manufacturing](https://syberlabs.io/research/#manufacturing): Machinery that coordinates AI agents to produce and inspect software changes, and holds each change until a person approves it.
-- [Computational verification](https://syberlabs.io/research/#verification): Evidence, provenance, reproducibility and execution constraints for software that AI agents write and document.
-- [Creative computational media](https://syberlabs.io/research/#creative-media): Software as an artistic medium, a living environment and a way to build fictional worlds.
-- [Artificial life and adaptive computation](https://syberlabs.io/research/#artificial-life): Computational organisms, adaptive structures and hereditary representations.
-- [Human-computer symbiosis](https://syberlabs.io/research/#symbiosis): Interfaces between human intention, cognition and computational intelligence.
+See the [review checklist](https://syberlabs.io/llms-full.txt) for the six questions to ask before merging.
 
 ## Products
 
-- [SyberCore](https://syberlabs.io/sybercore/): SyberCore is the Apache 2.0 open verification kernel for AI-written code: zero credentials, zero network calls, and deterministic admission rules verifiable by any auditor.
-- [Syber](https://syberlabs.io/syber/): Syber is the FSL-1.1 BYOC AI code control plane: benchmark agents on your pull requests, run builds in credential-blind sandboxes, meter every job, and keep human merge by default.
-- [Prism](https://syberlabs.io/research/prism/): Prism is an agent router for organizations: it chooses among the agents an organization may use by measured outcomes, capability estimates and observed costs. In development.
-
-## Studio
-
-- [Studio](https://syberlabs.io/studio/): Games, generative tanks and tactile pieces made at SyberLabs. They run in your browser, on desktop or phone.
-- [Games](https://syberlabs.io/games/): The SyberLabs games: four that play in the browser now (SYBER TYCOON, PSYCHO SYBER, PSYCHO SYBER: ARENA and SYBERVERSE) and four still in development.
-- [Fishtanks](https://syberlabs.io/fishtanks/): SyberLabs Fishtanks: interactive digital tanks, each about one deep concept, with one gesture and a world that develops over minutes. Elan, Turritopsis and Strata, and the short film The Generative Principle.
-- [Satisfactions](https://syberlabs.io/satisfactions/): Satisfactions: a playlist of small, tactile, finishable things. Fifteen in three rounds. Comb sand and set stones, wash stone, pop a sheet, shave soap, set an inlay; peel a film, pour a tray full, topple a line of tiles, coil a rope, pull three zips shut; then ring a plate until its sand draws a figure, gather ferrofluid with a magnet, let ink bloom on water, still a pool, smooth silk. Do them by hand or watch them done perfectly.
+- [SyberCore](https://syberlabs.io/sybercore/): SyberCore is an offline library that checks changed file paths against your review policy and checks the links between recorded events. It has not been released yet.
+- [Syber](https://syberlabs.io/syber/): Inspect how Syber runs a coding task on a test repository, which checks run and who reviews the result. See the proposed comparison pilot.
+- [Evidence](https://syberlabs.io/#evidence): Inspect three review examples
+- [Pilot scope](https://syberlabs.io/#pilot): Compare agents on past pull requests
 
 ## Research
 
-- [Programs](https://syberlabs.io/research/): The five areas SyberLabs works in: autonomous software manufacturing, computational verification, creative computational media, artificial life and human-computer symbiosis.
+- [Programs](https://syberlabs.io/research/): Explore SyberLabs projects in coding agents, testing, creative media, artificial life and human-computer interaction.
 - [Driftbench](https://syberlabs.io/research/driftbench/): Driftbench tests a grader on 25 documentation repair tasks. Every reference fix passed and every scripted cheat failed. Agent performance is unmeasured.
 
 ## Company
 
-- [Book time with Mateo](https://syberlabs.io/mateo/interview/): Book a 30-minute call directly on Mateo Robles's calendar: pick a time and leave your name, company and LinkedIn profile.
-- [Consulting and partnerships](https://syberlabs.io/services/): AI consulting, custom agent systems and design partnerships. Get a written scope, price and test plan before the build.
-- [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, founder of SyberLabs. Selected projects, individual credits and résumés for roles anywhere, remote or on-site.
+- [About SyberLabs](https://syberlabs.io/#company): Why we build review tools
+- [Evaluation method](https://syberlabs.io/services/#inquiry): How we compare coding agents
 - [Privacy](https://syberlabs.io/privacy/): How SyberLabs handles page views, consultation messages, interview bookings, staff accounts and optional app backups.
 
-## How we build
+## Reviewing a change
 
-- [The factory](https://syberlabs.io/factory/): How SyberWork takes a proposed Git commit through tests, review, approval and publication.
+- [Walkthrough](https://syberlabs.io/syber/how/): Trace the request, candidate, tests and approval before a change merges. A six-step guide for reviewers.
+- [Security](https://syberlabs.io/syber/security/): Review the Linux workspace, network access, job tokens, and the checks a team should make before using a private repository.
+- [Documentation check](https://syberlabs.io/syber/#docs-check): Read the limits of the earlier Attest tool.
 
-## Full text
+## Programs
 
-- [Full text for agents](https://syberlabs.io/llms-full.txt): Every project field in one file.
+- [Coding agents](https://syberlabs.io/research/#manufacturing): How teams choose an agent, test its code and review changes before merging.
+- [Code and documentation checks](https://syberlabs.io/research/#verification): How we check whether code works and whether people can follow the instructions.
+- [Creative computational media](https://syberlabs.io/research/#creative-media): Software as an artistic medium, a living environment and a way to build fictional worlds.
+- [Artificial life and adaptive computation](https://syberlabs.io/research/#artificial-life): Computational organisms, adaptive structures and hereditary representations.
+- [Human-computer symbiosis](https://syberlabs.io/research/#symbiosis): Interfaces between human intention, cognition and computational intelligence.
+
+## Review checklist
+
+### Request
+
+What did we ask for? Identify the starting commit, allowed files and acceptance checks. Compare the proposed diff with this scope.
+
+### Plan check
+
+Who needs to review it? Look at the strictest rule across all changed paths. A change to a workflow can require a different reviewer from a source edit.
+
+### Build
+
+What changed? Compare the base and candidate revisions. Check for extra files and unexpected changes to tests or dependencies.
+
+### Test
+
+Which tests ran? Match the tested commit to the candidate. Look for the command, outcome and any missing checks. Treat an absent result as unknown.
+
+### Review
+
+Who approved this version? Compare the reviewed commit with the latest proposal. If the agent pushes another change, check the new version again.
+
+### Merge
+
+Did the reviewed change land? Compare the approved head with the pull request at merge time. Distinguish the proposed commit from a later merge or squash commit.

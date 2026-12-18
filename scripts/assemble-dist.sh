@@ -20,15 +20,16 @@ cp -r fonts/v1 fonts/licenses dist/fonts/
 cp fonts/site.css dist/fonts/
 # social preview cards, one per page (regenerate with `node scripts/og-cards.mjs`)
 cp -r og dist/
-for dir in hero sybercore syber factory research services privacy mateo studio games psycho-syber tycoon syberverse fishtanks satisfactions live art; do
+for dir in hero sybercore syber research services privacy mateo studio games psycho-syber tycoon syberverse fishtanks satisfactions live art; do
   cp -r "$dir" dist/
 done
 # product pages: their HTML shells and stylesheet; scripts/prerender.mjs fills them in
 mkdir -p dist/projects
 cp projects/*.css dist/projects/
-for pdir in projects/*/; do
-  cp -r "${pdir%/}" dist/projects/
-done
+cp -r projects/syberwork dist/projects/
+# Preserve direct links to the earlier recording without shadowing /factory/ in _redirects.
+mkdir -p dist/factory
+cp -r factory/media dist/factory/
 # the game's Node tests are not part of the site
 rm -rf dist/psycho-syber/test dist/psycho-syber/README.md
 # llms.txt / llms-full.txt are generated from projects/site-data.js; fails the build if stale (regenerate with `node scripts/llms.mjs`)

@@ -59,11 +59,6 @@ jobs:
       - name: Relay demo store over Relay's bundled rules
         # research/relay/store.js applies the rules in research/relay/vendor/relay-core.js (CLAUDE.md, "Project pages").
         run: node --test test/relay/store.test.mjs
-      - name: PorchLight demo against PorchLight's Python rules
-        # mateo/porchlight/rules.js must give the answers PorchLight's own Python gives on every recorded case, and
-        # replay.js must match the app's own run of four reports (test/porchlight/; CLAUDE.md, "The PorchLight demo").
-        # Quoted glob: node expands it.
-        run: node --test 'test/porchlight/*.test.mjs'
       - name: Prepare public site
         run: |
           pnpm build:site
@@ -71,38 +66,25 @@ jobs:
           test -s dist/syberlabs.css
           test -s dist/syberlabs.js
           grep -Fq '@font-face' dist/syberlabs.css
-          # The homepage (CLAUDE.md, "Homepage"): MasterMind RFC-0009 structure with shared header/footer,
-          # SyberCore + Syber, Job Receipt Inspector (WO-20261215-d91c6b4bab), path-floor playground,
-          # 6-step pipeline, Evidence (run flows + Attest findings), Not Yet limits, and a Book time with Mateo CTA.
+          # Keep the company journey usable before the intake form ships.
           grep -Fq 'class="sy-header' dist/index.html
-          grep -Fq 'id="top"' dist/index.html
-          grep -Fq 'id="products"' dist/index.html
-          grep -Fq 'id="floor"' dist/index.html
-          grep -Fq 'id="art"' dist/index.html
-          grep -Fq 'id="work"' dist/index.html
-          for p in /mateo/porchlight/ /research/relay/ /research/dynamic-circulator/ /research/skypredict/ https://omni.syberlabs.io/; do grep -Fq "href=\"$p\"" dist/index.html; done
-          grep -Fq 'id="how"' dist/index.html
-          grep -Fq 'id="evidence"' dist/index.html
-          grep -Fq 'id="limits"' dist/index.html
-          grep -Fq 'id="pilot"' dist/index.html
-          grep -Fq 'SyberCore' dist/index.html
-          grep -Fq 'WO-20261215-d91c6b4bab' dist/index.html
-          grep -Fq 'href="/mateo/interview/">Book time with Mateo' dist/index.html
-          grep -Fq 'href="/projects/syberwork/"' dist/index.html
-          grep -Fq 'href="/projects/attest/"' dist/index.html
-          grep -Fq 'class="run-flows"' dist/index.html
-          grep -Fq 'class="attest-found"' dist/index.html
-          grep -Fq 'class="factory-map"' dist/factory/index.html
+          for id in products evidence how limits pilot company; do grep -Fq "id=\"$id\"" dist/index.html; done
+          for path in /sybercore/ /syber/ /#pilot /services/#inquiry; do
+            grep -Fq "href=\"$path\"" dist/index.html
+          done
+          for rule in auto direction keys; do grep -Fq ">$rule</span>" dist/index.html; done
+          for path in sybercore syber syber/how syber/security; do
+            test -s "dist/$path/index.html"
+            test -s "dist/og/${path##*/}.png"
+          done
+          grep -Fq 'id="docs-check"' dist/syber/index.html
           # Pictures show the product (CLAUDE.md, "SyberLabs website design"): no video, framework, generated art or
           # canvas on any company page.
           # Studio pages (CLAUDE.md, "Studio") are exempt: they are pieces to play and watch, and carry their own canvas and film.
           STUDIO='--exclude-dir=games --exclude-dir=psycho-syber --exclude-dir=tycoon --exclude-dir=syberverse --exclude-dir=fishtanks --exclude-dir=satisfactions --exclude-dir=live --exclude-dir=art'
           if grep -rqiE 'assets/react-|midjourney' dist --include='*.html' $STUDIO; then echo 'a framework or generated art returned'; exit 1; fi
-          # One exception (CLAUDE.md, "The factory page's recording"): the factory page carries the first end-to-end run,
-          # one video that plays only when pressed.
-          for f in $(grep -rliE '<video' dist --include='*.html' $STUDIO); do [ "$f" = dist/factory/index.html ] || { echo "a video on a company page: $f"; exit 1; }; done
-          test "$(grep -ciE '<video' dist/factory/index.html)" -le 1
-          if grep -iE '<video' dist/factory/index.html | grep -qiE 'autoplay|muted|loop'; then echo 'the factory recording must not play by itself'; exit 1; fi
+          # The earlier recording stays available for download at its original media URL.
+          if grep -rqiE '<video' dist --include='*.html' $STUDIO; then echo 'video on a company page'; exit 1; fi
           test -s dist/factory/media/first-run.mp4
           test "$(wc -c < dist/factory/media/first-run.mp4)" -le 15000000
           if grep -rqE '<canvas' dist --include='*.html' $STUDIO; then echo 'a canvas on a company page'; exit 1; fi
@@ -113,7 +95,7 @@ jobs:
           test -s dist/mateo/mateo-robles-480.webp
           test -s dist/mateo/mateo.js
           # Mateo's calendar booking page, its cancel page and the files they load (CLAUDE.md, "The interview booking").
-          # The cancel page is noindex; the booking page is linked sitewide and in the sitemap.
+          # The cancel page is noindex; the booking page is linked from the profile and in the sitemap.
           for f in index.html cancel/index.html interview.css interview.js cancel.js fields.js event.js; do test -s "dist/mateo/interview/$f"; done
           grep -Fq '<meta name="robots" content="noindex">' dist/mateo/interview/cancel/index.html
           grep -Fq 'href="/privacy/#interview"' dist/mateo/interview/index.html
@@ -121,13 +103,13 @@ jobs:
           grep -Fq 'https://syberlabs.io/mateo/interview/' dist/sitemap.xml
           grep -Fxq '/consult /mateo/interview/ 301' dist/_redirects
           test ! -e dist/consult
-          # The founder page links to five one-page résumés.
-          test -s dist/mateo/resumes/mateo-robles-systems.pdf
-          test -s dist/mateo/resumes/mateo-robles-software-product.pdf
-          test -s dist/mateo/resumes/mateo-robles-resume-ai-automation.pdf
-          test -s dist/mateo/resumes/mateo-robles-resume-solutions-devrel-creative.pdf
-          test -s dist/mateo/resumes/mateo-robles-resume-support-implementation-qa.pdf
-          for role in software-engineering software-product-engineering ai-automation qa solutions support; do grep -Fq "id=\"$role\"" dist/mateo/index.html; done
+          # Both role-specific PDFs must be present and reachable from the profile.
+          for role in software-engineering forward-deployed-engineering; do
+            pdf="/mateo/resumes/mateo-robles-$role.pdf"
+            test -s "dist$pdf"
+            grep -Fq "id=\"$role\"" dist/mateo/index.html
+            grep -Fq "href=\"$pdf\"" dist/mateo/index.html
+          done
           # Every page with the shared footer carries the founder's line above the bar, and his own page leaves it out.
           grep -Fq 'class="sy-footer__founder"' dist/index.html
           grep -Fq 'class="sy-footer__founder"' dist/services/index.html
@@ -144,10 +126,19 @@ jobs:
           # No phone number, no other person’s handle and none of the retired hiring pages’ copy may return to any public page.
           if grep -rqiE 'sdcarlson|925[-. ]?949[-. ]?3105|View résumé|Open to software engineering|job seekers' dist --include='*.html' --include='*.js' --include='*.json' --include='*.txt' --include='*.xml'; then echo 'A phone number, another person’s handle or retired hiring copy returned'; exit 1; fi
           grep -Fxq '/mateo_robles_resume.pdf /mateo/ 301' dist/_redirects
-          # Products: SyberWork and Attest, prerendered, with their cards. SyberWork's page prints its recorded run.
-          for project in syberwork attest; do test -s "dist/projects/$project/index.html"; test -s "dist/og/$project.png"; grep -Fq 'og:image' "dist/projects/$project/index.html"; done
+          # The original notice is still rendered with its recorded run and social preview.
+          test -s dist/og/syberwork.png
+          grep -Fq 'og:image' dist/projects/syberwork/index.html
           grep -Fq 'pj-run__out' dist/projects/syberwork/index.html
-          test -s dist/factory/index.html
+          # SyberWork is deprecated (CLAUDE.md, "SyberWork's deprecation notice"): a noindex notice, out of the sitemap and llms.txt.
+          grep -Fq '<meta name="robots" content="noindex">' dist/projects/syberwork/index.html
+          grep -Fq 'href="/sybercore/#from-syberwork"' dist/projects/syberwork/index.html
+          grep -Fq 'id="from-syberwork"' dist/sybercore/index.html
+          if grep -Fq 'projects/syberwork' dist/sitemap.xml dist/llms.txt dist/llms-full.txt; then echo 'SyberWork is listed in the sitemap or llms.txt'; exit 1; fi
+          # SyberCore has no release yet (CLAUDE.md, "SyberCore and Syber pages"). Remove this line with the first release.
+          grep -Fq 'SyberCore has not been released yet.' dist/sybercore/index.html
+          test ! -e dist/factory/index.html
+          test ! -e dist/projects/attest/index.html
           test -s dist/services/index.html
           test -s dist/services/services.css
           grep -Fq 'syberlabs.js' dist/services/index.html
@@ -189,15 +180,6 @@ jobs:
           grep -Fq 'href="/research/dynamic-circulator/"' dist/research/index.html
           grep -Fq 'href="/research/skypredict/"' dist/research/index.html
           grep -Fq 'The trained models are not published' dist/research/skypredict/index.html
-          # The PorchLight demo (CLAUDE.md, "The PorchLight demo"): the page, its scripts, the recorded data and the
-          # project's license. It says what it sends, the founder's page links it, and it replays recorded reports
-          # only: it has no box for a new report, and adding one is the owner's decision.
-          for f in index.html porchlight.css porchlight.js replay.js rules.js vendor/recorded.js LICENSE.txt; do test -s "dist/mateo/porchlight/$f"; done
-          grep -Fq 'The demo sends nothing you do here to a server' dist/mateo/porchlight/index.html
-          grep -Fq 'href="/mateo/porchlight/"' dist/mateo/index.html
-          grep -Fq 'https://syberlabs.io/mateo/porchlight/' dist/sitemap.xml
-          if grep -qiE '<(input|textarea)|contenteditable' dist/mateo/porchlight/index.html; then echo 'the PorchLight demo takes no new report'; exit 1; fi
-          if grep -qE "['\"](input|textarea)['\"]|contentEditable" dist/mateo/porchlight/porchlight.js; then echo 'the PorchLight demo takes no new report'; exit 1; fi
           # Prism's page says it is in development and names its private repository with the note.
           grep -Fq 'Prism has no public deployment' dist/research/prism/index.html
           grep -Fq 'Private repository; authorized access required.' dist/research/prism/index.html
