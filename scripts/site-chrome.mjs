@@ -5,12 +5,12 @@
 // `node scripts/site-chrome.mjs --check` changes nothing and fails if any page is out of date (run in CI).
 // The route determines each page's current nav item (aria-current); the skip-link target is preserved. The Menu (the
 // Atlas, the site's one directory) and the footer mark the link to the page itself, in the markup, so it holds without JS.
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { header, footer } from '../projects/project-template.js';
 import { nav } from '../projects/site-data.js';
 
-const pages = ['404.html', 'sybercore/index.html', 'syber/index.html', 'mateo/index.html', 'mateo/porchlight/index.html', 'mateo/interview/index.html', 'mateo/interview/cancel/index.html', 'syber/how/index.html', 'syber/security/index.html', 'privacy/index.html',
+const pages = ['book/index.html', '404.html', 'sybercore/index.html', 'syber/index.html', 'mateo/index.html', 'mateo/porchlight/index.html', 'mateo/interview/index.html', 'mateo/interview/cancel/index.html', 'syber/how/index.html', 'syber/security/index.html', 'privacy/index.html',
   'services/index.html',
   'research/index.html', 'research/driftbench/index.html', 'research/dynamic-circulator/index.html', 'research/skypredict/index.html', 'research/relay/index.html', 'research/prism/index.html', 'studio/index.html', 'psycho-syber/index.html', 'psycho-syber/arena/index.html', 'tycoon/orientation/index.html'];
 
@@ -29,12 +29,29 @@ function applyChrome(html, file) {
     .replace(FOOTER, () => footer(self));
 }
 
+// The two audiences use one calendar and Worker. Keep form fields and privacy notices identical.
+/** @param {string} html */
+function projectCalendar(html) {
+  return html
+    .replaceAll('https://syberlabs.io/mateo/interview/', 'https://syberlabs.io/book/')
+    .replaceAll('Book time with Mateo Robles | SyberLabs', 'Book a project call | SyberLabs')
+    .replaceAll('/og/mateo.png?v=20261217c', '/og/services.png?v=20261218b')
+    .replace('<a href="/mateo/">Mateo Robles</a>', '<a href="/services/">Services</a>')
+    .replace('<h1>Interview Mateo</h1>', '<h1>Discuss a project</h1>')
+    .replace('<option value="Interview" selected>Hiring Mateo</option>', '');
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const check = process.argv.includes('--check');
   const stale = [];
+  if (!check) await mkdir('book', { recursive: true });
   for (const file of pages) {
-    const html = await readFile(file, 'utf8');
-    const next = applyChrome(html, file);
+    const html = await readFile(file, 'utf8').catch(error => {
+      if (file === 'book/index.html' && error.code === 'ENOENT') return '';
+      throw error;
+    });
+    const source = file === 'book/index.html' ? projectCalendar(await readFile('mateo/interview/index.html', 'utf8')) : html;
+    const next = applyChrome(source, file);
     if (next === html) continue;
     stale.push(file);
     if (!check) await writeFile(file, next);

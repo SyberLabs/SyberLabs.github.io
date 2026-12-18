@@ -9,12 +9,12 @@
 // itself refuses a second row for the same time.
 //
 // What is stored, and nothing else:
-//   bookings   start (the time, the key), name, company, linkedin, token, made   one row per booked time
+//   bookings   start (the time, the key), name, company, linkedin, email, topic, token, made   one row per booked time
 //   made       at                                                                 one row per booking made, kept a
 //                                                                                 day, so the caps count the
 //                                                                                 cancelled ones too
 
-/** @typedef {{ start: number, name: string, company: string, linkedin: string, token: string, made: number }} Booking */
+/** @typedef {{ start: number, name: string, company: string, linkedin: string, email?: string, topic?: string, token: string, made: number }} Booking */
 /** @typedef {{ perHour: number, perDay: number, keepDays: number }} Caps */
 /** @typedef {{ exec(query: string, ...bindings: (string | number)[]): { toArray(): Record<string, unknown>[] } }} Sql */
 
@@ -24,6 +24,11 @@ const DAY = 24 * HOUR;
 /** @param {Sql} sql */
 export function prepare(sql) {
   sql.exec('CREATE TABLE IF NOT EXISTS bookings (start INTEGER PRIMARY KEY, name TEXT NOT NULL, company TEXT NOT NULL, linkedin TEXT NOT NULL, token TEXT NOT NULL, made INTEGER NOT NULL)');
+  // Upgrade existing calendars without invalidating outstanding cancellation links.
+  const columns = sql.exec('PRAGMA table_info(bookings)').toArray();
+  for (const field of ['email', 'topic']) {
+    if (!columns.some(column => column.name === field)) sql.exec(`ALTER TABLE bookings ADD COLUMN ${field} TEXT`);
+  }
   sql.exec('CREATE TABLE IF NOT EXISTS made (at INTEGER NOT NULL)');
 }
 
@@ -37,7 +42,7 @@ export function sameToken(a, b) {
 }
 
 /** @param {Record<string, unknown>} row @returns {Booking} */
-const bookingOf = row => ({ start: Number(row.start), name: String(row.name), company: String(row.company), linkedin: String(row.linkedin), token: String(row.token), made: Number(row.made) });
+const bookingOf = row => ({ start: Number(row.start), name: String(row.name), company: String(row.company), linkedin: String(row.linkedin), ...(row.email ? { email: String(row.email), topic: String(row.topic) } : {}), token: String(row.token), made: Number(row.made) });
 
 /** @param {Sql} sql @param {number} since */
 const madeSince = (sql, since) => Number(sql.exec('SELECT COUNT(*) AS n FROM made WHERE at >= ?', since).toArray()[0]?.n ?? 0);
@@ -76,7 +81,7 @@ export function book(sql, booking, caps) {
   tidy(sql, booking.made, caps);
   if (!room(sql, booking.made, caps)) return { ok: false, error: 'paused' };
   const { start, name, company, linkedin, token, made } = booking;
-  const written = sql.exec('INSERT INTO bookings (start, name, company, linkedin, token, made) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(start) DO NOTHING RETURNING start', start, name, company, linkedin, token, made).toArray();
+  const written = sql.exec('INSERT INTO bookings (start, name, company, linkedin, token, made, email, topic) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(start) DO NOTHING RETURNING start', start, name, company, linkedin, token, made, booking.email ?? '', booking.topic ?? '').toArray();
   if (written.length !== 1) return { ok: false, error: 'taken' };
   sql.exec('INSERT INTO made (at) VALUES (?)', made);
   return { ok: true };
@@ -85,7 +90,7 @@ export function book(sql, booking, caps) {
 // The booking at a time, for whoever holds its token: the founder (the link in his email) or the person who made it.
 /** @param {Sql} sql @param {number} start @param {string} token @returns {Booking | null} */
 export function find(sql, start, token) {
-  const row = sql.exec('SELECT start, name, company, linkedin, token, made FROM bookings WHERE start = ?', start).toArray()[0];
+  const row = sql.exec('SELECT start, name, company, linkedin, token, made, email, topic FROM bookings WHERE start = ?', start).toArray()[0];
   return row && sameToken(String(row.token), token) ? bookingOf(row) : null;
 }
 

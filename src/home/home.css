@@ -21,9 +21,10 @@
 .rule span { margin-left: auto; color: var(--sy-research); background: var(--sy-ink-3); padding: 2px 7px; border-radius: 4px; }
 .rule[open] svg { transform: rotate(90deg); }
 .rule p { font-size: 16px; color: var(--sy-body); margin: -3px 16px 18px 0; }
-.pair, .walk, #company { border-top: 1px solid var(--sy-rule-2); padding-block: clamp(40px,5vw,78px); }
-.founder-demo { align-items: center; }
-.founder-demo img { display: block; width: 100%; height: auto; border: 1px solid var(--sy-rule-2); }
+.evaluation { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
+.evaluation div { max-width: 65ch; }
+.evaluation p { margin: 0; }
+.evaluation, .pair, .walk, #company { border-top: 1px solid var(--sy-rule-2); padding-block: clamp(40px,5vw,78px); }
 .pair h2 a { color: inherit; }
 .pair svg { color: var(--sy-ice); }
 .pair p { margin: 0; }
@@ -43,3 +44,5 @@
   .rule summary { gap: 6px; }
   .rule code, .rule span { font-size: 12px; }
 }
+.founder-demo { align-items: center; }
+.founder-demo img { display: block; width: 100%; height: auto; border: 1px solid var(--sy-rule-2); }

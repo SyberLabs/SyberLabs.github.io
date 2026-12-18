@@ -187,7 +187,7 @@ const HOME_NEEDS = [
   ['the Syber product', /href="\/syber\/"/],
   ['the workflow', /href="#how"/],
   ['the pilot scope', /href="#pilot"/],
-  ['the founder’s name', /Founded by (?:<a [^>]*>)?Mateo Robles/],
+  ['the founder’s name', /Co-founded by (?:<a [^>]*>)?Mateo Robles/],
   ['a link to the founder’s page', /href="\/mateo\/"/],
 ];
 const home = parsed.get('index.html')?.html.replace(/<details class="sy-menu[\s\S]*?<\/details>/, '');
@@ -216,7 +216,7 @@ for (const target of ['/sybercore/', '/syber/', '#how', '#pilot']) {
   if (!main.includes(`href="${target}"`)) report('index.html', `missing main link to ${target}`, true);
 }
 for (const page of ['index.html', 'syber/index.html', 'sybercore/index.html', 'services/index.html', 'syber/how/index.html', 'syber/security/index.html']) {
-  if (/href="\/(?:mateo\/interview|consult|book|call)\//.test(parsed.get(page)?.html ?? '')) report(page, 'company action opens a hiring calendar', true);
+  if (/href="\/(?:mateo\/interview|consult|call)\//.test(parsed.get(page)?.html ?? '')) report(page, 'company action opens a hiring calendar', true);
 }
 if (/SyberWork|RISE in Claude|prompt-text|<canvas|<video/i.test(home ?? '')) report('index.html', 'legacy homepage content', true);
 

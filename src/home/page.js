@@ -44,6 +44,12 @@ function examples() {
   </section>`;
 }
 
+const walkthrough = () => `<section id="how" class="walk">
+    <h2>How a Syber job runs</h2>
+    <ol>${steps.map(({ name, summary }) => `<li><strong>${name}</strong>${summary}</li>`).join('')}</ol>
+    <a href="/syber/how/">Inspect a job step by step ${icon('arrow', 18)}</a>
+  </section>`;
+
 const founderDemo = () => `<section class="pair founder-demo">
     <div>
       <p class="sy-eyebrow">Founder project</p>
@@ -51,6 +57,15 @@ const founderDemo = () => `<section class="pair founder-demo">
       <p class="sy-body-lg">Who fixes a broken streetlight in San Francisco? Replay seven reports and see how PorchLight checks the source before it names an agency.</p>
     </div>
     <a href="/mateo/porchlight/"><img src="/hero/projects/porchlight.webp" width="1280" height="720" loading="lazy" alt="Open the PorchLight demo showing a streetlight report and the official reporting form"></a>
+  </section>`;
+
+const evaluation = () => `<section class="evaluation" aria-labelledby="evaluation-title">
+    <div>
+      <p class="sy-eyebrow">Paid evaluation</p>
+      <h2 id="evaluation-title">Does your tool help a coding agent?</h2>
+      <p class="sy-body">We test one task with and without your tool. Reports start at $2,000 USD and typically take three weeks from kickoff.</p>
+    </div>
+    <a class="sy-btn sy-btn--line" href="/services/#sample">See a sample report ${icon('arrow', 18)}</a>
   </section>`;
 
 export const renderHome = () => `${header('', '/')}
@@ -79,11 +94,7 @@ export const renderHome = () => `${header('', '/')}
       <p class="sy-body-lg">Follow a coding task from request to review. Check the proposed change against the tests and inspect the results before you merge.</p>
     </section>
   </div>
-  <section id="how" class="walk">
-    <h2>How a Syber job runs</h2>
-    <ol>${steps.map(({ name, summary }) => `<li><strong>${name}</strong>${summary}</li>`).join('')}</ol>
-    <a href="/syber/how/">Inspect a job step by step ${icon('arrow', 18)}</a>
-  </section>
+  ${walkthrough()}
   <div class="pair">
     <section id="limits">
       <h2>What’s available today</h2>
@@ -91,11 +102,12 @@ export const renderHome = () => `${header('', '/')}
     </section>
     <section id="pilot">
       <p class="sy-eyebrow">Syber Proof · Proposed pilot</p>
-      <h2>Compare agents in two weeks</h2>
+      <h2>Compare agents on past work</h2>
       <p class="sy-body-lg">Pick 30 to 60 past pull requests and three or four agents. We’ll agree on hidden tests and a budget before running in your environment. The report would include failures, costs and a recommendation.</p>
-      <a href="/services/#inquiry">Review the evaluation method ${icon('arrow', 18)}</a>
+      <a href="/book/?topic=Pilot">Discuss a pilot ${icon('arrow', 18)}</a>
     </section>
   </div>
+  ${evaluation()}
   ${founderDemo()}
   <section id="company">
     <h2>About SyberLabs</h2>

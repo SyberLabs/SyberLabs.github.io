@@ -22,7 +22,7 @@
 .sy-nav ul a:hover::after, .sy-nav ul a[aria-current]::after { transform: scaleX(1); }
 .sy-nav ul a .sy-icon { width: 12px; height: 12px; margin-left: 4px; color: var(--sy-dim); }
 /* The header's primary action is solid Cantaloupe Orange so booking with Mateo is one click from any screen. */
-.sy-nav ul a.sy-nav__cta { white-space: nowrap; min-height: 36px; padding: 0 16px; border: 1px solid var(--sy-cantaloupe); border-radius: var(--sy-r-pill); background: var(--sy-cantaloupe); color: var(--sy-midnight); font-weight: 600; font-size: 14px; transition: background-color var(--sy-t-hover) var(--sy-ease), border-color var(--sy-t-hover) var(--sy-ease); }
+.sy-nav ul a.sy-nav__cta { white-space: nowrap; min-height: 44px; padding: 0 16px; border: 1px solid var(--sy-cantaloupe); border-radius: var(--sy-r-pill); background: var(--sy-cantaloupe); color: var(--sy-midnight); font-weight: 600; font-size: 14px; transition: background-color var(--sy-t-hover) var(--sy-ease), border-color var(--sy-t-hover) var(--sy-ease); }
 .sy-nav ul a.sy-nav__cta::after { display: none; }
 .sy-nav ul a.sy-nav__cta:hover { color: var(--sy-midnight); border-color: var(--sy-cantaloupe-hi); background: var(--sy-cantaloupe-hi); }
 
@@ -112,7 +112,7 @@ html:not(.sy-js) .sy-atlas__close { display: none; }
   .sy-atlas__group[aria-labelledby="atlas-research"] { grid-column: 1; grid-row: 3; }
   .sy-atlas__group[aria-labelledby="atlas-company"] { grid-column: 2; grid-row: 1 / span 3; }
 }
-@media (max-width: 1140px) { .sy-nav li:not(.sy-nav__cta-item) { display: none; } }
+@media (max-width: 860px) { .sy-nav li:not(.sy-nav__cta-item) { display: none; } }
 @media (max-width: 640px) {
   .sy-menu summary { padding: 0 12px; }
   .sy-menu summary > span { display: none; }
@@ -126,7 +126,7 @@ html:not(.sy-js) .sy-atlas__close { display: none; }
   .sy-totop { width: 40px; height: 40px; background: rgb(2 7 10 / .76); }
 }
 @media (max-width: 600px) {
-  .sy-nav ul a.sy-nav__cta { font-size: 12px; padding: 0 12px; min-height: 32px; }
+  .sy-nav ul a.sy-nav__cta { font-size: 12px; padding: 0 12px; min-height: 44px; }
   .sy-menu { margin-left: 12px; }
 }
 @media (max-width: 480px) { .sy-header__in { gap: 8px; } }

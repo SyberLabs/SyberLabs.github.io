@@ -1,29 +1,23 @@
-// The interview booking page (/mateo/interview/). It asks the Worker (workers/interview/) which times are open,
-// shows them in the visitor's own time zone, and books one with a name, a company and a LinkedIn profile.
-// The page talks to syberlabs.io/mateo/interview/api/ and nothing else, and keeps nothing in the browser: no cookie
-// and no local storage. The token that lets the visitor cancel is held in this page until the tab closes.
-import { RULES } from './fields.js';
+import { RULES, check } from './fields.js';
 import { when, icsFile, googleLink } from './event.js';
-import { dayOf, noonOf, monthOf, byDay, firstOpenIn, nextMonth, step, weekHeads, monthCells, refill, zoneWords } from './month.js';
-
+import { restoreChoice, dayOf, noonOf, monthOf, byDay, firstOpenIn, nextMonth, step, weekHeads, monthCells, refill, zoneWords } from './month.js';
 const API = '/mateo/interview/api/';
-const HIS_PAGE = '<a href="/mateo/">his page</a>';
+const CONTACT = '<a href="mailto:hello.mateorobles@gmail.com">email Mateo</a>';
 const WORDS = {
   loading: 'Loading the open times.',
-  unreachable: `The open times could not be loaded. Reload the page to try again, or reach Mateo on LinkedIn from ${HIS_PAGE}.`,
-  none: `No times are open right now. Reach Mateo on LinkedIn from ${HIS_PAGE}.`,
+  unreachable: `The open times could not be loaded. Reload the page to try again, or ${CONTACT}.`,
+  none: `No times are open right now. You can ${CONTACT}.`,
   choose: 'Choose a day and a time.',
   invalid: 'Some fields need another look.',
   busy: 'Several requests have come from your network in the last minute. Wait a minute and press Book again.',
-  paused: `Booking is paused for now. Reach Mateo on LinkedIn from ${HIS_PAGE}.`,
+  paused: `Booking is paused for now. You can ${CONTACT}.`,
   taken: 'That time was booked a moment ago. Choose another one.',
   gone: 'That time is no longer open. Choose another one.',
-  failed: `The booking did not go through, and no time is held. Press Book again, or reach Mateo on LinkedIn from ${HIS_PAGE}.`,
-  uncertain: `The connection dropped before the answer arrived, so this page cannot tell whether the time was booked. Reload to see if it is still open, or reach Mateo on LinkedIn from ${HIS_PAGE}.`,
+  failed: `The booking did not go through, and no time is held. Press Book again, or ${CONTACT}.`,
+  uncertain: `The connection dropped before the answer arrived, so this page cannot tell whether the time was booked. Reload to see if it is still open, or ${CONTACT}.`,
   sure: 'This frees the time and tells Mateo.',
-  kept: 'The booking was not cancelled, so it still stands. Press the button again, or tell Mateo on LinkedIn.',
+  kept: 'The booking was not cancelled, so it still stands. Press the button again, or contact Mateo directly.',
 };
-
 const $ = selector => document.querySelector(selector);
 const app = $('[data-book]');
 const form = $('[data-form]');
@@ -31,7 +25,6 @@ const notice = $('[data-notice]');
 const done = $('[data-done]');
 const button = form.querySelector('button[type="submit"]');
 const state = { slots: [], byDay: new Map(), minutes: 30, month: '', day: '', start: 0, token: '', sending: false };
-
 // A GET, or a POST when there are fields. Returns the Worker's answer, or null when there is none to read.
 async function ask(path, fields) {
   try {
@@ -42,27 +35,21 @@ async function ask(path, fields) {
     return null;
   }
 }
-
 const label = (ms, options) => new Intl.DateTimeFormat(undefined, options).format(ms);
-
 function tell(target, html, error = false) {
   target.innerHTML = html;
   target.hidden = false;
   target.classList.toggle('is-error', error);
 }
-
 // Takes the line beside Book away once what it asked for has been done: it stays only while it is still true.
 function settle(...asked) {
   const status = $('[data-status]');
   if (asked.includes(status.textContent)) tell(status, '');
 }
-
 const timeText = start => label(start, { hour: 'numeric', minute: '2-digit' });
 const dayText = day => label(noonOf(day), { weekday: 'long', month: 'long', day: 'numeric' });
 const narrow = () => matchMedia('(max-width: 1100px)').matches;
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// One time of the chosen day: a button that says whether it is the chosen one.
 function chip(start) {
   const item = document.createElement('li');
   const choice = Object.assign(document.createElement('button'), { type: 'button', className: 'book__chip', value: String(start), textContent: timeText(start) });
@@ -72,13 +59,11 @@ function chip(start) {
   item.append(choice);
   return item;
 }
-
 // A time picked by hand moves the visitor straight on to the first empty field (and, on a phone, scrolls to it).
 function moveOn() {
   if (narrow()) form.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
-  ['name', 'company', 'linkedin'].map(field).find(input => !input.value)?.focus({ preventScroll: true });
+  ['name', 'email', 'topic'].map(field).find(input => !input.value)?.focus({ preventScroll: true });
 }
-
 function pickTime(start, byHand = false) {
   if (state.sending) return;
   state.start = start;
@@ -92,12 +77,14 @@ function pickTime(start, byHand = false) {
   settle(WORDS.choose, WORDS.taken, WORDS.gone);
   if (byHand) moveOn();
 }
-
 function pickDay(day, keep = false) {
   if (state.sending) return;
   state.day = day;
   state.month = monthOf(day);
+  const grid = $('[data-grid]');
+  const refocus = grid.contains(document.activeElement);
   drawMonth();
+  if (refocus) restoreChoice(grid, day);
   const starts = state.byDay.get(day) || [];
   $('[data-zone]').textContent = zoneWords(starts[0]) || 'Local time';
   refill($('[data-times]'), starts.map(chip), keep);
@@ -127,7 +114,6 @@ $('[data-grid]').addEventListener('keydown', event => {
   if (!next) return;
   event.preventDefault();
   pickDay(next);
-  $(`[data-grid] button[value="${next}"]`)?.focus();
 });
 
 $('[data-soonest]').addEventListener('click', () => {
@@ -156,7 +142,7 @@ function draw() {
 // Asks for the open times and shows them, or says why there are none to show. Returns whether there are any.
 async function load() {
   const data = await ask('slots');
-  if (!data?.ok) return tell(notice, WORDS.unreachable);
+  if (!data?.emailBooking) return tell(notice, WORDS.unreachable);
   state.minutes = data.minutes;
   state.slots = data.slots;
   for (const item of document.querySelectorAll('[data-minutes]')) item.textContent = String(data.minutes);
@@ -171,12 +157,15 @@ async function load() {
 }
 
 const field = name => form.elements.namedItem(name);
+const topic = new URLSearchParams(location.search).get('topic');
+if (Array.from(field('topic').options).some(option => option.value === topic)) field('topic').value = topic;
 function mark(name, bad) {
   form.querySelector(`[data-field="${name}"]`)?.classList.toggle('is-invalid', bad);
   field(name)?.setAttribute('aria-invalid', String(bad));
 }
 function badFields() {
-  const bad = Object.keys(RULES).filter(name => RULES[name](field(name).value) === null);
+  const result = check(name => field(name).value);
+  const bad = result.ok ? [] : result.bad;
   for (const name of Object.keys(RULES)) mark(name, bad.includes(name));
   return bad;
 }
@@ -195,11 +184,12 @@ function booked(data) {
   const event = {
     start: data.start, minutes: data.minutes, made: Date.now(), uid: `interview-${data.start}@syberlabs.io`,
     title: 'Call with Mateo Robles',
-    details: 'Booked at https://syberlabs.io/mateo/interview/. Mateo sends the call link on LinkedIn.',
+    details: 'Booked at syberlabs.io. Mateo will email the meeting link separately.',
   };
   $('[data-done-when]').textContent = when(data.start, data.minutes);
   $('[data-ics]').href = URL.createObjectURL(new Blob([icsFile(event)], { type: 'text/calendar' }));
   $('[data-google]').href = googleLink(event);
+  $('[data-manage]').href = `/mateo/interview/cancel/#${data.start}.${data.cancel}`;
   app.hidden = true;
   done.hidden = false;
   done.focus();
@@ -214,7 +204,6 @@ function wrongFields(data) {
   return true;
 }
 
-// The Worker said no: say why, with the open times fresh if the chosen one has gone.
 const REASONS = ['busy', 'paused', 'taken', 'gone'];
 async function refused(data) {
   if (wrongFields(data)) return;
@@ -228,13 +217,12 @@ async function refused(data) {
 
 // A field's error goes as soon as the field is right, and the line beside Book goes with the last of them.
 form.addEventListener('input', event => {
-  const { name, value } = event.target;
-  if (!Object.hasOwn(RULES, name) || RULES[name](value) === null) return;
+  const { name } = event.target;
+  if (!Object.hasOwn(RULES, name) || check(key => field(key).value).bad?.includes(name)) return;
   mark(name, false);
   if (!form.querySelector('.is-invalid')) settle(WORDS.invalid);
 });
 
-// Checks the page's side of the form. Returns whether it may be sent.
 function ready() {
   const bad = badFields();
   if (!bad.length && state.start) return true;
@@ -273,22 +261,34 @@ cancel.addEventListener('click', async () => {
   }
   $('[data-done-title]').textContent = 'Your booking is cancelled.';
   $('[data-done-note]').textContent = 'The time is open again, and Mateo has been told.';
-  $('[data-done-actions]').replaceChildren(Object.assign(document.createElement('a'), { className: 'sy-btn sy-btn--line', href: '/mateo/interview/', textContent: 'Choose another time' }));
+  $('[data-done-actions]').replaceChildren(Object.assign(document.createElement('a'), { className: 'sy-btn sy-btn--line', href: location.pathname + location.search, textContent: 'Choose another time' }));
   status.hidden = true;
   done.focus();
 });
 
-// The open times stay current while the page is open: every minute, and whenever the visitor comes back to the tab.
-// A time someone else books disappears; if it was the chosen one, the line beside Book says so.
-const idle = () => !state.sending && done.hidden && !document.hidden && !app.hidden;
-const fresh = data => Boolean(data?.ok && data.slots?.length) && idle();
+// Refresh even after the last open slot disappears, so cancellations can reopen the form.
+const idle = () => !state.sending && done.hidden && !document.hidden;
+const unchanged = slots => slots.length === state.slots.length && slots.every((t, i) => state.slots[i] === t);
 async function refresh() {
   if (!idle()) return;
-  const had = state.start;
+  if (app.hidden) return load();
   const data = await ask('slots');
-  if (!fresh(data)) return;
-  state.slots = data.slots;
+  if (!idle() || !data?.emailBooking || unchanged(data.slots)) return;
+  updateAvailability(data.slots);
+}
+
+function updateAvailability(slots) {
+  if (!slots.length) {
+    pickTime(0);
+    app.hidden = true;
+    return tell(notice, WORDS.none);
+  }
+  const had = state.start;
+  const focus = document.activeElement;
+  const group = focus.closest('[data-grid], [data-times]');
+  state.slots = slots;
   draw();
+  if (group && !restoreChoice(group, focus.value)) tell($('[data-status]'), 'Availability changed. Choose an open time.');
   if (had && !state.start) tell($('[data-status]'), WORDS.gone, true);
 }
 setInterval(refresh, 60_000);

@@ -7,7 +7,7 @@
 .book h1 { max-width: 13em; margin: 0; }
 .book__lede { max-width: 46ch; margin-top: var(--space-5); }
 .book__notice { max-width: 60ch; margin-top: var(--space-7); }
-.book__notice a, .book__status a, .book__note a { text-decoration: underline; }
+.book__notice a, .book__status a, .book__lede a, .book__done a:not(.sy-btn), .book__form p a { text-decoration: underline; }
 
 /* The calendar and the day's times beside the form on a laptop; one above the other on a phone. */
 .book__app { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: var(--space-7); align-items: start; margin-top: var(--space-7); }
@@ -57,7 +57,6 @@
 .book__send .sy-btn { min-width: 168px; }
 .book__status { margin: 0; color: var(--sy-mist); font-size: 15px; line-height: 1.5; }
 .book__status.is-error { color: var(--sy-vellum); }
-.book__note { max-width: 60ch; margin: var(--space-7) 0 0; }
 
 /* After a booking, and on the cancel page: one panel with what happened and what can be done next. */
 .book__done { max-width: 720px; margin-top: var(--space-7); padding: var(--space-6); border: 1px solid var(--sy-rule-2); border-radius: var(--sy-r-panel); background: rgba(7, 18, 26, .82); }

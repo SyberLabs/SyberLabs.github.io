@@ -105,3 +105,12 @@ export function zoneWords(ms) {
   return '';
 }
 
+
+// Redrawing the month and times replaces the buttons. Keep the keyboard at the same choice if possible.
+/** @param {HTMLElement} group @param {string} value */
+export function restoreChoice(group, value) {
+  const choices = Array.from(group.querySelectorAll('button')).filter(button => !button.disabled);
+  const next = choices.find(button => button.value === value) || choices[0];
+  next?.focus();
+  return next?.value === value;
+}

@@ -6,15 +6,15 @@ The direction is the Midnight theme, kept plain: Midnight Black `#02070A` surfac
 `#0297DE` for links and focus, and Cantaloupe Orange `#FC734D` used a little (the one solid action button in a page's
 body, a live or rejected mark), with Instrument Sans headings, generous whitespace and sparse actions. Since December 5,
 2026, by the owner's direction ("ultra aggressive de sloppification of all public syberlabs.io pages and the look too"), the
-site carries no decoration: no video, no generated or Midjourney art, no animated backdrop, no glow, no gradient text
+site carries no decoration: no decorative video, no generated or Midjourney art, no animated backdrop, no glow, no gradient text
 and no button lift ("December 5 cuts" below). Later that day Mateo found the result "way too plain", and the owner chose
 visuals that show the product: a picture on this site shows what a product does or what it found, drawn from the
 site's own data, and says so where it is an illustration ("Homepage"). Mateo's three computed pieces (Elan, the
 phase field and the Menu's attractors) and the homepage's animated Line were the site's art from December 5 to 7; they
 were cut on December 7, 2026 by the owner's approval of the simplification pass (SIMPLIFY.md), and the tag
 `archive/animated-visuals-2026-12-07` (or commit `1c19885`) keeps them. Nothing else is decoration on the company pages.
-Company pages contain no video or canvas. Studio pages are exempt.
-The company header links to the proposed pilot scope on the homepage.
+Company pages contain no canvas. The only video is the captioned, on-demand RISE demo on Services. Studio pages are exempt.
+The company header links to Services and project booking. The proposed pilot scope stays on the homepage.
 The theme is defined once, in `src/styles/tokens.css`; pages do not carry their
 own colour blocks. The design kit `kit/v2/` that product apps vendor was
 unpublished on December 7, 2026 (SIMPLIFY.md); `/kit/*` redirects to the homepage and apps keep their copies.
@@ -118,7 +118,7 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
 - Roles is one card per group with one line of evidence and its résumé. The Method part (three practices) was cut on
   December 5, 2026: each practice repeated a project's credits.
 - `FOUNDER` in `projects/site-data.js` holds his name, his title and the page's address. From it come the header's
-  `Founder` item, the line above the bar in every shared footer ("Founded by Mateo Robles.", his name linking to his
+  `Founder` item, the line above the bar in every shared footer ("Co-founded by Mateo Robles.", his name linking to his
   page; his own page leaves the line out, and the homepage carries it as every page does) and an entry in the Menu's
   Company group (note: "Founder. Credits for his projects"). The homepage's organization data names him as `founder`. The footer's line is in `/syberlabs.css`: when it changes, change the
   staff pages' token too ("How the site is built").
@@ -136,7 +136,7 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   write that he directed the agents that built it, and what he decided, reviewed and tested.
 - Use co-founder (career claim C-008), no other person's name and no start date. The two focus roles reflect
   the December 17 search update. He remains open to roles anywhere, remote or on-site.
-- His page's action is `Book time with Mateo` (`/mateo/interview/`). The company header and footer keep hiring separate. The legacy /consult/, /book and /call addresses still reach his calendar until dedicated intake is ready. Keep phone numbers off the site.
+- His page's action is `Book time with Mateo` (`/mateo/interview/`). The company header and footer keep hiring separate. The legacy /consult/ and /call addresses redirect to /book/ for projects. Keep phone numbers off the site.
 - The page is written in the third person, as SyberLabs, and follows Wording.
 - When he has taken a role, change the line and the Roles part on his page and the link preview's line, and keep his
   name and the credits. No other page says he is looking.
@@ -153,8 +153,8 @@ contradicted each other. They did, and this is the reasoning, kept here so the n
   client reads the second as a sign the company may not last; a hiring manager reads the first as a consultancy he
   is running. Each weakens the other, and the footer repeated the pair on every page.
 - Each message has its own audience, so each gets its own page. The company's pages (homepage, products,
-  services, footer, Menu) sell SyberLabs and carry `Book a consultation`. `/mateo/` sells him: the staff profile, the
-  credits, the résumés and `Interview Mateo`. The company's pages keep his name as attribution, "Founded by Mateo
+  services, footer, Menu) sell SyberLabs and carry `Book a call`. `/mateo/` sells him: the staff profile, the
+  credits, the résumés and `Interview Mateo`. The company's pages keep his name as attribution, "Co-founded by Mateo
   Robles", with the name linking to his page, because the point of December 2 still stands: someone who follows his
   LinkedIn to syberlabs.io must be able to tell the work is his. Attribution is a fact about the company; a job
   search is a message to another audience.
@@ -167,37 +167,19 @@ contradicted each other. They did, and this is the reasoning, kept here so the n
 
 ## The interview booking
 
-Since December 17, 2026 the site can book an interview with the founder, by the owner's direction: "the interview mateo
-button should instead open up a calendly ... so they can book a time slot directly and save their name and company
-and linkedin link thats it", with the time taken so that nobody else can book it, and an email to the founder's own
-address and to his AI assistant's inbox. It is built into the site and is not Calendly, for two reasons kept here
-so the next agent does not swap it in: Calendly always asks the person booking for an email address, and its widget
-is a script from another origin, which the site does not load ("How the site is built").
-
-- The page is `/mateo/interview/` (`mateo/interview/index.html`, `interview.css`, `interview.js`, `month.js`), with the
-  shared header and footer. Since December 17, 2026, by the owner's direction (weekends, "more seamless and reactive",
-  "book months in advance"), it is a month calendar with previous and next month, the chosen day's times beside it, a
-  soonest-time shortcut, arrow-key moves between open dates, and a refresh every minute and on returning to the tab so
-  a time someone else takes disappears. It shows the open days and times in the visitor's own time zone and asks for three things: a
-  name, a company and a LinkedIn profile. It asks for nothing else ("thats it"): no email address, no phone number
-  and no message. `Book this time` is the page's one orange. After a booking the page shows the time, a calendar
-  file, a Google Calendar link and a way to cancel. The page needs JavaScript; without it, it points to the email
-  address on the founder's page.
-- `/mateo/interview/cancel/` (`cancel.js`) is where the link in the founder's email goes, with the booking's time and
-  token after the `#`. Opening the page cancels nothing; its button does.
-- `/mateo/interview/` is the site's primary booking page (indexed and in `sitemap.xml`, linked from the sticky header, Menu, footer, homepage, products, services, factory, studio, research, and `/mateo/`). `/mateo/interview/cancel/` stays `noindex` and out of `sitemap.xml`. `/consult/`, `/book`, and `/call` 301-redirect to `/mateo/interview/`.
-- The Worker is `workers/interview/` (`syberlabs-interview`, on `/mateo/interview/api/*`); its README has the
-  mechanics. A time cannot be booked twice: one Durable Object holds the calendar in SQLite with the time as the key.
-  Each booking and each cancellation is emailed to the founder's own address (the one on his page) and to his
-  assistant's, which is a secret on the Worker (`TO_ASSISTANT`): the address of an inbox an AI reads is never written
-  in this public repository, on a page or in a commit message. If neither email can be sent, the booking is undone.
-- The name and company are typed by a stranger and read by a person and by an AI assistant. Keep the rules that
-  hold each to one line of letters (`mateo/interview/fields.js`) and the line that ends each email; do not add a
-  free-text field without the owner's direction.
+- The company header and project links go to `/book/`. Hiring links on the profile go to `/mateo/interview/`.
+  Edit `mateo/interview/index.html` and run `node scripts/site-chrome.mjs` to generate both versions.
+- Bookings take a name, email and topic. Company and LinkedIn are optional. The Worker accepts older cached forms.
+  Booking and cancellation messages go only to Mateo. Mateo sends the meeting link separately.
+  Direct project inquiries go to his email. Privacy inquiries go to the company inbox.
+- The Worker lives in `workers/interview/` and serves `/mateo/interview/api/*` for both calendars. Verify the
+  recipient with Cloudflare Email Routing before deploying. Pages checks the live API for email support.
+- The one-task evaluation starts at $2,000 USD and takes about three weeks from kickoff. The proposed multi-agent
+  pilot has separate pricing and timing. The sample measures local verification overhead only.
 - The hours are in `workers/interview/config.js` and nowhere else; the page shows what the Worker offers. They are
   the founder's to set (this file: "Do not invent ... availability"). Until he confirms them they are a placeholder,
   and the Worker's README says so.
-- `mateo/interview/fields.js` (the rules for the three fields) and `mateo/interview/event.js` (the calendar file,
+- `mateo/interview/fields.js` (the field validation rules) and `mateo/interview/event.js` (the calendar file,
   the Google Calendar link and how a time is written) are loaded by the page and bundled into the Worker, so a rule
   is changed once.
 - `/privacy/` ("Interview booking") says what is sent, kept and for how long: a booking is stored until 30 days
@@ -207,9 +189,6 @@ is a script from another origin, which the site does not load ("How the site is 
 - CI runs `node --test 'workers/interview/*.test.mjs'` and requires both pages in `dist/`.
   `workers/interview/browser.mjs` runs the page in a browser against the Worker under `wrangler dev`, by hand.
   `.github/workflows/interview-booking.yml` deploys the Worker.
-- The founder's page links the booking page only once the steps in the Worker's README ("Before the button is
-  switched over") are done: until the two addresses are verified in Cloudflare no booking can be emailed, so every
-  booking is undone, and the hours are his to confirm. "The founder" says what the page's buttons open.
 
 ## December 4 cuts
 
@@ -668,7 +647,7 @@ work that someone would share.
   (`/fonts/v1/`), cream `#F7F0DE`, slate `#1a1d24`, bench `#121419`; square hairline buttons, no gold, no pills. The
   plate is original to this page, not an engine's source (the engines stay private); the canvas puts `live` in CI's
   Studio exclusions. The rates are the owner's: change them only on his word.
-- Studio pages do not carry `Book a consultation` or product pitches in their own design; the shared header (where a
+- Studio pages do not carry `Book a call` or product pitches in their own design; the shared header (where a
   page has it) is the only bridge back.
 - ARENA: the Brawl (December 2, 2026, by the owner's request: "users can create a session and send links to their
   friends to join the same lobby and play against each other"). Two to six players join one code or link (`#b=CODE`)

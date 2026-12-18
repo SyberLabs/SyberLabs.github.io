@@ -23,12 +23,12 @@
 // The company inbox, kept for legal/privacy notices.
 export const EMAIL = 'syberlabs.support@gmail.com';
 export const CONTACT = `mailto:${EMAIL}`;
-// Keep evaluation traffic off the hiring calendar until dedicated intake ships.
+// The proposed pilot has a separate scope from the single-task evaluation.
 export const PILOT = '/#pilot';
 // The one person the site names (CLAUDE.md, "The founder"). `open` and `action` are said on /mateo/ only.
 export const FOUNDER = {
   name: 'Mateo Robles',
-  role: 'Founder',
+  role: 'Co-founder',
   href: '/mateo/',
   open: 'Open to roles anywhere, remote or on-site',
   action: 'Interview Mateo',
@@ -42,7 +42,7 @@ export const nav = [
   { id: 'core', label: 'SyberCore', href: '/sybercore/' },
   { id: 'syber', label: 'Syber', href: '/syber/' },
   { id: 'evidence', label: 'Evidence', href: '/#evidence' },
-  { id: 'company', label: 'Company', href: '/#company' },
+  { id: 'services', label: 'Services', href: '/services/' },
 ];
 
 // Studio: the work SyberLabs makes to be played and looked at (CLAUDE.md, "Studio"). Each wing keeps its own page and
@@ -56,7 +56,7 @@ export const studio = [
     note: 'Fifteen small things that can be finished, in three rounds of five. Sound on.' },
 ];
 
-export const workWithUs = { label: 'Pilot scope', href: PILOT };
+export const workWithUs = { label: 'Book a call', href: '/book/' };
 
 /** @type {Link[]} */
 export const footerLinks = [
@@ -64,7 +64,7 @@ export const footerLinks = [
   { label: 'Pilot scope', href: PILOT },
   { label: 'GitHub', href: 'https://github.com/SyberLabs', external: true },
   { label: 'Privacy', href: '/privacy/' },
-  { label: 'Staff sign in', href: '/admin/' },
+  { label: 'Services', href: '/services/' },
 ];
 
 /** @type {Project[]} */
@@ -126,7 +126,9 @@ export const siteMap = [
   ] },
   { title: 'Company', items: [
     { label: 'About SyberLabs', note: 'Why we build review tools', href: '/#company' },
-    { label: 'Evaluation method', note: 'How we compare coding agents', href: '/services/#inquiry' },
+    { label: 'Services', note: 'Paid evaluations and Claude projects', href: '/services/' },
+    { label: 'Book a call', note: 'Discuss a project with Mateo', href: '/book/' },
+    { label: 'RISE demo', note: 'Watch an interactive reading in Claude', href: '/services/#rise' },
     { label: 'Privacy', note: 'Data collection and retention', href: '/privacy/' },
   ] },
 ];
