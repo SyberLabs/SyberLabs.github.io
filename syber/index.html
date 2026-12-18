@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#02070a">
-  <meta name="description" content="Compare agents on past pull requests. Syber runs new jobs in Linux sandboxes and records test results, reviewers and merges.">
+  <meta name="description" content="Inspect how Syber runs a coding task on a test repository, which checks run and who reviews the result. See the proposed comparison pilot.">
   <link rel="canonical" href="https://syberlabs.io/syber/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Syber | Review an agent’s changes">
-  <meta property="og:description" content="Compare agents on past pull requests. Syber runs new jobs in Linux sandboxes and records test results, reviewers and merges.">
+  <meta property="og:description" content="Inspect how Syber runs a coding task on a test repository, which checks run and who reviews the result. See the proposed comparison pilot.">
   <meta property="og:url" content="https://syberlabs.io/syber/">
-  <meta property="og:image" content="https://syberlabs.io/og/home.png?v=20261218a">
+  <meta property="og:image" content="https://syberlabs.io/og/syber.png?v=20261218d">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Syber | Review an agent’s changes">
-  <meta name="twitter:description" content="Compare agents on past pull requests. Syber runs new jobs in Linux sandboxes and records test results, reviewers and merges.">
-  <meta name="twitter:image" content="https://syberlabs.io/og/home.png?v=20261218a">
+  <meta name="twitter:description" content="Inspect how Syber runs a coding task on a test repository, which checks run and who reviews the result. See the proposed comparison pilot.">
+  <meta name="twitter:image" content="https://syberlabs.io/og/syber.png?v=20261218d">
   <link rel="icon" href="/favicon-32x32.png?v=prism" type="image/png" sizes="32x32">
   <link rel="preload" href="/fonts/v1/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/syberlabs.css">
@@ -46,7 +46,7 @@
     <p>Syber runs a coding task in a Linux sandbox and prepares a tested commit for review. We are testing it on our own repositories.</p>
     <div class="sy-actions">
       <a class="sy-btn sy-btn--solid" href="/#pilot">See the pilot scope</a>
-      <a class="sy-btn sy-btn--line" href="/#products">Compare tools</a>
+      <a class="sy-btn sy-btn--line" href="/syber/how/">Inspect a job</a>
     </div>
   </header>
 
@@ -62,10 +62,19 @@
   <section id="security" aria-labelledby="security-title">
     <h2 id="security-title">What happens on a new job</h2>
     <dl>
-      <div><dt>Review rules</dt><dd>Syber uses <a href="/sybercore/">SyberCore</a> to class each change by its file paths. For example, a change to a GitHub Actions workflow, <code>package.json</code> or a <code>.env</code> file is classed as needing a person.</dd></div>
-      <div><dt>Isolation</dt><dd>The agent builds in a Linux sandbox. Your model key and repository token stay outside it. The agent reaches the model through a proxy, with a token that works only during the job.</dd></div>
+      <div><dt>Review rules</dt><dd>Syber uses <a href="/sybercore/">SyberCore</a> to classify each change by its file paths. For example, a change to a GitHub Actions workflow, <code>package.json</code> or a <code>.env</code> file is classed as needing a person.</dd></div>
+      <div><dt>Isolation</dt><dd>In the sandboxed configuration, a Linux workspace separates the agent from the model key. <a href="/syber/security/">Review the security boundaries</a> and remaining risks.</dd></div>
       <div><dt>Tests</dt><dd>Syber runs your tests on the proposed change and rejects one that edits too many files or is too large. It also refuses a commit that contains its own model key. If no proposal passes, Syber pushes nothing.</dd></div>
       <div><dt>Approval</dt><dd>Self-merge is off for these jobs. A person reviews the proposed change before merging. The job record includes the commit, test results, reviewer and person who merged it.</dd></div>
+    </dl>
+  </section>
+
+  <section id="docs-check" aria-labelledby="docs-title">
+    <h2 id="docs-title">Documentation checks</h2>
+    <dl>
+      <div><dt>Attest</dt><dd>Our earlier command-line tool runs instructions from a README in a scratch checkout. It records the command or browser action, the expected result and what actually happened.</dd></div>
+      <div><dt>Read the evidence</dt><dd>Separate a broken instruction from one that was skipped or could not be verified. For example, a missing credential can prevent a check from running. That step remains unverified.</dd></div>
+      <div><dt>Limits</dt><dd>Attest can execute commands with local permissions. Use an isolated environment for untrusted instructions. Integration into Syber is planned. <a href="/research/driftbench/">See the documentation tasks</a>.</dd></div>
     </dl>
   </section>
 

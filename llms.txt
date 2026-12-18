@@ -2,20 +2,12 @@
 
 > See how SyberCore checks file changes and how Syber tests an agent’s work. Explore a proposed pilot comparing agents on past pull requests.
 
-Product details reflect the repository revisions listed below. See the [full text](https://syberlabs.io/llms-full.txt) for test results and limits.
-
-## Programs
-
-- [Coding agents](https://syberlabs.io/research/#manufacturing): How teams choose an agent, test its code and review changes before merging.
-- [Code and documentation checks](https://syberlabs.io/research/#verification): How we check whether code works and whether people can follow the instructions.
-- [Creative computational media](https://syberlabs.io/research/#creative-media): Software as an artistic medium, a living environment and a way to build fictional worlds.
-- [Artificial life and adaptive computation](https://syberlabs.io/research/#artificial-life): Computational organisms, adaptive structures and hereditary representations.
-- [Human-computer symbiosis](https://syberlabs.io/research/#symbiosis): Interfaces between human intention, cognition and computational intelligence.
+See the [review checklist](https://syberlabs.io/llms-full.txt) for the six questions to ask before merging.
 
 ## Products
 
-- [SyberCore](https://syberlabs.io/sybercore/): SyberCore is an offline library that checks changed file paths against your review policy and verifies job records. It has not been released yet.
-- [Syber](https://syberlabs.io/syber/): Compare agents on past pull requests. Syber runs new jobs in Linux sandboxes and records test results, reviewers and merges.
+- [SyberCore](https://syberlabs.io/sybercore/): SyberCore is an offline library that checks changed file paths against your review policy and checks the links between recorded events. It has not been released yet.
+- [Syber](https://syberlabs.io/syber/): Inspect how Syber runs a coding task on a test repository, which checks run and who reviews the result. See the proposed comparison pilot.
 - [Evidence](https://syberlabs.io/#evidence): Inspect three review examples
 - [Pilot scope](https://syberlabs.io/#pilot): Compare agents on past pull requests
 
@@ -30,6 +22,16 @@ Product details reflect the repository revisions listed below. See the [full tex
 - [Evaluation method](https://syberlabs.io/services/#inquiry): How we compare coding agents
 - [Privacy](https://syberlabs.io/privacy/): How SyberLabs handles page views, consultation messages, interview bookings, staff accounts and optional app backups.
 
-## Full text
+## Reviewing a change
 
-- [Full text for agents](https://syberlabs.io/llms-full.txt): Every project field in one file.
+- [Walkthrough](https://syberlabs.io/syber/how/): Trace the request, candidate, tests and approval before a change merges. A six-step guide for reviewers.
+- [Security](https://syberlabs.io/syber/security/): Review the Linux workspace, network access, job tokens, and the checks a team should make before using a private repository.
+- [Documentation check](https://syberlabs.io/syber/#docs-check): Read the limits of the earlier Attest tool.
+
+## Programs
+
+- [Coding agents](https://syberlabs.io/research/#manufacturing): How teams choose an agent, test its code and review changes before merging.
+- [Code and documentation checks](https://syberlabs.io/research/#verification): How we check whether code works and whether people can follow the instructions.
+- [Creative computational media](https://syberlabs.io/research/#creative-media): Software as an artistic medium, a living environment and a way to build fictional worlds.
+- [Artificial life and adaptive computation](https://syberlabs.io/research/#artificial-life): Computational organisms, adaptive structures and hereditary representations.
+- [Human-computer symbiosis](https://syberlabs.io/research/#symbiosis): Interfaces between human intention, cognition and computational intelligence.

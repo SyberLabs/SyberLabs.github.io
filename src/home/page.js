@@ -1,6 +1,8 @@
 // @ts-check
 import { esc, footer, header, icon } from '../../projects/project-template.js';
 
+import { steps } from '../../projects/receipts.js';
+
 // Projected from core.floor.v1 at 461c80e, one policy, one file per case.
 // The source directory is abbreviated for display. No customer data or live evaluation.
 const cases = [
@@ -42,15 +44,6 @@ function examples() {
   </section>`;
 }
 
-const steps = [
-  ['Request', 'Describe the task and the tests a change must pass.'],
-  ['Plan check', 'Check the proposed files against the repository’s rules.'],
-  ['Build', 'An agent prepares a candidate change in a separate workspace.'],
-  ['Test', 'Run the agreed checks against that exact revision.'],
-  ['Review', 'Inspect the diff, test results and required approvals.'],
-  ['Merge', 'Confirm the approved revision still matches before merging.'],
-];
-
 export const renderHome = () => `${header('', '/')}
 <main id="main" class="home sy-wrap">
   <div class="intro">
@@ -79,8 +72,8 @@ export const renderHome = () => `${header('', '/')}
   </div>
   <section id="how" class="walk">
     <h2>How a Syber job runs</h2>
-    <ol>${steps.map(([name, text]) => `<li><strong>${name}</strong>${text}</li>`).join('')}</ol>
-    <a href="/syber/">Explore the workflow ${icon('arrow', 18)}</a>
+    <ol>${steps.map(({ name, summary }) => `<li><strong>${name}</strong>${summary}</li>`).join('')}</ol>
+    <a href="/syber/how/">Inspect a job step by step ${icon('arrow', 18)}</a>
   </section>
   <div class="pair">
     <section id="limits">

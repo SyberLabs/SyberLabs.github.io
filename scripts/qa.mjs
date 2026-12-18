@@ -194,8 +194,8 @@ const home = parsed.get('index.html')?.html.replace(/<details class="sy-menu[\s\
 for (const [what, re] of HOME_NEEDS) if (home !== undefined && !re.test(home)) report('index.html', `the homepage is missing ${what}`, true);
 
 // RFC 0009 copy rules (CLAUDE.md, "SyberCore and Syber pages"). The product pages, the SyberWork notice, the homepage
-// and the factory page carry no em dash.
-const NO_EM_DASH = ['index.html', 'sybercore/index.html', 'syber/index.html', 'projects/syberwork/index.html', 'factory/index.html'];
+// and the walkthrough and security pages carry no em dash.
+const NO_EM_DASH = ['index.html', 'sybercore/index.html', 'syber/index.html', 'projects/syberwork/index.html', 'syber/how/index.html', 'syber/security/index.html'];
 for (const rel of NO_EM_DASH) if (parsed.get(rel)?.html.includes('\u2014')) report(rel, 'contains an em dash (U+2014)', true);
 // size-v1 is advisory review priority. After the E13 placebo check, no company page or llms file says SyberCore (or
 // anything else here) predicts defects or catches bugs. Studio pages are fiction and exempt.
@@ -215,10 +215,26 @@ const main = home?.match(/<main\b[^>]*>([\s\S]+?)<\/main>/)?.[1] ?? '';
 for (const target of ['/sybercore/', '/syber/', '#how', '#pilot']) {
   if (!main.includes(`href="${target}"`)) report('index.html', `missing main link to ${target}`, true);
 }
-for (const page of ['index.html', 'syber/index.html', 'sybercore/index.html', 'services/index.html']) {
+for (const page of ['index.html', 'syber/index.html', 'sybercore/index.html', 'services/index.html', 'syber/how/index.html', 'syber/security/index.html']) {
   if (/href="\/(?:mateo\/interview|consult|book|call)\//.test(parsed.get(page)?.html ?? '')) report(page, 'company action opens a hiring calendar', true);
 }
 if (/SyberWork|RISE in Claude|prompt-text|<canvas|<video/i.test(home ?? '')) report('index.html', 'legacy homepage content', true);
+
+// An old HTML file must not compete with an exact redirect. Require the destination and fragment.
+const routeLines = new Set((await readText('_redirects')).split('\n'));
+const moves = /** @type {const} */ ([['/factory/', '/syber/how/', ''], ['/projects/attest/', '/syber/', '#docs-check']]);
+for (const [from, to, fragment] of moves) {
+  if (parsed.has(`${from.slice(1)}index.html`)) report(from, 'HTML shadows permanent redirect', true);
+  for (const path of [from, from.slice(0, -1)]) {
+    if (!routeLines.has(`${path} ${to}${fragment} 301`)) report(from, 'missing permanent redirect', true);
+  }
+  const target = ids.get(`${to.slice(1)}index.html`);
+  if (!target || (fragment && !target.has(fragment.slice(1)))) report(from, 'missing redirect destination', true);
+}
+const guide = parsed.get('syber/how/index.html')?.html ?? '';
+if (guide.includes('<!-- job:steps -->') || (guide.match(/<li><span class="sy-eyebrow">0[1-6] \//g) ?? []).length !== 6) {
+  report('syber/how/', 'expected six rendered review steps', true);
+}
 
 // Sources a reader can open (CLAUDE.md): a page linking a private repository says PRIVATE_NOTE, and a product whose
 // repository is private is not called public or open source and offers no View source.

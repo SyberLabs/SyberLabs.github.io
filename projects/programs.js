@@ -24,7 +24,7 @@ export const programs = [
     line: 'How we check whether code works and whether people can follow the instructions.',
     alt: "SyberWork's recorded run and Attest's findings: what was claimed beside what the check found.",
     items: [
-      { label: 'Attest', href: '/projects/attest/', note: 'Runs every step in your docs and marks the ones that fail.' },
+      { label: 'Attest', href: '/syber/#docs-check', note: 'See how a documentation check records failed or skipped steps.' },
       { label: 'Driftbench', href: '/research/driftbench/', note: 'Documentation repair tasks for AI coding agents, graded by fixed rules.' },
     ],
   },

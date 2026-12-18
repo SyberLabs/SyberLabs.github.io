@@ -406,7 +406,7 @@ export const ANOMALY = {
 
 export const STAGES = [
   {
-    id: 'steps', name: 'THE STEPS', project: 'Attest', href: '/projects/attest/',
+    id: 'steps', name: 'THE STEPS', project: 'Attest', href: '/syber/#docs-check',
     line: 'Runs every step in your docs and marks the ones that fail.',
     intro: ['You are a weaver | of a noble house, | in a stolen circlet.', 'You drank | what the old ones drank. | A jaguar | walked out with you.', 'The Visitors cut a stair | to their gate.', 'They swear | every step holds.', 'Prove each one.'],   // a bar ends a phrase: the story shows one phrase at a time
     bg: 'shore', persona: 'syber', map: steps,
