@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#02070a">
-  <meta name="description" content="SyberCore is the Apache 2.0 open verification kernel for AI-written code: zero credentials, zero network calls, and deterministic admission rules verifiable by any auditor.">
+  <meta name="description" content="SyberCore is an open-source library that checks changed file paths, verifies test records and flags changes that need human approval.">
   <link rel="canonical" href="https://syberlabs.io/sybercore/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SyberCore | Open Verification Kernel">
-  <meta property="og:description" content="SyberCore is the Apache 2.0 open verification kernel for AI-written code: zero credentials, zero network calls, and deterministic admission rules verifiable by any auditor.">
+  <meta property="og:title" content="SyberCore | Check review rules offline">
+  <meta property="og:description" content="SyberCore is an open-source library that checks changed file paths, verifies test records and flags changes that need human approval.">
   <meta property="og:url" content="https://syberlabs.io/sybercore/">
-  <meta property="og:image" content="https://syberlabs.io/og/home.png?v=20261217a">
+  <meta property="og:image" content="https://syberlabs.io/og/home.png?v=20261218a">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SyberCore | Open Verification Kernel">
-  <meta name="twitter:description" content="SyberCore is the Apache 2.0 open verification kernel for AI-written code: zero credentials, zero network calls, and deterministic admission rules verifiable by any auditor.">
-  <meta name="twitter:image" content="https://syberlabs.io/og/home.png?v=20261217a">
+  <meta name="twitter:title" content="SyberCore | Check review rules offline">
+  <meta name="twitter:description" content="SyberCore is an open-source library that checks changed file paths, verifies test records and flags changes that need human approval.">
+  <meta name="twitter:image" content="https://syberlabs.io/og/home.png?v=20261218a">
   <link rel="icon" href="/favicon-32x32.png?v=prism" type="image/png" sizes="32x32">
   <link rel="preload" href="/fonts/v1/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/syberlabs.css">
   <link rel="stylesheet" href="/sybercore/product.css">
-  <title>SyberCore | Open Verification Kernel</title>
+  <title>SyberCore | Check review rules offline</title>
 </head>
 <body class="syber-product">
 <!--email_off-->
@@ -27,159 +27,54 @@
 <a class="sy-skip" href="#main">Skip to content</a>
 <header class="sy-header sy-header--sticky"><div class="sy-header__in">
   <a class="sy-lockup" href="/" aria-label="SyberLabs home"><img src="/syber-logo-96.png" alt="" width="22" height="24">SYBERLABS</a>
-  <nav class="sy-nav" aria-label="Primary"><ul><li><a href="/sybercore/" aria-current="page">SyberCore</a></li><li><a href="/syber/">Syber</a></li><li><a href="/#work">Projects</a></li><li><a href="/#evidence">Evidence</a></li><li><a href="/research/">Research</a></li><li class="sy-nav__cta-item"><a class="sy-nav__cta" href="/mateo/interview/">Book with Mateo</a></li></ul></nav>
+  <nav class="sy-nav" aria-label="Primary"><ul><li><a href="/#products">Tools</a></li><li><a href="/#floor">Review demo</a></li><li><a href="/#work">Projects</a></li><li><a href="/#evidence">Results</a></li><li><a href="/research/">Research</a></li><li class="sy-nav__cta-item"><a class="sy-nav__cta" href="/mateo/interview/">Book with Mateo</a></li></ul></nav>
   <details class="sy-menu"><summary aria-label="Menu" aria-controls="sy-atlas"><svg class="sy-icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Menu</span></summary><div class="sy-atlas" id="sy-atlas" role="dialog" aria-label="Site map">
   <span class="sy-atlas__backdrop" aria-hidden="true"></span>
   <div class="sy-atlas__panel">
     <div class="sy-atlas__head"><p class="sy-eyebrow">SyberLabs / Site map</p><button class="sy-atlas__close" type="button" aria-label="Close menu"><svg class="sy-icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <nav class="sy-atlas__groups" aria-label="Explore"><section class="sy-atlas__group" aria-labelledby="atlas-products"><h2 id="atlas-products" class="sy-atlas__title">Products</h2><ul><li><a href="/sybercore/" aria-current="page"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">SyberCore</span><span class="sy-atlas__note">Apache 2.0 open verification kernel, offline and deterministic</span></a></li><li><a href="/syber/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Syber</span><span class="sy-atlas__note">BYOC AI code control plane with sandboxed builds and proof</span></a></li><li><a href="/research/prism/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Prism</span><span class="sy-atlas__note">Routes work to agents by measured outcomes. In development</span></a></li><li><a href="/projects/syberwork/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">SyberWork</span><span class="sy-atlas__note">Tests AI-written code before a person approves it</span></a></li><li><a href="/projects/attest/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Attest</span><span class="sy-atlas__note">Runs every step in your docs</span></a></li><li><a href="/factory/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">The factory</span><span class="sy-atlas__note">How SyberWork handles one code change</span></a></li></ul></section><section class="sy-atlas__group" aria-labelledby="atlas-studio"><h2 id="atlas-studio" class="sy-atlas__title">Studio</h2><ul><li><a href="/studio/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Studio</span><span class="sy-atlas__note">Games, Fishtanks and Satisfactions</span></a></li><li><a href="/games/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Games</span><span class="sy-atlas__note">Escaped Specimens: browser games</span></a></li><li><a href="/fishtanks/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Fishtanks</span><span class="sy-atlas__note">Interactive tanks and a short film</span></a></li><li><a href="/satisfactions/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Satisfactions</span><span class="sy-atlas__note">Fifteen tactile scenes with sound</span></a></li></ul></section><section class="sy-atlas__group" aria-labelledby="atlas-research"><h2 id="atlas-research" class="sy-atlas__title">Research</h2><ul><li><a href="/research/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Programs</span><span class="sy-atlas__note">The five areas SyberLabs works in</span></a></li><li><a href="/research/driftbench/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Driftbench</span><span class="sy-atlas__note">25 documentation repair tasks</span></a></li></ul></section><section class="sy-atlas__group" aria-labelledby="atlas-company"><h2 id="atlas-company" class="sy-atlas__title">Company</h2><ul><li><a href="/mateo/interview/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Book time with Mateo</span><span class="sy-atlas__note">Pick a 30-minute slot directly on Mateo’s calendar</span></a></li><li><a href="/services/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Consulting and partnerships</span><span class="sy-atlas__note">Builds, pilots and terms</span></a></li><li><a href="/mateo/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Mateo Robles</span><span class="sy-atlas__note">Founder. Credits for his projects</span></a></li><li><a href="/privacy/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Privacy</span><span class="sy-atlas__note">Data collection and retention</span></a></li></ul></section></nav>
+    <nav class="sy-atlas__groups" aria-label="Explore"><section class="sy-atlas__group" aria-labelledby="atlas-products"><h2 id="atlas-products" class="sy-atlas__title">Products</h2><ul><li><a href="/#products"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Compare tools</span><span class="sy-atlas__note">Find the right tool for your workflow</span></a></li><li><a href="/syber/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Cloud runs</span><span class="sy-atlas__note">Syber runs and compares coding agents in your cloud</span></a></li><li><a href="/projects/syberwork/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Local testing</span><span class="sy-atlas__note">SyberWork tests a Git commit on your machine</span></a></li><li><a href="/sybercore/" aria-current="page"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Review rules</span><span class="sy-atlas__note">SyberCore checks which files need approval</span></a></li><li><a href="/research/prism/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Agent selection</span><span class="sy-atlas__note">Prism ranks approved agents by results and cost. In development</span></a></li><li><a href="/projects/attest/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Documentation checks</span><span class="sy-atlas__note">Attest follows your instructions and flags outdated steps</span></a></li><li><a href="/factory/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Demo recording</span><span class="sy-atlas__note">Watch SyberWork check a change in 67 seconds</span></a></li></ul></section><section class="sy-atlas__group" aria-labelledby="atlas-studio"><h2 id="atlas-studio" class="sy-atlas__title">Studio</h2><ul><li><a href="/studio/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Studio</span><span class="sy-atlas__note">Games, Fishtanks and Satisfactions</span></a></li><li><a href="/games/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Games</span><span class="sy-atlas__note">Escaped Specimens: browser games</span></a></li><li><a href="/fishtanks/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Fishtanks</span><span class="sy-atlas__note">Interactive tanks and a short film</span></a></li><li><a href="/satisfactions/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Satisfactions</span><span class="sy-atlas__note">Fifteen tactile scenes with sound</span></a></li></ul></section><section class="sy-atlas__group" aria-labelledby="atlas-research"><h2 id="atlas-research" class="sy-atlas__title">Research</h2><ul><li><a href="/research/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Programs</span><span class="sy-atlas__note">The five areas SyberLabs works in</span></a></li><li><a href="/research/driftbench/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Driftbench</span><span class="sy-atlas__note">25 documentation repair tasks</span></a></li></ul></section><section class="sy-atlas__group" aria-labelledby="atlas-company"><h2 id="atlas-company" class="sy-atlas__title">Company</h2><ul><li><a href="/mateo/interview/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Book time with Mateo</span><span class="sy-atlas__note">Pick a 30-minute slot directly on Mateo’s calendar</span></a></li><li><a href="/services/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Consulting and partnerships</span><span class="sy-atlas__note">Builds, pilots and terms</span></a></li><li><a href="/mateo/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Mateo Robles</span><span class="sy-atlas__note">Founder. Credits for his projects</span></a></li><li><a href="/privacy/"><span class="sy-atlas__dot" aria-hidden="true"></span><span class="sy-atlas__label">Privacy</span><span class="sy-atlas__note">Data collection and retention</span></a></li></ul></section></nav>
   </div>
 </div></details>
 </div></header>
 <script type="module" src="/syberlabs.js"></script>
 <!-- /site-chrome:header -->
 
-<main id="main" class="prod-page">
-  <section class="prod-hero" aria-labelledby="sybercore-title">
-    <div class="sy-wrap prod-hero__in">
-      <p class="sy-eyebrow">Apache 2.0 · Open verification kernel</p>
-      <h1 id="sybercore-title">SyberCore decides and records <em class="sy-spectrum">offline.</em></h1>
-      <p class="prod-hero__lede">Zero credentials, zero network calls, and deterministic admission rules verifiable by any auditor.</p>
-      <div class="sy-actions prod-hero__actions">
-        <a class="sy-btn sy-btn--solid" href="/#floor">Try the path floor</a>
-        <a class="sy-btn sy-btn--line" href="/mateo/interview/">Book time with Mateo</a>
-      </div>
+<main id="main" class="prod-page sy-wrap">
+  <header class="prod-hero">
+    <p class="sy-eyebrow">SyberCore</p>
+    <h1 id="sybercore-title">Check review rules offline</h1>
+    <p>Give SyberCore a list of changed files. The library tells you whether the change needs standard review, human guidance or a complete stop. It runs offline without credentials and never executes the proposed code.</p>
+    <div class="sy-actions">
+      <a class="sy-btn sy-btn--solid" href="/#floor">Try the review demo</a>
+      <a class="sy-btn sy-btn--line" href="/#products">Compare tools</a>
     </div>
+  </header>
+
+  <section id="contracts" aria-labelledby="contracts-title">
+    <h2 id="contracts-title">What the library checks</h2>
+    <dl>
+      <div><dt>File paths</dt><dd>A source file like <code>calc.py</code> needs tests and review (<code>auto</code>). Changing a CI workflow needs human guidance (<code>direction</code>). A private key blocks the change (<code>keys</code>). The strictest rule wins.</dd></div>
+      <div><dt>Test results</dt><dd>SyberCore checks that required tests passed on the proposed commit. A missing result or a result from another commit fails the check.</dd></div>
+      <div><dt>Job history</dt><dd>Each event includes a hash linking it to the previous event. When you verify the record, a broken link can reveal a missing or altered step.</dd></div>
+      <div><dt>Reproducibility</dt><dd>The same record produces the same bytes on different machines. The specifications include 512 test cases for encoding, 5,100 for file paths and 47 for event history.</dd></div>
+    </dl>
   </section>
 
-  <section id="contracts" class="prod-section sy-wrap" aria-labelledby="contracts-title">
-    <div class="prod-section__head">
-      <p class="sy-eyebrow">Deterministic specifications</p>
-      <h2 id="contracts-title">Core contracts</h2>
-      <p class="prod-section__lede">Every SyberCore rule is specified as a pure, offline contract with conformance vectors. Given the same inputs, any compliant implementation produces the same verdict and the same hash.</p>
-    </div>
-    <ul class="spec-grid">
-      <li class="spec-card">
-        <div class="spec-card__head">
-          <code class="spec-card__id">core.canonical.v1</code>
-          <span class="spec-card__meta">512 vectors</span>
-        </div>
-        <h3>Canonical byte encoding</h3>
-        <p>Defines one canonical byte form for every receipt, verdict, and event record. The same payload hashes identically on every machine so a modified or reordered field cannot hide.</p>
-      </li>
-      <li class="spec-card">
-        <div class="spec-card__head">
-          <code class="spec-card__id">core.floor.v1</code>
-          <span class="spec-card__meta">5,100 vectors</span>
-        </div>
-        <h3>Path-based admission floor</h3>
-        <p>Computes the required admission class (<code>auto</code>, <code>direction</code>, or <code>keys</code>) from the paths a change touches. The agent never declares its own class, and the highest-risk path sets the floor for the entire change.</p>
-      </li>
-      <li class="spec-card">
-        <div class="spec-card__head">
-          <code class="spec-card__id">core.event.v1</code>
-          <span class="spec-card__meta">47 vectors</span>
-        </div>
-        <h3>Hash-chained event log</h3>
-        <p>Records every step of a job in an append-only chain: who acted, on which tree, with what check verdict, and who merged. Any missing, altered, or reordered step breaks the chain on verification.</p>
-      </li>
-      <li class="spec-card">
-        <div class="spec-card__head">
-          <code class="spec-card__id">core.candidate.v1</code>
-          <span class="spec-card__meta">Admission rules</span>
-        </div>
-        <h3>Verified Build Thread admission</h3>
-        <p>Governs candidate evaluation inside a Build Thread: required checks must run on the exact candidate tree, failing or missing checks deny acceptance, and replaying under stricter policy disqualifies non-compliant candidates.</p>
-      </li>
-    </ul>
+  <section id="advisory-risk" aria-labelledby="advisory-risk-title">
+    <h2 id="advisory-risk-title">Which changes to review first</h2>
+    <dl>
+      <div><dt>Size</dt><dd>The optional <code>size-v1</code> rule considers whether a change touches runtime code and counts lines added and deleted. It flags totals of 800 or more. Priority never changes the required checks.</dd></div>
+      <div><dt>Study</dt><dd>In <a href="/#size">97,693 open-source changes</a>, larger edits were more likely to be touched by a later fix. A follow-up edit alone cannot tell us whether the original code had a bug.</dd></div>
+    </dl>
   </section>
 
-  <hr class="prod-divider sy-wrap">
-
-  <section id="advisory-risk" class="prod-section sy-wrap" aria-labelledby="advisory-title">
-    <div class="prod-section__head">
-      <p class="sy-eyebrow">Empirical advisory risk</p>
-      <h2 id="advisory-title">Advisory review priority (<code>size-v1</code>)</h2>
-      <p class="prod-section__lede">Shipped free inside SyberCore as an advisory review priority signal. It ranks pull requests for human attention without overriding the deterministic path floor.</p>
-    </div>
-    <div class="advisory-panel">
-      <div class="advisory-panel__copy">
-        <p><code>size-v1</code> evaluates a two-term signal over each change: whether the diff touches any runtime code and the total churn across added and deleted lines, paired with an 800-line cliff flag for oversized changes.</p>
-        <pre class="advisory-formula"><code>size-v1 = [any_runtime, total_added + total_deleted]
-cliff_flag = (total_added + total_deleted) &gt;= 800</code></pre>
-        <p>Because the rule is open, deterministic, and dependency-free, teams can compute review priority locally in CI or pre-merge tooling without sending source code to a third-party model.</p>
-      </div>
-      <dl class="advisory-stats">
-        <div>
-          <dt>Empirical corpus</dt>
-          <dd>97,693 open-source changes</dd>
-        </div>
-        <div>
-          <dt>Cliff threshold</dt>
-          <dd>800-line cliff flag</dd>
-        </div>
-        <div>
-          <dt>Distribution</dt>
-          <dd>Free advisory review priority</dd>
-        </div>
-      </dl>
-    </div>
-    <p class="advisory-note">Methodology note (SZZ): historical labels in the 97,693-change study measure code later touched by a fix, not confirmed bugs. <code>size-v1</code> is advisory review priority only and never relaxes a <code>core.floor.v1</code> gate.</p>
-  </section>
-
-  <hr class="prod-divider sy-wrap">
-
-  <section id="boundary" class="prod-section sy-wrap" aria-labelledby="boundary-title">
-    <div class="prod-section__head">
-      <p class="sy-eyebrow">Clean boundary</p>
-      <h2 id="boundary-title">What SyberCore owns vs. what Syber owns</h2>
-      <p class="prod-section__lede">Verification rules stay open, offline, and auditable. Runtime execution, sandbox isolation, and cloud metering live in the commercial control plane.</p>
-    </div>
-    <div class="boundary-grid">
-      <article class="boundary-card boundary-card--core" aria-labelledby="owns-core-title">
-        <div class="boundary-card__head">
-          <h3 id="owns-core-title">SyberCore</h3>
-          <span class="spec-card__meta">Apache 2.0</span>
-        </div>
-        <p class="boundary-card__sub">Decides and records offline. Verifiable by any auditor.</p>
-        <ul class="boundary-list">
-          <li><strong>Execution</strong><span>Pure offline computation with zero credentials and zero network calls.</span></li>
-          <li><strong>Contracts</strong><span><code>core.canonical.v1</code>, <code>core.floor.v1</code>, <code>core.event.v1</code>, and <code>core.candidate.v1</code>.</span></li>
-          <li><strong>Risk signal</strong><span><code>size-v1</code> empirical advisory priority and 800-line cliff flag.</span></li>
-          <li><strong>Verification</strong><span>Deterministic conformance vectors and hash-chained receipt checks.</span></li>
-        </ul>
-      </article>
-      <article class="boundary-card boundary-card--syber" aria-labelledby="owns-syber-title">
-        <div class="boundary-card__head">
-          <h3 id="owns-syber-title">Syber</h3>
-          <span class="spec-card__meta">FSL-1.1</span>
-        </div>
-        <p class="boundary-card__sub">Operates, measures, and isolates in BYOC sandboxes.</p>
-        <ul class="boundary-list">
-          <li><strong>Execution</strong><span>Runs inside your cloud with credential-blind Linux sandboxes.</span></li>
-          <li><strong>Benchmarking</strong><span>Private-repo agent bake-offs on your merged pull requests and tests.</span></li>
-          <li><strong>Operations</strong><span>Per-job metering, cross-platform review routing, and change-evidence export.</span></li>
-          <li><strong>Governance</strong><span>Permanent human-merge default and recurring release-triggered reruns.</span></li>
-        </ul>
-      </article>
-    </div>
-    <div class="migration-note">
-      <p><strong>Migration note for SyberWork:</strong> <a href="/projects/syberwork/">SyberWork</a> is the open-source Python runtime where Build Thread verification and candidate admission were proven first. Its deterministic verification contracts are converging into SyberCore while the recorded Build Thread run remains inspectable on its product page.</p>
-      <a class="sy-btn sy-btn--line" href="/projects/syberwork/">Inspect SyberWork</a>
-    </div>
-  </section>
-
-  <section class="sy-wrap" aria-labelledby="core-cta-title">
-    <div class="prod-cta">
-      <div class="prod-cta__copy">
-        <h2 id="core-cta-title">Test the admission floor or run Syber in your cloud.</h2>
-        <p>Try <code>core.floor.v1</code> live on the homepage, or see how Syber runs sandboxed jobs under these rules.</p>
-      </div>
-      <div class="sy-actions">
-        <a class="sy-btn sy-btn--solid" href="/#floor">Try the path floor</a>
-        <a class="sy-btn sy-btn--line" href="/syber/">Explore Syber</a>
-      </div>
-    </div>
+  <section id="boundary" aria-labelledby="boundary-title">
+    <h2 id="boundary-title">Where the rules fit</h2>
+    <dl>
+      <div><dt>SyberCore</dt><dd>Use the Apache 2.0 library for review decisions in your own tools. Your build system runs the tests. The Python package currently calls Node for file checks.</dd></div>
+      <div><dt>Syber</dt><dd><a href="/syber/">Run agents in your cloud</a> with Syber. It uses SyberCore for file checks and provides the sandbox that runs the build.</dd></div>
+      <div><dt>SyberWork</dt><dd><a href="/projects/syberwork/">Test a commit locally</a> with the original Python tool. It uses a temporary Git worktree on your machine. We are moving its shared review rules into SyberCore.</dd></div>
+    </dl>
   </section>
 </main>
 

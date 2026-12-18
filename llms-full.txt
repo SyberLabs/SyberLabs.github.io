@@ -1,33 +1,33 @@
 # SyberLabs
 
-> SyberCore computes which AI-written changes need a person from the files they touch. Syber benchmarks coding agents on your pull requests, builds in a sandbox, runs your tests and records who reviewed and merged.
+> Run your tests on the exact commit a coding agent proposes. Check it locally with Git or run the agent in a sandbox in your cloud.
 
 Product details reflect the repository revisions listed below. See the [full text](https://syberlabs.io/llms-full.txt) for test results and limits.
 
 # Products
 
-## SyberWork: Software factory
+## SyberWork: Local testing
 
 Page: https://syberlabs.io/projects/syberwork/
 Status: Work in progress
 Reflects: SyberLabs/SyberWork@208eaf6 · verified 2026-10-05
 Source: https://github.com/SyberLabs/SyberWork
 
-An open-source Python runtime. Agents propose Git commits. SyberWork tests each commit, records the result and waits for a named reviewer to accept it.
+SyberWork is a Python tool you run on your own machine. It checks out an agent’s commit in a temporary Git worktree, runs your tests and waits for you to approve it. The worktree shares your machine’s permissions. Run untrusted code in a separate sandbox.
 
-Page title: SyberWork: Tests Every AI-Written Code Change
+Page title: SyberWork | Local testing for Git commits
 
-Headline: Tests every AI-written code change before a person approves it.
+Headline: Test a proposed commit locally
 
 Primary link: [View source](https://github.com/SyberLabs/SyberWork)
 
 Secondary link: [Book time with Mateo](https://syberlabs.io/mateo/interview/)
 
-Also: [Build Thread in ten minutes](https://github.com/SyberLabs/SyberWork/blob/main/docs/BUILD_THREAD.md)
+Also: [Setup guide](https://github.com/SyberLabs/SyberWork/blob/main/docs/BUILD_THREAD.md)
 
-### SyberWork rejected a patch that claimed to pass.
+### A patch failed despite a reported pass.
 
-Build Thread example, 5 October 2026. Python 3.11 and Git, offline, without a model.
+SyberWork tested two sample patches offline on October 5, 2026. The example used Python and Git without a live model.
 
 ```
 $ PYTHONPATH=. python examples/build_thread.py
@@ -57,14 +57,16 @@ SyberWork rejected c1 and accepted c2. Adding a required lint check on replay di
 
 ### Evidence
 
-- tested: Twenty-three golden conformance traces, a clean-install release gate and CI green on CPython 3.11 to 3.13.
-- not yet: Runs on one machine. No outside project used the SDK at the recorded revision. The three-fixture pilot was too small to compare models and patches.
+- tested: The project checks 23 reference runs and a clean install. Tests passed on CPython 3.11 through 3.13.
+- not yet: Runs on one machine. At this revision, only SyberLabs had used the Python package. Three examples were too few to compare models.
 
 ### Facts
 
-- Stage: Open-source runtime and SDK, version 0.1.0, wheel verified
-- Technology: Python 3.11+ with no runtime dependencies, SQLite, pytest; Docker files for the console
+- Stage: Open-source Python package, version 0.1.0
+- Technology: Python 3.11+, SQLite and pytest
 - License: Apache 2.0
+- Demo: [Watch a local test run](https://syberlabs.io/factory/)
+- Cloud builds: [Run agents in Linux sandboxes with Syber](https://syberlabs.io/syber/)
 - Source: [github.com/SyberLabs/SyberWork](https://github.com/SyberLabs/SyberWork)
 
 ## Attest: Documentation testing
@@ -107,17 +109,18 @@ Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pi
 
 ## Programs
 
-- [Autonomous software manufacturing](https://syberlabs.io/research/#manufacturing): Machinery that coordinates AI agents to produce and inspect software changes, and holds each change until a person approves it.
-- [Computational verification](https://syberlabs.io/research/#verification): Evidence, provenance, reproducibility and execution constraints for software that AI agents write and document.
+- [Coding agents](https://syberlabs.io/research/#manufacturing): How teams choose an agent, test its code and review changes before merging.
+- [Code and documentation checks](https://syberlabs.io/research/#verification): How we check whether code works and whether people can follow the instructions.
 - [Creative computational media](https://syberlabs.io/research/#creative-media): Software as an artistic medium, a living environment and a way to build fictional worlds.
 - [Artificial life and adaptive computation](https://syberlabs.io/research/#artificial-life): Computational organisms, adaptive structures and hereditary representations.
 - [Human-computer symbiosis](https://syberlabs.io/research/#symbiosis): Interfaces between human intention, cognition and computational intelligence.
 
 ## Products
 
-- [SyberCore](https://syberlabs.io/sybercore/): SyberCore is the Apache 2.0 open verification kernel for AI-written code: zero credentials, zero network calls, and deterministic admission rules verifiable by any auditor.
-- [Syber](https://syberlabs.io/syber/): Syber is the FSL-1.1 BYOC AI code control plane: benchmark agents on your pull requests, run builds in credential-blind sandboxes, meter every job, and keep human merge by default.
-- [Prism](https://syberlabs.io/research/prism/): Prism is an agent router for organizations: it chooses among the agents an organization may use by measured outcomes, capability estimates and observed costs. In development.
+- [Compare tools](https://syberlabs.io/#products): Find the right tool for your workflow
+- [Cloud runs](https://syberlabs.io/syber/): Compare agents on past pull requests. Syber runs new jobs in Linux sandboxes and records test results, reviewers and merges.
+- [Review rules](https://syberlabs.io/sybercore/): SyberCore is an open-source library that checks changed file paths, verifies test records and flags changes that need human approval.
+- [Agent selection](https://syberlabs.io/research/prism/): Prism compares approved coding agents by their past results and costs. It is in development.
 
 ## Studio
 
@@ -128,7 +131,7 @@ Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pi
 
 ## Research
 
-- [Programs](https://syberlabs.io/research/): The five areas SyberLabs works in: autonomous software manufacturing, computational verification, creative computational media, artificial life and human-computer symbiosis.
+- [Programs](https://syberlabs.io/research/): Explore SyberLabs projects in coding agents, testing, creative media, artificial life and human-computer interaction.
 - [Driftbench](https://syberlabs.io/research/driftbench/): Driftbench tests a grader on 25 documentation repair tasks. Every reference fix passed and every scripted cheat failed. Agent performance is unmeasured.
 
 ## Company
@@ -140,7 +143,7 @@ Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pi
 
 ## How we build
 
-- [The factory](https://syberlabs.io/factory/): How SyberWork takes a proposed Git commit through tests, review, approval and publication.
+- [The factory](https://syberlabs.io/factory/): Watch SyberWork test a proposed Git commit in a temporary worktree before a reviewer approves it.
 
 ## Full text
 

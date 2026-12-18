@@ -454,43 +454,20 @@ material stays out of it.
 
 ## Homepage
 
-Since December 17, 2026, by the owner's direction ("THE WEBSITE LOOKS LIKE SHIT ITS FILLED WITH SLOP OVERHAUL IT AGAIN"),
-the homepage (`src/home/page.js`, `src/home/data.js`, `src/home/home.css`, `src/home/hero.js`) is one designed system,
-built and checked in a browser by one author: the founder's Engines are the only imagery, one spectrum is the only
-emphasis colour, every heading is large, tight Instrument Sans, and JetBrains Mono is for data only. What it replaced,
-kept here so the next agent does not bring it back: eight stacked bordered boxes with tabs, mono labels and JSON
-dumps (a developer console, not a company), the art buried at the fifth screen, and a dimmed Gyre hero.
+The homepage explains each tool by the task it handles. Keep the repository names and URLs consistent across
+the comparison, menu, product pages and demo. Syber runs agents in Linux sandboxes in the customer's cloud.
+SyberWork tests commits locally in a temporary Git worktree without a sandbox. SyberCore is the offline library
+that checks rules and records. Attest checks documentation. Prism is in development.
 
-The sections, in order:
-
-- Hero (`#top`): full-bleed Interferentia plate (pointer parallax, slow hue drift), the headline `AI agents write the
-  change.` with `You decide what ships.` in the spectrum, `Book time with Mateo`, and one strip with the recorded job
-  `WO-20261215-d91c6b4bab`.
-- Products (`#products`): four flagship panels, each with its four parts as rows and no tabs: SyberCore (Sophia
-  plate), Syber (Civitas), Prism (Ostensoria; "In development", lines from `/research/prism/` only) and SyberWork, the
-  factory (Vestigia; lines from `/factory/`). Prism became a flagship on December 17, 2026 by the owner's direction (the
-  founder's top product priority beside SyberCore, Syber and the factory); the Menu lists it under Products.
-- Live projects (`#work`), by the owner's direction of December 17, 2026 (the founder's résumés name these projects and an
-  interviewer must find them from the homepage): Relay, OmniOS (FLYSPACE), Dynamic Circulator and SkyPredict V2, read
-  from `tryProjects` in `projects/programs.js`, each opening its demo, preview or results with its public source. The
-  header's `Projects` item links here (it replaced `Floor`). CI requires `#work` and the four links. The cards say what
-  each project is, not who built it; credits stay on `/mateo/` ("The founder").
-- Floor (`#floor`): the live `core.floor.v1` playground: presets, any path, a large verdict and the three-class scale.
-- Size (`#size`): the size-v1 chart (97,693 changes) with spectrum bars and the selected band as a large number.
-- How (`#how`): the six steps all visible on one spectrum line, with a link to `/factory/`.
-- Art (`#art`): the seven Engines as a full-bleed reel; each opens its piece; links `/studio/`.
-- Evidence (`#evidence`): SyberWork's run (`.run-flows`) and Attest's findings (`.attest-found`), from site data.
-- Not yet (`#limits`), then the pilot (`#pilot`) over the Gyre plate.
-
-Rules:
-
-- No tabs, JSON dumps or box-in-box on the homepage. A section is a heading, one lede and one thing to look at or use.
-- Imagery is the founder's Engines plates only (`/art/plates/`). No video and no canvas on the homepage.
-- All motion stops under `prefers-reduced-motion`; no text animates in.
-- `scripts/qa.mjs` and CI keep their homepage requirements (headline, `SyberCore`, the work order, `Book time with
-  Mateo`, the SyberWork and Attest links, the founder, the section ids including `#art`, `.run-flows`,
-  `.attest-found`, `/studio/`).
-- Check every change by screenshots at 1440px and 390px before opening a pull request.
+- The homepage uses Instrument Sans, a single Instrument Serif phrase and the founder's Gyre plate, separate
+  from the title. The art links to its live piece. Keep animations off the reading surface.
+- `#products` compares tools. `#floor` demonstrates simplified file rules, shared between the initial HTML and
+  interactive updates in `src/home/rules.js`. It does not run the real library or send paths to a server.
+- `#how` covers the cloud workflow and recorded job. `#evidence` shows the local SyberWork example and Attest
+  findings. `#size` shows later fixes by change size. Keep pilot limits visible beside booking.
+- The header links to `#work` for Relay, OmniOS (FLYSPACE), Dynamic Circulator and SkyPredict V2.
+  Keep demo links and public sources from `tryProjects`. The seven art pieces in `#art` link to their live pages.
+- Check desktop (1440px) and phone (390px) screenshots, `scripts/qa.mjs` and the homepage checks in CI.
 
 The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
 each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.
