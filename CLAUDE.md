@@ -449,9 +449,12 @@ material stays out of it.
 
 ## Homepage
 
-The homepage features RISE and SyberWork. Keep the Claude directory link and the standalone reader
-separate. Use a real RISE screenshot, a copyable prompt and a working text fallback. The SyberWork
-table reads the offline example on its product page. Keep the sandbox caveat next to the local workflow.
+The homepage features RISE. Keep the Claude directory link and the standalone reader
+separate. Use a real RISE screenshot, a copyable prompt and a working text fallback.
+Since December 18, 2026, by the owner's direction ("Remove SyberWork from homepage"), the homepage carries no
+SyberWork section, title or description; CI fails if `id="syberwork"` is back in `dist/index.html`. SyberWork keeps
+its product page, its place in the header and the Menu, and `/factory/`. Putting it back on the homepage is the
+owner's decision.
 The founder section links to Mateo’s profile, both résumés via that profile, and his calendar.
 Other projects stay accessible by their existing addresses and through the research and studio pages.
 Run the homepage checks in CI and inspect desktop (1440px) and phone (390px) screenshots.

@@ -187,7 +187,6 @@ const HOME_NEEDS = [
   ['the RISE app', /href="https:\/\/rise\.syberlabs\.io\/"/],
   ['a prompt to try', /id="prompt-text">[^<]*RISE/],
   ['an interview link', /href="\/mateo\/interview\/"/],
-  ['a link to SyberWork', /href="\/projects\/syberwork\/"/],
   ['a link to paid evaluations', /href="\/services\/"/],
   ['the founder’s name', /Founded by (?:<a [^>]*>)?Mateo Robles/],
   ['a link to the founder’s page', /href="\/mateo\/"/],

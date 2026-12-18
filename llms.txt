@@ -1,6 +1,6 @@
 # SyberLabs
 
-> Turn a Claude answer into a spoken reading with RISE. Test a coding agent’s commit locally with SyberWork or explore a paid evaluation.
+> Turn a Claude answer into a spoken reading with RISE, in Claude or in the RISE web app.
 
 Product details reflect the repository revisions listed below. See the [full text](https://syberlabs.io/llms-full.txt) for test results and limits.
 

@@ -37,8 +37,8 @@ const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // One entry per page. `seed` names the sigil (projects use their slug, so the card carries the same
 // mark as the page); `line` is the single sentence under the headline.
 const pages = [
-  { slug: 'home', path: '/', eyebrow: 'SyberLabs', headline: 'RISE in Claude and SyberWork',
-    line: 'Play a reading in Claude or test an agent’s code locally.', seed: 'syberlabs', accent: ICE,
+  { slug: 'home', path: '/', eyebrow: 'SyberLabs', headline: 'RISE in Claude',
+    line: 'Play a reading in Claude, with sound and moving images.', seed: 'syberlabs', accent: ICE,
     photo: 'mateo/work/rise-composer.webp', name: 'RISE Composer' },
   // The founder's card carries his photograph in the plate in place of a sigil (`photo`, with its caption in `name`).
   { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Santa Clara CS 2026', headline: 'Mateo Robles',
