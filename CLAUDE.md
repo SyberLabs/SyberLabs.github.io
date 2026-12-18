@@ -438,6 +438,8 @@ material stays out of it.
 
 ## Homepage
 
+By owner direction on December 18, 2026, keep SyberWork off the homepage. Do not restore its section, title or description without owner approval.
+
 The homepage shows one policy’s review examples, both products, the six steps, limits and a proposed pilot. Keep the main journey usable without scripts. Never send pilot links to an interview calendar. Use working anchors until dedicated pages exist. Check desktop and phone layouts and regenerate link previews when copy changes.
 
 ## Product walkthrough and security

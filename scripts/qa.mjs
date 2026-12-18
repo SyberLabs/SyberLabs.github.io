@@ -32,7 +32,7 @@ function attrs(tag) {
 // Script, style and comment bodies are skipped so attribute-like text inside them is not read as markup.
 /** @param {string} html @returns {Tag[]} */
 function tags(html) {
-  const stripped = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, m => m.replace(/>[\s\S]*</, '><'));
+  const stripped = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, m => m.replace(/>[\s\S]*</, '><'));
   return [...stripped.matchAll(/<([a-zA-Z][\w:-]*)\b([^>]*)>/g)].map(m => ({ name: String(m[1]).toLowerCase(), raw: m[0], attrs: attrs(m[0]), index: m.index }));
 }
 
@@ -109,7 +109,7 @@ function checkTags({ rel, list }) {
 /** @param {Page} page */
 function checkBannedWord({ rel, html, list }) {
   if (rel.startsWith('kit/')) return;
-  const text = html.replace(/<script(?![^>]*application\/ld\+json)[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ');
+  const text = html.replace(/<script(?![^>]*application\/ld\+json)[\s\S]*?<\/script\s*>/gi, ' ').replace(/<style[\s\S]*?<\/style\s*>/gi, ' ').replace(/<[^>]+>/g, ' ');
   const shown = [text, ...list.flatMap(t => ['content', 'alt', 'aria-label', 'title'].map(k => t.attrs[k] || ''))].join(' ');
   const hit = /.{0,40}\bhosts?\b.{0,40}/i.exec(shown);
   if (hit) report(rel, `public copy uses the word "host": ${hit[0].replace(/\s+/g, ' ').trim()}`, true);
@@ -199,7 +199,7 @@ const NO_EM_DASH = ['index.html', 'sybercore/index.html', 'syber/index.html', 'p
 for (const rel of NO_EM_DASH) if (parsed.get(rel)?.html.includes('\u2014')) report(rel, 'contains an em dash (U+2014)', true);
 // size-v1 is advisory review priority. After the E13 placebo check, no company page or llms file says SyberCore (or
 // anything else here) predicts defects or catches bugs. Studio pages are fiction and exempt.
-const DEFECT_CLAIM = /\b(?:predict|catch|find|detect)(?:e?s|ing)? (?:the )?(?:defects|bugs)\b|\b(?:defect|bug)[ -]predict(?:or|ion)\b/i;
+const DEFECT_CLAIM = /\b(?:predict|catch|find|detect)(?:e?s|ing)? (?:the )?(?:defects|bugs)\b|\b(?:defect|bug)[ -]predict(?:or|ion)s?\b/i;
 const STUDIO = /^(?:games|psycho-syber|tycoon|syberverse|fishtanks|satisfactions|live|art)\//;
 for (const { rel, html } of parsed.values()) if (!STUDIO.test(rel) && DEFECT_CLAIM.test(html)) report(rel, `claims defect prediction: "${DEFECT_CLAIM.exec(html)?.[0]}"`, true);
 for (const rel of ['llms.txt', 'llms-full.txt']) {
