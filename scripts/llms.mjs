@@ -6,11 +6,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
-import { projects, siteMap } from '../projects/site-data.js';
+import { steps } from '../projects/receipts.js';
+import { siteMap } from '../projects/site-data.js';
 import { programs } from '../projects/programs.js';
-
-/** @typedef {import('../projects/site-data.js').Project} Project */
-/** @typedef {import('../projects/site-data.js').Link} Link */
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://syberlabs.io';
@@ -32,59 +30,30 @@ async function describe(href) {
   return meta?.[1] === undefined ? null : decode(meta[1]);
 }
 
-// Listed elsewhere: the homepage, the products (their own section) and the factory ("How we build").
-const LISTED = new Set(['/', '/factory/', ...projects.map(p => `/projects/${p.slug}/`)]);
-/** @param {Project} p */
-const source = p => p.facts.flatMap(([k, v]) => (k === 'Source' && typeof v !== 'string' ? [v.href] : []))[0];
-/** @param {string | Link} v */
-const fact = v => (typeof v === 'string' ? v : `[${v.label}](${abs(v.href)})`);
-/** @param {Link} v */
-const link = v => `[${v.label}](${abs(v.href)})`;
-
-// Every field of a project in site-data.js order; slug, number, accent, name, category, reflects, status and
-// intro are in the heading lines.
-/** @param {Project} p */
-const projectFull = p => [
-  `## ${p.name}: ${p.category}`,
-  `Page: ${ORIGIN}/projects/${p.slug}/\nStatus: ${p.status.label}\nReflects: ${p.reflects}${source(p) ? `\nSource: ${source(p)}` : ''}`,
-  p.intro,
-  `Page title: ${p.pageTitle}`,
-  `Headline: ${p.headline}`,
-  `Primary link: ${link(p.primary)}`,
-  `Secondary link: ${link(p.secondary)}`,
-  ...(p.ghost ? [`Also: ${link(p.ghost)}`] : []),
-  ...(p.run ? [`### ${p.run.title}\n\n${p.run.note}\n\n\`\`\`\n$ ${p.run.command}\n${p.run.output}\n\`\`\`\n\n${p.run.caption}`] : []),
-  ...(p.use ? [`### ${p.use.title}\n\n${p.use.steps.map(([n, t, d]) => `- ${n}, ${t}: ${d}`).join('\n')}`] : []),
-  `### Evidence\n\n${p.evidence.map(([s, t]) => `- ${s}: ${t}`).join('\n')}`,
-  `### Facts\n\n${p.facts.map(([k, x]) => `- ${k}: ${fact(x)}`).join('\n')}`,
-].join('\n\n');
-
 const readme = await read('README.md');
 const head = [
   '# SyberLabs',
   `> ${await describe('/')}`,
   (readme.match(/^(?:> .*\n)+/)?.[0] ?? '').trim(),
-  `Product details reflect the repository revisions listed below. See the [full text](${ORIGIN}/llms-full.txt) for test results and limits.`,
+  `See the [review checklist](${ORIGIN}/llms-full.txt) for the six questions to ask before merging.`,
 ].filter(Boolean).join('\n\n');
 
 const groups = [];
 for (const group of siteMap) {
-  const items = group.items.filter(it => !LISTED.has(it.href) && !it.href.startsWith('mailto:'));
+  const items = group.items.filter(it => !it.href.startsWith('mailto:'));
   const lines = await Promise.all(items.map(async it => `- [${it.label}](${abs(it.href)}): ${(it.href.startsWith('/') && !it.href.includes('.') ? await describe(it.href) : null) ?? it.note}`));
   if (lines.length) groups.push(`## ${group.title}\n\n${lines.join('\n')}`);
 }
-const factory = await describe('/factory/');
 const tail = [
-  `## Programs\n\n${programs.map(p => `- [${p.name}](${ORIGIN}/research/#${p.slug}): ${p.line}`).join('\n')}`,
   ...groups,
-  `## How we build\n\n${factory ? `- [The factory](${ORIGIN}/factory/): ${factory}` : ''}`,
-  `## Full text\n\n- [Full text for agents](${ORIGIN}/llms-full.txt): Every project field in one file.`,
+  `## Reviewing a change\n\n- [Walkthrough](${ORIGIN}/syber/how/): ${await describe('/syber/how/')}\n- [Security](${ORIGIN}/syber/security/): ${await describe('/syber/security/')}\n- [Documentation check](${ORIGIN}/syber/#docs-check): Read the limits of the earlier Attest tool.`,
+  `## Programs\n\n${programs.map(p => `- [${p.name}](${ORIGIN}/research/#${p.slug}): ${p.line}`).join('\n')}`,
 ].join('\n\n');
 
 /** @type {Record<string, string>} */
 const outputs = {
   'llms.txt': [head, tail].join('\n\n') + '\n',
-  'llms-full.txt': [head, tail, '# Earlier projects', ...projects.map(projectFull)].join('\n\n') + '\n',
+  'llms-full.txt': [head, tail, '## Review checklist', ...steps.map(step => `### ${step.name}\n\n${step.inspect} ${step.detail}`)].join('\n\n') + '\n',
 };
 const check = process.argv.includes('--check');
 const stale = [];

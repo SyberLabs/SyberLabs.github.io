@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#02070a">
-  <meta name="description" content="Compare agents on past pull requests. Syber runs new jobs in Linux sandboxes and records test results, reviewers and merges.">
+  <meta name="description" content="Inspect how Syber runs a coding task on a test repository, which checks run and who reviews the result. See the proposed comparison pilot.">
   <link rel="canonical" href="https://syberlabs.io/syber/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Syber | Run coding agents in your cloud">
-  <meta property="og:description" content="Compare agents on past pull requests. Syber runs new jobs in Linux sandboxes and records test results, reviewers and merges.">
+  <meta property="og:title" content="Syber | Review an agent’s changes">
+  <meta property="og:description" content="Inspect how Syber runs a coding task on a test repository, which checks run and who reviews the result. See the proposed comparison pilot.">
   <meta property="og:url" content="https://syberlabs.io/syber/">
-  <meta property="og:image" content="https://syberlabs.io/og/home.png?v=20261218a">
+  <meta property="og:image" content="https://syberlabs.io/og/syber.png?v=20261218d">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Syber | Run coding agents in your cloud">
-  <meta name="twitter:description" content="Compare agents on past pull requests. Syber runs new jobs in Linux sandboxes and records test results, reviewers and merges.">
-  <meta name="twitter:image" content="https://syberlabs.io/og/home.png?v=20261218a">
+  <meta name="twitter:title" content="Syber | Review an agent’s changes">
+  <meta name="twitter:description" content="Inspect how Syber runs a coding task on a test repository, which checks run and who reviews the result. See the proposed comparison pilot.">
+  <meta name="twitter:image" content="https://syberlabs.io/og/syber.png?v=20261218d">
   <link rel="icon" href="/favicon-32x32.png?v=prism" type="image/png" sizes="32x32">
   <link rel="preload" href="/fonts/v1/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/syberlabs.css">
   <link rel="stylesheet" href="/sybercore/product.css">
-  <title>Syber | Run coding agents in your cloud</title>
+  <title>Syber | Review an agent’s changes</title>
 </head>
 <body class="syber-product">
 <!--email_off-->
@@ -42,30 +42,39 @@
 <main id="main" class="prod-page sy-wrap">
   <header class="prod-hero">
     <p class="sy-eyebrow">Syber</p>
-    <h1 id="syber-title">Run coding agents in your cloud</h1>
-    <p>We use Syber to compare agents on past SyberLabs pull requests. The importer currently accepts only SyberLabs repositories. When you give an agent a new task, Syber runs it in a Linux sandbox and sends the tested commit to your team for review.</p>
+    <h1 id="syber-title">Review an agent’s changes</h1>
+    <p>Syber runs a coding task in a Linux sandbox and prepares a tested commit for review. We are testing it on our own repositories.</p>
     <div class="sy-actions">
       <a class="sy-btn sy-btn--solid" href="/#pilot">See the pilot scope</a>
-      <a class="sy-btn sy-btn--line" href="/#products">Explore products</a>
+      <a class="sy-btn sy-btn--line" href="/syber/how/">Inspect a job</a>
     </div>
   </header>
 
   <section id="stages" aria-labelledby="stages-title">
-    <h2 id="stages-title">How we compare agents</h2>
+    <h2 id="stages-title">Proposed pilot</h2>
     <dl>
-      <div><dt>Choose examples</dt><dd>We turn past changes into tasks with a starting commit, a description and checks that the agent cannot see.</dd></div>
-      <div><dt>Compare results</dt><dd>We inspect the changes, test results and reviewer decisions for each attempt.</dd></div>
-      <div><dt>Outside projects</dt><dd>For a comparison on your own tasks, <a href="/services/#partnerships">scope an evaluation with us</a>.</dd></div>
+      <div><dt>Choose examples</dt><dd>Pick 30 to 60 merged pull requests from a private repository. Over two weeks, compare how different agents handle those tasks using your tests and review criteria.</dd></div>
+      <div><dt>Compare results</dt><dd>See which changes passed, which failed and what reviewers decided. Repeat the same tasks when a model or prompt changes.</dd></div>
+      <div><dt>After the pilot</dt><dd>Review failed attempts, costs and coverage before deciding whether to expand the evaluation.</dd></div>
     </dl>
   </section>
 
   <section id="security" aria-labelledby="security-title">
     <h2 id="security-title">What happens on a new job</h2>
     <dl>
-      <div><dt>Review rules</dt><dd><a href="/sybercore/">SyberCore</a> checks the file paths. Editing a workflow needs human guidance. A private key blocks the change.</dd></div>
-      <div><dt>Isolation</dt><dd>The agent builds in a Linux sandbox. A proxy handles model and repository credentials outside the build container.</dd></div>
-      <div><dt>Tests</dt><dd>Syber runs your tests on the proposed commit and checks for secrets and edits outside the allowed files. If a check fails, your branch stays unchanged.</dd></div>
-      <div><dt>Approval</dt><dd>A person reviews and merges by default. The job record includes the commit, test results, reviewer and person who merged it.</dd></div>
+      <div><dt>Review rules</dt><dd>Syber uses <a href="/sybercore/">SyberCore</a> to classify each change by its file paths. For example, a change to a GitHub Actions workflow, <code>package.json</code> or a <code>.env</code> file is classed as needing a person.</dd></div>
+      <div><dt>Isolation</dt><dd>In the sandboxed configuration, a Linux workspace separates the agent from the model key. <a href="/syber/security/">Review the security boundaries</a> and remaining risks.</dd></div>
+      <div><dt>Tests</dt><dd>Syber runs your tests on the proposed change and rejects one that edits too many files or is too large. It also refuses a commit that contains its own model key. If no proposal passes, Syber pushes nothing.</dd></div>
+      <div><dt>Approval</dt><dd>Self-merge is off for these jobs. A person reviews the proposed change before merging. The job record includes the commit, test results, reviewer and person who merged it.</dd></div>
+    </dl>
+  </section>
+
+  <section id="docs-check" aria-labelledby="docs-title">
+    <h2 id="docs-title">Documentation checks</h2>
+    <dl>
+      <div><dt>Attest</dt><dd>Our earlier command-line tool runs instructions from a README in a scratch checkout. It records the command or browser action, the expected result and what actually happened.</dd></div>
+      <div><dt>Read the evidence</dt><dd>Separate a broken instruction from one that was skipped or could not be verified. For example, a missing credential can prevent a check from running. That step remains unverified.</dd></div>
+      <div><dt>Limits</dt><dd>Attest can execute commands with local permissions. Use an isolated environment for untrusted instructions. Integration into Syber is planned. <a href="/research/driftbench/">See the documentation tasks</a>.</dd></div>
     </dl>
   </section>
 
@@ -74,7 +83,8 @@
     <dl>
       <div><dt>Track record</dt><dd>So far, we have run jobs only on SyberLabs repositories. We have yet to measure the cost per job on customer repositories.</dd></div>
       <div><dt>Usage and platforms</dt><dd>Usage tracking covers Anthropic models only. Builds require Linux.</dd></div>
-      <div><dt>Local testing</dt><dd>If you only need to test a commit on your own machine, <a href="/projects/syberwork/">SyberWork</a> does that with Python and Git. You provide any isolation you need.</dd></div>
+      <div><dt>Builder</dt><dd>Syber still builds with <a href="/projects/syberwork/">SyberWork</a>, our deprecated Python tool, pinned to one commit inside the sandbox. We are building a replacement.</dd></div>
+      <div><dt>License</dt><dd>Syber has no license yet. We have proposed FSL-1.1, and that choice is not final.</dd></div>
     </dl>
   </section>
 </main>

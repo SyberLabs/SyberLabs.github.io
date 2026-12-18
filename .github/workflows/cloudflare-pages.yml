@@ -73,17 +73,18 @@ jobs:
             grep -Fq "href=\"$path\"" dist/index.html
           done
           for rule in auto direction keys; do grep -Fq ">$rule</span>" dist/index.html; done
-          grep -Fq 'class="factory-map"' dist/factory/index.html
+          for path in sybercore syber syber/how syber/security; do
+            test -s "dist/$path/index.html"
+            test -s "dist/og/${path##*/}.png"
+          done
+          grep -Fq 'id="docs-check"' dist/syber/index.html
           # Pictures show the product (CLAUDE.md, "SyberLabs website design"): no video, framework, generated art or
           # canvas on any company page.
           # Studio pages (CLAUDE.md, "Studio") are exempt: they are pieces to play and watch, and carry their own canvas and film.
           STUDIO='--exclude-dir=games --exclude-dir=psycho-syber --exclude-dir=tycoon --exclude-dir=syberverse --exclude-dir=fishtanks --exclude-dir=satisfactions --exclude-dir=live --exclude-dir=art'
           if grep -rqiE 'assets/react-|midjourney' dist --include='*.html' $STUDIO; then echo 'a framework or generated art returned'; exit 1; fi
-          # One exception (CLAUDE.md, "The factory page's recording"): the factory page carries the first end-to-end run,
-          # one video that plays only when pressed.
-          for f in $(grep -rliE '<video' dist --include='*.html' $STUDIO); do [ "$f" = dist/factory/index.html ] || { echo "a video on a company page: $f"; exit 1; }; done
-          test "$(grep -ciE '<video' dist/factory/index.html)" -le 1
-          if grep -iE '<video' dist/factory/index.html | grep -qiE 'autoplay|muted|loop'; then echo 'the factory recording must not play by itself'; exit 1; fi
+          # The earlier recording stays available for download at its original media URL.
+          if grep -rqiE '<video' dist --include='*.html' $STUDIO; then echo 'video on a company page'; exit 1; fi
           test -s dist/factory/media/first-run.mp4
           test "$(wc -c < dist/factory/media/first-run.mp4)" -le 15000000
           if grep -rqE '<canvas' dist --include='*.html' $STUDIO; then echo 'a canvas on a company page'; exit 1; fi
@@ -125,10 +126,19 @@ jobs:
           # No phone number, no other person’s handle and none of the retired hiring pages’ copy may return to any public page.
           if grep -rqiE 'sdcarlson|925[-. ]?949[-. ]?3105|View résumé|Open to software engineering|job seekers' dist --include='*.html' --include='*.js' --include='*.json' --include='*.txt' --include='*.xml'; then echo 'A phone number, another person’s handle or retired hiring copy returned'; exit 1; fi
           grep -Fxq '/mateo_robles_resume.pdf /mateo/ 301' dist/_redirects
-          # Products: SyberWork and Attest, prerendered, with their cards. SyberWork's page prints its recorded run.
-          for project in syberwork attest; do test -s "dist/projects/$project/index.html"; test -s "dist/og/$project.png"; grep -Fq 'og:image' "dist/projects/$project/index.html"; done
+          # The original notice is still rendered with its recorded run and social preview.
+          test -s dist/og/syberwork.png
+          grep -Fq 'og:image' dist/projects/syberwork/index.html
           grep -Fq 'pj-run__out' dist/projects/syberwork/index.html
-          test -s dist/factory/index.html
+          # SyberWork is deprecated (CLAUDE.md, "SyberWork's deprecation notice"): a noindex notice, out of the sitemap and llms.txt.
+          grep -Fq '<meta name="robots" content="noindex">' dist/projects/syberwork/index.html
+          grep -Fq 'href="/sybercore/#from-syberwork"' dist/projects/syberwork/index.html
+          grep -Fq 'id="from-syberwork"' dist/sybercore/index.html
+          if grep -Fq 'projects/syberwork' dist/sitemap.xml dist/llms.txt dist/llms-full.txt; then echo 'SyberWork is listed in the sitemap or llms.txt'; exit 1; fi
+          # SyberCore has no release yet (CLAUDE.md, "SyberCore and Syber pages"). Remove this line with the first release.
+          grep -Fq 'SyberCore has not been released yet.' dist/sybercore/index.html
+          test ! -e dist/factory/index.html
+          test ! -e dist/projects/attest/index.html
           test -s dist/services/index.html
           test -s dist/services/services.css
           grep -Fq 'syberlabs.js' dist/services/index.html

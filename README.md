@@ -17,10 +17,10 @@ Static pages on Cloudflare Pages, built with Vite. `pnpm install` and `pnpm buil
 - **Header and footer.** `projects/project-template.js` holds the markup. `node scripts/site-chrome.mjs` writes it into
   the static pages; CI runs it with `--check`, so a page whose chrome has drifted fails the build. Navigation and
   product data live in `projects/site-data.js`.
-- **Product pages.** `/projects/syberwork/` and `/projects/attest/` are rendered from `projects/site-data.js` through
-  `projects/project-template.js` by `scripts/prerender.mjs`: the hero, a recorded run where there is one, then Use
-  where there is one, Evidence and Facts. Every evidence row carries the state it has reached (implemented, tested, measured,
-  deployed, not yet) and the page names the commit it reflects.
+- **Product pages.** `/sybercore/` and `/syber/` link to `/syber/how/` and `/syber/security/`.
+  `projects/receipts.js` supplies the six steps to the homepage, walkthrough and full text index.
+  `/projects/syberwork/` keeps the earlier recorded run as a noindex migration notice.
+  The old factory and Attest URLs redirect to the walkthrough and the documentation check.
 - **Fonts.** Every typeface is a file in `fonts/` (`fonts/README.md`). No page loads anything from another origin.
 - **Cache.** `scripts/stamp.mjs` adds each local stylesheet's and script's content hash to its links in `dist/`, and
   `_headers` lets browsers keep `/assets/` and `/fonts/v1/` for a year.

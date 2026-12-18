@@ -21,3 +21,14 @@
 @media (max-width: 760px) {
   .prod-page section { grid-template-columns: 1fr; }
 }
+
+.prod-page [id] { scroll-margin-top: calc(var(--sy-header-h) + 20px); }
+.job-steps { list-style: none; padding: 0; margin: 0; }
+.job-steps li { display: grid; grid-template-columns: 10rem 1fr; gap: 18px; }
+.job-steps li + li { border-top: 1px solid var(--sy-rule); margin-top: 24px; padding-top: 24px; }
+.job-steps .sy-eyebrow { color: var(--sy-electric-hi); padding-top: 6px; }
+.job-steps h3 { margin: 0; font-size: 19px; font-weight: 600; }
+.job-steps p { font-size: 17px; color: var(--sy-body); margin: 6px 0 0; }
+@media (max-width: 980px) {
+  .job-steps li { grid-template-columns: 1fr; gap: 8px; }
+}

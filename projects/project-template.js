@@ -100,13 +100,26 @@ const evidenceSection = p => `
 const runSection = p => (p.run ? `
 <section class="pj-section pj-run sy-container" aria-labelledby="run-title">
   <div class="pj-split">
-    <h2 id="run-title" class="sy-eyebrow">Recorded run</h2>
+    <h2 id="run-title" class="sy-eyebrow">${p.deprecated ? 'Earlier result' : 'Recorded run'}</h2>
     <div class="pj-split__main"><p class="sy-title">${esc(p.run.title)}</p><p class="sy-small pj-split__note">${esc(p.run.note)}</p></div>
   </div>
   <figure class="pj-run__figure">
     <div class="pj-run__box"><p class="pj-run__cmd sy-label">${esc(p.run.command)}</p><pre class="pj-run__out"><code>${esc(p.run.output)}</code></pre></div>
     <figcaption class="sy-small pj-run__caption">${esc(p.run.caption)}</figcaption>
   </figure>
+</section>` : '');
+
+// A deprecated product's notice (CLAUDE.md, "SyberWork's deprecation notice"): what replaces each part, as fact rows.
+/** @param {Project} p */
+const deprecatedSection = p => (p.deprecated ? `
+<section id="replaced" class="pj-section sy-container" aria-labelledby="replaced-title">
+  <div class="pj-split pj-split--facts">
+    <h2 id="replaced-title" class="sy-eyebrow pj-facts__label">${esc(p.deprecated.title)}</h2>
+    <div class="pj-split__main">
+      <dl class="pj-facts">${p.deprecated.map.map(([was, now]) => `<div><dt>${esc(was)}</dt><dd>${esc(now)}</dd></div>`).join('')}</dl>
+      <p class="sy-small pj-evidence__ref">${esc(p.deprecated.note)}</p>
+    </div>
+  </div>
 </section>` : '');
 
 /** @param {string | Link} v */
@@ -151,7 +164,7 @@ export const renderProject = p => ({
       <div>${actions(p)}</div>
     </div>
   </section>
-  ${runSection(p)}${useSection(p)}${evidenceSection(p)}${facts(p)}
+  ${deprecatedSection(p)}${runSection(p)}${useSection(p)}${evidenceSection(p)}${facts(p)}
 </main>
 ${footer()}`,
 });

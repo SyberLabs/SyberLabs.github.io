@@ -16,6 +16,7 @@
  *   use?: { title: string, steps: [string, string, string][] },
  *   evidence: [EvidenceState, string][],
  *   facts: [string, string | Link][],
+ *   deprecated?: { title: string, note: string, map: [string, string][] },
  * }} Project
  */
 
@@ -69,15 +70,27 @@ export const footerLinks = [
 /** @type {Project[]} */
 export const projects = [
   {
-    slug: 'syberwork', number: '01', name: 'SyberWork', category: 'Local testing', accent: '#0297de',
+    // Deprecated (RFC 0009; CLAUDE.md, "SyberWork's deprecation notice"): the page is a noindex notice that keeps the
+    // recorded run as an earlier result.
+    slug: 'syberwork', number: '01', name: 'SyberWork', category: 'Deprecated', accent: '#0297de',
     reflects: 'SyberLabs/SyberWork@208eaf6 · verified 2026-10-05',
-    pageTitle: 'SyberWork | Local testing for Git commits',
-    headline: 'Test a proposed commit locally',
-    intro: 'SyberWork is a Python tool you run on your own machine. It checks out an agent’s commit in a temporary Git worktree, runs your tests and waits for you to approve it. The worktree shares your machine’s permissions. Run untrusted code in a separate sandbox.',
-    status: { kind: 'wip', label: 'Work in progress' },
-    primary: { label: 'View source', href: 'https://github.com/SyberLabs/SyberWork', external: true },
-    secondary: { label: 'Plan a paid evaluation', href: '/services/#partnerships' },
-    ghost: { label: 'Setup guide', href: 'https://github.com/SyberLabs/SyberWork/blob/main/docs/BUILD_THREAD.md' },
+    pageTitle: 'SyberWork is deprecated',
+    headline: 'SyberWork is deprecated',
+    intro: 'SyberWork is a Python tool that tests an agent’s commit in a temporary Git worktree on your own machine. It gets no new features. The code is public under Apache 2.0. The worktree shares your machine’s permissions, so run untrusted code in a separate sandbox.',
+    status: { kind: 'wip', label: 'Deprecated' },
+    primary: { label: 'What moves to SyberCore', href: '/sybercore/#from-syberwork' },
+    secondary: { label: 'Syber', href: '/syber/' },
+    ghost: { label: 'View source', href: 'https://github.com/SyberLabs/SyberWork' },
+    deprecated: {
+      title: 'What replaces each part',
+      note: 'You cannot download a replacement yet. SyberCore has no release or published package, and the Syber pilot is proposed. If you use SyberWork today, stay on the commit you have tested.',
+      map: [
+        ['Record encoding and event history', 'SyberCore, in core.canonical.v1 and core.event.v1. Not released yet.'],
+        ['Review rules for file paths', 'SyberCore, in core.floor.v1. Not released yet.'],
+        ['Build Thread (start, propose, check, accept)', 'Syber runs coding jobs in a sandbox. Its builder still uses SyberWork’s Build Thread, pinned to one commit, while we build a replacement.'],
+        ['Contract studio, console, connectors and signed records', 'Not moved to SyberCore or Syber.'],
+      ],
+    },
     run: { title: 'A patch failed despite a reported pass.',
       note: 'SyberWork tested two sample patches offline on October 5, 2026. The example used Python and Git without a live model.',
       command: 'PYTHONPATH=. python examples/build_thread.py',
@@ -91,39 +104,9 @@ export const projects = [
       ['Stage', 'Open-source Python package, version 0.1.0'],
       ['Technology', 'Python 3.11+, SQLite and pytest'],
       ['License', 'Apache 2.0'],
-      ['Demo', { label: 'Watch a local test run', href: '/factory/' }],
+      ['Earlier recording', { label: 'Local test run (MP4, 10.6 MB)', href: '/factory/media/first-run.mp4' }],
       ['Test selection', 'Review the suggested test command against your CI. A passing check only covers the tests that ran.'],
       ['Source', { label: 'github.com/SyberLabs/SyberWork', href: 'https://github.com/SyberLabs/SyberWork' }],
-    ],
-  },
-  {
-    slug: 'attest', number: '02', name: 'Attest', category: 'Documentation testing', accent: '#0297de',
-    reflects: 'SyberLabs/attest@274b8e7 · verified 2026-11-05',
-    pageTitle: 'Attest: Runs Every Step in Your Docs',
-    headline: 'Runs every step in your docs and marks the ones that fail.',
-    intro: 'Attest runs shell commands and browser steps from a README or spec. It marks each step proven, stale, broken, unverifiable or skipped and shows the evidence.',
-    status: { kind: 'wip', label: 'Private source · early' },
-    primary: workWithUs,
-    secondary: { label: 'Explore Driftbench', href: '/research/driftbench/' },
-    use: { title: 'Four ways to use it',
-      steps: [
-        ['01 / Prove', 'Test a doc', 'Run attest prove on Markdown. Commands run in a scratch directory and browser steps run in Chrome.'],
-        ['02 / Repair', 'Fix an outdated doc', 'An agent patches the document in a temporary checkout. Attest reruns the browser check before applying the patch.'],
-        ['03 / Protect', 'Protect required behaviour', 'Mark required behaviour in a policy file. If the app breaks a promise, Attest flags the code for repair.'],
-        ['04 / Spec', 'Build to a spec', 'A failed check creates a ticket. An agent edits a copy of the app. A person approves the tested change.'],
-      ] },
-    evidence: [
-      ['measured', 'At Kane CLI Hack Day on 24 October 2026, Kane verified 31 browser claims with screenshots across 9 documents and 23 turns.'],
-      ['measured', 'Two stale labels were Vite’s “Vite + React” and GitHub’s “Security & analysis”.'],
-      ['tested', 'Unit tests and red-team cases cover forged approvals, attempts to weaken a protected promise and path-escape attacks on the apply step.'],
-      ['not yet', 'Private local CLI. Shell commands run on your machine without a sandbox. No outside production use at the recorded revision.'],
-    ],
-    facts: [
-      ['Stage', 'Command-line tool, version 0.1.0'],
-      ['Technology', 'Python 3.11+, OpenAI structured outputs, Kane CLI and Chrome'],
-      ['Works with', { label: 'SyberWork', href: '/projects/syberwork/' }],
-      ['License', 'MIT, declared in pyproject.toml'],
-      ['Source', `github.com/SyberLabs/attest. ${PRIVATE_NOTE}`],
     ],
   },
 ];

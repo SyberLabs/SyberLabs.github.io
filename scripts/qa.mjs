@@ -32,7 +32,7 @@ function attrs(tag) {
 // Script, style and comment bodies are skipped so attribute-like text inside them is not read as markup.
 /** @param {string} html @returns {Tag[]} */
 function tags(html) {
-  const stripped = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, m => m.replace(/>[\s\S]*</, '><'));
+  const stripped = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, m => m.replace(/>[\s\S]*</, '><'));
   return [...stripped.matchAll(/<([a-zA-Z][\w:-]*)\b([^>]*)>/g)].map(m => ({ name: String(m[1]).toLowerCase(), raw: m[0], attrs: attrs(m[0]), index: m.index }));
 }
 
@@ -109,7 +109,7 @@ function checkTags({ rel, list }) {
 /** @param {Page} page */
 function checkBannedWord({ rel, html, list }) {
   if (rel.startsWith('kit/')) return;
-  const text = html.replace(/<script(?![^>]*application\/ld\+json)[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ');
+  const text = html.replace(/<script(?![^>]*application\/ld\+json)[\s\S]*?<\/script\s*>/gi, ' ').replace(/<style[\s\S]*?<\/style\s*>/gi, ' ').replace(/<[^>]+>/g, ' ');
   const shown = [text, ...list.flatMap(t => ['content', 'alt', 'aria-label', 'title'].map(k => t.attrs[k] || ''))].join(' ');
   const hit = /.{0,40}\bhosts?\b.{0,40}/i.exec(shown);
   if (hit) report(rel, `public copy uses the word "host": ${hit[0].replace(/\s+/g, ' ').trim()}`, true);
@@ -193,14 +193,48 @@ const HOME_NEEDS = [
 const home = parsed.get('index.html')?.html.replace(/<details class="sy-menu[\s\S]*?<\/details>/, '');
 for (const [what, re] of HOME_NEEDS) if (home !== undefined && !re.test(home)) report('index.html', `the homepage is missing ${what}`, true);
 
+// RFC 0009 copy rules (CLAUDE.md, "SyberCore and Syber pages"). The product pages, the SyberWork notice, the homepage
+// and the walkthrough and security pages carry no em dash.
+const NO_EM_DASH = ['index.html', 'sybercore/index.html', 'syber/index.html', 'projects/syberwork/index.html', 'syber/how/index.html', 'syber/security/index.html'];
+for (const rel of NO_EM_DASH) if (parsed.get(rel)?.html.includes('\u2014')) report(rel, 'contains an em dash (U+2014)', true);
+// size-v1 is advisory review priority. After the E13 placebo check, no company page or llms file says SyberCore (or
+// anything else here) predicts defects or catches bugs. Studio pages are fiction and exempt.
+const DEFECT_CLAIM = /\b(?:predict|catch|find|detect)(?:e?s|ing)? (?:the )?(?:defects|bugs)\b|\b(?:defect|bug)[ -]predict(?:or|ion)s?\b/i;
+const STUDIO = /^(?:games|psycho-syber|tycoon|syberverse|fishtanks|satisfactions|live|art)\//;
+for (const { rel, html } of parsed.values()) if (!STUDIO.test(rel) && DEFECT_CLAIM.test(html)) report(rel, `claims defect prediction: "${DEFECT_CLAIM.exec(html)?.[0]}"`, true);
+for (const rel of ['llms.txt', 'llms-full.txt']) {
+  const text = await readText(rel);
+  if (/syberwork/i.test(text)) report(rel, 'legacy project in product index', true);
+  if (DEFECT_CLAIM.test(text)) report(rel, `claims defect prediction: "${DEFECT_CLAIM.exec(text)?.[0]}"`, true);
+}
+// SyberWork is deprecated (CLAUDE.md, "SyberWork's deprecation notice"): its page is a noindex notice.
+const notice = parsed.get('projects/syberwork/index.html');
+if (notice && (indexed(notice) || !notice.html.includes('SyberWork is deprecated') || !notice.html.includes('href="/sybercore/#from-syberwork"'))) report('projects/syberwork/index.html', 'SyberWork’s page is not the noindex deprecation notice', true);
+
 const main = home?.match(/<main\b[^>]*>([\s\S]+?)<\/main>/)?.[1] ?? '';
 for (const target of ['/sybercore/', '/syber/', '#how', '#pilot']) {
   if (!main.includes(`href="${target}"`)) report('index.html', `missing main link to ${target}`, true);
 }
-for (const page of ['index.html', 'syber/index.html', 'sybercore/index.html', 'services/index.html']) {
+for (const page of ['index.html', 'syber/index.html', 'sybercore/index.html', 'services/index.html', 'syber/how/index.html', 'syber/security/index.html']) {
   if (/href="\/(?:mateo\/interview|consult|book|call)\//.test(parsed.get(page)?.html ?? '')) report(page, 'company action opens a hiring calendar', true);
 }
 if (/SyberWork|RISE in Claude|prompt-text|<canvas|<video/i.test(home ?? '')) report('index.html', 'legacy homepage content', true);
+
+// An old HTML file must not compete with an exact redirect. Require the destination and fragment.
+const routeLines = new Set((await readText('_redirects')).split('\n'));
+const moves = /** @type {const} */ ([['/factory/', '/syber/how/', ''], ['/projects/attest/', '/syber/', '#docs-check']]);
+for (const [from, to, fragment] of moves) {
+  if (parsed.has(`${from.slice(1)}index.html`)) report(from, 'HTML shadows permanent redirect', true);
+  for (const path of [from, from.slice(0, -1)]) {
+    if (!routeLines.has(`${path} ${to}${fragment} 301`)) report(from, 'missing permanent redirect', true);
+  }
+  const target = ids.get(`${to.slice(1)}index.html`);
+  if (!target || (fragment && !target.has(fragment.slice(1)))) report(from, 'missing redirect destination', true);
+}
+const guide = parsed.get('syber/how/index.html')?.html ?? '';
+if (guide.includes('<!-- job:steps -->') || (guide.match(/<li><span class="sy-eyebrow">0[1-6] \//g) ?? []).length !== 6) {
+  report('syber/how/', 'expected six rendered review steps', true);
+}
 
 // Sources a reader can open (CLAUDE.md): a page linking a private repository says PRIVATE_NOTE, and a product whose
 // repository is private is not called public or open source and offers no View source.
@@ -228,7 +262,10 @@ const pageUrls = new Set(files.filter(rel => rel.endsWith('index.html')).map(pag
 const locs = [...(await readText('sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => String(m[1]).trim());
 if (!existsSync(join(root, 'sitemap.xml'))) report('sitemap.xml', 'sitemap.xml missing from dist', true);
 for (const loc of locs.filter(loc => !pageUrls.has(loc))) report('sitemap.xml', `sitemap URL has no page: ${loc}`, true);
-const unlisted = existsSync(join(root, 'sitemap.xml')) ? files.filter(rel => rel.endsWith('index.html') && !SITEMAP_EXEMPT.has(rel) && !locs.includes(pageUrl(rel))) : [];
+// A noindex page stays out of the sitemap, and the sitemap never lists one.
+const noindex = new Set([...parsed.values()].filter(page => page.rel !== '404.html' && !indexed(page)).map(page => page.rel));
+for (const rel of noindex) if (locs.includes(pageUrl(rel))) report('sitemap.xml', `sitemap lists a noindex page: ${pageUrl(rel)}`, true);
+const unlisted = existsSync(join(root, 'sitemap.xml')) ? files.filter(rel => rel.endsWith('index.html') && !SITEMAP_EXEMPT.has(rel) && !noindex.has(rel) && !locs.includes(pageUrl(rel))) : [];
 for (const rel of unlisted) report('sitemap.xml', `page missing from sitemap: ${pageUrl(rel)}`);
 
 const fatal = findings.filter(f => f.fatal).length;

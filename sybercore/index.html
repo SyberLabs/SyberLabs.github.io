@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#02070a">
-  <meta name="description" content="SyberCore is a pre-release library for file review rules, event records and model selection in Syber.">
+  <meta name="description" content="SyberCore is an offline library that checks changed file paths against your review policy and checks the links between recorded events. It has not been released yet.">
   <link rel="canonical" href="https://syberlabs.io/sybercore/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="SyberCore | Check review rules offline">
-  <meta property="og:description" content="SyberCore is a pre-release library for file review rules, event records and model selection in Syber.">
+  <meta property="og:description" content="SyberCore is an offline library that checks changed file paths against your review policy and checks the links between recorded events. It has not been released yet.">
   <meta property="og:url" content="https://syberlabs.io/sybercore/">
-  <meta property="og:image" content="https://syberlabs.io/og/home.png?v=20261218a">
+  <meta property="og:image" content="https://syberlabs.io/og/sybercore.png?v=20261218d">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SyberCore | Check review rules offline">
-  <meta name="twitter:description" content="SyberCore is a pre-release library for file review rules, event records and model selection in Syber.">
-  <meta name="twitter:image" content="https://syberlabs.io/og/home.png?v=20261218a">
+  <meta name="twitter:description" content="SyberCore is an offline library that checks changed file paths against your review policy and checks the links between recorded events. It has not been released yet.">
+  <meta name="twitter:image" content="https://syberlabs.io/og/sybercore.png?v=20261218d">
   <link rel="icon" href="/favicon-32x32.png?v=prism" type="image/png" sizes="32x32">
   <link rel="preload" href="/fonts/v1/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/syberlabs.css">
@@ -43,18 +43,19 @@
   <header class="prod-hero">
     <p class="sy-eyebrow">SyberCore</p>
     <h1 id="sybercore-title">Check review rules offline</h1>
-    <p>Give SyberCore a list of changed files. The library tells you whether the change needs standard review, human guidance or a complete stop. It runs offline without credentials and never executes the proposed code.</p>
+    <p>Give SyberCore your review policy and a list of changed files. The library tells you whether the change needs standard review, a person’s direction or the owner’s approval. It runs offline without credentials and never executes the proposed code.</p>
+    <p>SyberCore has not been released yet. There is no package to install, and the code is in a private repository.</p>
     <div class="sy-actions">
-      <a class="sy-btn sy-btn--solid" href="#contracts">See the review rules</a>
-      <a class="sy-btn sy-btn--line" href="/#products">Explore products</a>
+      <a class="sy-btn sy-btn--solid" href="/#evidence">See example rules</a>
+      <a class="sy-btn sy-btn--line" href="/syber/how/">Follow a job</a>
     </div>
   </header>
 
   <section id="contracts" aria-labelledby="contracts-title">
     <h2 id="contracts-title">What the library checks</h2>
     <dl>
-      <div><dt>File paths</dt><dd>Each repository sets a policy for changed paths. The strictest rule in a change determines the review it needs.</dd></div>
-      <div><dt>Models</dt><dd>The registry identifies the model and checks which jobs and reviews it can take.</dd></div>
+      <div><dt>File paths</dt><dd>Your policy sets a class for each path, such as tests and review (<code>auto</code>), a person’s direction (<code>direction</code>) or the owner’s approval (<code>keys</code>). The strictest match sets the class for the whole change. If the policy is missing or unreadable, the change is classed as <code>keys</code>.</dd></div>
+      <div><dt>Test results</dt><dd>In development. SyberCore does not yet check that the required tests passed on the exact commit.</dd></div>
       <div><dt>Job history</dt><dd>Each event includes a hash linking it to the previous event. When you verify the record, a broken link can reveal a missing or altered step.</dd></div>
       <div><dt>Reproducibility</dt><dd>The same record produces the same bytes on different machines. The specifications include 512 test cases for encoding, 5,100 for file paths and 47 for event history.</dd></div>
     </dl>
@@ -63,9 +64,9 @@
   <section id="boundary" aria-labelledby="boundary-title">
     <h2 id="boundary-title">Where the rules fit</h2>
     <dl>
-      <div><dt>SyberCore</dt><dd>We develop this library inside Syber. The file rules run in JavaScript. The encoding, event and model checks also have Python implementations.</dd></div>
-      <div><dt>Syber</dt><dd><a href="/syber/">Syber</a> applies the file rules to changes from coding agents. The build system runs the tests.</dd></div>
-      <div><dt>SyberWork</dt><dd><a href="/projects/syberwork/">Test a commit locally</a> with the original Python tool. It uses a temporary Git worktree on your machine. We are moving its shared review rules into SyberCore.</dd></div>
+      <div><dt>SyberCore</dt><dd>After release, you can use the library for review decisions in your own tools. Your build system runs the tests. File checks need Node, even from Python. We have proposed the Apache 2.0 license, and that choice is not final.</dd></div>
+      <div><dt>Syber</dt><dd><a href="/syber/">Explore the workflow</a> with Syber. It uses SyberCore for file checks. The <a href="/syber/security/">sandbox and credentials</a> are part of Syber.</dd></div>
+      <div id="from-syberwork"><dt>SyberWork</dt><dd>SyberWork, our original Python tool for testing a commit locally, is deprecated. We are moving its shared review rules into SyberCore. <a href="/projects/syberwork/">See what replaces each part</a>.</dd></div>
     </dl>
   </section>
 </main>
