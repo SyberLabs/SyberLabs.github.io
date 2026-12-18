@@ -41,9 +41,9 @@ const pages = [
     line: 'Test a commit locally or run coding agents in your cloud.', seed: 'syberlabs', accent: ICE,
     photo: 'art/plates/gyre.webp', name: 'Gyre by Mateo Robles' },
   // The founder's card carries his photograph in the plate in place of a sigil (`photo`, with its caption in `name`).
-  { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Founder', headline: 'Mateo Robles',
-    line: 'Projects, credits and résumés for roles anywhere, remote or on-site.', seed: 'mateo', accent: ICE,
-    photo: 'mateo/mateo-robles-640.webp', name: 'Founder of SyberLabs' },
+  { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Santa Clara CS 2026', headline: 'Mateo Robles',
+    line: 'Software engineering and forward deployed engineering. Open to roles anywhere, remote or on-site.', seed: 'mateo', accent: ICE,
+    photo: 'mateo/mateo-robles-640.webp', name: 'Co-founder of SyberLabs' },
   { slug: 'factory', path: '/factory/', eyebrow: 'SyberWork · Local testing', headline: 'How SyberWork tests a commit locally',
     line: 'Follow one Git commit through tests, review and approval.', seed: 'syberwork', accent: ICE },
   ...projects.map(p => ({

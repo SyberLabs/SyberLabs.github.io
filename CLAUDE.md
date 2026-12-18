@@ -129,10 +129,8 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   page; his own page leaves the line out, and the homepage carries it as every page does) and an entry in the Menu's
   Company group (note: "Founder. Credits for his projects"). The homepage's organization data names him as `founder`. The footer's line is in `/syberlabs.css`: when it changes, change the
   staff pages' token too ("How the site is built").
-- The Roles section starts with Mateo’s August 2026 systems engineering résumé and the archived October 2026
-  software and product engineering résumé. The other four role cards link to three PDFs from his own site, built in
-  SyberLabs/mateo-career on October 27, 2026; replace all three together when they are rebuilt there. They say
-  "Co-founder", as the career files do.
+- The homepage links directly to Mateo’s work and résumés. His profile offers one current PDF each for
+  software engineering and forward deployed engineering. Keep older PDF addresses working via _redirects.
 - The page prints: saved as a PDF from the browser it is black on white, without the header, footer and buttons, and
   with each link's address beside it. It is three pages on Letter (the RISE still is left off paper); check the count after a change to the page.
 - Every sentence about him comes from the private repository SyberLabs/mateo-career (`truth/claims.md`: rows marked
@@ -143,11 +141,8 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   projects." CI fails if that sentence leaves the page. Each project is laid out as credits: the problem, what he
   did, what the agents did, how it was checked, the result. Do not write that he built, developed or coded a thing;
   write that he directed the agents that built it, and what he decided, reviewed and tested.
-- He is "Founder", the title his LinkedIn profile carries. The page names no other person and no employer, his own
-  included: his LinkedIn profile carries his work history. It gives no date on which he can start.
-- The roles he is looking for are the ones in `truth/roles.md`. Since December 17, 2026, by the owner's direction ("Mateo
-  is open to any roles anywhere not just in the sf Bay Area"), the page says "Open to roles anywhere, remote or
-  on-site." and nothing about why; its descriptions, link preview and `llms.txt` say the same.
+- Use co-founder (career claim C-008), no other person's name and no start date. The two focus roles reflect
+  the December 17 search update. He remains open to roles anywhere, remote or on-site.
 - His page's action is `Book time with Mateo` (`/mateo/interview/`). Since December 17, 2026, by the owner's direction, the entire site pushes directly to Mateo's calendar (`/mateo/interview/`) instead of email links or consultation forms: header (`Book with Mateo`), homepage hero and footer CTA, Menu, footer, products, services, factory, studio, research, and `/mateo/`. `/consult/`, `/book`, and `/call` 301-redirect to `/mateo/interview/`. That address, his LinkedIn and GitHub profiles and his own site appear on `/mateo/` and on no other page: CI fails if they do. No phone number appears anywhere.
 - The page is written in the third person, as SyberLabs, and follows Wording.
 - When he has taken a role, change the line and the Roles part on his page and the link preview's line, and keep his
