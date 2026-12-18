@@ -51,11 +51,7 @@ unpublished on December 7, 2026 (SIMPLIFY.md); `/kit/*` redirects to the homepag
   Do not colour a phrase in a title: on this site Electric Blue means a link.
 - Mono is for data (coordinates, hashes, commit references, status labels). Nothing is set below 12px.
 
-The site has two parts ("Studio" below). The company pages sell SyberLabs' two products (SyberWork and Attest)
-and its consulting and design partnerships. Studio holds the work made to be played and watched. Keep `Book a
-consultation`, which opens the consultation form ("The consultation form" below), as the one conversion action (header,
-the homepage, services and the factory page) and
-the single company inbox in `projects/site-data.js` (`EMAIL`). The site speaks
+The company site features SyberCore and Syber. The pilot link opens the proposed scope on the homepage. Keep hiring links on the founder’s profile. The consultation and booking sections below describe separate systems. The site speaks
 as SyberLabs and names one person: its founder, Mateo Robles ("The founder"
 below). Do not name any other individual, anyone's employer or a phone number on
 any public page, and keep his own address, profiles and personal site on his
@@ -449,20 +445,7 @@ material stays out of it.
 
 ## Homepage
 
-The homepage explains each tool by the task it handles. Keep the repository names and URLs consistent across
-the comparison, menu, product pages and demo. Syber runs agents in Linux sandboxes in the customer's cloud.
-SyberWork tests commits locally in a temporary Git worktree without a sandbox. SyberCore is the offline library
-that checks rules and records. Attest checks documentation. Prism is in development.
-
-- The homepage uses Instrument Sans, a single Instrument Serif phrase and the founder's Gyre plate, separate
-  from the title. The art links to its live piece. Keep animations off the reading surface.
-- `#products` compares tools. `#floor` demonstrates simplified file rules, shared between the initial HTML and
-  interactive updates in `src/home/rules.js`. It does not run the real library or send paths to a server.
-- `#how` covers the cloud workflow and recorded job. `#evidence` shows the local SyberWork example and Attest
-  findings. `#size` shows later fixes by change size. Keep pilot limits visible beside booking.
-- The header links to `#work` for Relay, OmniOS (FLYSPACE), Dynamic Circulator and SkyPredict V2.
-  Keep demo links and public sources from `tryProjects`. The seven art pieces in `#art` link to their live pages.
-- Check desktop (1440px) and phone (390px) screenshots, `scripts/qa.mjs` and the homepage checks in CI.
+The homepage shows one policy’s review examples, both products, the six steps, limits and a proposed pilot. Keep the main journey usable without scripts. Never send pilot links to an interview calendar. Use working anchors until dedicated pages exist. Check desktop and phone layouts and regenerate link previews when copy changes.
 
 The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
 each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.
@@ -596,8 +579,7 @@ project carries `deprecated` (what replaces each part), so the page reads as a n
 replacement table, then the October 5 recorded run as "Earlier result". It links `/sybercore/#from-syberwork`, and its
 shell has `<meta name="robots" content="noindex">` and no canonical link. It is out of `sitemap.xml`, `llms.txt` and
 `llms-full.txt` (`scripts/llms.mjs` skips deprecated projects and their Menu entries). `scripts/qa.mjs` fails if the
-sitemap lists any noindex page or the notice loses its noindex. The homepage's Test results section still reads
-SyberWork's `run` and links the page. The notice promises no security-fix end date and no final tag; neither exists. A
+sitemap lists any noindex page or the notice loses its noindex. The homepage and navigation omit SyberWork. The notice promises no security-fix end date and no final tag; neither exists. A
 301 to `/sybercore/#from-syberwork` and archiving the repository wait for the owner.
 
 ## Art

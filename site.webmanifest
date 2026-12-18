@@ -1,7 +1,7 @@
 {
   "name": "SyberLabs",
   "short_name": "SyberLabs",
-  "description": "Agent systems and human environments across the human-agent boundary.",
+  "description": "Review and compare coding agents on your own code.",
   "start_url": "/",
   "scope": "/",
   "display": "minimal-ui",

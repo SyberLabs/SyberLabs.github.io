@@ -1,7 +1,7 @@
 // @ts-check
 // The product page template and the header and footer every page shares. Pure module: used at build time by
 // scripts/prerender.mjs, src/home/page.js and scripts/site-chrome.mjs, and by the staff pages (server/views/).
-import { projects, nav, footerLinks, siteMap, workWithUs, BOOK, FOUNDER } from './site-data.js';
+import { projects, nav, footerLinks, siteMap, workWithUs, FOUNDER } from './site-data.js';
 export { projects };
 
 /** @typedef {import('./site-data.js').Project} Project */
@@ -55,7 +55,7 @@ export const header = (section, here) => `<a class="sy-skip" href="#main">Skip t
 /** @param {string} [here] */
 export const footer = (here = '') => `<footer class="sy-footer">
 <div class="sy-footer__in">${here === FOUNDER.href ? '' : `
-  <p class="sy-footer__founder">Founded by <a href="${FOUNDER.href}">${FOUNDER.name}</a>.${here === BOOK ? '' : ` <a href="${BOOK}">Book time on his calendar</a>.`}</p>`}
+  <p class="sy-footer__founder">Founded by <a href="${FOUNDER.href}">${FOUNDER.name}</a>.</p>`}
   <div class="sy-footer__bar">
     <a class="sy-lockup" href="/"><img src="/syber-logo-96.png" alt="" width="18" height="20">SyberLabs</a>
     <nav aria-label="Footer">${footerLinks.map(link => `<a href="${link.href}"${current(link, here)}>${link.label}${externalMark(link)}</a>`).join('')}</nav>
@@ -152,7 +152,7 @@ export const studioCard = w => `<li class="sy-studio-card"><a href="${w.href}">
 export const renderProject = p => ({
   title: `${p.pageTitle} | SyberLabs`,
   description: p.intro,
-  body: `${header('products', `/projects/${p.slug}/`)}
+  body: `${header(p.slug === 'syberwork' ? 'products' : '', `/projects/${p.slug}/`)}
 <main id="main" class="pj-page">
   <section class="pj-hero sy-container" aria-labelledby="project-title">
     <div class="pj-hero__copy">

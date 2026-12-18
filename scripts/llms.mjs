@@ -45,15 +45,6 @@ const fact = v => (typeof v === 'string' ? v : `[${v.label}](${abs(v.href)})`);
 /** @param {Link} v */
 const link = v => `[${v.label}](${abs(v.href)})`;
 
-/** @param {Project} p */
-const projectSummary = p => [
-  `- [${p.name}](${ORIGIN}/projects/${p.slug}/): ${p.category}. ${p.intro}`,
-  `  - Status: ${p.status.label}`,
-  `  - Reflects: ${p.reflects}`,
-  ...(source(p) ? [`  - Source: ${source(p)}`] : []),
-  ...p.evidence.map(([state, text]) => `  - Evidence, ${state}: ${text}`),
-].join('\n');
-
 // Every field of a project in site-data.js order; slug, number, accent, name, category, reflects, status and
 // intro are in the heading lines.
 /** @param {Project} p */
@@ -69,7 +60,7 @@ const projectFull = p => [
   ...(p.run ? [`### ${p.run.title}\n\n${p.run.note}\n\n\`\`\`\n$ ${p.run.command}\n${p.run.output}\n\`\`\`\n\n${p.run.caption}`] : []),
   ...(p.use ? [`### ${p.use.title}\n\n${p.use.steps.map(([n, t, d]) => `- ${n}, ${t}: ${d}`).join('\n')}`] : []),
   `### Evidence\n\n${p.evidence.map(([s, t]) => `- ${s}: ${t}`).join('\n')}`,
-  `### Facts\n\n${p.facts.map(([k, x]) => `- ${k}: ${fact(x)}`).join('\n')}`,
+  `### Facts\n\n${p.facts.filter(([, x]) => typeof x === 'string' || !DEPRECATED.has(x.href)).map(([k, x]) => `- ${k}: ${fact(x)}`).join('\n')}`,
 ].join('\n\n');
 
 const readme = await read('README.md');
@@ -86,18 +77,16 @@ for (const group of siteMap) {
   const lines = await Promise.all(items.map(async it => `- [${it.label}](${abs(it.href)}): ${(it.href.startsWith('/') && !it.href.includes('.') ? await describe(it.href) : null) ?? it.note}`));
   if (lines.length) groups.push(`## ${group.title}\n\n${lines.join('\n')}`);
 }
-const factory = await describe('/factory/');
 const tail = [
   `## Programs\n\n${programs.map(p => `- [${p.name}](${ORIGIN}/research/#${p.slug}): ${p.line}`).join('\n')}`,
   ...groups,
-  `## How we build\n\n${factory ? `- [The factory](${ORIGIN}/factory/): ${factory}` : ''}`,
   `## Full text\n\n- [Full text for agents](${ORIGIN}/llms-full.txt): Every project field in one file.`,
 ].join('\n\n');
 
 /** @type {Record<string, string>} */
 const outputs = {
-  'llms.txt': [head, `## Products\n\n${projects.map(projectSummary).join('\n')}`, tail].join('\n\n') + '\n',
-  'llms-full.txt': [head, '# Products', ...projects.map(projectFull), tail].join('\n\n') + '\n',
+  'llms.txt': [head, tail].join('\n\n') + '\n',
+  'llms-full.txt': [head, tail, '# Earlier projects', ...projects.map(projectFull)].join('\n\n') + '\n',
 };
 const check = process.argv.includes('--check');
 const stale = [];

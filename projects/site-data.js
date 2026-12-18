@@ -20,18 +20,11 @@
  * }} Project
  */
 
-// The company inbox, kept for legal/privacy notices. Primary conversion across the site is Mateo's calendar.
+// The company inbox, kept for legal/privacy notices.
 export const EMAIL = 'syberlabs.support@gmail.com';
 export const CONTACT = `mailto:${EMAIL}`;
-// Book time with Mateo opens the live calendar booking page (mateo/interview/, workers/interview/).
-export const BOOK = '/mateo/interview/';
-export const CONSULT = BOOK;
-// RISE in Claude (CLAUDE.md, "Homepage"): its listing in Claude's connector directory, published by SyberLabs on
-// December 11, 2026, and the app itself.
-export const RISE_IN_CLAUDE = {
-  directory: 'https://claude.ai/directory/2dbae130-b638-4b54-9876-ce2899814324',
-  app: 'https://rise.syberlabs.io/',
-};
+// Keep evaluation traffic off the hiring calendar until dedicated intake ships.
+export const PILOT = '/#pilot';
 // The one person the site names (CLAUDE.md, "The founder"). `open` and `action` are said on /mateo/ only.
 export const FOUNDER = {
   name: 'Mateo Robles',
@@ -45,15 +38,11 @@ export const FOUNDER = {
 export const PRIVATE_REPOS = ['attest', 'syber', 'bus', 'botforce'];
 export const PRIVATE_NOTE = 'Private repository; authorized access required.';
 
-// Start with a task. Product names are explained in the menu and the comparison on the homepage.
-// Studio and Founder remain accessible in the footer and the Menu.
-
 export const nav = [
-  { id: 'products', label: 'Tools', href: '/#products' },
-  { id: 'floor', label: 'Review demo', href: '/#floor' },
-  { id: 'work', label: 'Projects', href: '/#work' },
-  { id: 'evidence', label: 'Results', href: '/#evidence' },
-  { id: 'research', label: 'Research', href: '/research/' },
+  { id: 'core', label: 'SyberCore', href: '/sybercore/' },
+  { id: 'syber', label: 'Syber', href: '/syber/' },
+  { id: 'evidence', label: 'Evidence', href: '/#evidence' },
+  { id: 'company', label: 'Company', href: '/#company' },
 ];
 
 // Studio: the work SyberLabs makes to be played and looked at (CLAUDE.md, "Studio"). Each wing keeps its own page and
@@ -67,14 +56,12 @@ export const studio = [
     note: 'Fifteen small things that can be finished, in three rounds of five. Sound on.' },
 ];
 
-export const workWithUs = { label: 'Book with Mateo', href: BOOK };
+export const workWithUs = { label: 'Pilot scope', href: PILOT };
 
 /** @type {Link[]} */
 export const footerLinks = [
   { label: 'Studio', href: '/studio/' },
-  { label: 'Founder', href: FOUNDER.href },
-  { label: 'Book a call', href: BOOK },
-  { label: 'Services', href: '/services/' },
+  { label: 'Pilot scope', href: PILOT },
   { label: 'GitHub', href: 'https://github.com/SyberLabs', external: true },
   { label: 'Privacy', href: '/privacy/' },
   { label: 'Staff sign in', href: '/admin/' },
@@ -84,7 +71,7 @@ export const footerLinks = [
 export const projects = [
   {
     // Deprecated (RFC 0009; CLAUDE.md, "SyberWork's deprecation notice"): the page is a noindex notice that keeps the
-    // recorded run as an earlier result. The homepage reads `run` for its Test results section.
+    // recorded run as an earlier result.
     slug: 'syberwork', number: '01', name: 'SyberWork', category: 'Deprecated', accent: '#0297de',
     reflects: 'SyberLabs/SyberWork@208eaf6 · verified 2026-10-05',
     pageTitle: 'SyberWork is deprecated',
@@ -96,7 +83,7 @@ export const projects = [
     ghost: { label: 'View source', href: 'https://github.com/SyberLabs/SyberWork' },
     deprecated: {
       title: 'What replaces each part',
-      note: 'You cannot download a replacement yet. SyberCore has no release or published package, and Syber is offered as a pilot. If you use SyberWork today, stay on the commit you have tested.',
+      note: 'You cannot download a replacement yet. SyberCore has no release or published package, and the Syber pilot is proposed. If you use SyberWork today, stay on the commit you have tested.',
       map: [
         ['Record encoding and event history', 'SyberCore, in core.canonical.v1 and core.event.v1. Not released yet.'],
         ['Review rules for file paths', 'SyberCore, in core.floor.v1. Not released yet.'],
@@ -118,7 +105,7 @@ export const projects = [
       ['Technology', 'Python 3.11+, SQLite and pytest'],
       ['License', 'Apache 2.0'],
       ['Demo', { label: 'Watch a local test run', href: '/factory/' }],
-      ['Cloud builds', { label: 'Run agents in Linux sandboxes with Syber', href: '/syber/' }],
+      ['Test selection', 'Review the suggested test command against your CI. A passing check only covers the tests that ran.'],
       ['Source', { label: 'github.com/SyberLabs/SyberWork', href: 'https://github.com/SyberLabs/SyberWork' }],
     ],
   },
@@ -129,8 +116,8 @@ export const projects = [
     headline: 'Runs every step in your docs and marks the ones that fail.',
     intro: 'Attest runs shell commands and browser steps from a README or spec. It marks each step proven, stale, broken, unverifiable or skipped and shows the evidence.',
     status: { kind: 'wip', label: 'Private source · early' },
-    primary: { label: 'Book time with Mateo', href: BOOK },
-    secondary: { label: 'What the pilot covers', href: '/services/#attest-pilot' },
+    primary: workWithUs,
+    secondary: { label: 'Explore Driftbench', href: '/research/driftbench/' },
     use: { title: 'Four ways to use it',
       steps: [
         ['01 / Prove', 'Test a doc', 'Run attest prove on Markdown. Commands run in a scratch directory and browser steps run in Chrome.'],
@@ -147,7 +134,7 @@ export const projects = [
     facts: [
       ['Stage', 'Command-line tool, version 0.1.0'],
       ['Technology', 'Python 3.11+, OpenAI structured outputs, Kane CLI and Chrome'],
-      ['Works with', 'SyberWork (deprecated)'],
+      ['Works with', { label: 'SyberWork (deprecated)', href: '/projects/syberwork/' }],
       ['License', 'MIT, declared in pyproject.toml'],
       ['Source', `github.com/SyberLabs/attest. ${PRIVATE_NOTE}`],
     ],
@@ -158,28 +145,18 @@ export const projects = [
 /** @type {{ title: string, items: MenuItem[] }[]} */
 export const siteMap = [
   { title: 'Products', items: [
-    { label: 'Compare tools', note: 'Find the right tool for your workflow', href: '/#products' },
-    { label: 'Cloud runs', note: 'Syber runs and compares coding agents in your cloud', href: '/syber/' },
-    { label: 'Local testing', note: 'SyberWork is deprecated. See what replaces each part', href: '/projects/syberwork/' },
-    { label: 'Review rules', note: 'SyberCore checks which files need approval', href: '/sybercore/' },
-    { label: 'Agent selection', note: 'Prism ranks approved agents by results and cost. In development', href: '/research/prism/' },
-    { label: 'Documentation checks', note: 'Attest follows your instructions and flags outdated steps', href: '/projects/attest/' },
-    { label: 'Demo recording', note: 'Watch SyberWork check a change in 67 seconds', href: '/factory/' },
-  ] },
-  { title: 'Studio', items: [
-    { label: 'Studio', note: 'Games, Fishtanks and Satisfactions', href: '/studio/' },
-    { label: 'Games', note: 'Escaped Specimens: browser games', href: '/games/' },
-    { label: 'Fishtanks', note: 'Interactive tanks and a short film', href: '/fishtanks/' },
-    { label: 'Satisfactions', note: 'Fifteen tactile scenes with sound', href: '/satisfactions/' },
+    { label: 'SyberCore', note: 'Check file paths against review rules', href: '/sybercore/' },
+    { label: 'Syber', note: 'Follow an agent’s change through testing', href: '/syber/' },
+    { label: 'Evidence', note: 'Inspect three review examples', href: '/#evidence' },
+    { label: 'Pilot scope', note: 'Compare agents on past pull requests', href: PILOT },
   ] },
   { title: 'Research', items: [
     { label: 'Programs', note: 'The five areas SyberLabs works in', href: '/research/' },
     { label: 'Driftbench', note: '25 documentation repair tasks', href: '/research/driftbench/' },
   ] },
   { title: 'Company', items: [
-    { label: 'Book time with Mateo', note: 'Pick a 30-minute slot directly on Mateo’s calendar', href: BOOK },
-    { label: 'Consulting and partnerships', note: 'Builds, pilots and terms', href: '/services/' },
-    { label: FOUNDER.name, note: `${FOUNDER.role}. Credits for his projects`, href: FOUNDER.href },
+    { label: 'About SyberLabs', note: 'Why we build review tools', href: '/#company' },
+    { label: 'Evaluation method', note: 'How we compare coding agents', href: '/services/#inquiry' },
     { label: 'Privacy', note: 'Data collection and retention', href: '/privacy/' },
   ] },
 ];

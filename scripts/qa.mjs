@@ -182,12 +182,11 @@ for (const page of parsed.values()) for (const check of [checkMetadata, checkBan
 // (CLAUDE.md, "Homepage"), outside the Menu so the Menu's links do not satisfy it.
 /** @type {[string, RegExp][]} */
 const HOME_NEEDS = [
-  ['the headline', /<h1[^>]*>Test AI-written code <em>before you merge\.<\/em><\/h1>/],
-  ['SyberCore', /SyberCore/],
-  ['the recorded job receipt (WO-20261215-d91c6b4bab)', /WO-20261215-d91c6b4bab/],
-  ['Book time with Mateo', /href="\/mateo\/interview\/"[^>]*>Book time with Mateo</],
-  ['a link to SyberWork', /href="\/projects\/syberwork\/"/],
-  ['a link to Attest', /href="\/projects\/attest\/"/],
+  ['a review example', /id="evidence"/],
+  ['the SyberCore product', /href="\/sybercore\/"/],
+  ['the Syber product', /href="\/syber\/"/],
+  ['the workflow', /href="#how"/],
+  ['the pilot scope', /href="#pilot"/],
   ['the founder’s name', /Founded by (?:<a [^>]*>)?Mateo Robles/],
   ['a link to the founder’s page', /href="\/mateo\/"/],
 ];
@@ -205,11 +204,21 @@ const STUDIO = /^(?:games|psycho-syber|tycoon|syberverse|fishtanks|satisfactions
 for (const { rel, html } of parsed.values()) if (!STUDIO.test(rel) && DEFECT_CLAIM.test(html)) report(rel, `claims defect prediction: "${DEFECT_CLAIM.exec(html)?.[0]}"`, true);
 for (const rel of ['llms.txt', 'llms-full.txt']) {
   const text = await readText(rel);
+  if (/syberwork/i.test(text)) report(rel, 'legacy project in product index', true);
   if (DEFECT_CLAIM.test(text)) report(rel, `claims defect prediction: "${DEFECT_CLAIM.exec(text)?.[0]}"`, true);
 }
 // SyberWork is deprecated (CLAUDE.md, "SyberWork's deprecation notice"): its page is a noindex notice.
 const notice = parsed.get('projects/syberwork/index.html');
 if (notice && (indexed(notice) || !notice.html.includes('SyberWork is deprecated') || !notice.html.includes('href="/sybercore/#from-syberwork"'))) report('projects/syberwork/index.html', 'SyberWork’s page is not the noindex deprecation notice', true);
+
+const main = home?.match(/<main\b[^>]*>([\s\S]+?)<\/main>/)?.[1] ?? '';
+for (const target of ['/sybercore/', '/syber/', '#how', '#pilot']) {
+  if (!main.includes(`href="${target}"`)) report('index.html', `missing main link to ${target}`, true);
+}
+for (const page of ['index.html', 'syber/index.html', 'sybercore/index.html', 'services/index.html']) {
+  if (/href="\/(?:mateo\/interview|consult|book|call)\//.test(parsed.get(page)?.html ?? '')) report(page, 'company action opens a hiring calendar', true);
+}
+if (/SyberWork|RISE in Claude|prompt-text|<canvas|<video/i.test(home ?? '')) report('index.html', 'legacy homepage content', true);
 
 // Sources a reader can open (CLAUDE.md): a page linking a private repository says PRIVATE_NOTE, and a product whose
 // repository is private is not called public or open source and offers no View source.

@@ -67,6 +67,7 @@ export default defineConfig({
   publicDir: false,
   plugins: [site()],
   build: {
+    modulePreload: { polyfill: false },
     rollupOptions: {
       input: { main: file('./index.html'), syberlabs: file('./src/site/boot.js') },
       output: {
