@@ -1,7 +1,7 @@
 // @ts-check
 // Vite writes the complete homepage at build time. Only copying the prompt needs JavaScript.
 import { esc, footer, header, icon } from '../../projects/project-template.js';
-import { BOOK, FOUNDER, projects, RISE_IN_CLAUDE } from '../../projects/site-data.js';
+import { BOOK, FOUNDER, RISE_IN_CLAUDE } from '../../projects/site-data.js';
 
 const rise = () => `  <section id="rise" class="home-product" aria-labelledby="home-title">
     <div>
@@ -26,53 +26,6 @@ const rise = () => `  <section id="rise" class="home-product" aria-labelledby="h
     </figure>
   </section>`;
 
-// Use the product page’s offline example so the results stay tied to the published output.
-const testResults = new Map([['all_checks_passed', 'Passed'], ['candidate_check_failed:tests', 'Failed']]);
-const decisions = new Map([['succeeded', 'Accepted'], ['denied:candidate_check_failed:tests', 'Rejected']]);
-/** @param {{ candidate: string, verdict: string, accept: string, claimed?: { tests: string } }} change */
-function resultRow(change) {
-  const result = testResults.get(change.verdict);
-  const decision = decisions.get(change.accept);
-  if (!result || !decision) throw new Error('homepage: unexpected SyberWork result');
-  return `
-          <tr>
-            <th scope="row"><code>${esc(change.candidate)}</code></th>
-            <td class="claim">${change.claimed ? esc(change.claimed.tests) : 'No claim'}</td>
-            <td>${result}</td>
-            <td class="${decision.toLowerCase()}">${decision}</td>
-          </tr>`;
-}
-
-function syberwork() {
-  const project = projects.find(p => p.slug === 'syberwork');
-  if (!project?.run) throw new Error('homepage: missing SyberWork run');
-  const { output } = project.run;
-  const { model, patch } = JSON.parse(output.slice(0, output.lastIndexOf('}') + 1));
-  const href = `/projects/${project.slug}/`;
-  return `  <section id="syberwork" class="home-product" aria-labelledby="syberwork-title">
-    <div>
-      <h2 id="syberwork-title">SyberWork</h2>
-      <p class="sy-body-lg">Test a coding agent’s commit before you approve it. SyberWork runs your checks locally in a temporary Git worktree.</p>
-      <p class="sy-body">The worktree shares your machine’s permissions. Use a separate sandbox for untrusted code.</p>
-      <div class="sy-actions">
-        <a class="sy-btn sy-btn--line" href="${href}">Run local checks${icon('arrow', 18)}</a>
-        <a class="home-link" href="/services/">Explore a paid evaluation${icon('arrow', 18)}</a>
-      </div>
-    </div>
-    <div class="run">
-      <table>
-        <caption>Recorded offline test</caption>
-        <thead>
-          <tr><th scope="col">Patch</th><th scope="col">Claim</th><th scope="col">Tests</th><th scope="col">Decision</th></tr>
-        </thead>
-        <tbody>${resultRow(model)}${resultRow(patch)}
-        </tbody>
-      </table>
-      <p class="sy-small">Sample patches, no live model. <a href="${href}#run-title">See full output</a></p>
-    </div>
-  </section>`;
-}
-
 const founder = () => `  <section id="mateo" class="home-founder" aria-labelledby="founder-title">
     <img src="/mateo/mateo-robles-320.webp" width="84" height="84" loading="lazy" alt="">
     <div>
@@ -89,7 +42,6 @@ export const renderHome = () => `${header('', '/')}
 <main id="main" class="home sy-wrap">
   <div id="products">
 ${rise()}
-${syberwork()}
   </div>
 ${founder()}
 </main>

@@ -8,7 +8,7 @@ SyberWork checks proposed changes in local Git worktrees. The site also offers d
 Static pages on Cloudflare Pages, built with Vite. `pnpm install` and `pnpm build:site` write the whole site to `dist/`;
 `pnpm dev` serves it for work on the homepage and the shared styles.
 
-- **Homepage.** Vite writes the RISE prompt, SyberWork example and Mateo’s profile links from
+- **Homepage.** Vite writes the RISE prompt and Mateo’s profile links from
   `src/home/page.js` into `index.html`. The page uses `src/home/home.css` and a copy button in `src/home/hero.js`.
 - **Shared stylesheet.** `/syberlabs.css` is `fonts/site.css` followed by `src/styles/` (`tokens`, `base`, `type`,
   `chrome`, `components`). The Midnight theme is defined once, in `tokens.css`. Each static page links it and, where it

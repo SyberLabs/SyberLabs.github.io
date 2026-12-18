@@ -66,15 +66,13 @@ jobs:
           test -s dist/syberlabs.css
           test -s dist/syberlabs.js
           grep -Fq '@font-face' dist/syberlabs.css
-          # Primary product paths, plus the recorded SyberWork example and a usable RISE prompt.
+          # Primary product paths and a usable RISE prompt. SyberWork left the homepage on December 18, 2026.
           grep -Fq 'class="sy-header' dist/index.html
-          for id in products rise syberwork mateo art prompt-text; do grep -Fq "id=\"$id\"" dist/index.html; done
-          for path in https://claude.ai/directory/2dbae130-b638-4b54-9876-ce2899814324 https://rise.syberlabs.io/ /projects/syberwork/ /services/ /mateo/interview/; do
+          for id in products rise mateo art prompt-text; do grep -Fq "id=\"$id\"" dist/index.html; done
+          for path in https://claude.ai/directory/2dbae130-b638-4b54-9876-ce2899814324 https://rise.syberlabs.io/ /services/ /mateo/interview/; do
             grep -Fq "href=\"$path\"" dist/index.html
           done
-          grep -Fq 'Recorded offline test' dist/index.html
-          grep -Fq 'Rejected' dist/index.html
-          grep -Fq 'Accepted' dist/index.html
+          ! grep -Fq 'id="syberwork"' dist/index.html
           grep -Fq 'class="factory-map"' dist/factory/index.html
           # Pictures show the product (CLAUDE.md, "SyberLabs website design"): no video, framework, generated art or
           # canvas on any company page.

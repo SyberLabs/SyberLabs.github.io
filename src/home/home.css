@@ -1,4 +1,4 @@
-/* Two products, each with its own example. */
+/* RISE in Claude with its example, then the founder. */
 .home, .home [id] { scroll-margin-top: var(--sy-header-h); }
 .home :is(h1, h2, p, figure) { margin: 0; }
 .home-product, .home-founder {
@@ -46,21 +46,7 @@
 #prompt-text { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; text-wrap: balance; }
 .prompt .sy-small { min-height: 20px; margin-top: 8px; }
 
-/* The labels carry the outcome even without colour. */
-.run { overflow-x: auto; padding: clamp(20px, 2.5vw, 36px); background: var(--sy-ink-2); border: 1px solid var(--sy-rule); border-radius: var(--sy-r-panel); }
-.run table { width: 100%; border-collapse: collapse; }
-.run caption { text-align: left; font-size: clamp(21px, 2vw, 26px); font-weight: 500; letter-spacing: -.02em; }
-.run :is(th, td) { text-align: left; padding: 14px 0; border-bottom: 1px solid var(--sy-rule); font-weight: 400; }
-.run :is(th, td):not(:last-child) { padding-right: 8px; }
-.run :is(th, td):last-child { text-align: right; }
-.run thead th { font-size: 14px; color: var(--sy-mist); }
-.run code { font-family: var(--sy-mono); font-size: .94em; }
-.run td { color: var(--sy-body); }
-.run .claim::first-letter { text-transform: uppercase; }
-.run .accepted { color: var(--sy-success); }
-.run .rejected { color: var(--sy-cantaloupe-hi); }
-.run .sy-small { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; margin-top: 18px; }
-.run a, .home-founder p a { color: var(--sy-electric-hi); }
+.home-founder p a { color: var(--sy-electric-hi); }
 
 .home-founder { grid-template-columns: auto 1fr auto; gap: 24px; padding-block: clamp(32px, 4vw, 56px); }
 .home-founder img { border-radius: 50%; }
@@ -92,8 +78,4 @@
   .home-founder .sy-actions { grid-column: 1 / -1; flex-direction: row; gap: 4px 14px; justify-content: space-between; }
   .home-founder p { font-size: 15px; }
   .home-link { font-size: 15px; }
-}
-@media (max-width: 420px) {
-  .run { overflow-x: auto; padding: 16px 12px; }
-  .run table, .run thead th { font-size: 14px; }
 }
