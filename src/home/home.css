@@ -22,6 +22,8 @@
 .rule[open] svg { transform: rotate(90deg); }
 .rule p { font-size: 16px; color: var(--sy-body); margin: -3px 16px 18px 0; }
 .pair, .walk, #company { border-top: 1px solid var(--sy-rule-2); padding-block: clamp(40px,5vw,78px); }
+.founder-demo { align-items: center; }
+.founder-demo img { display: block; width: 100%; height: auto; border: 1px solid var(--sy-rule-2); }
 .pair h2 a { color: inherit; }
 .pair svg { color: var(--sy-ice); }
 .pair p { margin: 0; }

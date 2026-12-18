@@ -44,6 +44,15 @@ function examples() {
   </section>`;
 }
 
+const founderDemo = () => `<section class="pair founder-demo">
+    <div>
+      <p class="sy-eyebrow">Founder project</p>
+      <h2><a href="/mateo/porchlight/">Try PorchLight ${icon('arrow', 26)}</a></h2>
+      <p class="sy-body-lg">Who fixes a broken streetlight in San Francisco? Replay seven reports and see how PorchLight checks the source before it names an agency.</p>
+    </div>
+    <a href="/mateo/porchlight/"><img src="/hero/projects/porchlight.webp" width="1280" height="720" loading="lazy" alt="Open the PorchLight demo showing a streetlight report and the official reporting form"></a>
+  </section>`;
+
 export const renderHome = () => `${header('', '/')}
 <main id="main" class="home sy-wrap">
   <div class="intro">
@@ -87,6 +96,7 @@ export const renderHome = () => `${header('', '/')}
       <a href="/services/#inquiry">Review the evaluation method ${icon('arrow', 18)}</a>
     </section>
   </div>
+  ${founderDemo()}
   <section id="company">
     <h2>About SyberLabs</h2>
     <p class="sy-body">We build tools to check code written by AI agents. Our work starts with a simple question. Can another engineer verify the change?</p>

@@ -260,6 +260,20 @@ for (const p of projects) {
 const pageUrl = rel => `${ORIGIN}/${rel.slice(0, -'index.html'.length)}`;
 const pageUrls = new Set(files.filter(rel => rel.endsWith('index.html')).map(pageUrl));
 const locs = [...(await readText('sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => String(m[1]).trim());
+// Keep the recorded demo self-contained and prevent it from accepting new reports.
+const demo = 'mateo/porchlight/';
+for (const file of ['index.html', 'porchlight.css', 'porchlight.js', 'replay.js', 'rules.js', 'vendor/recorded.js', 'LICENSE.txt']) {
+  if (!(await readText(demo + file))) report(demo, 'missing ' + file, true);
+}
+const demoHTML = await readText(demo + 'index.html');
+if (!demoHTML.includes('The demo sends nothing you do here to a server')) report(demo, 'missing privacy note', true);
+if (/<(input|textarea)|contenteditable/i.test(demoHTML) || /['"](input|textarea)['"]|contentEditable/i.test(await readText(demo + 'porchlight.js'))) {
+  report(demo, 'the demo must not accept new reports', true);
+}
+for (const page of ['index.html', 'mateo/index.html']) {
+  if (!parsed.get(page)?.html.includes('href="/mateo/porchlight/"')) report(page, 'missing demo link', true);
+}
+if (!locs.includes(ORIGIN + '/' + demo)) report(demo, 'missing from sitemap', true);
 if (!existsSync(join(root, 'sitemap.xml'))) report('sitemap.xml', 'sitemap.xml missing from dist', true);
 for (const loc of locs.filter(loc => !pageUrls.has(loc))) report('sitemap.xml', `sitemap URL has no page: ${loc}`, true);
 // A noindex page stays out of the sitemap, and the sitemap never lists one.
