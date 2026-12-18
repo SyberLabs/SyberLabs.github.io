@@ -101,7 +101,7 @@ export const projects = [
         ['Record encoding and event history', 'SyberCore, in core.canonical.v1 and core.event.v1. Not released yet.'],
         ['Review rules for file paths', 'SyberCore, in core.floor.v1. Not released yet.'],
         ['Build Thread (start, propose, check, accept)', 'Syber runs coding jobs in a sandbox. Its builder still uses SyberWork’s Build Thread, pinned to one commit, while we build a replacement.'],
-        ['Contract studio, console, connectors and signed records', 'No replacement yet.'],
+        ['Contract studio, console, connectors and signed records', 'Not moved to SyberCore or Syber.'],
       ],
     },
     run: { title: 'A patch failed despite a reported pass.',

@@ -62,9 +62,9 @@
   <section id="security" aria-labelledby="security-title">
     <h2 id="security-title">What happens on a new job</h2>
     <dl>
-      <div><dt>Review rules</dt><dd>Syber uses <a href="/sybercore/">SyberCore</a> to class each change by its file paths. A change to a CI workflow, a dependency list or a credentials file always waits for a person.</dd></div>
+      <div><dt>Review rules</dt><dd>Syber uses <a href="/sybercore/">SyberCore</a> to class each change by its file paths. For example, a change to a GitHub Actions workflow, <code>package.json</code> or a <code>.env</code> file is classed as needing a person.</dd></div>
       <div><dt>Isolation</dt><dd>The agent builds in a Linux sandbox. Your model key and repository token stay outside it. The agent reaches the model through a proxy, with a token that works only during the job.</dd></div>
-      <div><dt>Tests</dt><dd>Syber runs your tests on the proposed change and rejects edits outside the allowed files. It also refuses a commit that contains its own model key. If no proposal passes, Syber pushes nothing.</dd></div>
+      <div><dt>Tests</dt><dd>Syber runs your tests on the proposed change and rejects one that edits too many files or is too large. It also refuses a commit that contains its own model key. If no proposal passes, Syber pushes nothing.</dd></div>
       <div><dt>Approval</dt><dd>We run Syber with automatic merging switched off, so a person merges every pull request. The job record includes the commit, test results, reviewer and person who merged it.</dd></div>
     </dl>
   </section>

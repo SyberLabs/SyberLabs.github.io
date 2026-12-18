@@ -200,7 +200,7 @@ const NO_EM_DASH = ['index.html', 'sybercore/index.html', 'syber/index.html', 'p
 for (const rel of NO_EM_DASH) if (parsed.get(rel)?.html.includes('\u2014')) report(rel, 'contains an em dash (U+2014)', true);
 // size-v1 is advisory review priority. After the E13 placebo check, no company page or llms file says SyberCore (or
 // anything else here) predicts defects or catches bugs. Studio pages are fiction and exempt.
-const DEFECT_CLAIM = /\bpredict(?:s|ing)? (?:the )?(?:defects|bugs)\b|\bcatch(?:es|ing)? (?:the )?(?:defects|bugs)\b/i;
+const DEFECT_CLAIM = /\b(?:predict|catch|find|detect)(?:e?s|ing)? (?:the )?(?:defects|bugs)\b|\b(?:defect|bug)[ -]predict(?:or|ion)\b/i;
 const STUDIO = /^(?:games|psycho-syber|tycoon|syberverse|fishtanks|satisfactions|live|art)\//;
 for (const { rel, html } of parsed.values()) if (!STUDIO.test(rel) && DEFECT_CLAIM.test(html)) report(rel, `claims defect prediction: "${DEFECT_CLAIM.exec(html)?.[0]}"`, true);
 for (const rel of ['llms.txt', 'llms-full.txt']) {
