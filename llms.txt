@@ -1,18 +1,8 @@
 # SyberLabs
 
-> Turn a Claude answer into a spoken reading with RISE. Test a coding agent’s commit locally with SyberWork or explore a paid evaluation.
+> See how SyberCore checks file changes and how Syber tests an agent’s work. Explore a proposed pilot comparing agents on past pull requests.
 
 Product details reflect the repository revisions listed below. See the [full text](https://syberlabs.io/llms-full.txt) for test results and limits.
-
-## Products
-
-- [RISE in Claude](https://claude.ai/directory/2dbae130-b638-4b54-9876-ce2899814324) plays a spoken, visual reading in the chat. [Open the web reader](https://rise.syberlabs.io/).
-- [SyberWork](https://syberlabs.io/projects/syberwork/): Local testing. SyberWork is a Python tool you run on your own machine. It checks out an agent’s commit in a temporary Git worktree, runs your tests and waits for you to approve it. The worktree shares your machine’s permissions. Run untrusted code in a separate sandbox.
-  - Status: Work in progress
-  - Reflects: SyberLabs/SyberWork@208eaf6 · verified 2026-10-05
-  - Source: https://github.com/SyberLabs/SyberWork
-  - Evidence, tested: The project checks 23 reference runs and a clean install. Tests passed on CPython 3.11 through 3.13.
-  - Evidence, not yet: Runs on one machine. At this revision, only SyberLabs had used the Python package. Three examples were too few to compare models.
 
 ## Programs
 
@@ -22,12 +12,12 @@ Product details reflect the repository revisions listed below. See the [full tex
 - [Artificial life and adaptive computation](https://syberlabs.io/research/#artificial-life): Computational organisms, adaptive structures and hereditary representations.
 - [Human-computer symbiosis](https://syberlabs.io/research/#symbiosis): Interfaces between human intention, cognition and computational intelligence.
 
-## Studio
+## Products
 
-- [Studio](https://syberlabs.io/studio/): Games, generative tanks and tactile pieces made at SyberLabs. They run in your browser, on desktop or phone.
-- [Games](https://syberlabs.io/games/): The SyberLabs games: four that play in the browser now (SYBER TYCOON, PSYCHO SYBER, PSYCHO SYBER: ARENA and SYBERVERSE) and four still in development.
-- [Fishtanks](https://syberlabs.io/fishtanks/): SyberLabs Fishtanks: interactive digital tanks, each about one deep concept, with one gesture and a world that develops over minutes. Elan, Turritopsis and Strata, and the short film The Generative Principle.
-- [Satisfactions](https://syberlabs.io/satisfactions/): Satisfactions: a playlist of small, tactile, finishable things. Fifteen in three rounds. Comb sand and set stones, wash stone, pop a sheet, shave soap, set an inlay; peel a film, pour a tray full, topple a line of tiles, coil a rope, pull three zips shut; then ring a plate until its sand draws a figure, gather ferrofluid with a magnet, let ink bloom on water, still a pool, smooth silk. Do them by hand or watch them done perfectly.
+- [SyberCore](https://syberlabs.io/sybercore/): SyberCore is a pre-release library for file review rules, event records and model selection in Syber.
+- [Syber](https://syberlabs.io/syber/): Compare agents on past pull requests. Syber runs new jobs in Linux sandboxes and records test results, reviewers and merges.
+- [Evidence](https://syberlabs.io/#evidence): Inspect three review examples
+- [Pilot scope](https://syberlabs.io/#pilot): Compare agents on past pull requests
 
 ## Research
 
@@ -36,9 +26,8 @@ Product details reflect the repository revisions listed below. See the [full tex
 
 ## Company
 
-- [Book time with Mateo](https://syberlabs.io/mateo/interview/): Book a 30-minute call directly on Mateo Robles's calendar: pick a time and leave your name, company and LinkedIn profile.
-- [Consulting and partnerships](https://syberlabs.io/services/): Test a developer tool with SyberWork or build a Claude connector with the team behind RISE. Get a written scope and price first.
-- [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, SyberLabs co-founder and Santa Clara CS graduate. Software engineering and forward deployed engineering résumés, projects and interview booking.
+- [About SyberLabs](https://syberlabs.io/#company): Why we build review tools
+- [Evaluation method](https://syberlabs.io/services/#inquiry): How we compare coding agents
 - [Privacy](https://syberlabs.io/privacy/): How SyberLabs handles page views, consultation messages, interview bookings, staff accounts and optional app backups.
 
 ## How we build

@@ -66,15 +66,13 @@ jobs:
           test -s dist/syberlabs.css
           test -s dist/syberlabs.js
           grep -Fq '@font-face' dist/syberlabs.css
-          # Primary product paths, plus the recorded SyberWork example and a usable RISE prompt.
+          # Keep the company journey usable before the intake form ships.
           grep -Fq 'class="sy-header' dist/index.html
-          for id in products rise syberwork mateo art prompt-text; do grep -Fq "id=\"$id\"" dist/index.html; done
-          for path in https://claude.ai/directory/2dbae130-b638-4b54-9876-ce2899814324 https://rise.syberlabs.io/ /projects/syberwork/ /services/ /mateo/interview/; do
+          for id in products evidence how limits pilot company; do grep -Fq "id=\"$id\"" dist/index.html; done
+          for path in /sybercore/ /syber/ /#pilot /services/#inquiry; do
             grep -Fq "href=\"$path\"" dist/index.html
           done
-          grep -Fq 'Recorded offline test' dist/index.html
-          grep -Fq 'Rejected' dist/index.html
-          grep -Fq 'Accepted' dist/index.html
+          for rule in auto direction keys; do grep -Fq ">$rule</span>" dist/index.html; done
           grep -Fq 'class="factory-map"' dist/factory/index.html
           # Pictures show the product (CLAUDE.md, "SyberLabs website design"): no video, framework, generated art or
           # canvas on any company page.
@@ -96,7 +94,7 @@ jobs:
           test -s dist/mateo/mateo-robles-480.webp
           test -s dist/mateo/mateo.js
           # Mateo's calendar booking page, its cancel page and the files they load (CLAUDE.md, "The interview booking").
-          # The cancel page is noindex; the booking page is linked sitewide and in the sitemap.
+          # The cancel page is noindex; the booking page is linked from the profile and in the sitemap.
           for f in index.html cancel/index.html interview.css interview.js cancel.js fields.js event.js; do test -s "dist/mateo/interview/$f"; done
           grep -Fq '<meta name="robots" content="noindex">' dist/mateo/interview/cancel/index.html
           grep -Fq 'href="/privacy/#interview"' dist/mateo/interview/index.html
@@ -105,7 +103,6 @@ jobs:
           grep -Fxq '/consult /mateo/interview/ 301' dist/_redirects
           test ! -e dist/consult
           # Both role-specific PDFs must be present and reachable from the profile.
-          grep -Fq 'href="/mateo/">Work &amp; résumés' dist/index.html
           for role in software-engineering forward-deployed-engineering; do
             pdf="/mateo/resumes/mateo-robles-$role.pdf"
             test -s "dist$pdf"

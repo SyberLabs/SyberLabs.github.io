@@ -1,96 +1,102 @@
 // @ts-check
-// Vite writes the complete homepage at build time. Only copying the prompt needs JavaScript.
 import { esc, footer, header, icon } from '../../projects/project-template.js';
-import { BOOK, FOUNDER, projects, RISE_IN_CLAUDE } from '../../projects/site-data.js';
 
-const rise = () => `  <section id="rise" class="home-product" aria-labelledby="home-title">
-    <div>
-      <h1 id="home-title">RISE <em>in Claude</em></h1>
-      <p class="sy-body-lg">Turn a Claude answer into a short reading. Press Play in the chat to hear it aloud as the words appear over moving images.</p>
-      <div class="sy-actions">
-        <a class="sy-btn sy-btn--solid" href="${RISE_IN_CLAUDE.directory}" rel="noopener" aria-label="Add RISE in Claude from the connector directory">Add RISE in Claude${icon('external', 18)}</a>
-        <a class="home-link" href="${RISE_IN_CLAUDE.app}" rel="noopener">Open RISE${icon('external', 18)}</a>
-      </div>
-      <div class="prompt">
-        <div class="prompt__head">
-          <p class="sy-eyebrow">Try this in Claude</p>
-          <button type="button" data-copy hidden>Copy prompt</button>
-        </div>
-        <p id="prompt-text">Use RISE to explain how a black hole bends light from a distant star.</p>
-        <p class="sy-small" role="status" data-feedback></p>
-      </div>
-    </div>
-    <figure class="reading">
-      <img src="/mateo/work/rise-composer.webp" width="960" height="540" fetchpriority="high" alt="Two lines of a poem framed by ribbons of violet light in the RISE player.">
-      <figcaption class="sy-small">A poem playing in the RISE web app.</figcaption>
-    </figure>
-  </section>`;
+// Projected from core.floor.v1 at 461c80e, one policy, one file per case.
+// The source directory is abbreviated for display. No customer data or live evaluation.
+const cases = [
+  {
+    'caseId': 19,
+    'path': '…/passes.py',
+    'review': 'auto'
+  },
+  {
+    'caseId': 7,
+    'path': '.github/workflows/ci.yml',
+    'review': 'direction'
+  },
+  {
+    'caseId': 30,
+    'path': 'KEY.PEM',
+    'review': 'keys'
+  }
+];
 
-// Use the product page’s offline example so the results stay tied to the published output.
-const testResults = new Map([['all_checks_passed', 'Passed'], ['candidate_check_failed:tests', 'Failed']]);
-const decisions = new Map([['succeeded', 'Accepted'], ['denied:candidate_check_failed:tests', 'Rejected']]);
-/** @param {{ candidate: string, verdict: string, accept: string, claimed?: { tests: string } }} change */
-function resultRow(change) {
-  const result = testResults.get(change.verdict);
-  const decision = decisions.get(change.accept);
-  if (!result || !decision) throw new Error('homepage: unexpected SyberWork result');
-  return `
-          <tr>
-            <th scope="row"><code>${esc(change.candidate)}</code></th>
-            <td class="claim">${change.claimed ? esc(change.claimed.tests) : 'No claim'}</td>
-            <td>${result}</td>
-            <td class="${decision.toLowerCase()}">${decision}</td>
-          </tr>`;
-}
+const explanations = new Map([
+  ['auto', 'The Python file matches no protected path. Normal review still applies.'],
+  ['direction', 'This workflow changes what runs in CI. A person must review the change.'],
+  ['keys', 'The policy protects private key files, even when the extension is uppercase. The owner must decide.'],
+]);
 
-function syberwork() {
-  const project = projects.find(p => p.slug === 'syberwork');
-  if (!project?.run) throw new Error('homepage: missing SyberWork run');
-  const { output } = project.run;
-  const { model, patch } = JSON.parse(output.slice(0, output.lastIndexOf('}') + 1));
-  const href = `/projects/${project.slug}/`;
-  return `  <section id="syberwork" class="home-product" aria-labelledby="syberwork-title">
-    <div>
-      <h2 id="syberwork-title">SyberWork</h2>
-      <p class="sy-body-lg">Test a coding agent’s commit before you approve it. SyberWork runs your checks locally in a temporary Git worktree.</p>
-      <p class="sy-body">The worktree shares your machine’s permissions. Use a separate sandbox for untrusted code.</p>
-      <div class="sy-actions">
-        <a class="sy-btn sy-btn--line" href="${href}">Run local checks${icon('arrow', 18)}</a>
-        <a class="home-link" href="/services/">Explore a paid evaluation${icon('arrow', 18)}</a>
-      </div>
-    </div>
-    <div class="run">
-      <table>
-        <caption>Recorded offline test</caption>
-        <thead>
-          <tr><th scope="col">Patch</th><th scope="col">Claim</th><th scope="col">Tests</th><th scope="col">Decision</th></tr>
-        </thead>
-        <tbody>${resultRow(model)}${resultRow(patch)}
-        </tbody>
-      </table>
-      <p class="sy-small">Sample patches, no live model. <a href="${href}#run-title">See full output</a></p>
-    </div>
+function examples() {
+  const rows = cases.map(({ path, review, caseId }) => `
+    <details class="rule" name="example"${caseId === 7 ? ' open' : ''}>
+      <summary><code>${esc(path)}</code><span>${esc(review)}</span>${icon('arrow', 16)}</summary>
+      <p>${esc(explanations.get(review))}</p>
+    </details>`).join('');
+  return `<section class="sample" id="evidence" aria-labelledby="example-title">
+    <div class="sample-head"><span class="sy-eyebrow">SyberCore</span><code>core.floor.v1</code></div>
+    <h2 id="example-title">Who reviews this file?</h2>
+    <p class="sy-body">Choose a file to see why its review rule applies.</p>
+    <div class="rules">${rows}</div>
+    <p class="sy-small">Three test cases from one example policy. Your rules can differ. The strictest match wins. No rule grants permission to merge.</p>
   </section>`;
 }
 
-const founder = () => `  <section id="mateo" class="home-founder" aria-labelledby="founder-title">
-    <img src="/mateo/mateo-robles-320.webp" width="84" height="84" loading="lazy" alt="">
-    <div>
-      <h2 id="founder-title">${esc(FOUNDER.name)}</h2>
-      <p class="sy-body">SyberLabs co-founder. Mateo led product decisions for RISE Composer and makes <a id="art" href="${FOUNDER.href}#engines">generative art</a>.</p>
-    </div>
-    <div class="sy-actions">
-      <a class="home-link" href="${FOUNDER.href}">Work &amp; résumés${icon('arrow', 18)}</a>
-      <a class="home-link" href="${BOOK}">Interview Mateo${icon('arrow', 18)}</a>
-    </div>
-  </section>`;
+const steps = [
+  ['Request', 'Describe the task and the tests a change must pass.'],
+  ['Plan check', 'Check the proposed files against the repository’s rules.'],
+  ['Build', 'An agent prepares a candidate change in a separate workspace.'],
+  ['Test', 'Run the agreed checks against that exact revision.'],
+  ['Review', 'Inspect the diff, test results and required approvals.'],
+  ['Merge', 'Confirm the approved revision still matches before merging.'],
+];
 
 export const renderHome = () => `${header('', '/')}
 <main id="main" class="home sy-wrap">
-  <div id="products">
-${rise()}
-${syberwork()}
+  <div class="intro">
+    <div>
+      <p class="sy-eyebrow">Coding agent evaluation</p>
+      <h1>Which agent would you trust with your next pull request?</h1>
+      <p class="sy-body-lg">Compare agents on changes your team has already shipped. See which patches pass your tests, where they fail and what a verified change costs.</p>
+      <div class="sy-actions">
+        <a class="sy-btn sy-btn--solid" href="#how">See how checks work ${icon('arrow', 18)}</a>
+        <a href="#pilot">See the pilot scope</a>
+      </div>
+    </div>
+    ${examples()}
   </div>
-${founder()}
+  <div id="products" class="pair">
+    <section>
+      <p class="sy-eyebrow">Review rules</p>
+      <h2><a href="/sybercore/">SyberCore ${icon('arrow', 26)}</a></h2>
+      <p class="sy-body-lg">Find out which files need a person’s approval before running any code. The library checks paths offline using your repository’s rules.</p>
+    </section>
+    <section>
+      <p class="sy-eyebrow">Agent runs</p>
+      <h2><a href="/syber/">Syber ${icon('arrow', 26)}</a></h2>
+      <p class="sy-body-lg">Follow a coding task from request to review. Check the proposed change against the tests and inspect the results before you merge.</p>
+    </section>
+  </div>
+  <section id="how" class="walk">
+    <h2>How a Syber job runs</h2>
+    <ol>${steps.map(([name, text]) => `<li><strong>${name}</strong>${text}</li>`).join('')}</ol>
+    <a href="/syber/">Explore the workflow ${icon('arrow', 18)}</a>
+  </section>
+  <div class="pair">
+    <section id="limits">
+      <h2>What’s available today</h2>
+      <p class="sy-body-lg">We test on SyberLabs repositories with a Linux sandbox. Our meter covers Anthropic usage. SyberCore has no public release yet. We have no verified savings figure to report.</p>
+    </section>
+    <section id="pilot">
+      <p class="sy-eyebrow">Syber Proof · Proposed pilot</p>
+      <h2>Compare agents in two weeks</h2>
+      <p class="sy-body-lg">Pick 30 to 60 past pull requests and three or four agents. We’ll agree on hidden tests and a budget before running in your environment. The report would include failures, costs and a recommendation.</p>
+      <a href="/services/#inquiry">Review the evaluation method ${icon('arrow', 18)}</a>
+    </section>
+  </div>
+  <section id="company">
+    <h2>About SyberLabs</h2>
+    <p class="sy-body">We build tools to check code written by AI agents. Our work starts with a simple question. Can another engineer verify the change?</p>
+  </section>
 </main>
 ${footer('/')}`;

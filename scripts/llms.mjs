@@ -6,7 +6,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
-import { projects, siteMap, RISE_IN_CLAUDE } from '../projects/site-data.js';
+import { projects, siteMap } from '../projects/site-data.js';
 import { programs } from '../projects/programs.js';
 
 /** @typedef {import('../projects/site-data.js').Project} Project */
@@ -33,22 +33,13 @@ async function describe(href) {
 }
 
 // Listed elsewhere: the homepage, the products (their own section) and the factory ("How we build").
-const LISTED = new Set(['/', '/factory/', RISE_IN_CLAUDE.app, RISE_IN_CLAUDE.directory, ...projects.map(p => `/projects/${p.slug}/`)]);
+const LISTED = new Set(['/', '/factory/', ...projects.map(p => `/projects/${p.slug}/`)]);
 /** @param {Project} p */
 const source = p => p.facts.flatMap(([k, v]) => (k === 'Source' && typeof v !== 'string' ? [v.href] : []))[0];
 /** @param {string | Link} v */
 const fact = v => (typeof v === 'string' ? v : `[${v.label}](${abs(v.href)})`);
 /** @param {Link} v */
 const link = v => `[${v.label}](${abs(v.href)})`;
-
-/** @param {Project} p */
-const projectSummary = p => [
-  `- [${p.name}](${ORIGIN}/projects/${p.slug}/): ${p.category}. ${p.intro}`,
-  `  - Status: ${p.status.label}`,
-  `  - Reflects: ${p.reflects}`,
-  ...(source(p) ? [`  - Source: ${source(p)}`] : []),
-  ...p.evidence.map(([state, text]) => `  - Evidence, ${state}: ${text}`),
-].join('\n');
 
 // Every field of a project in site-data.js order; slug, number, accent, name, category, reflects, status and
 // intro are in the heading lines.
@@ -76,7 +67,6 @@ const head = [
   `Product details reflect the repository revisions listed below. See the [full text](${ORIGIN}/llms-full.txt) for test results and limits.`,
 ].filter(Boolean).join('\n\n');
 
-const rise = `- [RISE in Claude](${RISE_IN_CLAUDE.directory}) plays a spoken, visual reading in the chat. [Open the web reader](${RISE_IN_CLAUDE.app}).`;
 const groups = [];
 for (const group of siteMap) {
   const items = group.items.filter(it => !LISTED.has(it.href) && !it.href.startsWith('mailto:'));
@@ -93,8 +83,8 @@ const tail = [
 
 /** @type {Record<string, string>} */
 const outputs = {
-  'llms.txt': [head, `## Products\n\n${rise}\n${projects.filter(p => p.slug === 'syberwork').map(projectSummary).join('\n')}`, tail].join('\n\n') + '\n',
-  'llms-full.txt': [head, '# Products', rise, ...projects.map(projectFull), tail].join('\n\n') + '\n',
+  'llms.txt': [head, tail].join('\n\n') + '\n',
+  'llms-full.txt': [head, tail, '# Earlier projects', ...projects.map(projectFull)].join('\n\n') + '\n',
 };
 const check = process.argv.includes('--check');
 const stale = [];

@@ -1,15 +1,13 @@
 # SyberLabs homepage
 
-Company site for [syberlabs.io](https://syberlabs.io/). RISE presents spoken, visual readings in Claude.
-SyberWork checks proposed changes in local Git worktrees. The site also offers design partnerships and links to Mateo’s résumés.
+Company site for [syberlabs.io](https://syberlabs.io/). SyberCore checks review rules. Syber connects a proposed change with tests and review.
 
 ## How it is built
 
 Static pages on Cloudflare Pages, built with Vite. `pnpm install` and `pnpm build:site` write the whole site to `dist/`;
 `pnpm dev` serves it for work on the homepage and the shared styles.
 
-- **Homepage.** Vite writes the RISE prompt, SyberWork example and Mateo’s profile links from
-  `src/home/page.js` into `index.html`. The page uses `src/home/home.css` and a copy button in `src/home/hero.js`.
+- **Homepage.** Vite renders the homepage from `src/home/page.js` and `src/home/home.css`. The policy examples use native disclosures.
 - **Shared stylesheet.** `/syberlabs.css` is `fonts/site.css` followed by `src/styles/` (`tokens`, `base`, `type`,
   `chrome`, `components`). The Midnight theme is defined once, in `tokens.css`. Each static page links it and, where it
   needs one, its own small stylesheet.

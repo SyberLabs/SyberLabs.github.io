@@ -182,18 +182,25 @@ for (const page of parsed.values()) for (const check of [checkMetadata, checkBan
 // (CLAUDE.md, "Homepage"), outside the Menu so the Menu's links do not satisfy it.
 /** @type {[string, RegExp][]} */
 const HOME_NEEDS = [
-  ['the RISE headline', /<h1[^>]*>RISE <em>in Claude<\/em><\/h1>/],
-  ['the Claude directory listing', /href="https:\/\/claude\.ai\/directory\/2dbae130-b638-4b54-9876-ce2899814324"/],
-  ['the RISE app', /href="https:\/\/rise\.syberlabs\.io\/"/],
-  ['a prompt to try', /id="prompt-text">[^<]*RISE/],
-  ['an interview link', /href="\/mateo\/interview\/"/],
-  ['a link to SyberWork', /href="\/projects\/syberwork\/"/],
-  ['a link to paid evaluations', /href="\/services\/"/],
+  ['a review example', /id="evidence"/],
+  ['the SyberCore product', /href="\/sybercore\/"/],
+  ['the Syber product', /href="\/syber\/"/],
+  ['the workflow', /href="#how"/],
+  ['the pilot scope', /href="#pilot"/],
   ['the founder’s name', /Founded by (?:<a [^>]*>)?Mateo Robles/],
   ['a link to the founder’s page', /href="\/mateo\/"/],
 ];
 const home = parsed.get('index.html')?.html.replace(/<details class="sy-menu[\s\S]*?<\/details>/, '');
 for (const [what, re] of HOME_NEEDS) if (home !== undefined && !re.test(home)) report('index.html', `the homepage is missing ${what}`, true);
+
+const main = home?.match(/<main\b[^>]*>([\s\S]+?)<\/main>/)?.[1] ?? '';
+for (const target of ['/sybercore/', '/syber/', '#how', '#pilot']) {
+  if (!main.includes(`href="${target}"`)) report('index.html', `missing main link to ${target}`, true);
+}
+for (const page of ['index.html', 'syber/index.html', 'sybercore/index.html', 'services/index.html']) {
+  if (/href="\/(?:mateo\/interview|consult|book|call)\//.test(parsed.get(page)?.html ?? '')) report(page, 'company action opens a hiring calendar', true);
+}
+if (/SyberWork|RISE in Claude|prompt-text|<canvas|<video/i.test(home ?? '')) report('index.html', 'legacy homepage content', true);
 
 // Sources a reader can open (CLAUDE.md): a page linking a private repository says PRIVATE_NOTE, and a product whose
 // repository is private is not called public or open source and offers no View source.
