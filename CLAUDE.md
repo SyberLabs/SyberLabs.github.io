@@ -51,11 +51,7 @@ unpublished on December 7, 2026 (SIMPLIFY.md); `/kit/*` redirects to the homepag
   Do not colour a phrase in a title: on this site Electric Blue means a link.
 - Mono is for data (coordinates, hashes, commit references, status labels). Nothing is set below 12px.
 
-The site has two parts ("Studio" below). The company pages sell SyberLabs' two products (SyberWork and Attest)
-and its consulting and design partnerships. Studio holds the work made to be played and watched. Keep `Book a
-consultation`, which opens the consultation form ("The consultation form" below), as the one conversion action (header,
-the homepage, services and the factory page) and
-the single company inbox in `projects/site-data.js` (`EMAIL`). The site speaks
+The company site features SyberCore and Syber. The pilot link opens the proposed scope on the homepage. Keep hiring links on the founder’s profile. The consultation and booking sections below describe separate systems. The site speaks
 as SyberLabs and names one person: its founder, Mateo Robles ("The founder"
 below). Do not name any other individual, anyone's employer or a phone number on
 any public page, and keep his own address, profiles and personal site on his
@@ -449,15 +445,9 @@ material stays out of it.
 
 ## Homepage
 
-The homepage features RISE. Keep the Claude directory link and the standalone reader
-separate. Use a real RISE screenshot, a copyable prompt and a working text fallback.
-Since December 18, 2026, by the owner's direction ("Remove SyberWork from homepage"), the homepage carries no
-SyberWork section, title or description; CI fails if `id="syberwork"` is back in `dist/index.html`. SyberWork keeps
-its product page, its place in the header and the Menu, and `/factory/`. Putting it back on the homepage is the
-owner's decision.
-The founder section links to Mateo’s profile, both résumés via that profile, and his calendar.
-Other projects stay accessible by their existing addresses and through the research and studio pages.
-Run the homepage checks in CI and inspect desktop (1440px) and phone (390px) screenshots.
+By owner direction on December 18, 2026, keep SyberWork off the homepage. Do not restore its section, title or description without owner approval.
+
+The homepage shows one policy’s review examples, both products, the six steps, limits and a proposed pilot. Keep the main journey usable without scripts. Never send pilot links to an interview calendar. Use working anchors until dedicated pages exist. Check desktop and phone layouts and regenerate link previews when copy changes.
 
 The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
 each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.
