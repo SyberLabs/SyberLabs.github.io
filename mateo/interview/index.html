@@ -41,7 +41,7 @@
   <main id="main" class="book sy-container">
     <nav class="sy-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SyberLabs</a></li><li><a href="/mateo/">Mateo Robles</a></li><li><span aria-current="page">Book a call</span></li></ol></nav>
     <h1>Book time with Mateo</h1>
-    <p class="sy-body-lg book__lede">Pick a <span data-minutes>30</span>-minute call with Mateo Robles, founder of SyberLabs: to work together, talk about AI systems or a pilot, or interview him. Any day of the week, up to six months ahead. Times are in your time zone<span data-zone></span>.</p>
+    <p class="sy-body-lg book__lede">Book a <span data-minutes>30</span>-minute call with Mateo Robles, founder of SyberLabs, to discuss AI systems, explore a pilot or interview him. Choose any day of the week up to six months ahead. The calendar uses your device&rsquo;s time zone.</p>
 
     <noscript><p class="sy-alert book__notice">Choosing a time needs JavaScript. Visit <a href="/mateo/">Mateo&rsquo;s page</a> for his LinkedIn and GitHub.</p></noscript>
 
@@ -63,7 +63,8 @@
         </section>
         <section class="book__day" aria-labelledby="book-time">
           <h2 id="book-time" data-day-title>Time</h2>
-          <ul class="book__times" data-times></ul>
+          <p id="book-zone" class="book__zone" data-zone>Local time</p>
+          <ul class="book__times" data-times aria-describedby="book-zone"></ul>
         </section>
       </div>
 
