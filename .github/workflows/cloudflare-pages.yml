@@ -66,27 +66,15 @@ jobs:
           test -s dist/syberlabs.css
           test -s dist/syberlabs.js
           grep -Fq '@font-face' dist/syberlabs.css
-          # The homepage (CLAUDE.md, "Homepage"): MasterMind RFC-0009 structure with shared header/footer,
-          # SyberCore + Syber, Job Receipt Inspector (WO-20261215-d91c6b4bab), path-floor playground,
-          # 6-step pipeline, Evidence (run flows + Attest findings), Not Yet limits, and a Book time with Mateo CTA.
+          # Primary product paths, plus the recorded SyberWork example and a usable RISE prompt.
           grep -Fq 'class="sy-header' dist/index.html
-          grep -Fq 'id="top"' dist/index.html
-          grep -Fq 'id="products"' dist/index.html
-          grep -Fq 'id="floor"' dist/index.html
-          grep -Fq 'id="art"' dist/index.html
-          grep -Fq 'id="work"' dist/index.html
-          for p in /research/relay/ /research/dynamic-circulator/ /research/skypredict/ https://omni.syberlabs.io/; do grep -Fq "href=\"$p\"" dist/index.html; done
-          grep -Fq 'id="how"' dist/index.html
-          grep -Fq 'id="evidence"' dist/index.html
-          grep -Fq 'id="limits"' dist/index.html
-          grep -Fq 'id="pilot"' dist/index.html
-          grep -Fq 'SyberCore' dist/index.html
-          grep -Fq 'WO-20261215-d91c6b4bab' dist/index.html
-          grep -Fq 'href="/mateo/interview/">Book time with Mateo' dist/index.html
-          grep -Fq 'href="/projects/syberwork/"' dist/index.html
-          grep -Fq 'href="/projects/attest/"' dist/index.html
-          grep -Fq 'class="run-flows"' dist/index.html
-          grep -Fq 'class="attest-found"' dist/index.html
+          for id in products rise syberwork mateo art prompt-text; do grep -Fq "id=\"$id\"" dist/index.html; done
+          for path in https://claude.ai/directory/2dbae130-b638-4b54-9876-ce2899814324 https://rise.syberlabs.io/ /projects/syberwork/ /services/ /mateo/interview/; do
+            grep -Fq "href=\"$path\"" dist/index.html
+          done
+          grep -Fq 'Recorded offline test' dist/index.html
+          grep -Fq 'Rejected' dist/index.html
+          grep -Fq 'Accepted' dist/index.html
           grep -Fq 'class="factory-map"' dist/factory/index.html
           # Pictures show the product (CLAUDE.md, "SyberLabs website design"): no video, framework, generated art or
           # canvas on any company page.
@@ -117,7 +105,7 @@ jobs:
           grep -Fxq '/consult /mateo/interview/ 301' dist/_redirects
           test ! -e dist/consult
           # Both role-specific PDFs must be present and reachable from the profile.
-          grep -Fq 'href="/mateo/">Mateo’s work &amp; résumés' dist/index.html
+          grep -Fq 'href="/mateo/">Work &amp; résumés' dist/index.html
           for role in software-engineering forward-deployed-engineering; do
             pdf="/mateo/resumes/mateo-robles-$role.pdf"
             test -s "dist$pdf"

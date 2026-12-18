@@ -1,10 +1,12 @@
 # SyberLabs
 
-> Run your tests on the exact commit a coding agent proposes. Check it locally with Git or run the agent in a sandbox in your cloud.
+> Turn a Claude answer into a spoken reading with RISE. Test a coding agent’s commit locally with SyberWork or explore a paid evaluation.
 
 Product details reflect the repository revisions listed below. See the [full text](https://syberlabs.io/llms-full.txt) for test results and limits.
 
 # Products
+
+- [RISE in Claude](https://claude.ai/directory/2dbae130-b638-4b54-9876-ce2899814324) plays a spoken, visual reading in the chat. [Open the web reader](https://rise.syberlabs.io/).
 
 ## SyberWork: Local testing
 
@@ -21,7 +23,7 @@ Headline: Test a proposed commit locally
 
 Primary link: [View source](https://github.com/SyberLabs/SyberWork)
 
-Secondary link: [Book time with Mateo](https://syberlabs.io/mateo/interview/)
+Secondary link: [Plan a paid evaluation](https://syberlabs.io/services/#partnerships)
 
 Also: [Setup guide](https://github.com/SyberLabs/SyberWork/blob/main/docs/BUILD_THREAD.md)
 
@@ -66,7 +68,7 @@ SyberWork rejected c1 and accepted c2. Adding a required lint check on replay di
 - Technology: Python 3.11+, SQLite and pytest
 - License: Apache 2.0
 - Demo: [Watch a local test run](https://syberlabs.io/factory/)
-- Cloud builds: [Run agents in Linux sandboxes with Syber](https://syberlabs.io/syber/)
+- Test selection: Review the suggested test command against your CI. A passing check only covers the tests that ran.
 - Source: [github.com/SyberLabs/SyberWork](https://github.com/SyberLabs/SyberWork)
 
 ## Attest: Documentation testing
@@ -83,7 +85,7 @@ Headline: Runs every step in your docs and marks the ones that fail.
 
 Primary link: [Book time with Mateo](https://syberlabs.io/mateo/interview/)
 
-Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pilot)
+Secondary link: [Explore Driftbench](https://syberlabs.io/research/driftbench/)
 
 ### Four ways to use it
 
@@ -115,13 +117,6 @@ Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pi
 - [Artificial life and adaptive computation](https://syberlabs.io/research/#artificial-life): Computational organisms, adaptive structures and hereditary representations.
 - [Human-computer symbiosis](https://syberlabs.io/research/#symbiosis): Interfaces between human intention, cognition and computational intelligence.
 
-## Products
-
-- [Compare tools](https://syberlabs.io/#products): Find the right tool for your workflow
-- [Cloud runs](https://syberlabs.io/syber/): Compare agents on past pull requests. Syber runs new jobs in Linux sandboxes and records test results, reviewers and merges.
-- [Review rules](https://syberlabs.io/sybercore/): SyberCore is an open-source library that checks changed file paths, verifies test records and flags changes that need human approval.
-- [Agent selection](https://syberlabs.io/research/prism/): Prism compares approved coding agents by their past results and costs. It is in development.
-
 ## Studio
 
 - [Studio](https://syberlabs.io/studio/): Games, generative tanks and tactile pieces made at SyberLabs. They run in your browser, on desktop or phone.
@@ -137,7 +132,7 @@ Secondary link: [What the pilot covers](https://syberlabs.io/services/#attest-pi
 ## Company
 
 - [Book time with Mateo](https://syberlabs.io/mateo/interview/): Book a 30-minute call directly on Mateo Robles's calendar: pick a time and leave your name, company and LinkedIn profile.
-- [Consulting and partnerships](https://syberlabs.io/services/): AI consulting, custom agent systems and design partnerships. Get a written scope, price and test plan before the build.
+- [Consulting and partnerships](https://syberlabs.io/services/): Test a developer tool with SyberWork or build a Claude connector with the team behind RISE. Get a written scope and price first.
 - [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, SyberLabs co-founder and Santa Clara CS graduate. Software engineering and forward deployed engineering résumés, projects and interview booking.
 - [Privacy](https://syberlabs.io/privacy/): How SyberLabs handles page views, consultation messages, interview bookings, staff accounts and optional app backups.
 

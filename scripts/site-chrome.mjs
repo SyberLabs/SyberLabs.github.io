@@ -22,11 +22,8 @@ function applyChrome(html, file) {
   const head = HEADER.exec(html);
   if (!head || !FOOTER.test(html)) throw new Error(`site-chrome: ${file} needs a skip link, header and footer`);
   const self = file.endsWith('/index.html') ? `/${file.slice(0, -'index.html'.length)}` : `/${file}`;
-  // Generated markup is output, never the source of routing state. Local nav URLs
-  // own their route trees; Products is anchored on the overview page and needs its own tree.
-  const current = nav.find(item => item.href.startsWith('/') && !item.href.includes('#')
-    && (self === item.href || self.startsWith(item.href)))?.id
-    || (self.startsWith('/projects/') ? 'products' : '');
+  // Mark the exact page. The booking routes are separate from Mateo’s résumé page.
+  const current = nav.find(item => item.href === self)?.id || '';
   return html
     .replace(HEADER, () => header(current, self).replace('href="#main"', `href="#${head[1]}"`))
     .replace(FOOTER, () => footer(self));
