@@ -2,8 +2,7 @@ name: Interview booking
 
 # Deploys workers/interview/, the interview booking's Worker, as `syberlabs-interview` on
 # syberlabs.io/mateo/interview/api/* (CLAUDE.md, "The interview booking"; workers/interview/README.md). It is a
-# workflow of its own so that a Worker that cannot deploy never holds back the site: the Pages workflow does not
-# wait for it.
+# separate workflow. Pages checks for email booking support before publishing the forms.
 #
 # The deploy job needs a token that may edit Workers scripts and Workers routes on the syberlabs.io zone, the same
 # one the duel relay and the consultation form use.
@@ -85,5 +84,5 @@ jobs:
       - name: What to do if the Worker did not publish
         if: failure()
         run: |
-          echo '::error::The interview booking Worker was not published. The site itself is not affected; the booking page says the times could not be loaded and points to the email address on the founder’s page.'
+          echo '::error::The interview booking Worker was not published. The site itself is not affected; the booking page says the times could not be loaded and points to the direct email address.'
           echo 'If the error above is about authentication or permissions, the token lacks "Workers Scripts: Edit" (account) or "Workers Routes: Edit" (zone syberlabs.io). If it is about send_email, Email Routing is off on syberlabs.io. See workers/interview/README.md.' >> "$GITHUB_STEP_SUMMARY"

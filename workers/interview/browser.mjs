@@ -64,8 +64,7 @@ function serve(port) {
   }).listen(0, '127.0.0.1');
 }
 
-// This Worker under wrangler dev, from a copy of its config that points the emails' links at this run's site, gives
-// the assistant a stand-in address and lifts the per-minute limits, which six racing requests would otherwise meet
+// This Worker under wrangler dev, from a copy of its config that points the emails' links at this run's site, lifts the per-minute limits, which six racing requests would otherwise meet
 // first. wrangler dev presents a request from the local site as one from the route's site over http, so ORIGINS is
 // http://syberlabs.io here; in production the browser's own Origin, https://syberlabs.io, arrives untouched.
 async function startWorker(site, port) {
@@ -73,9 +72,6 @@ async function startWorker(site, port) {
     .replace('main = "index.js"', `main = "${resolve('workers/interview/index.js')}"`)
     .replace('ORIGINS = "https://syberlabs.io"', 'ORIGINS = "http://syberlabs.io"')
     .replace('SITE = "https://syberlabs.io"', `SITE = "${site}"`)
-    .replace('[[send_email]]', 'TO_ASSISTANT = "assistant@example.com"\n\n[[send_email]]')
-    // The binding lists each address it may send to; the stand-in assistant joins the list here.
-    .replace(/allowed_destination_addresses = \[([^\]]*)\]/, 'allowed_destination_addresses = [$1, "assistant@example.com"]')
     .replace(/limit = \d+/g, 'limit = 1000');
   await writeFile(join(work, 'wrangler.toml'), config);
   const child = spawn(resolve('deploy/node_modules/.bin/wrangler'), ['dev', '--config', join(work, 'wrangler.toml'), '--port', String(port), '--ip', '127.0.0.1', '--persist-to', join(work, 'state')], { env: { ...process.env, WRANGLER_SEND_METRICS: 'false' }, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -133,11 +129,13 @@ async function book(page, { tag, start, place, zone }) {
   check(`${tag}: the first time is shown on the visitor's clock`, (await page.textContent('[data-times] li:first-child button')) === clock(start, place));
   await page.click('[data-times] li:first-child button');
   check(`${tag}: the chosen time is written out in full`, (await page.textContent('[data-chosen]')) === when(start, 30, place));
-  await fill(page, { ...GOOD, linkedin: 'https://example.com/in/ada' });
+  const topic = tag === 'phone' ? 'Tool evaluation' : 'Interview';
+  check(`${tag}: correct topic for this entry point`, await page.inputValue('#b-topic') === topic);
+  await fill(page, { ...GOOD, email: 'ada@example.org', linkedin: 'https://example.com/in/ada' });
   await page.click('button[type="submit"]');
   check(`${tag}: a profile that is not LinkedIn is refused in the page`, await page.isVisible('#b-linkedin-e'));
   await page.screenshot({ path: join(out, `${tag}-2-refused.png`), fullPage: true });
-  await fill(page, GOOD);
+  await fill(page, { company: '', linkedin: '' });
   check(`${tag}: the error and the line beside Book go once the field is right`, !(await page.isVisible('#b-linkedin-e')) && (await page.textContent('[data-status]')) === '');
   await page.click('button[type="submit"]');
   await page.waitForFunction(() => !document.querySelector('[data-done]').hidden || document.querySelector('[data-status]').textContent);
@@ -147,6 +145,8 @@ async function book(page, { tag, start, place, zone }) {
   check(`${tag}: the confirmation has the keyboard's focus`, await page.evaluate(() => document.activeElement?.hasAttribute('data-done')));
   const google = await page.getAttribute('[data-google]', 'href');
   check(`${tag}: both calendar links are filled in`, google.startsWith('https://calendar.google.com/calendar/render?') && (await page.getAttribute('[data-ics]', 'href')).startsWith('blob:'));
+  const manage = await page.getAttribute('[data-manage]', 'href');
+  check(`${tag}: cancellation link belongs to this booking`, manage.startsWith(`/mateo/interview/cancel/#${start}.`) && !google.includes(manage.split('.')[1]));
   await page.screenshot({ path: join(out, `${tag}-3-booked.png`), fullPage: true });
 }
 
@@ -200,12 +200,36 @@ async function cancelFromLink(browser, site, key) {
 
 async function visit(browser, site, { tag, viewport, timeZone, zone }) {
   const run = { tag, start: await firstOpen(site), place: { locale: 'en-US', timeZone }, zone };
-  const page = await open(browser, `${site}/mateo/interview/`, { viewport, timeZone });
+  const path = tag === 'phone' ? '/book/?topic=Tool%20evaluation' : '/mateo/interview/';
+  const page = await open(browser, site + path, { viewport, timeZone });
   await book(page, run);
   check(`${tag}: the booked time is no longer offered`, (await firstOpen(site)) !== run.start);
   await layout(page, tag);
   await cancelFromPage(page, run);
   check(`${tag}: no errors, nothing from another origin`, page.errors.length === 0 && page.outside.length === 0, [...page.errors, ...page.outside].join(' | '));
+  await page.context().close();
+}
+
+// Change availability without making a real reservation or waiting a minute.
+async function checkRefresh(browser, site) {
+  const page = await browser.newPage();
+  const start = Date.UTC(2030, 1, 1, 18);
+  let slots = [start, start + 1800000, start + 3600000];
+  const refresh = () => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await page.route('**/api/slots', route => route.fulfill({ json: { ok: true, emailBooking: true, minutes: 30, open: true, slots } }));
+  await page.goto(site + '/book/');
+  await page.locator('[data-times] button').nth(1).focus();
+  slots = slots.slice(1);
+  await refresh();
+  await page.waitForFunction(() => document.querySelectorAll('[data-times] button').length === 2);
+  check('keyboard focus stays on the same available time', await page.evaluate(() => document.activeElement.value) === String(slots[0]));
+  slots = [];
+  await refresh();
+  await page.waitForSelector('[data-notice]:visible');
+  slots = [start];
+  await refresh();
+  await page.waitForSelector('[data-book]:visible');
+  check('a slot can reopen after the calendar is full', await page.locator('[data-times] button').count() === 1);
   await page.context().close();
 }
 
@@ -216,12 +240,13 @@ const site = `http://127.0.0.1:${server.address().port}`;
 const worker = await startWorker(site, port);
 const browser = await chromium.launch({ executablePath: process.env.PW_EXECUTABLE || undefined, args: ['--no-sandbox'] });
 try {
+  await checkRefresh(browser, site);
   await visit(browser, site, { tag: 'laptop', viewport: { width: 1440, height: 900 }, timeZone: 'America/New_York', zone: /^Eastern (Standard |Daylight )?Time$/ });
   await visit(browser, site, { tag: 'phone', viewport: { width: 390, height: 844 }, timeZone: 'Asia/Tokyo', zone: /^Japan (Standard )?Time$/ });
   const key = await race(site);
   await cancelFromLink(browser, site, key);
-  // Two visits, each a booking and a cancellation; the race's one booking; the link's cancellation: six events, two emails each.
-  check('every booking and cancellation emailed both addresses', worker.mail() === 12, `${worker.mail()} emails`);
+  // Two visits, each a booking and a cancellation; the race's one booking; the link's cancellation: six events, one email each.
+  check('every booking and cancellation emailed only Mateo', worker.mail() === 6, `${worker.mail()} emails`);
 } finally {
   await browser.close();
   worker.child.kill();

@@ -1,9 +1,7 @@
 // @ts-check
-// What the interview booking page asks for, and the rule for each: a name, a company and a LinkedIn profile.
-// The page (interview.js) and the Worker (workers/interview/) both import this file, so the page cannot accept
-// what the Worker refuses. Each rule is a list of the characters allowed: a value is typed by a stranger and is
-// emailed to a person and to an AI assistant, so it may hold a name and nothing that reads as markup, a link or a
-// second line.
+// What the interview booking page asks for, and the rule for each: contact details and a fixed call topic.
+// The browser and the Worker share validation. Only normalized, single-line
+// fields may enter a booking or staff notification.
 
 export const LENGTHS = { name: [2, 80], company: [2, 80] };
 
@@ -72,17 +70,45 @@ export function linkedinProfile(value) {
   return slug ? `https://www.linkedin.com/in/${encodeURIComponent(slug)}` : null;
 }
 
-export const RULES = { name: personName, company: companyName, linkedin: linkedinProfile };
+/** @param {unknown} value */
+export function emailAddress(value) {
+  const text = clean(value);
+  const [local, domain, extra] = text.split('@');
+  if (!local || !domain || extra !== undefined || text.length > 254) return null;
+  if (local.length > 64 || !/^[a-z0-9_+'%-]+(?:\.[a-z0-9_+'%-]+)*$/i.test(local)) return null;
+  return validDomain(domain) ? text : null;
+}
 
-// Checks the three fields. `read` returns what was typed for a field's name.
+/** @param {string} domain */
+function validDomain(domain) {
+  const labels = domain.split('.');
+  return labels.length >= 2 && labels.every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label));
+}
+
+const TOPICS = ['Tool evaluation', 'Claude project', 'Pilot', 'Interview', 'Other'];
+/** @param {unknown} value */
+const topic = value => TOPICS.includes(String(value)) ? String(value) : null;
+
+/** @type {Record<string, (value: unknown) => string | null>} */
+export const RULES = { name: personName, email: emailAddress, company: companyName, linkedin: linkedinProfile, topic };
+
+/** @param {unknown} raw @param {(value: unknown) => string | null} rule */
+const optionalValue = (raw, rule) => clean(raw) ? rule(raw) : '';
+
+// A cached LinkedIn-only form has neither an email nor a topic field.
 /** @param {(name: string) => unknown} read */
 export function check(read) {
   /** @type {Record<string, string>} */
   const data = {};
   /** @type {string[]} */
   const bad = [];
-  for (const [name, rule] of Object.entries(RULES)) {
-    const value = rule(read(name));
+  const legacy = read('email') == null && read('topic') == null;
+  const fields = legacy ? { name: personName, company: companyName, linkedin: linkedinProfile } : RULES;
+  const optional = new Set(['company', 'linkedin']);
+  if (legacy) optional.delete('linkedin');
+  for (const [name, rule] of Object.entries(fields)) {
+    const raw = read(name);
+    const value = optional.has(name) ? optionalValue(raw, rule) : rule(raw);
     if (value === null) bad.push(name);
     else data[name] = value;
   }

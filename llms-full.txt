@@ -19,8 +19,10 @@ See the [review checklist](https://syberlabs.io/llms-full.txt) for the six quest
 ## Company
 
 - [About SyberLabs](https://syberlabs.io/#company): Why we build review tools
-- [Evaluation method](https://syberlabs.io/services/#inquiry): How we compare coding agents
-- [Privacy](https://syberlabs.io/privacy/): How SyberLabs handles page views, consultation messages, interview bookings, staff accounts and optional app backups.
+- [Services](https://syberlabs.io/services/): Evaluate a developer tool from $2,000, typically in three weeks. See a sample report or discuss a Claude project with Mateo.
+- [Book a call](https://syberlabs.io/book/): Book a 30-minute call directly on Mateo Robles's calendar: choose a topic and a time, then enter your name and email.
+- [RISE demo](https://syberlabs.io/services/#rise): Watch an interactive reading in Claude
+- [Privacy](https://syberlabs.io/privacy/): How SyberLabs handles page views, email inquiries, calendar bookings, staff accounts and optional app backups.
 
 ## Reviewing a change
 

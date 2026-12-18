@@ -54,7 +54,7 @@ test('check() returns the tidied fields or the names of the ones that failed', (
   const form = new URLSearchParams({ name: ' Ada  Lovelace ', company: 'Engines Ltd', linkedin: 'linkedin.com/in/ada-lovelace/' });
   assert.deepEqual(check(name => form.get(name)), { ok: true, data: { name: 'Ada Lovelace', company: 'Engines Ltd', linkedin: 'https://www.linkedin.com/in/ada-lovelace' } });
   const empty = new URLSearchParams();
-  assert.deepEqual(check(name => empty.get(name)), { ok: false, bad: ['name', 'company', 'linkedin'] });
+  assert.deepEqual(check(name => empty.get(name)), { ok: false, bad: ['name', 'linkedin'] });
   const mixed = new URLSearchParams({ name: 'Ada Lovelace', company: 'Acme <b>', linkedin: 'https://example.com' });
   assert.deepEqual(check(name => mixed.get(name)), { ok: false, bad: ['company', 'linkedin'] });
 });

@@ -3,7 +3,7 @@
 // in Node with a stand-in mail binding, rate limiters and calendar.
 //
 //   GET  slots    the times that can be booked now
-//   POST book     start, name, company, linkedin: books a time and emails the founder
+//   POST book     start, name, email, topic, optional company and linkedin: books a time and emails the founder
 //   POST find     start, token: the booking a cancel link is for
 //   POST cancel   start, token: frees the time and emails the founder
 //
@@ -57,20 +57,21 @@ async function posted(request, env) {
   return new TextEncoder().encode(body).length > MAX_BYTES ? refuse(413, 'size') : new URLSearchParams(body);
 }
 
-// Sends one email to each of the founder's addresses, each on its own, so that one address that cannot be reached
-// does not hold back the other. Returns how many went and Cloudflare's code for each that did not.
+// Only Mateo receives booking details, even when a legacy assistant secret is still configured.
 async function notify(env, mail) {
-  const to = [env.TO, env.TO_ASSISTANT].filter(Boolean);
-  const results = await Promise.allSettled(to.map(address => env.EMAIL.send({ ...mail, to: address })));
-  const failed = results.flatMap(result => (result.status === 'rejected' ? [String(result.reason?.code || 'E_UNKNOWN')] : []));
-  return { sent: results.length - failed.length, failed };
+  try {
+    await env.EMAIL.send({ ...mail, to: env.TO });
+    return { sent: 1, failed: [] };
+  } catch (error) {
+    return { sent: 0, failed: [String(error?.code || 'E_UNKNOWN')] };
+  }
 }
 
 async function slots(request, { env, calendar, now }) {
   if (await limited(env.SLOTS, request)) return refuse(429, 'busy');
   const { taken, open } = await calendar.state(now);
   const free = open ? offered(now, HOURS).filter(start => !taken.includes(start)) : [];
-  return json(200, { ok: true, open, minutes: HOURS.minutes, timeZone: HOURS.timeZone, slots: free });
+  return json(200, { ok: true, emailBooking: true, open, minutes: HOURS.minutes, timeZone: HOURS.timeZone, slots: free });
 }
 
 // Holds the time, then tells the founder. If no email could be sent the time is freed again and the visitor is

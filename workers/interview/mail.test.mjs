@@ -18,7 +18,7 @@ test('the time is written in the founder’s zone, with the zone named', () => {
 
 test('the booking email says who, when and how to reach them, and nothing about how to answer by email', () => {
   const mail = bookedMail(BOOKING, SENDER);
-  assert.deepEqual(mail.from, { email: 'interview@syberlabs.io', name: 'SyberLabs interview booking' });
+  assert.deepEqual(mail.from, { email: 'interview@syberlabs.io', name: 'SyberLabs booking' });
   assert.equal(mail.subject, 'Interview booked: Fri, Dec 18, 10:00 AM PST, Ada Lovelace (Engines Ltd)');
   assert.equal('to' in mail, false);
   assert.equal('replyTo' in mail, false);
@@ -33,7 +33,7 @@ test('the booking email says who, when and how to reach them, and nothing about 
 
 test('the booking email carries the event as an .ics file', () => {
   const [file] = bookedMail(BOOKING, SENDER).attachments;
-  assert.equal(file.filename, 'interview.ics');
+  assert.equal(file.filename, 'call.ics');
   assert.equal(file.type, 'text/calendar');
   const ics = decode(file.content);
   assert.equal(ics, icsFile(eventOf(BOOKING, SENDER)));

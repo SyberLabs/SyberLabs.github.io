@@ -16,18 +16,12 @@ ORIGINS = "https://syberlabs.io"
 SITE = "https://syberlabs.io"
 # The sender must be an address on a domain with Cloudflare Email Routing turned on (syberlabs.io).
 FROM = "interview@syberlabs.io"
-# Where booking emails go. It must be a verified destination address in Email Routing. Until the founder verifies
-# hello.mateorobles@gmail.com in Cloudflare, it is the company inbox (verified), by the owner's direction of December 17, 2026.
-TO = "syberlabs.support@gmail.com"
-# His assistant's address is a secret, TO_ASSISTANT, set on the Worker in Cloudflare and never written in this
-# public repository (README.md, "Before the button is switched over"). Until it is set, only TO is emailed.
+# Mateo's address is a verified destination in Cloudflare Email Routing.
+TO = "hello.mateorobles@gmail.com"
 
-# The binding must name its destinations: with none named, Cloudflare refused even a verified address
-# (E_RECIPIENT_NOT_ALLOWED, December 17, 2026). Add hello.mateorobles@gmail.com here once it is verified. Cloudflare
-# delivers only to destination addresses verified in Email Routing, whatever the code asks for.
 [[send_email]]
 name = "EMAIL"
-allowed_destination_addresses = ["syberlabs.support@gmail.com"]
+allowed_destination_addresses = ["hello.mateorobles@gmail.com"]
 
 # The calendar: one Durable Object that holds the booked times.
 [[durable_objects.bindings]]

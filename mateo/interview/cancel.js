@@ -44,7 +44,7 @@ async function look() {
   if (!data) return show(NO_ANSWER);
   if (!data.ok) return show(NO_BOOKING);
   // The name and company were typed by the person who booked: they are set as text, never as markup.
-  return show({ title: `${data.name}, ${data.company}`, time: when(data.start, data.minutes), note: 'Cancelling frees the time for someone else and emails Mateo. The page tells nobody else.', actions: true });
+  return show({ title: [data.name, data.company].filter(Boolean).join(', '), time: when(data.start, data.minutes), note: 'Cancelling frees the time for someone else and emails Mateo. The page tells nobody else.', actions: true });
 }
 
 $('[data-confirm]').addEventListener('click', async event => {
@@ -52,7 +52,7 @@ $('[data-confirm]').addEventListener('click', async event => {
   button.disabled = true;
   const data = await ask('cancel');
   if (data?.ok) {
-    show({ title: 'The interview is cancelled.', time: $('[data-when]').textContent, note: 'Its time can be booked again. If you did not book it yourself, tell the person who did, on LinkedIn.' });
+    show({ title: 'The call is cancelled.', time: $('[data-when]').textContent, note: 'Its time can be booked again. If you did not book it yourself, tell the person who did directly.' });
     panel.focus();
     return;
   }

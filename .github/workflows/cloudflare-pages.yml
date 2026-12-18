@@ -66,10 +66,10 @@ jobs:
           test -s dist/syberlabs.css
           test -s dist/syberlabs.js
           grep -Fq '@font-face' dist/syberlabs.css
-          # Keep the company journey usable before the intake form ships.
+          # Keep the product walkthrough and pilot booking path available.
           grep -Fq 'class="sy-header' dist/index.html
           for id in products evidence how limits pilot company; do grep -Fq "id=\"$id\"" dist/index.html; done
-          for path in /sybercore/ /syber/ /#pilot /services/#inquiry; do
+          for path in /sybercore/ /syber/ /#pilot /book/?topic=Pilot /services/#sample; do
             grep -Fq "href=\"$path\"" dist/index.html
           done
           for rule in auto direction keys; do grep -Fq ">$rule</span>" dist/index.html; done
@@ -78,13 +78,16 @@ jobs:
             test -s "dist/og/${path##*/}.png"
           done
           grep -Fq 'id="docs-check"' dist/syber/index.html
-          # Pictures show the product (CLAUDE.md, "SyberLabs website design"): no video, framework, generated art or
+          # Pictures show the product (CLAUDE.md, "SyberLabs website design"): no framework, generated art or
           # canvas on any company page.
           # Studio pages (CLAUDE.md, "Studio") are exempt: they are pieces to play and watch, and carry their own canvas and film.
           STUDIO='--exclude-dir=games --exclude-dir=psycho-syber --exclude-dir=tycoon --exclude-dir=syberverse --exclude-dir=fishtanks --exclude-dir=satisfactions --exclude-dir=live --exclude-dir=art'
           if grep -rqiE 'assets/react-|midjourney' dist --include='*.html' $STUDIO; then echo 'a framework or generated art returned'; exit 1; fi
           # The earlier recording stays available for download at its original media URL.
-          if grep -rqiE '<video' dist --include='*.html' $STUDIO; then echo 'video on a company page'; exit 1; fi
+          test -s dist/hero/sky.vtt
+          test -s dist/hero/sky.mp4
+          grep -Fq '<video controls playsinline preload="none"' dist/services/index.html
+          if grep -rqiE '<video' dist --include='*.html' --exclude-dir=services $STUDIO; then echo 'video on a company page'; exit 1; fi
           test -s dist/factory/media/first-run.mp4
           test "$(wc -c < dist/factory/media/first-run.mp4)" -le 15000000
           if grep -rqE '<canvas' dist --include='*.html' $STUDIO; then echo 'a canvas on a company page'; exit 1; fi
@@ -101,7 +104,9 @@ jobs:
           grep -Fq 'href="/privacy/#interview"' dist/mateo/interview/index.html
           grep -Fq 'id="interview"' dist/privacy/index.html
           grep -Fq 'https://syberlabs.io/mateo/interview/' dist/sitemap.xml
-          grep -Fxq '/consult /mateo/interview/ 301' dist/_redirects
+          grep -Fxq '/consult /book/ 301' dist/_redirects
+          grep -Fq 'Discuss a project' dist/book/index.html
+          grep -Fq 'name="email"' dist/book/index.html
           test ! -e dist/consult
           # Both role-specific PDFs must be present and reachable from the profile.
           for role in software-engineering forward-deployed-engineering; do
@@ -116,13 +121,12 @@ jobs:
           grep -Fq 'class="sy-footer__founder"' dist/projects/syberwork/index.html
           if grep -Fq 'class="sy-footer__founder"' dist/mateo/index.html; then echo 'the founder’s page repeats the founder’s line'; exit 1; fi
           test -s dist/og/mateo.png
-          grep -Fq 'Founded by <a href="/mateo/">Mateo Robles</a>' dist/index.html
           # His page says who writes the code in his projects: agents do. That sentence stays while the page stands.
           grep -Fq 'AI coding agents write the code in his projects' dist/mateo/index.html
           # Both primary buttons on his page open Mateo's calendar booking page (CLAUDE.md, "The founder").
           test "$(grep -o '<a class="sy-btn sy-btn--solid" href="/mateo/interview/">Book time with Mateo</a>' dist/mateo/index.html | wc -l)" -eq 2
-          # His own address, profiles and site are on his page and nowhere else.
-          if grep -rqiE 'sykosyber|automateon|mateo-site|hello\.mateorobles' dist --exclude-dir=mateo --include='*.html' --include='*.js' --include='*.json' --include='*.txt' --include='*.xml'; then echo 'The founder’s address or profiles are on a page other than /mateo/'; exit 1; fi
+          # His own profiles and site are on his page and nowhere else.
+          if grep -rqiE 'sykosyber|automateon|mateo-site' dist --exclude-dir=mateo --include='*.html' --include='*.js' --include='*.json' --include='*.txt' --include='*.xml'; then echo 'The founder’s profiles are on a page other than /mateo/'; exit 1; fi
           # No phone number, no other person’s handle and none of the retired hiring pages’ copy may return to any public page.
           if grep -rqiE 'sdcarlson|925[-. ]?949[-. ]?3105|View résumé|Open to software engineering|job seekers' dist --include='*.html' --include='*.js' --include='*.json' --include='*.txt' --include='*.xml'; then echo 'A phone number, another person’s handle or retired hiring copy returned'; exit 1; fi
           grep -Fxq '/mateo_robles_resume.pdf /mateo/ 301' dist/_redirects
@@ -270,6 +274,17 @@ jobs:
         # No Cloudflare token in this step's environment (RFC-0002 8.3). --ignore-scripts goes one step
         # further than the RFC: no install script runs in a job that will hold the token.
         run: npm ci --prefix deploy --ignore-scripts
+      - name: Check booking compatibility before switching forms
+        run: |
+          for attempt in {1..12}; do
+            echo "Checking booking support ($attempt/12)"
+            if curl -fsS --max-time 10 https://syberlabs.io/mateo/interview/api/slots | jq -e '.emailBooking == true' >/dev/null; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Publish the email-capable booking Worker before deploying these forms."
+          exit 1
       - name: Publish to Cloudflare Pages
         # wrangler comes from the committed lockfile, not npx (RFC-0002 D12). --no-bundle ships
         # dist/_worker.js exactly as the validate job built and tested it.

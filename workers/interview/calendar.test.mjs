@@ -2,8 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CAPS } from './config.js';
-import { sameToken, tidy, nextTidy } from './calendar.js';
-import { memoryCalendar } from './memory.mjs';
+import { sameToken, tidy, nextTidy, prepare, remove } from './calendar.js';
+import { memoryCalendar, memorySql } from './memory.mjs';
 
 const HOUR = 3_600_000, DAY = 24 * HOUR;
 const NOW = Date.parse('2026-12-17T10:00:00Z');
@@ -119,4 +119,13 @@ test('tokens are compared whole', () => {
   assert.ok(!sameToken('abc', 'ab'));
   assert.ok(!sameToken('', 'a'));
   assert.ok(sameToken('', ''));
+});
+
+test('upgrading an existing calendar preserves old bookings and their cancellation links', () => {
+  const sql = memorySql();
+  sql.exec('CREATE TABLE bookings (start INTEGER PRIMARY KEY, name TEXT, company TEXT, linkedin TEXT, token TEXT, made INTEGER)');
+  sql.exec('INSERT INTO bookings VALUES (?, ?, ?, ?, ?, ?)', SLOT, 'Ada', 'Lab', 'linkedin.com/in/ada', TOKEN, NOW);
+  prepare(sql);
+  prepare(sql);
+  assert.equal(remove(sql, SLOT, TOKEN).name, 'Ada');
 });

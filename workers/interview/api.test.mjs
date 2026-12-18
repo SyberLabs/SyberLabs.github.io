@@ -9,16 +9,16 @@ import { memoryCalendar } from './memory.mjs';
 // Thursday, December 17, 2026, 2:00 in the morning in Los Angeles.
 const NOW = Date.parse('2026-12-17T10:00:00Z');
 const SLOT = Date.parse('2026-12-18T18:00:00Z');
-const MAIN = 'founder@example.com', ASSISTANT = 'assistant@example.com';
+const MAIN = 'founder@example.com';
 const GOOD = { start: String(SLOT), name: 'Ada Lovelace', company: 'Engines Ltd', linkedin: 'linkedin.com/in/ada-lovelace' };
 
 // `fails` lists the addresses Cloudflare will not deliver to, each with the code it answers with.
-function world({ assistant = true, fails = {}, books = 5, looks = 60 } = {}) {
+function world({ fails = {}, books = 5, looks = 60 } = {}) {
   const sent = [];
   let booksLeft = books, looksLeft = looks;
   const env = {
     ORIGINS: 'https://syberlabs.io', SITE: 'https://syberlabs.io', FROM: 'interview@syberlabs.io', TO: MAIN,
-    ...(assistant ? { TO_ASSISTANT: ASSISTANT } : {}),
+    TO_ASSISTANT: 'unused@example.com', // Old deployments may still carry this secret.
     EMAIL: {
       send: async mail => {
         if (fails[mail.to]) throw Object.assign(new Error('refused'), { code: fails[mail.to] });
@@ -50,13 +50,14 @@ test('the times on offer are listed, and the answer is not cached', async () => 
   const body = await res.json();
   assert.equal(body.ok, true);
   assert.equal(body.open, true);
+  assert.equal(body.emailBooking, true);
   assert.equal(body.minutes, HOURS.minutes);
   assert.equal(body.timeZone, 'America/Los_Angeles');
   assert.equal(body.slots.length, 180 * 30 - 4);
   assert.equal(body.slots[0], SLOT);
 });
 
-test('a booking holds the time, emails both addresses and gives the visitor a way to cancel', async () => {
+test('a booking holds the time, emails only Mateo and gives the visitor a way to cancel', async () => {
   const { context, sent } = world();
   const res = await handle(post('book', GOOD), context);
   assert.equal(res.status, 200);
@@ -65,14 +66,14 @@ test('a booking holds the time, emails both addresses and gives the visitor a wa
   assert.equal(body.start, SLOT);
   assert.equal(body.minutes, 30);
   assert.match(body.cancel, /^[0-9a-f]{32}$/);
-  assert.deepEqual(body.notified, { sent: 2, failed: [] });
-  assert.deepEqual(sent.map(mail => mail.to).sort(), [ASSISTANT, MAIN].sort());
+  assert.deepEqual(body.notified, { sent: 1, failed: [] });
+  assert.deepEqual(sent.map(mail => mail.to).sort(), [MAIN]);
   for (const mail of sent) {
     assert.equal(mail.from.email, 'interview@syberlabs.io');
     assert.equal(mail.subject, 'Interview booked: Fri, Dec 18, 10:00 AM PST, Ada Lovelace (Engines Ltd)');
     assert.ok(mail.text.includes('LinkedIn: https://www.linkedin.com/in/ada-lovelace'));
     assert.ok(mail.text.includes(`/mateo/interview/cancel/#${SLOT}.${body.cancel}`));
-    assert.equal(mail.attachments[0].filename, 'interview.ics');
+    assert.equal(mail.attachments[0].filename, 'call.ics');
   }
   assert.ok(!(await slotsOf(context)).includes(SLOT));
   assert.equal((await slotsOf(context)).length, 180 * 30 - 5);
@@ -85,44 +86,27 @@ test('a time that is booked cannot be booked again, and nobody is emailed about 
   const res = await handle(post('book', { ...GOOD, name: 'Grace Hopper' }), context);
   assert.equal(res.status, 409);
   assert.deepEqual(await res.json(), { ok: false, error: 'taken' });
-  assert.equal(sent.length, 2);
+  assert.equal(sent.length, 1);
 });
 
 test('five people pressing Book on one time at once: one gets it', async () => {
   const { context, sent } = world({ books: 50 });
   const answers = await Promise.all(['Ada', 'Grace', 'Edsger', 'Barbara', 'Alan'].map(first => handle(post('book', { ...GOOD, name: `${first} Example` }), context)));
   assert.deepEqual(answers.map(res => res.status).sort(), [200, 409, 409, 409, 409]);
-  assert.equal(sent.length, 2);
+  assert.equal(sent.length, 1);
   assert.equal(context.calendar.state(NOW).taken.length, 1);
 });
 
-test('without an assistant address only the founder is emailed', async () => {
-  const { context, sent } = world({ assistant: false });
-  const body = await (await handle(post('book', GOOD), context)).json();
-  assert.deepEqual(body.notified, { sent: 1, failed: [] });
-  assert.deepEqual(sent.map(mail => mail.to), [MAIN]);
-});
-
-test('one address that cannot be reached does not stop the other, and the booking stands', async () => {
-  const { context, sent } = world({ fails: { [ASSISTANT]: 'E_RECIPIENT_PLAN_RESTRICTED' } });
-  const res = await handle(post('book', GOOD), context);
-  assert.equal(res.status, 200);
-  assert.deepEqual((await res.json()).notified, { sent: 1, failed: ['E_RECIPIENT_PLAN_RESTRICTED'] });
-  assert.deepEqual(sent.map(mail => mail.to), [MAIN]);
-  assert.deepEqual(context.calendar.state(NOW).taken, [SLOT]);
-});
-
 test('when no email can be sent the time is freed and the visitor is told', async () => {
-  const { context, sent, fails } = world({ fails: { [MAIN]: 'E_RECIPIENT_PLAN_RESTRICTED', [ASSISTANT]: 'E_RECIPIENT_NOT_ALLOWED' } });
+  const { context, sent, fails } = world({ fails: { [MAIN]: 'E_RECIPIENT_PLAN_RESTRICTED' } });
   const res = await handle(post('book', GOOD), context);
   assert.equal(res.status, 502);
-  assert.deepEqual(await res.json(), { ok: false, error: 'send_failed', codes: ['E_RECIPIENT_PLAN_RESTRICTED', 'E_RECIPIENT_NOT_ALLOWED'] });
+  assert.deepEqual(await res.json(), { ok: false, error: 'send_failed', codes: ['E_RECIPIENT_PLAN_RESTRICTED'] });
   assert.equal(sent.length, 0);
   assert.deepEqual(context.calendar.state(NOW).taken, []);
   assert.ok((await slotsOf(context)).includes(SLOT));
   // Once mail works the same time can be booked.
   delete fails[MAIN];
-  delete fails[ASSISTANT];
   assert.equal((await handle(post('book', GOOD), context)).status, 200);
 });
 
@@ -133,7 +117,7 @@ test('a field that breaks its rule is named, and nothing is kept or sent', async
     [{ name: 'Ada\nBcc: x@example.com' }, ['name']],
     [{ company: 'Acme <script>alert(1)</script>' }, ['company']],
     [{ linkedin: 'https://example.com/in/ada' }, ['linkedin']],
-    [{ name: '', company: '', linkedin: '' }, ['name', 'company', 'linkedin']],
+    [{ name: '', company: '', linkedin: '' }, ['name', 'linkedin']],
   ];
   for (const [change, fields] of cases) {
     const res = await handle(post('book', { ...GOOD, ...change }), world().context);
@@ -197,7 +181,7 @@ test('too many requests from one address in a minute are refused', async () => {
   const res = await handle(post('book', { ...GOOD, start: String(SLOT + 30 * 60_000) }), context);
   assert.equal(res.status, 429);
   assert.deepEqual(await res.json(), { ok: false, error: 'busy' });
-  assert.equal(sent.length, 2);
+  assert.equal(sent.length, 1);
   assert.equal((await handle(get('slots'), context)).status, 200);
   assert.equal((await handle(get('slots'), context)).status, 429);
 });
@@ -236,7 +220,7 @@ test('a booking can be read with its token: the name and company, and no more', 
   }
 });
 
-test('cancelling with the token emails both addresses and frees the time', async () => {
+test('cancelling with the token emails only Mateo and frees the time', async () => {
   const { context, sent } = world();
   const { cancel } = await (await handle(post('book', GOOD), context)).json();
   sent.length = 0;
@@ -245,12 +229,12 @@ test('cancelling with the token emails both addresses and frees the time', async
   const res = await handle(post('cancel', { start: String(SLOT), token: cancel }), context);
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { ok: true });
-  assert.deepEqual(sent.map(mail => mail.to).sort(), [ASSISTANT, MAIN].sort());
+  assert.deepEqual(sent.map(mail => mail.to).sort(), [MAIN]);
   assert.equal(sent[0].subject, 'Interview cancelled: Fri, Dec 18, 10:00 AM PST, Ada Lovelace (Engines Ltd)');
   assert.ok((await slotsOf(context)).includes(SLOT));
   // The link works once.
   assert.equal((await handle(post('cancel', { start: String(SLOT), token: cancel }), context)).status, 404);
-  assert.equal(sent.length, 2);
+  assert.equal(sent.length, 1);
   // The time can be booked again.
   assert.equal((await handle(post('book', GOOD), context)).status, 200);
 });
@@ -259,10 +243,9 @@ test('a cancellation the founder cannot be told about does not happen', async ()
   const { context, fails } = world();
   const { cancel } = await (await handle(post('book', GOOD), context)).json();
   fails[MAIN] = 'E_RATE_LIMIT_EXCEEDED';
-  fails[ASSISTANT] = 'E_RATE_LIMIT_EXCEEDED';
   const res = await handle(post('cancel', { start: String(SLOT), token: cancel }), context);
   assert.equal(res.status, 502);
-  assert.deepEqual(await res.json(), { ok: false, error: 'send_failed', codes: ['E_RATE_LIMIT_EXCEEDED', 'E_RATE_LIMIT_EXCEEDED'] });
+  assert.deepEqual(await res.json(), { ok: false, error: 'send_failed', codes: ['E_RATE_LIMIT_EXCEEDED'] });
   assert.deepEqual(context.calendar.state(NOW).taken, [SLOT]);
 });
 
@@ -276,4 +259,25 @@ test('when the caps are reached the page is told booking is paused', async () =>
   const res = await handle(post('book', { ...GOOD, start: String(SLOT + 6 * 30 * 60_000) }), context);
   assert.equal(res.status, 503);
   assert.deepEqual(await res.json(), { ok: false, error: 'paused' });
+});
+
+test('an evaluation can be booked and cancelled with email alone, without exposing it in the calendar URL', async () => {
+  const { sent, context } = world();
+  const form = { start: GOOD.start, name: GOOD.name, topic: 'Tool evaluation', email: 'ada+trial@example.org' };
+  for (const bad of [{ email: '' }, { email: 'x@y.org\nBcc: z@y.org' }, { topic: 'Unknown' }]) {
+    assert.equal((await handle(post('book', { ...form, ...bad }), context)).status, 422);
+  }
+  const result = await handle(post('book', form), context);
+  assert.equal(result.status, 200);
+  assert.match(sent[0].subject, /^Tool evaluation booked/);
+  assert.ok(sent[0].text.includes(form.email));
+  const calendar = new TextDecoder().decode(sent[0].attachments[0].content).replace(/\r\n /g, '');
+  assert.ok(calendar.includes('https://syberlabs.io/book/'));
+  assert.ok(!calendar.includes(form.email));
+  const link = sent[0].text.split('\n').find(line => line.startsWith('Add to Google Calendar: '));
+  assert.ok(!decodeURIComponent(link).includes(form.email));
+  const token = (await result.json()).cancel;
+  assert.equal(context.calendar.find(SLOT, token).email, form.email);
+  assert.equal((await handle(post('cancel', { start: GOOD.start, token }), context)).status, 200);
+  assert.ok(sent.at(-1).text.includes(form.email));
 });
