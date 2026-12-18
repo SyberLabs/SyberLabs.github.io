@@ -35,6 +35,8 @@
 
 /* The chosen day's times: one column that scrolls beside the month. */
 .book__day { display: flex; flex-direction: column; min-width: 0; }
+.book__day h2 { margin-bottom: var(--space-1); }
+.book__zone { margin: 0 0 var(--space-3); color: var(--sy-body); font: 400 14px/1.4 var(--sy-sans); }
 .book__times { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--space-2); max-height: 380px; margin: 0; padding: 2px 6px 2px 2px; overflow-y: auto; list-style: none; overscroll-behavior: contain; scrollbar-width: thin; }
 .book__times.is-fresh li { animation: book-in .22s ease-out both; }
 @keyframes book-in { from { opacity: 0; transform: translateY(4px); } }

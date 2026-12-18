@@ -129,10 +129,8 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   page; his own page leaves the line out, and the homepage carries it as every page does) and an entry in the Menu's
   Company group (note: "Founder. Credits for his projects"). The homepage's organization data names him as `founder`. The footer's line is in `/syberlabs.css`: when it changes, change the
   staff pages' token too ("How the site is built").
-- The Roles section starts with Mateo’s August 2026 systems engineering résumé and the archived October 2026
-  software and product engineering résumé. The other four role cards link to three PDFs from his own site, built in
-  SyberLabs/mateo-career on October 27, 2026; replace all three together when they are rebuilt there. They say
-  "Co-founder", as the career files do.
+- The homepage links directly to Mateo’s work and résumés. His profile offers one current PDF each for
+  software engineering and forward deployed engineering. Keep older PDF addresses working via _redirects.
 - The page prints: saved as a PDF from the browser it is black on white, without the header, footer and buttons, and
   with each link's address beside it. It is three pages on Letter (the RISE still is left off paper); check the count after a change to the page.
 - Every sentence about him comes from the private repository SyberLabs/mateo-career (`truth/claims.md`: rows marked
@@ -143,11 +141,8 @@ the work was his. `/mateo/` had returned 301 to the homepage in that time.
   projects." CI fails if that sentence leaves the page. Each project is laid out as credits: the problem, what he
   did, what the agents did, how it was checked, the result. Do not write that he built, developed or coded a thing;
   write that he directed the agents that built it, and what he decided, reviewed and tested.
-- He is "Founder", the title his LinkedIn profile carries. The page names no other person and no employer, his own
-  included: his LinkedIn profile carries his work history. It gives no date on which he can start.
-- The roles he is looking for are the ones in `truth/roles.md`. Since December 17, 2026, by the owner's direction ("Mateo
-  is open to any roles anywhere not just in the sf Bay Area"), the page says "Open to roles anywhere, remote or
-  on-site." and nothing about why; its descriptions, link preview and `llms.txt` say the same.
+- Use co-founder (career claim C-008), no other person's name and no start date. The two focus roles reflect
+  the December 17 search update. He remains open to roles anywhere, remote or on-site.
 - His page's action is `Book time with Mateo` (`/mateo/interview/`). Since December 17, 2026, by the owner's direction, the entire site pushes directly to Mateo's calendar (`/mateo/interview/`) instead of email links or consultation forms: header (`Book with Mateo`), homepage hero and footer CTA, Menu, footer, products, services, factory, studio, research, and `/mateo/`. `/consult/`, `/book`, and `/call` 301-redirect to `/mateo/interview/`. That address, his LinkedIn and GitHub profiles and his own site appear on `/mateo/` and on no other page: CI fails if they do. No phone number appears anywhere.
 - The page is written in the third person, as SyberLabs, and follows Wording.
 - When he has taken a role, change the line and the Roles part on his page and the link preview's line, and keep his
@@ -454,43 +449,20 @@ material stays out of it.
 
 ## Homepage
 
-Since December 17, 2026, by the owner's direction ("THE WEBSITE LOOKS LIKE SHIT ITS FILLED WITH SLOP OVERHAUL IT AGAIN"),
-the homepage (`src/home/page.js`, `src/home/data.js`, `src/home/home.css`, `src/home/hero.js`) is one designed system,
-built and checked in a browser by one author: the founder's Engines are the only imagery, one spectrum is the only
-emphasis colour, every heading is large, tight Instrument Sans, and JetBrains Mono is for data only. What it replaced,
-kept here so the next agent does not bring it back: eight stacked bordered boxes with tabs, mono labels and JSON
-dumps (a developer console, not a company), the art buried at the fifth screen, and a dimmed Gyre hero.
+The homepage explains each tool by the task it handles. Keep the repository names and URLs consistent across
+the comparison, menu, product pages and demo. Syber runs agents in Linux sandboxes in the customer's cloud.
+SyberWork tests commits locally in a temporary Git worktree without a sandbox. SyberCore is the offline library
+that checks rules and records. Attest checks documentation. Prism is in development.
 
-The sections, in order:
-
-- Hero (`#top`): full-bleed Interferentia plate (pointer parallax, slow hue drift), the headline `AI agents write the
-  change.` with `You decide what ships.` in the spectrum, `Book time with Mateo`, and one strip with the recorded job
-  `WO-20261215-d91c6b4bab`.
-- Products (`#products`): four flagship panels, each with its four parts as rows and no tabs: SyberCore (Sophia
-  plate), Syber (Civitas), Prism (Ostensoria; "In development", lines from `/research/prism/` only) and SyberWork, the
-  factory (Vestigia; lines from `/factory/`). Prism became a flagship on December 17, 2026 by the owner's direction (the
-  founder's top product priority beside SyberCore, Syber and the factory); the Menu lists it under Products.
-- Live projects (`#work`), by the owner's direction of December 17, 2026 (the founder's résumés name these projects and an
-  interviewer must find them from the homepage): Relay, OmniOS (FLYSPACE), Dynamic Circulator and SkyPredict V2, read
-  from `tryProjects` in `projects/programs.js`, each opening its demo, preview or results with its public source. The
-  header's `Projects` item links here (it replaced `Floor`). CI requires `#work` and the four links. The cards say what
-  each project is, not who built it; credits stay on `/mateo/` ("The founder").
-- Floor (`#floor`): the live `core.floor.v1` playground: presets, any path, a large verdict and the three-class scale.
-- Size (`#size`): the size-v1 chart (97,693 changes) with spectrum bars and the selected band as a large number.
-- How (`#how`): the six steps all visible on one spectrum line, with a link to `/factory/`.
-- Art (`#art`): the seven Engines as a full-bleed reel; each opens its piece; links `/studio/`.
-- Evidence (`#evidence`): SyberWork's run (`.run-flows`) and Attest's findings (`.attest-found`), from site data.
-- Not yet (`#limits`), then the pilot (`#pilot`) over the Gyre plate.
-
-Rules:
-
-- No tabs, JSON dumps or box-in-box on the homepage. A section is a heading, one lede and one thing to look at or use.
-- Imagery is the founder's Engines plates only (`/art/plates/`). No video and no canvas on the homepage.
-- All motion stops under `prefers-reduced-motion`; no text animates in.
-- `scripts/qa.mjs` and CI keep their homepage requirements (headline, `SyberCore`, the work order, `Book time with
-  Mateo`, the SyberWork and Attest links, the founder, the section ids including `#art`, `.run-flows`,
-  `.attest-found`, `/studio/`).
-- Check every change by screenshots at 1440px and 390px before opening a pull request.
+- The homepage uses Instrument Sans, a single Instrument Serif phrase and the founder's Gyre plate, separate
+  from the title. The art links to its live piece. Keep animations off the reading surface.
+- `#products` compares tools. `#floor` demonstrates simplified file rules, shared between the initial HTML and
+  interactive updates in `src/home/rules.js`. It does not run the real library or send paths to a server.
+- `#how` covers the cloud workflow and recorded job. `#evidence` shows the local SyberWork example and Attest
+  findings. `#size` shows later fixes by change size. Keep pilot limits visible beside booking.
+- The header links to `#work` for Relay, OmniOS (FLYSPACE), Dynamic Circulator and SkyPredict V2.
+  Keep demo links and public sources from `tryProjects`. The seven art pieces in `#art` link to their live pages.
+- Check desktop (1440px) and phone (390px) screenshots, `scripts/qa.mjs` and the homepage checks in CI.
 
 The factory page carries one diagram (`.factory-map` in `factory/index.html`): the six steps on one line, who acts at
 each (SyberWork, the model, rules and a person) in the same three colours, from the page's own text.
@@ -603,32 +575,30 @@ site's default link preview.
 
 ## SyberCore and Syber pages
 
-Since December 17, 2026 (RFC 0009), `/sybercore/` and `/syber/` are hand-written pages styled by
-`sybercore/product.css`, with the shared header and footer (`scripts/site-chrome.mjs`). The homepage ("Homepage") is
-the owner's design and is not changed by work on these pages.
+`/sybercore/` and `/syber/` are hand-written pages styled by `sybercore/product.css`, with the shared header and footer
+(`scripts/site-chrome.mjs`). Each line on them is true of the main branch of SyberLabs/Syber, where SyberCore is the
+`core/` folder. An open pull request is "in development" or left out. Last read at `461c80e` on December 17, 2026:
 
-- size-v1 is advisory review priority, never a gate and never a defect predictor. The registered placebo check (E13)
-  came back unclear, so no page, card or llms file says SyberCore (or anything else here) predicts defects or catches
-  bugs. SZZ labels are "changes later touched by a fix", not bugs. `scripts/qa.mjs` fails on "predicts defects",
-  "predicts bugs", "catches bugs" and the like on every company page and in `llms.txt` / `llms-full.txt`.
+- SyberCore has no release, no published package and no public repository. `/sybercore/` says so until one exists.
+- Neither product has a license file. Apache 2.0 for SyberCore and FSL-1.1 for Syber are proposals that the owner has
+  not decided, so no page states either as the license.
+- SyberCore does not check test results or score a change by size (`size-v1`) yet.
+- Syber computes a change's class with `core.floor.v1`. Its builder runs SyberWork's Build Thread at a pinned commit.
+- `size-v1` would suggest what to review first. It is never a gate and never predicts defects. The study counts changes
+  later touched by a fix, not bugs. `scripts/qa.mjs` fails on "predicts defects", "catches bugs" and the like on every
+  company page and in `llms.txt` / `llms-full.txt`.
 - No em dash on the homepage, `/sybercore/`, `/syber/`, `/projects/syberwork/` or `/factory/` (`scripts/qa.mjs`).
-- `/syber/#security` lists each control with the file in SyberLabs/Syber that implements it (`.control-files`), read at
-  the commit the page names. The repository is private: the page names files as text, links nothing under it, and
-  says "Private repository; authorized access required." When a control's file moves, update the list.
-- `/syber/#limits` stays true: Syber's live floor is still its earlier floor, not `core.floor.v1`, and its production
-  builder runs SyberWork's Build Thread at a pinned commit. Each line leaves only when its fact changes.
-- `/sybercore/#from-syberwork` is the migration note the SyberWork notice links.
 
 ## SyberWork's deprecation notice
 
 SyberWork is deprecated (RFC 0009). `/projects/syberwork/` is still prerendered from `projects/site-data.js`, but the
 project carries `deprecated` (what replaces each part), so the page reads as a notice: "SyberWork is deprecated", the
-replacement table, then the October 5 recorded run as "Earlier result". Its shell has `<meta name="robots"
-content="noindex">` and no canonical link. It is out of `sitemap.xml`, `llms.txt` and `llms-full.txt` (`scripts/llms.mjs`
-skips deprecated projects and their Menu entries); `scripts/qa.mjs` fails if the sitemap lists any noindex page or the
-notice loses its noindex. The homepage's Evidence section still reads SyberWork's `run` and links the page, by the
-owner's homepage design. The notice promises no security-fix end date and no final tag; neither exists. A 301 to
-`/sybercore/#from-syberwork` and archiving the repository wait for the owner.
+replacement table, then the October 5 recorded run as "Earlier result". It links `/sybercore/#from-syberwork`, and its
+shell has `<meta name="robots" content="noindex">` and no canonical link. It is out of `sitemap.xml`, `llms.txt` and
+`llms-full.txt` (`scripts/llms.mjs` skips deprecated projects and their Menu entries). `scripts/qa.mjs` fails if the
+sitemap lists any noindex page or the notice loses its noindex. The homepage's Test results section still reads
+SyberWork's `run` and links the page. The notice promises no security-fix end date and no final tag; neither exists. A
+301 to `/sybercore/#from-syberwork` and archiving the repository wait for the owner.
 
 ## Art
 

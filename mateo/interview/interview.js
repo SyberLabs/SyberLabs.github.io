@@ -99,6 +99,7 @@ function pickDay(day, keep = false) {
   state.month = monthOf(day);
   drawMonth();
   const starts = state.byDay.get(day) || [];
+  $('[data-zone]').textContent = zoneWords(starts[0]) || 'Local time';
   refill($('[data-times]'), starts.map(chip), keep);
   $('[data-day-title]').textContent = `${dayText(day)} · ${starts.length} open`;
   pickTime(keep && starts.includes(state.start) ? state.start : 0);
@@ -163,8 +164,6 @@ async function load() {
     app.hidden = true;
     return tell(notice, WORDS.none);
   }
-  const zone = zoneWords(data.slots[0]);
-  $('[data-zone]').textContent = zone ? `, ${zone}` : '';
   draw();
   notice.hidden = true;
   app.hidden = false;

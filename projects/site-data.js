@@ -45,14 +45,14 @@ export const FOUNDER = {
 export const PRIVATE_REPOS = ['attest', 'syber', 'bus', 'botforce'];
 export const PRIVATE_NOTE = 'Private repository; authorized access required.';
 
-// The header row (MasterMind RFC-0009 IA): SyberCore, Syber, Projects (the homepage's live projects), Evidence, Research, and one direct CTA: book time with Mateo.
+// Start with a task. Product names are explained in the menu and the comparison on the homepage.
 // Studio and Founder remain accessible in the footer and the Menu.
 
 export const nav = [
-  { id: 'sybercore', label: 'SyberCore', href: '/sybercore/' },
-  { id: 'syber', label: 'Syber', href: '/syber/' },
+  { id: 'products', label: 'Tools', href: '/#products' },
+  { id: 'floor', label: 'Review demo', href: '/#floor' },
   { id: 'work', label: 'Projects', href: '/#work' },
-  { id: 'evidence', label: 'Evidence', href: '/#evidence' },
+  { id: 'evidence', label: 'Results', href: '/#evidence' },
   { id: 'research', label: 'Research', href: '/research/' },
 ];
 
@@ -84,39 +84,41 @@ export const footerLinks = [
 export const projects = [
   {
     // Deprecated (RFC 0009; CLAUDE.md, "SyberWork's deprecation notice"): the page is a noindex notice that keeps the
-    // recorded run as earlier history. The homepage still reads `run` for its Evidence section.
+    // recorded run as an earlier result. The homepage reads `run` for its Test results section.
     slug: 'syberwork', number: '01', name: 'SyberWork', category: 'Deprecated', accent: '#0297de',
     reflects: 'SyberLabs/SyberWork@208eaf6 · verified 2026-10-05',
     pageTitle: 'SyberWork is deprecated',
-    headline: 'SyberWork is deprecated. Its rules continue in SyberCore and its jobs in Syber.',
-    intro: 'SyberWork was the first open-source runtime SyberLabs built for checking AI-written changes. The repository stays public under Apache 2.0 and receives no new features.',
+    headline: 'SyberWork is deprecated',
+    intro: 'SyberWork is a Python tool that tests an agent’s commit in a temporary Git worktree on your own machine. It gets no new features. The code is public under Apache 2.0. The worktree shares your machine’s permissions, so run untrusted code in a separate sandbox.',
     status: { kind: 'wip', label: 'Deprecated' },
-    primary: { label: 'From SyberWork to SyberCore', href: '/sybercore/#from-syberwork' },
+    primary: { label: 'What moves to SyberCore', href: '/sybercore/#from-syberwork' },
     secondary: { label: 'Syber', href: '/syber/' },
-    ghost: { label: 'SyberWork’s source', href: 'https://github.com/SyberLabs/SyberWork' },
+    ghost: { label: 'View source', href: 'https://github.com/SyberLabs/SyberWork' },
     deprecated: {
       title: 'What replaces each part',
-      note: 'Syber’s production builder still runs SyberWork’s Build Thread, pinned to one commit, inside its sandbox. A builder of Syber’s own is in progress.',
+      note: 'You cannot download a replacement yet. SyberCore has no release or published package, and Syber is offered as a pilot. If you use SyberWork today, stay on the commit you have tested.',
       map: [
-        ['Canonical JSON and the event hash chain', 'SyberCore core.canonical.v1 and core.event.v1'],
-        ['Admission rules and path classes', 'SyberCore core.floor.v1'],
-        ['Build Thread (syberlabs start, propose, check, accept)', 'A Syber job'],
-        ['Contract studio, console, connectors, HMAC witness and Ed25519 head signature', 'No successor yet. Pin the SyberWork commit you have tested.'],
+        ['Record encoding and event history', 'SyberCore, in core.canonical.v1 and core.event.v1. Not released yet.'],
+        ['Review rules for file paths', 'SyberCore, in core.floor.v1. Not released yet.'],
+        ['Build Thread (start, propose, check, accept)', 'Syber runs coding jobs in a sandbox. Its builder still uses SyberWork’s Build Thread, pinned to one commit, while we build a replacement.'],
+        ['Contract studio, console, connectors and signed records', 'No replacement yet.'],
       ],
     },
-    run: { title: 'SyberWork rejected a patch that claimed to pass.',
-      note: 'Build Thread example, 5 October 2026. Python 3.11 and Git, offline, without a model.',
+    run: { title: 'A patch failed despite a reported pass.',
+      note: 'SyberWork tested two sample patches offline on October 5, 2026. The example used Python and Git without a live model.',
       command: 'PYTHONPATH=. python examples/build_thread.py',
       output: '{\n  "context": ["tests/test_report.py:1-7", "src/report.py:1-2"],\n  "model": {\n    "candidate": "c1",\n    "claimed": { "tests": "passed", "confidence": 0.97 },\n    "verdict": "candidate_check_failed:tests",\n    "accept": "denied:candidate_check_failed:tests"\n  },\n  "patch": {\n    "candidate": "c2",\n    "verdict": "all_checks_passed",\n    "accept": "succeeded",\n    "branch": "refs/heads/syberlabs/e643ed26",\n    "commit": "7c606ae8f44f3f999c010799e1d2fdcee1166011"\n  },\n  "working_tree_and_main_untouched": true,\n  "resumed": { "status": "complete", "accepted": "c2", "events": 18, "chain_valid": true },\n  "replay_under_v2": ["candidate_check_missing:lint", "candidate_check_missing:lint"]\n}\nbuild-thread complete',
       caption: 'SyberWork rejected c1 and accepted c2. Adding a required lint check on replay disqualified both.' },
     evidence: [
-      ['tested', 'Twenty-three golden conformance traces, a clean-install release gate and CI green on CPython 3.11 to 3.13.'],
-      ['not yet', 'Runs on one machine. No outside project used the SDK at the recorded revision. The three-fixture pilot was too small to compare models and patches.'],
+      ['tested', 'The project checks 23 reference runs and a clean install. Tests passed on CPython 3.11 through 3.13.'],
+      ['not yet', 'Runs on one machine. At this revision, only SyberLabs had used the Python package. Three examples were too few to compare models.'],
     ],
     facts: [
-      ['Stage', 'Open-source runtime and SDK, version 0.1.0, wheel verified'],
-      ['Technology', 'Python 3.11+ with no runtime dependencies, SQLite, pytest; Docker files for the console'],
+      ['Stage', 'Open-source Python package, version 0.1.0'],
+      ['Technology', 'Python 3.11+, SQLite and pytest'],
       ['License', 'Apache 2.0'],
+      ['Demo', { label: 'Watch a local test run', href: '/factory/' }],
+      ['Cloud builds', { label: 'Run agents in Linux sandboxes with Syber', href: '/syber/' }],
       ['Source', { label: 'github.com/SyberLabs/SyberWork', href: 'https://github.com/SyberLabs/SyberWork' }],
     ],
   },
@@ -145,7 +147,7 @@ export const projects = [
     facts: [
       ['Stage', 'Command-line tool, version 0.1.0'],
       ['Technology', 'Python 3.11+, OpenAI structured outputs, Kane CLI and Chrome'],
-      ['Works with', { label: 'Syber', href: '/syber/' }],
+      ['Works with', 'SyberWork (deprecated)'],
       ['License', 'MIT, declared in pyproject.toml'],
       ['Source', `github.com/SyberLabs/attest. ${PRIVATE_NOTE}`],
     ],
@@ -156,12 +158,13 @@ export const projects = [
 /** @type {{ title: string, items: MenuItem[] }[]} */
 export const siteMap = [
   { title: 'Products', items: [
-    { label: 'SyberCore', note: 'Apache 2.0 open verification kernel, offline and deterministic', href: '/sybercore/' },
-    { label: 'Syber', note: 'BYOC AI code control plane with sandboxed builds and proof', href: '/syber/' },
-    { label: 'Prism', note: 'Routes work to agents by measured outcomes. In development', href: '/research/prism/' },
-    { label: 'SyberWork', note: 'Deprecated. What replaces each part', href: '/projects/syberwork/' },
-    { label: 'Attest', note: 'Runs every step in your docs', href: '/projects/attest/' },
-    { label: 'The factory', note: 'How SyberWork handles one code change', href: '/factory/' },
+    { label: 'Compare tools', note: 'Find the right tool for your workflow', href: '/#products' },
+    { label: 'Cloud runs', note: 'Syber runs and compares coding agents in your cloud', href: '/syber/' },
+    { label: 'Local testing', note: 'SyberWork is deprecated. See what replaces each part', href: '/projects/syberwork/' },
+    { label: 'Review rules', note: 'SyberCore checks which files need approval', href: '/sybercore/' },
+    { label: 'Agent selection', note: 'Prism ranks approved agents by results and cost. In development', href: '/research/prism/' },
+    { label: 'Documentation checks', note: 'Attest follows your instructions and flags outdated steps', href: '/projects/attest/' },
+    { label: 'Demo recording', note: 'Watch SyberWork check a change in 67 seconds', href: '/factory/' },
   ] },
   { title: 'Studio', items: [
     { label: 'Studio', note: 'Games, Fishtanks and Satisfactions', href: '/studio/' },

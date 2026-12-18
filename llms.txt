@@ -1,6 +1,6 @@
 # SyberLabs
 
-> SyberCore computes which AI-written changes need a person from the files they touch. Syber benchmarks coding agents on your pull requests, builds in a sandbox, runs your tests and records who reviewed and merged.
+> Run your tests on the exact commit a coding agent proposes. Check it locally with Git or run the agent in a sandbox in your cloud.
 
 Product details reflect the repository revisions listed below. See the [full text](https://syberlabs.io/llms-full.txt) for test results and limits.
 
@@ -16,17 +16,18 @@ Product details reflect the repository revisions listed below. See the [full tex
 
 ## Programs
 
-- [Autonomous software manufacturing](https://syberlabs.io/research/#manufacturing): Machinery that coordinates AI agents to produce and inspect software changes, and holds each change until a person approves it.
-- [Computational verification](https://syberlabs.io/research/#verification): Evidence, provenance, reproducibility and execution constraints for software that AI agents write and document.
+- [Coding agents](https://syberlabs.io/research/#manufacturing): How teams choose an agent, test its code and review changes before merging.
+- [Code and documentation checks](https://syberlabs.io/research/#verification): How we check whether code works and whether people can follow the instructions.
 - [Creative computational media](https://syberlabs.io/research/#creative-media): Software as an artistic medium, a living environment and a way to build fictional worlds.
 - [Artificial life and adaptive computation](https://syberlabs.io/research/#artificial-life): Computational organisms, adaptive structures and hereditary representations.
 - [Human-computer symbiosis](https://syberlabs.io/research/#symbiosis): Interfaces between human intention, cognition and computational intelligence.
 
 ## Products
 
-- [SyberCore](https://syberlabs.io/sybercore/): SyberCore is the Apache 2.0 open verification kernel for AI-written code: zero credentials, zero network calls, and deterministic admission rules verifiable by any auditor.
-- [Syber](https://syberlabs.io/syber/): Syber is the FSL-1.1 BYOC AI code control plane: benchmark agents on your pull requests, run builds in credential-blind sandboxes, meter every job, and keep human merge by default.
-- [Prism](https://syberlabs.io/research/prism/): Prism is an agent router for organizations: it chooses among the agents an organization may use by measured outcomes, capability estimates and observed costs. In development.
+- [Compare tools](https://syberlabs.io/#products): Find the right tool for your workflow
+- [Cloud runs](https://syberlabs.io/syber/): Compare agents on past pull requests. Syber runs new jobs in Linux sandboxes and records test results, reviewers and merges.
+- [Review rules](https://syberlabs.io/sybercore/): SyberCore is an offline library that checks changed file paths against your review policy and verifies job records. It has not been released yet.
+- [Agent selection](https://syberlabs.io/research/prism/): Prism compares approved coding agents by their past results and costs. It is in development.
 
 ## Studio
 
@@ -37,19 +38,19 @@ Product details reflect the repository revisions listed below. See the [full tex
 
 ## Research
 
-- [Programs](https://syberlabs.io/research/): The five areas SyberLabs works in: autonomous software manufacturing, computational verification, creative computational media, artificial life and human-computer symbiosis.
+- [Programs](https://syberlabs.io/research/): Explore SyberLabs projects in coding agents, testing, creative media, artificial life and human-computer interaction.
 - [Driftbench](https://syberlabs.io/research/driftbench/): Driftbench tests a grader on 25 documentation repair tasks. Every reference fix passed and every scripted cheat failed. Agent performance is unmeasured.
 
 ## Company
 
 - [Book time with Mateo](https://syberlabs.io/mateo/interview/): Book a 30-minute call directly on Mateo Robles's calendar: pick a time and leave your name, company and LinkedIn profile.
 - [Consulting and partnerships](https://syberlabs.io/services/): AI consulting, custom agent systems and design partnerships. Get a written scope, price and test plan before the build.
-- [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, founder of SyberLabs. Selected projects, individual credits and résumés for roles anywhere, remote or on-site.
+- [Mateo Robles](https://syberlabs.io/mateo/): Mateo Robles, SyberLabs co-founder and Santa Clara CS graduate. Software engineering and forward deployed engineering résumés, projects and interview booking.
 - [Privacy](https://syberlabs.io/privacy/): How SyberLabs handles page views, consultation messages, interview bookings, staff accounts and optional app backups.
 
 ## How we build
 
-- [The factory](https://syberlabs.io/factory/): How SyberWork takes a proposed Git commit through tests, review, approval and publication.
+- [The factory](https://syberlabs.io/factory/): Watch SyberWork test a proposed Git commit in a temporary worktree before a reviewer approves it.
 
 ## Full text
 

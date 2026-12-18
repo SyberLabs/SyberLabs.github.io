@@ -182,7 +182,7 @@ for (const page of parsed.values()) for (const check of [checkMetadata, checkBan
 // (CLAUDE.md, "Homepage"), outside the Menu so the Menu's links do not satisfy it.
 /** @type {[string, RegExp][]} */
 const HOME_NEEDS = [
-  ['the headline', /<h1[^>]*>.*AI agents write the change\./s],
+  ['the headline', /<h1[^>]*>Test AI-written code <em>before you merge\.<\/em><\/h1>/],
   ['SyberCore', /SyberCore/],
   ['the recorded job receipt (WO-20261215-d91c6b4bab)', /WO-20261215-d91c6b4bab/],
   ['Book time with Mateo', /href="\/mateo\/interview\/"[^>]*>Book time with Mateo</],

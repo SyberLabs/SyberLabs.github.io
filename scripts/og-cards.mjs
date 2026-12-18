@@ -37,13 +37,14 @@ const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // One entry per page. `seed` names the sigil (projects use their slug, so the card carries the same
 // mark as the page); `line` is the single sentence under the headline.
 const pages = [
-  { slug: 'home', path: '/', eyebrow: 'SyberLabs', headline: 'Construct possibility.',
-    line: 'A studio for AI software and generative worlds.', seed: 'syberlabs', accent: ICE },
+  { slug: 'home', path: '/', eyebrow: 'Code review', headline: 'Test AI-written code before you merge.',
+    line: 'Test a commit locally or run coding agents in your cloud.', seed: 'syberlabs', accent: ICE,
+    photo: 'art/plates/gyre.webp', name: 'Gyre by Mateo Robles' },
   // The founder's card carries his photograph in the plate in place of a sigil (`photo`, with its caption in `name`).
-  { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Founder', headline: 'Mateo Robles',
-    line: 'Projects, credits and résumés for roles anywhere, remote or on-site.', seed: 'mateo', accent: ICE,
-    photo: 'mateo/mateo-robles-640.webp', name: 'Founder of SyberLabs' },
-  { slug: 'factory', path: '/factory/', eyebrow: 'SyberLabs · The factory', headline: 'How SyberWork checks a change',
+  { slug: 'mateo', path: '/mateo/', eyebrow: 'SyberLabs · Santa Clara CS 2026', headline: 'Mateo Robles',
+    line: 'Software engineering and forward deployed engineering. Open to roles anywhere, remote or on-site.', seed: 'mateo', accent: ICE,
+    photo: 'mateo/mateo-robles-640.webp', name: 'Co-founder of SyberLabs' },
+  { slug: 'factory', path: '/factory/', eyebrow: 'SyberWork · Local testing', headline: 'How SyberWork tests a commit locally',
     line: 'Follow one Git commit through tests, review and approval.', seed: 'syberwork', accent: ICE },
   ...projects.map(p => ({
     slug: p.slug, path: `/projects/${p.slug}/`, eyebrow: `Project ${p.number} · ${p.category}`, headline: p.headline,
@@ -51,7 +52,7 @@ const pages = [
     line: p.intro.length > 200 ? p.intro.replace(/\.\s[\s\S]*$/, '.') : p.intro, seed: p.slug, accent: p.accent, badge: p.status, name: p.name,
   })),
   { slug: 'research', path: '/research/', eyebrow: 'SyberLabs · Research', headline: 'Programs',
-    line: 'Software manufacturing, verification, creative media, artificial life, symbiosis.', seed: 'programs', accent: ICE },
+    line: 'Coding agents, code and documentation checks, creative media, artificial life and symbiosis.', seed: 'programs', accent: ICE },
   { slug: 'studio', path: '/studio/', eyebrow: 'SyberLabs · Studio', headline: 'Studio',
     line: 'Games, generative tanks and tactile pieces. They run in your browser.', seed: 'studio', accent: ICE },
   { slug: 'driftbench', path: '/research/driftbench/', eyebrow: 'Research · Revision 2', headline: 'Driftbench',
@@ -111,7 +112,7 @@ body { position: relative; color: var(--vellum); font: 400 17px/1.6 var(--sans);
 canvas { position: absolute; inset: 0; width: 440px; height: 440px; display: block; }
 .plate-cap { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
 /* a photograph in the plate: it fills the frame without its colour, as on the founder's page, and its caption stands on a shade so it reads over the picture */
-.plate--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06); }
+.plate--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: ${p.slug === 'home' ? 'none' : 'grayscale(1) contrast(1.06)'}; }
 .plate--photo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(2,7,10,.86), #0000 30%); }
 .plate--photo .plate-cap { z-index: 2; color: var(--vellum); }
 </style></head><body>

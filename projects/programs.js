@@ -10,18 +10,18 @@ import { esc } from './project-template.js';
 /** @type {Program[]} */
 export const programs = [
   {
-    slug: 'manufacturing', name: 'Autonomous software manufacturing', image: '/research/img/manufacturing.webp',
-    line: 'Machinery that coordinates AI agents to produce and inspect software changes, and holds each change until a person approves it.',
+    slug: 'manufacturing', name: 'Coding agents', image: '/research/img/manufacturing.webp',
+    line: 'How teams choose an agent, test its code and review changes before merging.',
     alt: 'The Line: a small network proposes changes that pass Propose, Check and Review and wait at Approve.',
     items: [
-      { label: 'SyberWork', href: '/projects/syberwork/', note: 'Tests every AI-written code change before a person approves it.' },
-      { label: 'The factory', href: '/factory/', note: 'The six steps from a proposed change to an approved one.' },
-      { label: 'Prism', href: '/research/prism/', note: 'Routes each task to an agent the organization may use, chosen by measured outcomes. In development.' },
+      { label: 'SyberWork', href: '/projects/syberwork/', note: 'Tests a proposed Git commit locally before you approve it.' },
+      { label: 'SyberWork demo', href: '/factory/', note: 'The six steps from a proposed change to an approved one.' },
+      { label: 'Prism', href: '/research/prism/', note: 'Chooses an approved agent based on past results and costs. In development.' },
     ],
   },
   {
-    slug: 'verification', name: 'Computational verification', image: '/research/img/verification.webp',
-    line: 'Evidence, provenance, reproducibility and execution constraints for software that AI agents write and document.',
+    slug: 'verification', name: 'Code and documentation checks', image: '/research/img/verification.webp',
+    line: 'How we check whether code works and whether people can follow the instructions.',
     alt: "SyberWork's recorded run and Attest's findings: what was claimed beside what the check found.",
     items: [
       { label: 'Attest', href: '/projects/attest/', note: 'Runs every step in your docs and marks the ones that fail.' },
@@ -71,8 +71,8 @@ export const otherWork = [
 /** @typedef {ProgramItem & { action: string, image: string, alt: string }} TryProject */
 /** @type {TryProject[]} */
 export const tryProjects = [
-  { label: 'SyberWork', href: '/factory/', action: 'See the factory', image: 'syberwork', alt: 'SyberWork: a network proposes changes that pass Propose, Check and Review on the way to Approve.', note: 'The SyberLabs software factory: AI agents write each change, and tests and a person decide what ships.', source: 'https://github.com/SyberLabs/SyberWork' },
-  { label: 'Prism', href: '/research/prism/', action: 'Read about Prism', image: 'prism', alt: 'Diagram of Prism: a task enters the router, which reads the ledger, picks one of three agents and writes an audit record.', note: 'Routes each task to an agent the organization may use, chosen by measured outcomes. In development.' },
+  { label: 'SyberWork', href: '/factory/', action: 'Watch the recording', image: 'syberwork', alt: 'SyberWork: a network proposes changes that pass Propose, Check and Review on the way to Approve.', note: 'A Python tool for testing an agent’s commit in a temporary Git worktree.', source: 'https://github.com/SyberLabs/SyberWork' },
+  { label: 'Prism', href: '/research/prism/', action: 'Read about Prism', image: 'prism', alt: 'Diagram of Prism: a task enters the router, which reads the ledger, picks one of three agents and writes an audit record.', note: 'Chooses an approved agent based on past results and costs. In development.' },
   { label: 'PorchLight', href: '/mateo/#porchlight', action: 'Read about it', image: 'porchlight', alt: 'PorchLight’s mark: a small robot under a porch light.', note: 'Drop a pin on a neighborhood problem and it finds which San Francisco agency fixes it. Third place at a hackathon.' },
   { label: 'GitHits partnership', href: '/services/#partnerships', action: 'Read about it', image: 'githits', alt: 'Diagram: Claude Code asks the SyberLabs client, which calls GitHits code search and returns an example.', note: 'A Python client and a Claude Code integration for GitHits code search. Live measurement is pending.' },
   { label: 'RISE', href: 'https://rise.syberlabs.io/', action: 'Open RISE', image: 'rise', alt: 'RISE: a line of a poem shown over moving violet light.', note: 'Shows text at a pace you set, with sound and moving visuals.' },

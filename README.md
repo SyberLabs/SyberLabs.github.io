@@ -1,7 +1,8 @@
 # SyberLabs homepage
 
-Company site for [syberlabs.io](https://syberlabs.io/). It sells two products, SyberWork and Attest, and SyberLabs'
-consulting and design partnerships. `CLAUDE.md` has the rules for its copy and look.
+Company site for [syberlabs.io](https://syberlabs.io/). Syber runs coding agents in cloud sandboxes.
+SyberWork tests proposed commits in local Git worktrees. SyberCore checks review rules offline.
+Attest checks documentation. Prism is an agent selection project in development.
 
 ## How it is built
 
@@ -9,9 +10,8 @@ Static pages on Cloudflare Pages, built with Vite. `pnpm install` and `pnpm buil
 `pnpm dev` serves it for work on the homepage and the shared styles.
 
 - **Homepage.** `src/home/page.js` renders it to HTML at build time (Vite writes it into `index.html`): what SyberLabs
-  makes, the products, the five steps of how SyberWork handles a change, SyberWork's recorded run as two flows,
-  Attest's findings, the GitHits partnership, the agent projects and contact, inside the shared header and footer.
-  `src/home/home.css` styles it. No framework and no script of its own.
+  makes, a comparison by task, a review demo, a cloud job, test results, a size chart, the pilot, selected projects
+  and art. `src/home/home.css` styles it. `src/home/hero.js` adds interactions to the demo and chart.
 - **Shared stylesheet.** `/syberlabs.css` is `fonts/site.css` followed by `src/styles/` (`tokens`, `base`, `type`,
   `chrome`, `components`). The Midnight theme is defined once, in `tokens.css`. Each static page links it and, where it
   needs one, its own small stylesheet.
